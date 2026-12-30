@@ -121,6 +121,47 @@ player choice — retaliation in the slice is automatic.
 - Deferred surfaces (reaction prompt) stay listed so reserving their space is a
   decision, not an accident.
 
+## Phaser foundation — corrected working method (2026-12-30)
+
+The first Group A scene was built as one `create()` that redraws Graphics boxes per
+snapshot, destroying and recreating the whole Phaser.Game per step. That bypasses the
+framework the codebase already has. The lawn stage (`gk-web/src/game/scenes/`) is the
+reference architecture and the legion scene must follow it:
+
+- **Lifecycle:** `BootScene` pattern — `init` resets run state, `preload` queues/
+  generates textures, `create` builds objects, `update` steps systems. One Game per
+  stage mount via the shared `createGame` factory; teardown through `destroyGame`
+  (settled-mutex), never destroy+recreate per refresh.
+- **Fixed board layers:** `createBoardLayers` — terrain → structures → units →
+  overlays containers at depth ×1000. Everything renderable registers into a named
+  layer; nothing draws freehand onto the scene.
+- **Model→scene sync as systems:** the lawn's `SyncFromModelSystem` + EventBus +
+  `PtrEntityRegistry` pattern (server ptr → sprite) is the template: the legion scene
+  consumes session snapshots through a sync system, not by rebuilding the world.
+- **FX from pools:** `FxPool` (rings with tween-kill on release) is the pattern for
+  selection rings, hit flashes and floating amounts — pooled GameObjects, no
+  per-frame allocation.
+- **Camera + input as shared systems:** `bindCamera`, keyboard navigation and pick
+  systems exist for the lawn board; the legion board reuses their seams instead of
+  inventing pointer handling in the scene.
+
+**First layer to build (before any HUD surface): the battlefield foundation** —
+Boot/preload texture generation per unit archetype (cohesive placeholder sprites,
+shadow blob, per-archetype palette), the four board layers with painted hex terrain,
+camera fit/bounds, entity registry (actor key → sprite/container), snapshot sync that
+**tweens sprites between snapshots** (move along hex path, attack lunge, hit flash,
+death fade — snapshot interpolation, the same playback the Studio PixiJS POC proved
+with `poll`-free ticker tweens, particles and floating text), and the FxPool-backed
+selection ring. HUD groups A–F then land on this foundation; forecast/overlays are
+renderers into the overlays layer, not new scenes.
+
+Techniques adopted from the Studio PixiJS POC (`rpg-engine/poc-pixi-tactical`, a
+verified build with screencast evidence): procedural canvas spritesheets with
+per-frame anchors, ticker-tween movement along a path, lunge attacks, particle bursts,
+floating damage text, camera pan/zoom, hover path preview. Its stack conclusion
+(Pixi over Phaser for a standalone graphics layer) does not bind Keepverse, whose
+stages already run on Phaser; the *techniques* port, the framework stays.
+
 ## References
 
 - Slice ADR + plan: [adr-fantasy-legion-slice.md](adr-fantasy-legion-slice.md),
