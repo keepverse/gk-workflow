@@ -36,6 +36,7 @@ python -m seedsmith check gk-data/packs/fusion/data/seed/items --adapter items -
 | Actions | `seedsmith check <actions corpus> --adapter actions`; the staged pipeline's own validate-heal gates for the touched stage |
 | Passive trees | `python -m seedsmith check --family PassiveTree --gate`; `trees plan --check` drift; `trees census` |
 | Dungeon / narrative / structures / effects | the domain's `check --adapter …`, contract/audit subcommands, and `--check` modes from the `seedsmith` skill's cheatsheet |
+| Fantasy pack (legion slice) | `python -m seedsmith check gk-data/packs/fantasy/data/seed/legion --adapter fantasy`; C# consumer `LegionUnitCatalog` (`LegionUnitCatalogTests`, real pack under `FANTASY_PACK_DIR`); pack loading `PackManifestTests` + `SeedImportRunner` regression; battle `LegionBattleTests` (deterministic replay) — pack selection via `FUSIONRPG_PACK`, manifest in `gk-data/packs/fantasy/pack.json`; consumer map: `docs/architecture/legion-build/consumer-map.md` |
 | Code touched (not content) | the touched package's tests: `python -m pytest gk-forge/tools/seedsmith/tests/<relevant> -q` (authorer seam: `test_authorer_seam.py`, `test_mode_plumbing.py`, `test_transport_seam_wiring.py`) |
 | Cross-cutting | `scripts/guard-seedsmith-lf.py` (every writer pins LF) when a new writer/path was added |
 

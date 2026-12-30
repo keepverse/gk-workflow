@@ -157,9 +157,24 @@ headless deterministic replay must pass before any view work.
   (spearman×10 + bowman×5 vs gryphon×5, seed 42) replaying byte-identically.
   Known simplifications: jousting/charge-immunity are data-only until a situational
   bonus seam exists; facing is fixed during a move.
-- **Wave 6+ — not started.** Next: server surface (`FUSIONRPG_PACK` wiring in
-  `Program.cs` once its StudioSheet WIP lands) + web hex view + manual playtest, then
-  Wave 7 contract map.
+- **Wave 6 — done.** `FUSIONRPG_PACK` wired into content boot (committed as isolated
+  hunks; the unrelated StudioSheet WIP in `Program.cs`/`App.tsx` was never swept in).
+  Boot e2e found and fixed a real design bug: selecting a slice pack for atom import
+  emptied the atom catalog and crashed combo-pricing boot — the pack overload now falls
+  back to the fusion seed tree when the pack ships no atom corpora. Verified live:
+  server boots on both env settings (`[content] imported… revision 1`), lists 7 legion
+  units, and `POST /api/legion/battle` returns a full result (victor, rounds, log,
+  footprints). Web: `LegionBattlePage` dev surface (units, preset battle, hex board
+  from server footprints) + route; vitest 1/1 and production build green. Interactive
+  move-by-move remains the live-sessions roadmap item, not this slice.
+- **Wave 7 — done.** Consumer map: `docs/architecture/legion-build/consumer-map.md`
+  (per-corpus kind × contract × consumer × simulator-consumable for both packs, kind
+  census, deferred list). `seedsmith-delegated` validation-gates gained the fantasy row.
+
+**Slice complete:** Waves 0–7 landed in gk-data `ab27719`, gk-forge `2400324`,
+gk-core `87ce07b`/`d85910e`/`8302e57`/`66bfe2b`/`54bbace`, gk-web `a9de303`,
+gk-workflow ADR/plan/map commits. Remaining known deferrals are listed in the consumer
+map's last section; none blocks playing a full pack-driven battle end to end.
 
 Test evidence note: `gk-core` carries unrelated uncommitted WIP including an untracked
 non-compiling file (`Creatures/Generation/SeedsmithAnchorRowContract.cs`); slice test
