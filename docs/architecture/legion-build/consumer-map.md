@@ -38,6 +38,17 @@ the test-only `_stub` 2. Unregistered domains with live corpora: trees, structur
 narrative, effects/affix (no `KindSpec` registry entry yet; consumed per the rows
 above). Contract spec docs: 20 `*contract*.md` under `docs/architecture/`.
 
+## Frontend home (decided 2026-12-30)
+
+The battlefield GUI lives in **Keepverse only**: `gk-web` Phaser stage
+`src/stages/legion/` (`LegionBattleScene` over the shared `createGame` factory),
+served by `FusionRpg.Server` from the same origin. Dynamic Story Studio has no
+legion battlefield GUI to move — its `combat-engine` is the frozen PF2e party
+engine (ADR-0057), and the VCMI fork's battle UI is vendor code behind thin hooks.
+No Studio/Marinara/VCMI surface is on this path; the earlier SVG dev page was
+retired in favour of the Phaser stage so the view reuses Keepverse's own stage
+shell, mount guard and game factory.
+
 ## Deferred, on purpose (not half-built)
 
 Hex obstacles/LOS beyond occupancy, siege and war machines, upgraded unit variants,

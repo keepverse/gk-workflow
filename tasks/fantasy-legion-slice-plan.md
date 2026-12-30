@@ -171,6 +171,11 @@ headless deterministic replay must pass before any view work.
   (per-corpus kind × contract × consumer × simulator-consumable for both packs, kind
   census, deferred list). `seedsmith-delegated` validation-gates gained the fantasy row.
 
+- **Frontend unification (2026-12-30, follow-up):** the battlefield GUI is Keepverse's
+  Phaser stage `gk-web/src/stages/legion/` (route `legion-battle`), replacing the
+  interim SVG dev page (deleted). Studio has no legion battlefield GUI (frozen PF2e
+  `combat-engine` only); see consumer map "Frontend home".
+
 **Slice complete:** Waves 0–7 landed in gk-data `ab27719`, gk-forge `2400324`,
 gk-core `87ce07b`/`d85910e`/`8302e57`/`66bfe2b`/`54bbace`, gk-web `a9de303`,
 gk-workflow ADR/plan/map commits. Remaining known deferrals are listed in the consumer
