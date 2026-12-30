@@ -5,7 +5,9 @@
 reconciled against the goal before advancing). **Predecessors:**
 [fantasy-legion-slice-plan.md](fantasy-legion-slice-plan.md) (Waves 0–7 engine/data, closed),
 [adr-legion-hud.md](../docs/architecture/legion-build/adr-legion-hud.md) (19-surface inventory,
-Groups A–F), [REVIEW.md](evidence-legion-groupA/REVIEW.md) (screenshot evidence, verdict still
+Groups A–F), [spec-legion-hud-states.md](../docs/architecture/legion-build/spec-legion-hud-states.md)
+(runtime state matrix S0–S9, from independent audit F1–F13 — Wave 0.5 gate),
+[REVIEW.md](evidence-legion-groupA/REVIEW.md) (screenshot evidence, verdict still
 "not-yet-pass").
 
 **Player-perspective rule (owner direction):** every task is judged by what a *player* sees and
@@ -50,7 +52,9 @@ required_outcomes:
       presented as the only battle."
   - id: RO7
     description: "Keyboard completes the whole loop (cycle stacks, snap cursor, confirm/cancel,
-      wait/defend) with a visible focus ring; primary actions reachable in ≤2 inputs."
+      wait/defend) with a visible focus ring; in-place actions reachable in ≤2 inputs,
+      move+strike in ≤3 (amended 2026-12-30 per audit D1: preview-then-confirm costs one
+      extra input; double-click commit does not exist — see spec-legion-hud-states.md T5)."
   - id: RO8
     description: "Settings are first-class and persisted: animation speed, reduced
       motion/shake/flash, default grid mode, UI text size; reachable before the battle starts."
@@ -226,16 +230,36 @@ into fake atomic tasks.
 - **Exit:** audit + glyph/token spec committed; W1 design questions (confirm gesture, forecast form) answered in spec.
 - **Risk:** glyphs that only the designer understands → mitigated by T0.2 blind test in W7 and tooltip fallback.
 
+### W0.5 — Runtime state spec (BLOCKING, from independent audit)
+
+- **Objective:** replace implicit HUD behaviour with the conditional layer system in
+  [spec-legion-hud-states.md](../docs/architecture/legion-build/spec-legion-hud-states.md):
+  surface × state visibility matrix (S0–S9), transition chains T1–T7, layering prohibitions.
+- **Entry:** W0 exit.
+- **Tasks:**
+  - **T0.5.1 Decision gates G1–G3** answered in the spec: who drives the enemy side (S8),
+    move-only semantics, forecast batch payload + path authority. *Verify:* gate answers written, owner-approved.
+  - **T0.5.2 Model split:** `focus` (activation/arm rights) vs `inspect` (information) become
+    separate variables with shape-coded rings. *Verify:* type model + existing tests green.
+- **Exit:** matrix frozen; no W1 task may invent a visibility rule not in the spec.
+
 ### W1 — Intent execution spine (player chooses, server validates)
 
 - **Objective:** replace blind execute with choose-destination/target → preview → confirm/cancel (RO1).
-- **Entry:** W0 exit; A1 spike result recorded.
+- **Entry:** W0.5 exit (gates G1–G3 answered); A1 spike result recorded.
 - **Tasks:**
+  - **T1.0 Medallion frame (pulled forward from W2).** Bottom-centre medallion shell: active glyph,
+    HP/movement pips, hotbar slots bound to pack actions, shape-coded rings (active/inspect/intent).
+    S4–S6 are unreadable without it (audit reorder). *Verify:* screenshot at S2/S4/S6.
   - **T1.1 Server intent step.** `Step` accepts optional destination head + target key; validates
     against the same reachability `LegalForActive` computes; illegal intent refused by name.
-    *Verify:* unit tests — legal move executes, illegal (enemy-occupied/illegal target) refused, auto-battle byte-identical regression green.
+    Per G2, destination-without-target is a legal **move-only** intent (move, end activation).
+    Per G3(b), the client-drawn path is the intent; the server validates legality only.
+    *Verify:* unit tests — legal move-only executes, legal strike executes, illegal (enemy-occupied/illegal target) refused, auto-battle byte-identical regression green.
   - **T1.2 Forecast substrate (A1/U2 spike → decision).** Read-only estimate on the engine path:
-    expected/min–max damage, retaliation yes/no, shots cost. No RNG consumption. *Verify:* snapshot hash equal before/after forecast calls in test.
+    expected/min–max damage, retaliation yes/no, shots cost — shipped as **one batch payload for all
+    legal targets with `/legal`** (Gate G3a; per-hover fetch is forbidden, stale numbers must be
+    impossible). No RNG consumption. *Verify:* snapshot hash equal before/after forecast calls in test.
   - **T1.3 Client targeting mode (BG3-PC chain, §2.1).** Pick unit is activation focus + chip/roster
     inspect; pick action arms from the medallion hotbar by click or number hotkey (`1–4`, shipped here,
     not deferred — hotkeys are what make the extra steps cheap); pick target shows hover path preview +
@@ -244,13 +268,16 @@ into fake atomic tasks.
     (ranged). *Verify:* Playwright real-input run — mouse path and keyboard path both choose a non-nearest
     target, cancel mid-chain, re-choose, confirm; screenshot per state.
   - **T1.4 Wait/defend stay one-click** (no target exists) but show state glyph on the stack + turn chip.
-- **Exit:** SC1 closable for mouse: a full battle played choosing every move/target; illegal clicks produce a "nope" shake/grey flash, never a silent execute.
+- **Exit:** SC1 closable for mouse: a full battle played choosing every move/target; illegal clicks produce a "nope" shake/grey flash, never a silent execute; log lines display player names only (sanitisation pulled forward from W2, audit F11).
 - **Recovery:** if intent step destabilises determinism goldens, ship behind the existing auto-policy path and keep blind buttons only in a dev-only panel.
 
 ### W2 — Tier HUD rebuild (iconised, debug-free)
 
-- **Objective:** RO2 + RO9. BG3 medallion pattern: active stack centre-bottom with unit glyph,
-  HP bar, movement meter (depletes along hovered path), action pip, shots pips, retaliation pip.
+- **Objective:** RO2 + RO9. BG3 medallion pattern (frame itself pulled forward to T1.0; this wave
+  completes its content): active stack centre-bottom with unit glyph, HP bar, movement meter
+  (depletes along hovered path), action pip, shots pips, retaliation pip. Visibility follows the
+  S0–S9 matrix in spec-legion-hud-states.md — "permanent" means reachable in ≤1 gesture, never
+  always-opaque (roster fade rules, audit F7/D2).
 - **Work packages:** turn strip → glyph chips (active larger + gold ring + state icons, acted dimmed
   with slash shape, not colour alone); rosters → icon + count badge + HP bar; inspector → icon-number
   chips with hover tooltip (Tier-2), abilities as glyphs; remove D2/D3 text walls and hex readout;
