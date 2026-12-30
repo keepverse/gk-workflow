@@ -16,7 +16,10 @@
     "docs/testing/test-case-map/**",
     "docs/testing/INDEX.md",
     "docs/architecture/decisions/test-verification-pipeline-draft.md",
-    ".agents/skills/testing-governance/**"
+    ".agents/skills/testing-governance/**",
+    "gk-core/scripts/test_changed.py",
+    "gk-core/scripts/test_changed_wrapper.py",
+    "gk-core/scripts/test_fast.py"
   ],
   "started": "2026-12-30T16:42:00Z",
   "status": "active",

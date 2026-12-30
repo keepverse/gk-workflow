@@ -68,16 +68,23 @@ speculative test.
 
 ## 4. Choosing what to run (do not hand-roll a full loop)
 
-For a changed path, use the owned selector:
+For a changed path, use the owned selector through the thin wrapper (it collects git
+changes and forwards to `verify-change.py`; it never runs a full suite on an empty diff):
 
 ```powershell
-# plan only (safe, no test execution)
+# after editing: verify everything you changed (session fence recommended)
+python gk-core/scripts/test_changed.py --session <session-id>
+
+# plan only (safe, no test execution); explicit paths when the shared tree is dirty
+python gk-core/scripts/test_changed.py --plan --paths <changed files>
+
+# equivalent direct selector
 python gk-core/scripts/verify-change.py --plan-only --allow-unscoped --format json `
   --paths <changed files>
-
-# real scoped verification inside a session fence
-python gk-core/scripts/verify-change.py --paths <changed files> --session <session-id>
 ```
+
+In a shared multi-session worktree, prefer explicit `--paths` or `--session`: a no-arg
+git diff collects every session's dirty files.
 
 - Leaf area edit: expect L0 + one area/filtered project (seconds).
 - Persistence/API edit: expect the module check; Data goes through the sharded runner.

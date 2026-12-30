@@ -20,8 +20,10 @@ The program was reframed from "slow-suite map" to a **two-plane verification sys
 - [ ] **V2.6** Owner review of draft ADR; on acceptance merge decision rows into `docs/architecture/decisions/repo-tooling.md` + `decisions.md` index.
 - [ ] **V2.7** Launch archaeology Wave A (Data + Guard) in a separate read-only session per charter; freeze enforcement begins.
 - [ ] **V2.8** W2 isolated cost measurements (needs run approval) feed the archaeology register.
-- [ ] **V2.9** W4 Plane A wrapper + instruction/skill wiring (needs approval to edit `AGENTS.md`).
+- [~] **V2.9** W4 Plane A wrapper + skill wiring. **Done 2026-12-31:** `gk-core/scripts/test_changed.py` + `scripts/test_changed_wrapper.py` (10 unit tests green; real `--plan` run selects `battle-effect-math`; no-arg git collection verified 149 paths) in gk-core commits `4d05bb6`+`98cb7e9`; governance skill now points at the wrapper. Remaining: wire into root/gk-core `AGENTS.md` (root `AGENTS.md` is dirty from another session; gk-core `AGENTS.md` is kvsplit-emitted — edit template, not the file).
 - [ ] **V2.10** W5 data/content species split + substrate work; W6 CI artifact/topology + ADR implementation.
+- [x] **V2.11** Prune 7 stale `test_fast.py` DECLARED_EXCLUSIONS rows for projects moved to gk-forge/gk-fusion; closure/reason/filter invariants verified (same gk-core commit `4d05bb6`).
+- [~] **V2.12** Test Archaeology Wave A (Data + Guard) running via read-only subagents → `tasks/reports/test-case-map/archaeology/{data,guard}-wave-a.json`; review outputs before any retirement.
 
 ## W0 — Stop the bleeding and fence the work
 
