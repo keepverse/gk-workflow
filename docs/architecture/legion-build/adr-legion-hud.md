@@ -148,12 +148,21 @@ reference architecture and the legion scene must follow it:
 **First layer to build (before any HUD surface): the battlefield foundation** —
 Boot/preload texture generation per unit archetype (cohesive placeholder sprites,
 shadow blob, per-archetype palette), the four board layers with painted hex terrain,
-camera fit/bounds, entity registry (actor key → sprite/container), snapshot sync that
+entity registry (actor key → sprite/container), snapshot sync that
 **tweens sprites between snapshots** (move along hex path, attack lunge, hit flash,
 death fade — snapshot interpolation, the same playback the Studio PixiJS POC proved
 with `poll`-free ticker tweens, particles and floating text), and the FxPool-backed
 selection ring. HUD groups A–F then land on this foundation; forecast/overlays are
 renderers into the overlays layer, not new scenes.
+
+**Camera/model corrections (2026-12-30, expert review + owner):** field size is
+configuration per environment (`BattlefieldConfig` cols/rows/reserved edges — the
+17×11 VCMI field is one config, never a hardcoded constant in geometry code), and
+the camera is a **free viewport** (drag pan, wheel zoom-to-pointer, bounds with
+margin): fields larger than the viewport are explored by moving the camera, never
+shrunk to fit. One `HexGeometry` instance per environment is the only coordinate
+authority. Milestones stop at M3 (geometry + base rendering + interaction) for
+acceptance before terrain/units/tactical layers (M4–M6).
 
 Techniques adopted from the Studio PixiJS POC (`rpg-engine/poc-pixi-tactical`, a
 verified build with screencast evidence): procedural canvas spritesheets with
