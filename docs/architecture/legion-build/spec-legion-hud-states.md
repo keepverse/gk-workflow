@@ -31,7 +31,8 @@ content changes per state. No cell is "depends".
 `INSPECT` and `ACTIVE_FOCUS` are different variables and must never share one selection
 variable (audit F1): focus = whose activation and who may be armed; inspect = whose data is
 being read. The active ring and inspect ring must differ by **shape**, not only colour
-(active = rotating dashed ring; inspect = white corner brackets; intent = closed hexagon pulse).
+(active = rotating dashed ring; inspect = parchment corner brackets, token `state.inspect`;
+intent = closed hexagon pulse — shapes per spec-legion-visual-language.md §2).
 
 ## 2. Visibility matrix (surface × state)
 
@@ -50,7 +51,7 @@ being read. The active ring and inspect ring must differ by **shape**, not only 
 | Grid mode control | SHOW (settings panel only) | HIDE | per saved setting | per saved setting | **forced ≥ interactive by armed state** | forced | forced | per setting | per setting | per setting |
 | Stack badges (count/HP/state glyphs) | HIDE | SHOW on tray/placed | SHOW | SHOW, inspected enlarged | SHOW | SHOW, hovered enemy enlarged | SHOW | CONTENT→ acting stack's count box hidden during its swing; target box locked until hit lands, then updates + floater (VCMI, §8) | SHOW | SHOW (dead dimmed, survivors) |
 | Enemy-turn veil + banner | HIDE | HIDE | HIDE | HIDE | HIDE | HIDE | HIDE | HIDE | SHOW dim over field+HUD except rosters/turn strip; banner top-centre; arm/confirm locked, inspect/camera allowed | replaced by victory veil |
-| Affordance cursor | default | hand on tray, ✕ on forbidden zone | default; sword/bow over in-range enemy | default over all stacks | sword/bow/✕ per hover | sword (melee) / bow (ranged) / ✕ out of range | keeps locked target's affordance | hourglass over canvas | default (never sword) | default |
+| Affordance cursor | default | hand on tray, ✕ on forbidden zone | default; sword/bow over in-range enemy | default over all stacks | sword/bow/✕ per hover | sword (melee) / bow (ranged) / ✕ out of range | keeps locked target's affordance | swirl (busy) over canvas — never hourglass, which means Wait (visual-language §2) | default (never sword) | default |
 
 ## 3. Transition chains (event → required reaction → failure if unspecified)
 

@@ -277,7 +277,9 @@ into fake atomic tasks.
     not deferred — hotkeys are what make the extra steps cheap); pick target shows hover path preview +
     hovered-enemy threat shade (VCMI lesson) + forecast card, click locks intent ring, second click/`Enter`
     commits, `Esc`/right-click cancels one step. Pointer cursor becomes sword (melee in reach) / bow
-    (ranged). Empty-cell hover arms Move (DEC-3): preview path + landing footprint, confirm ends
+    (ranged) / boot over legal cells — glyphs and per-hex path dots per spec-legion-visual-language.md
+    §2–§3 (traceability §5); ranged arming shows DEC-7 range rings (solid normal / dashed max) and the
+    penalty bow cursor beyond normal. Empty-cell hover arms Move (DEC-3): preview path + landing footprint, confirm ends
     activation there; enemy hover shows approach landing hex for melee / current-hex validity for ranged.
     *Verify:* Playwright real-input run — mouse path and keyboard path both choose a non-nearest
     target and a move-only destination, cancel mid-chain, re-choose, confirm; screenshot per state.
@@ -349,6 +351,8 @@ into fake atomic tasks.
   (stream down → placeholders still pass silhouette), icon blind test (report n honestly; ≥80% rule
   or glyph redesign loop), REVIEW.md verdict rewritten from evidence.
 - **Exit:** REVIEW verdict pass, or an explicit defect list with owners — never a silent pass.
+  Visual comparison is measured against the W0 baseline in spec-legion-visual-language.md §1/§4
+  retaken with the same method (panel footprints, occlusion, per-hex path, shape-coded rings).
 
 ## 7. Immediate executable tasks (W0–W1 only)
 
@@ -499,7 +503,7 @@ tuning data. No further owner questions are required to start W0.
 
 | Wave | Objective slug | Status |
 |---|---|---|
-| W0 | Player-experience audit & visual-language spec | verification_pending — `spec-legion-visual-language.md` + `w0-audit-annotated.png` evidence (2026-12-30), auditor gate next |
+| W0 | Player-experience audit & visual-language spec | verification_pending — first gate FAIL (baseline/glyph/token/wiring findings); repairs landed 2026-12-30 (single-scale measurements, missing glyphs/tokens, deuteranopia evidence, REVIEW addendum, T1.3/W7 traces), re-audit next |
 | W0.5 | Runtime state spec gates (spec-legion-hud-states.md) | spec drafted; gates G1–G3 resolved DEC-3/5/6/7 — pending owner ratification of Q4–Q7 defaults |
 | W1 | Intent spine: independent Move, intent step, forecast batch, dumb wave AI | planned (T1.0–T1.5 defined) |
 | W2 | Tier HUD rebuild (completes medallion content) | planned |
