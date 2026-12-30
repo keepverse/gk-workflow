@@ -509,7 +509,7 @@ tuning data. No further owner questions are required to start W0.
 |---|---|---|
 | W0 | Player-experience audit & visual-language spec | **completed** — auditor gate PASS on re-audit 2026-12-30 (blockers B1–B6 verified fixed from pixels/contrast/transform; minors N1–N5 fixed at close: token module named, citation corrected, spiral/swirl disambiguated, per-glyph fallbacks, boot cursor in states matrix) |
 | W0.5 | Runtime state spec gates (spec-legion-hud-states.md) | **completed** — gates G1/G2/G3 resolved DEC-3/5/6/7; Q4–Q7 defaults adopted under G-EXEC (overturnable at any gate); focus/inspect split lands with T1.0 implementation |
-| W1 | Intent spine: independent Move, intent step, forecast batch, dumb wave AI | in_progress — entry spike T1.2 (A1 read-only estimate feasibility) first, then T1.1/T1.0/T1.3–T1.5 decomposed JIT |
+| W1 | Intent spine: independent Move, intent step, forecast batch, dumb wave AI | in_progress — T1.1 server intent landed+tested (gk-core `c4becb6`, gk-data `446a45e`; 21/21 legion tests + 1322 Battle tests green, auto `Play` byte-identical); NOT complete per §11 until T1.3 wires intent into the GUI default path. Next: T1.2 forecast estimator implementation, T1.0 medallion frame, T1.3 targeting, T1.5 dumb AI |
 | W2 | Tier HUD rebuild (completes medallion content) | planned |
 | W3 | Forecast & threat completion | planned |
 | W4 | Battlefield presentation depth | planned |
