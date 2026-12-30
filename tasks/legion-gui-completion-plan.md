@@ -380,6 +380,23 @@ into fake atomic tasks.
   casualty bars (survivors vs destroyed per stack) + rematch; `PRESET` demoted to a "default army" button.
 - **Exit:** a player fields a different army than the preset and fights with it end-to-end (SC1 full form);
   D9 occlusion gone because deployment owns first framing.
+- **Tasks (decomposed JIT at wave entry):**
+  - **T5.1 Server deployment contract.** `POST /api/legion/sessions` accepts per-stack placement
+    (head hex per stack, both sides); server validates footprint-in-zone, occupancy, double-wide
+    fit and refuses by name; absent placement keeps today's default two-column deployment
+    (byte-identical control). Enemy preview comes from the same request (read-back). *Verify:*
+    unit tests — legal custom placement lands exactly there; occupied/off-zone refused by name.
+  - **T5.2 Deployment screen.** Battlefield in deployment mode: own tray (unit glyph + count
+    stepper, max 7 stacks), click-to-place in the two left columns with red-ghost invalid
+    feedback, enemy preview right, Start button; `?autostart=1` still opens the default battle.
+    *Verify:* real-input playthrough fields a non-preset army and fights (SC1 full form).
+  - **T5.3 Victory casualty bars.** Victory report shows per-stack survivor/destroyed bars
+    instead of a text list; rematch returns to deployment with the same packs. *Verify:*
+    screenshot of a finished battle with mixed casualties.
+  - **T5.4 Inherited W4 minors.** Scene lifecycle reset clears corpses/`pathOwned`/`prev*`
+    between battles in one mount; hit-stop `share` keyed to defender HP loss where available
+    without forking combat math (display only). *Verify:* new battle after a kill shows no
+    stale corpses.
 
 ### W6 — Keyboard loop & settings
 
@@ -570,8 +587,8 @@ tuning data. No further owner questions are required to start W0.
 | W1 | Intent spine: independent Move, intent step, forecast batch, dumb wave AI | **completed** — auditor gate PASS after 3 rounds (final narrow re-audit 2026-12-31: refusal restore incl. catalog exception + `_waited`, live `AiStepsThisCall` stamp, sequential outcomes playback; B1–B3/M3/M4/M6/M7 PASS earlier). Delivered: T1.1 intent (`c4becb6`), T1.2 forecast (`86cb121`), T1.0/T1.3 GUI (`802925c`+`decb6b5`+`3c4dfaf`+`eede87c`), T1.5 dumb AI (`6c193e9`+`c2796ed`). Minors F1–F5 carried as discovered work (endpoint AI test before TD-AI1; `_waited` restore test; fail-loud boundary note; create-path log auto-open + final-frame flash at W2; destructive-Snapshot doc note). Transfers honored: movement drain → W2, weights → TD-AI1, full threat → W3 |
 | W2 | Tier HUD rebuild (completes medallion content) | **completed** — auditor gate PASS on narrow re-audit 2026-12-31 (B1 side-shape glyphs + real deuteranopia transform verified per-pixel, B2 F6 resolved to matrix row, B3 stance/drain evidence single-build; M2/M4 residual accepted). Delivered: T2.1 drain (`f5ca50c`), T2.2–T2.4 (`327f703`), gate repairs (`37f7101` Wait semantics, `cd0db9e` glyphs/key-match/tokens). Minors carried to W3 entry: F1 fade-timing wording (corrected), F2 token literal sweep, F3 intent/hint dedup, F4 melee-drain evidence |
 | W3 | Forecast & threat completion | **completed** — auditor gate PASS at gate 3 (2026-12-31; keyboard pin reachable via explicit source + hexToScreen, melee/threat/S6 evidence single-build verified per-pixel). Delivered: T3.1 (`2146797`+`207a1a1`), T3.2 (`a54bdca`+`5ebc7aa`, 33/33 legion), T3.3 + gate repairs (`079f6ab`, `4e8f243`). INFO debt: silent {0,0} anchor fallback when hexToScreen returns null; hardcoded card flip thresholds 1120/800 — carry to W6 settings pass |
-| W4 | Battlefield presentation depth | verification_pending — T4.1 motion gate (`897871a`), T4.2 path playback + T4.3 activation camera (`33b55bc`); evidence `w4-settings.png`; tsc+vitest+build green. Auditor gate next |
-| W5 | Lifecycle screens (deployment → victory → rematch) | planned |
+| W4 | Battlefield presentation depth | **completed** — auditor gate PASS on narrow re-audit 2026-12-31 (pathOwned guard makes server path own movement, step defer, pan/floater/pulse gated, projectile + proportional hit-stop/shake + persistent corpses; single-build evidence incl. kill playback + reduced-motion persistence). Delivered: T4.1 (`897871a`), T4.2/T4.3 (`33b55bc`+`4c6de11`). Minors carried: CSS micro-durations ungated, hit-stop share keyed to attacker HP, corpse/scene state not reset between battles (→ T5.4), straight-tween pre-drift before legs, teleport comment drift |
+| W5 | Lifecycle screens (deployment → victory → rematch) | verification_pending — T5.1 contract (`b22830f`, 35/35 legion), T5.4 scene reset (`d6f3290`), T5.2 deployment tray + T5.3 casualty bars (`506a5c9`); evidence `w5-*.png` (custom army fielded end-to-end). Auditor gate next |
 | W6 | Keyboard loop & settings | planned |
 | W7 | Acceptance & visual QA gate | planned |
 
