@@ -53,6 +53,11 @@ down as a spec before drawing anything.
 5. **Presentation ≠ simulation.** HUD consumes a defined state interface; it owns no
    rule. If a visual requirement is impossible, state the limitation and implement
    the closest viable form — don't silently flatten it away.
+6. **Viewport-first.** The game viewport fills the stage; HUD is overlay layers
+   anchored to edges that show/hide independently. Never lay the screen out as a web
+   page (header/sidebar/content flow around a shrunken canvas) — that habit comes
+   from dashboards, not games. Framed chrome around a *dominant* viewport is fine
+   for information-dense tactical play; a subordinate canvas is not.
 
 ## Workflow (do not skip steps)
 

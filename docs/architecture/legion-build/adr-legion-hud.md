@@ -58,6 +58,13 @@ studied from the VCMI battlefield in the Studio tree (`srcs/vcmi/client/battle/`
   stacks → foreground obstacles → stack amounts/badges → effects. Plus, above the
   field: HUD frame, contextual interaction layer (highlights, path, forecast), and
   modal/tooltip layer. One flat canvas of boxes is the failure mode this forbids.
+- **Viewport-first composition.** The battlefield viewport fills the stage; HUD
+  elements are overlay layers anchored to edges (top strip, side rosters, bottom
+  action bar) that show/hide independently — never blocks in page flow around a
+  shrunken canvas. Framed chrome is legitimate for information-dense tactical play
+  (HoMM3's own screen is framed) only while the viewport stays dominant; a
+  header/sidebar/content document layout is a web dashboard, not a game screen,
+  regardless of how many panels it contains.
 - **Units are animated actors, not tokens.** VCMI's `CreatureAnimation` plays grouped
   sprite states (idle/move/attack/shoot/death, facing flip, selection border, speeds
   per group) and battle events are *played* through an animation queue (movement along
