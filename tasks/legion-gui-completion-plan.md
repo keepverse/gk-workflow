@@ -311,10 +311,12 @@ into fake atomic tasks.
 
 ### W6 — Keyboard loop & settings
 
-- **Objective:** RO7 + RO8. Keys (bind via shell keymap, glyph-labelled): cycle queue (Tab / Q per VCMI
-  stack-queue convention), cursor arrows snap to nearest stack/cell, Enter confirm, Esc cancel,
-  wait/defend hotkeys by command kind. Settings panel: animation speed (0.5/1/2×), reduced motion,
-  default grid mode, text size — persisted, available pre-battle.
+- **Objective:** RO7 + RO8. Keys (bind via shell keymap, glyph-labelled): cycle queue (Tab / Q),
+  toggle queue strip visibility `Z` (VCMI source-verified, persisted; queue never auto-hides in
+  battle), cursor arrows snap to nearest stack/cell, Enter confirm, Esc cancel, wait/defend hotkeys
+  by command kind. Settings panel: animation speed (0.5/1/2×), reduced motion (gate built with W4
+  juice, panel completed here), default grid mode, stack-range shade, text size — persisted,
+  available pre-battle.
 - **Out of scope:** gamepad navigation — recorded as technical debt TD-G1 (§10), not a blocker.
 - **Exit:** full battle completable keyboard-only in scripted real-input run; settings survive reload (SC4).
 

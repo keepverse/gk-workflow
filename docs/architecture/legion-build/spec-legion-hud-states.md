@@ -37,18 +37,18 @@ being read. The active ring and inspect ring must differ by **shape**, not only 
 
 | Surface | S0 | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | S9 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Turn strip | HIDE | HIDE | SHOW (active chip enlarged, gold, PIN) | SHOW (inspected chip gets bracket shape) | DIM | DIM | DIM | DIM | SHOW (enemy chip enlarged, label "opponent") | DIM frozen |
+| Turn strip | HIDE | HIDE | SHOW (active chip enlarged, gold, PIN) | SHOW (inspected chip gets bracket shape) | SHOW compact (VCMI queue never auto-hides, §8) | SHOW compact | SHOW compact | SHOW (acting chip slashes at commit start, per VCMI startAction update) | SHOW (enemy chip enlarged, label "opponent") | DIM frozen |
 | Rosters L/R | HIDE | Enemy roster = fixed preview SHOW; own = HIDE (tray instead) | FADE-AFTER 4s → DIM (hover restores) | SHOW PIN (inspected row lit) | FADE-AFTER 2s → DIM | DIM | DIM | DIM | SHOW (active enemy row PIN) | DIM |
 | Medallion + hotbar | HIDE | HIDE (tray instead) | SHOW PIN (HP, movement, shots, retaliation pips) | CONTENT→ hotbar greyed + "not their turn" glyph unless inspected is active | SHOW PIN (armed slot lit, hotkey glyphs `1–4` shown) | SHOW PIN (movement pip drains along hovered path) | SHOW PIN, CONTENT→ one-line intent summary | SHOW PIN, pips spent grey | CONTENT→ enemy medallion, hotbar locked | HIDE |
-| Inspector | HIDE | SHOW PIN (hovered tray unit / placed enemy) | HIDE (medallion carries active's numbers) | SHOW PIN (inspected stack's data) | HIDE (forecast takes over) | HIDE | CONTENT→ PIN intent summary only | FADE-AFTER 1.5s → HIDE | SHOW only while inspecting | HIDE (victory report replaces) |
+| Inspector (basic side panel) | HIDE | SHOW PIN (hovered tray unit / placed enemy) | CONTENT→ side panel of hovered stack if any, else HIDE (VCMI basic panel pattern, §8) | SHOW PIN (inspected stack's data) | CONTENT→ hovered stack's basic stats on its side panel | SHOW PIN side panel = target's basic stats; forecast card carries consequence numbers only (no duplication) | CONTENT→ PIN intent summary only | FADE-AFTER 1.5s → HIDE | SHOW only while inspecting | HIDE (victory report replaces) |
 | Forecast card | HIDE | HIDE | HIDE | HIDE | HIDE | SHOW at cursor, offset 16px, edge-flipping (§4) | PIN snapshot where locked | CONTENT→ actual result, FADE-AFTER 800ms → HIDE | HIDE | HIDE |
 | Threat shade (hovered enemy's reach) | HIDE | HIDE | HIDE unless player pinned the toggle in settings | SHOW on inspected enemy | SHOW on hovered enemy | SHOW PIN | PIN on locked target even if pointer leaves | HIDE | HIDE | HIDE |
 | Path preview | HIDE | HIDE | HIDE | HIDE | SHOW on legal-cell hover | SHOW approach path + landing hex (melee) / HIDE with ✕ cursor on illegal | PIN locked path | HIDE (sprite walks it) | HIDE | HIDE |
-| Legal overlay (cells + target outlines) | HIDE | CONTENT→ deployment zones lit | SHOW faint if grid ≠ hidden | DIM (belongs to active, inspect does not steal it) | SHOW full — **armed forces grid ≥ interactive** (F3 fix) | SHOW full | SHOW full, locked cell gets intent ring | HIDE | HIDE | HIDE |
+| Legal overlay (cells + target outlines) | HIDE | CONTENT→ deployment zones lit | SHOW (active stack's reachable shade default ON per VCMI `stackRange`, §8; hex *borders* are a separate grid setting) | DIM (belongs to active, inspect does not steal it) | SHOW full — **armed forces grid ≥ interactive** (F3 fix) | SHOW full | SHOW full, locked cell gets intent ring | HIDE | HIDE | HIDE |
 | Log | HIDE | HIDE | SHOW latest line only, FADE-AFTER 6s → collapsed bar | same (unchanged) | DIM collapsed | DIM collapsed | DIM collapsed | SHOW, auto-open on result, FADE-AFTER 6s | SHOW latest line | DIM behind modal |
 | Help / contextual hint | SHOW 1-line hint at Start | SHOW deployment hint | `?` button only | HIDE | CONTENT→ 1-line targeting hint, FADE-AFTER 4s | HIDE | HIDE | HIDE | HIDE | HIDE |
 | Grid mode control | SHOW (settings panel only) | HIDE | per saved setting | per saved setting | **forced ≥ interactive by armed state** | forced | forced | per setting | per setting | per setting |
-| Stack badges (count/HP/state glyphs) | HIDE | SHOW on tray/placed | SHOW | SHOW, inspected enlarged | SHOW | SHOW, hovered enemy enlarged | SHOW | CONTENT→ floating result numbers during playback, then static | SHOW | SHOW (dead dimmed, survivors) |
+| Stack badges (count/HP/state glyphs) | HIDE | SHOW on tray/placed | SHOW | SHOW, inspected enlarged | SHOW | SHOW, hovered enemy enlarged | SHOW | CONTENT→ acting stack's count box hidden during its swing; target box locked until hit lands, then updates + floater (VCMI, §8) | SHOW | SHOW (dead dimmed, survivors) |
 | Enemy-turn veil + banner | HIDE | HIDE | HIDE | HIDE | HIDE | HIDE | HIDE | HIDE | SHOW dim over field+HUD except rosters/turn strip; banner top-centre; arm/confirm locked, inspect/camera allowed | replaced by victory veil |
 | Affordance cursor | default | hand on tray, ✕ on forbidden zone | default; sword/bow over in-range enemy | default over all stacks | sword/bow/✕ per hover | sword (melee) / bow (ranged) / ✕ out of range | keeps locked target's affordance | hourglass over canvas | default (never sword) | default |
 
@@ -78,6 +78,18 @@ being read. The active ring and inspect ring must differ by **shape**, not only 
 - **T7 Keyboard independence.** `Enter` commits a mouse-locked intent even if the pointer sits
   on a panel. `Tab`/`Q` while S6 cancels intent and moves focus. `Tab` is `preventDefault`-ed
   (it cycles stacks, never DOM focus).
+- **T8 Chip ≡ field (VCMI).** Hovering a turn-strip chip is hovering that stack on the field:
+  same threat shade, same side basic panel, same forecast when armed and legal (chip border
+  mirrors the hovered/affected set). Clicking a chip follows field-click semantics for the
+  current state (inspect when unarmed; no-op on dead/gone stacks, which stay inspectable via
+  roster corpse row).
+- **T9 Right-click priority.** Armed (S4–S6): right-click/hold = cancel one step (BG3-PC).
+  Unarmed (S2/S3): right-hold opens the transient full-stats popup over the stack, release
+  closes it (VCMI `RCLICK_POPUP`); left-click pins the persistent inspector. `Esc` closes popup
+  first, then steps state back.
+- **T10 Battle-entry intro.** On battle start the field is input-blocked under a brief
+  "battle begins" veil; the first key/click dismisses it and is **consumed** (never leaks into
+  targeting). Any open modal (help/settings/victory) pauses running animations; closing resumes.
 
 ## 4. Layering and conflict rules
 
@@ -90,7 +102,8 @@ Non-negotiable prohibitions (each needs a 1400×1000 screenshot test):
 1. No panel ever covers the active stack's footprint or a locked intent target.
 2. Forecast card never covers the cursor and never covers the hovered enemy's centre
    (offset 16px; flip horizontally at right edge, vertically at bottom edge).
-3. Inspector and forecast card never shown together (forecast wins; inspector shows in S3/S8-inspect only).
+3. Inspector and forecast may coexist only with disjoint content: side panel = target's basic
+   stats (VCMI pattern), forecast card = consequence numbers only. Never duplicate the same numbers in both.
 4. Log never opens over a hovered enemy in the bottom-right.
 5. Active, inspect and intent markers always differ by shape, never colour alone.
 6. Help/settings open = targeting **suspends** (state kept, field input locked); closing
@@ -136,10 +149,33 @@ Non-negotiable prohibitions (each needs a 1400×1000 screenshot test):
   targeting — S4–S6 are unreadable without the medallion that shows pips and intent summary.
 - **Pull forward:** log sanitisation into W1 exit; settings gate (speed/reduced-motion) built
   with W4 juice, not deferred to W6.
-- **Evidence still pending:** VCMI source-level show/hide conditions (stack queue, creature
-  window, highlight rules) — to be appended as §8 when the evidence hunt returns; known
-  VCMI behaviours already encoded above: hovered-stack movement shade, `Q` stack queue,
-  click-destination pathfinding.
+- **Evidence incorporated:** §8 (VCMI source conditions) already applied — turn strip never
+  auto-hides; inspector is a hover side panel; legal shade defaults ON; S7 lock is emergent
+  (active cleared on commit, activation gated on empty animation queue).
+
+## 8. VCMI evidence (source-verified 2026-12-30, `srcs/vcmi/client/battle/`)
+
+| Surface | ON condition | OFF / change | Source |
+|---|---|---|---|
+| Stack queue | Default ON (`showQueue=true`, persisted); small iff height <700 or size=small, else large bar. **No auto-hide** on turn/animation | `Z` toggles (persisted); refreshed at activate/startAction/endAction/stackRemoved — can show post-action order while animation still plays | `BattleWindow.cpp:144-170,1020-1037`; `StackQueue.cpp:80-103` |
+| Queue hover/click | Hover chip ≡ hover stack on field (cyan border = hovered/affected set); left/right-click ≡ field clicks, no-op when stack dead/gone | Hover leaves → border off | `StackQueue.cpp:110-121,218-268`; `BattleFieldController.cpp:508-517` |
+| Basic side info panel | Hovered front stack changes, active stack exists, no animations running; setting default ON, `F5` toggles | Cursor to empty/dead → panel cleared on that side; setting off → built but disabled | `BattleStacksController.cpp:893-964`; `StackInfoBasicPanel.cpp:44-121` |
+| Full creature window | Right-hold popup (release closes; in spellcast right-click cancels instead); left-click persistent when its legal entry wins; `I` active / `V` hovered | Exit button / right-release (popup only) | `BattleActionsController.cpp:420-456`; `ClientCommandEntries.cpp:46-69`; `CCreatureWindow.cpp:660-675` |
+| Active movement shade | Active stack non-null AND `stackRange` setting (default ON, `F8`); reachable/attackable/shootable hexes baked into background | Active cleared (command sent / spellcast / enemy turn) → plain background | `BattleFieldController.cpp:588-595,664-695` |
+| Hovered-stack movement | Active non-null AND (setting default ON or Shift held) AND stack hovered | Hover leaves / setting off without Shift | `BattleFieldController.cpp:721-741` |
+| Shooter range rings | Hovered shooter AND (setting default **false** or Shift): green = full-damage range, red = max range | Setting off && no Shift; hover non-shooter | `BattleFieldController.cpp:745-761` |
+| Action preview cursors | Legal preview entry: move/melee-by-approach-direction (`combatHitNorth…South`)/shoot vs shoot-penalty cursors; multi-hex attackers highlight all affected stacks (blue border) | Illegal hex → blocked cursor + status cleared; no active stack → no preview | `BattleActionsController.cpp:230-314`; `scripts/battleAction/meleeAttack.lua`, `rangedAttack.lua` |
+| Bottom command bar | Always built; greying = `blockUI` OR condition (Wait: blocked/tactics/waited; Defend: blocked/tactics; Spell: blocked/tactics/not-castable — magic-blocked stays clickable to explain) | Tactics phase swaps the whole bar | `BattleWindow.cpp:581-615,924-957` |
+| Unit action panel | Rebuilt per activation from possible actions; visible iff setting on AND screen ≥900px; **unavailable actions are absent, not greyed** | Narrow screen / toggle → whole panel hidden | `UnitActionPanel.cpp:51-124`; `BattleActionsController.cpp:189-209` |
+| Input lock (emergent) | Sending a command clears active stack; next activation returns early while animations non-empty; hover suppressed during animations; count box hidden for acting stack, target box locked until hit lands; animations pause under covering windows | Animation queue empties → next activation | `BattleInterface.cpp:281-298,643-656,839-910`; `BattleStacksController.cpp:252-350` |
+| Intro lock | Battle start: UI blocked, any key/click consumed to skip intro | First input | `BattleInterface.cpp:99-107,114-195` |
+| Grid borders | `cellBorders` setting (`F6`, default **false**) — independent from movement shade | Toggle redraws | `BattleFieldController.cpp:606-617` |
+
+**Explicit absences in VCMI:** no max-vs-current movement two-tone (image loaded, never drawn);
+no war-machine panel; no turn banner/camera (fixed 800×600 field, no pan/zoom — our free camera
+is a deliberate Keepverse divergence, so T4/T6 chains remain necessary); no greyed unit-action
+buttons (absent instead — our medallion greys with a reason glyph instead, a deliberate
+learnability deviation to record at W2).
 
 ## References
 
