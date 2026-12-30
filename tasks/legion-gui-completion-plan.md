@@ -81,7 +81,8 @@ constraints:
     - "No new combat mechanics or damage formulas in this plan (forecast reads the engine, never forks it)."
     - "Streamed VCMI art stays player-cache only; placeholders must still pass the silhouette check."
   soft:
-    - "Desktop mouse+keyboard is the primary modality; gamepad is a later explicit decision."
+    - "Desktop mouse+keyboard only (BG3-PC interaction model, DEC-2). Gamepad is deferred to
+      technical debt TD-G1 by owner decision 2026-12-30 — not a blocked branch of this plan."
     - "1400×1000 is the visual-QA baseline resolution."
 
 non_goals:
@@ -106,7 +107,8 @@ unknowns:
   - id: U1
     question: "Gamepad in scope for 'usable'?"
     impact: medium
-    decision: "Deferred to W6 gate; keyboard-first plan holds either way."
+    decision: "RESOLVED 2026-12-30 (DEC-2): deferred to technical debt TD-G1 with entry criteria;
+      this plan is mouse+keyboard only."
   - id: U2
     question: "Forecast exactness: expected value, min–max range, or band-only estimate?"
     impact: high
@@ -128,6 +130,25 @@ unknowns:
 | Execution | "Did it work? How much? Who died?" | 1 feedback | Tween/lunge exist; no hit-stop/shake/particles/audio vocabulary yet |
 | End condition | "How many rounds? Who won? What survived?" | 2 | Victory panel exists but text-only list (`LegionStage.tsx:461-487`) |
 | Recovery | "I misclicked / I can't see / buttons too small — help?" | 3 | Esc/undo concept absent; `Hex: (x, y)` debug readout shown instead (`LegionStage.tsx:545-547`) |
+
+### 2.1 Interaction model — Baldur's Gate 3 PC, adapted (DEC-2, owner 2026-12-30)
+
+One activation is a four-step gesture chain, identical for mouse and keyboard. It is more
+operations than today's one blind button — accepted deliberately, because each step is
+previewed and hotkeys collapse the repetition once learned.
+
+| Step | BG3-PC pattern | Legion adaptation |
+|---|---|---|
+| 1. Pick unit | Portrait (bottom-left) click selects who you control; double-click centres camera; in combat the active portrait is enlarged/gold | Activation auto-focuses the active stack (medallion + gold ring + camera). Clicking a turn chip / roster row / stack on the field *inspects* any stack; double-click chip or `Tab`/`Q` cycle moves focus+camera. Only the active stack can be armed (others show greyed hotbar with "not their turn" glyph) |
+| 2. Pick action | Hotbar icon click (or hotkey) arms the action; unavailable actions grey out; hovering shows turn cost | Medallion hotbar slots bind to the stack's pack-declared actions in order; click slot or press its number hotkey (`1–4`) to arm. Arming Attack enters targeting; Wait/Defend cost the activation and commit on confirm. Action pips show cost before arming |
+| 3. Pick target | Hover destination/enemy: path + cost preview, cursor becomes sword/bow, tooltip shows hit chance and damage breakdown | Hover cell: path preview + movement-cost meter drain. Hover enemy: forecast card at cursor (damage range, retaliation badge, shots cost), all affected hexes lit, cursor sword (melee) / bow (ranged). Melee hover also shows the approach hex the stack will land on |
+| 4. Confirm / cancel | Left-click executes; right-click/Esc backs out of targeting | **Adaptation:** first click locks an intent ring on the previewed destination/target; second click or `Enter` commits, `Esc`/right-click cancels to step 2. Deviation from BG3 is deliberate: a legion activation bundles move+strike irreversibly, and the HUD ADR forbids blind execute |
+
+State machine: `INSPECT → ACTIVE_FOCUS → ACTION_ARMED → TARGET_HOVER → INTENT_LOCKED →
+COMMIT (animation) → next ACTIVE_FOCUS`; `Esc` walks one step back at any point, never
+skips to execution. Hotkeys: `Tab`/`Q` cycle stacks in queue order, `1–4` arm hotbar slots,
+arrows snap cursor to nearest stack/cell, `Enter` confirm, `Esc` cancel, `C` centre camera on
+active stack. Every hotkey is shown as a glyph on its control (learnable without the help panel).
 
 ## 3. Reference lessons (web evidence, not prior belief)
 
@@ -164,7 +185,7 @@ channel; settings are infrastructure shipped mid-production, not end polish.
 | D2 | Text walls in permanent HUD: pack unit dump line, inspector mono-stat line, abilities joined with commas | `LegionStage.tsx:334-336, 444-455` |
 | D3 | Debug readout `Hex: (x, y)` permanently bottom-right | `LegionStage.tsx:545-547` |
 | D4 | Raw server log with actor keys (`squad:0 -> wave:0 hp=…`) is the player's battle record | `LegionBattle.cs:271,312,328`; `LegionStage.tsx:560-564` |
-| D5 | No forecast, no threat overlay, no keyboard/gamepad, no settings (0 occurrences each) | grep over `stages/legion/` |
+| D5 | No forecast, no threat overlay, no keyboard loop, no settings (0 occurrences each; gamepad deferred TD-G1) | grep over `stages/legion/` |
 | D6 | Turn strip/roster are text chips; state carried by amber fill + strikethrough only (colour-only channel) | `LegionStage.tsx:369-431` |
 | D7 | Help is 5 lines of text; doesn't teach by showing | `LegionStage.tsx:509-520` |
 | D8 | No deployment: one hardcoded preset battle for everyone | `LegionStage.tsx:19-27` |
@@ -215,11 +236,13 @@ into fake atomic tasks.
     *Verify:* unit tests — legal move executes, illegal (enemy-occupied/illegal target) refused, auto-battle byte-identical regression green.
   - **T1.2 Forecast substrate (A1/U2 spike → decision).** Read-only estimate on the engine path:
     expected/min–max damage, retaliation yes/no, shots cost. No RNG consumption. *Verify:* snapshot hash equal before/after forecast calls in test.
-  - **T1.3 Client targeting mode.** Action bar arms targeting instead of executing: legal cells +
-    target rings (exists), hover path preview + hovered-enemy threat shade (VCMI lesson), click sets
-    intent ring, confirm = click intent again / Enter, cancel = Esc/right-click. Pointer cursor
-    becomes sword (melee in reach) / bow (ranged). *Verify:* Playwright real-input run — choose non-nearest
-    target, cancel, re-choose, confirm; screenshot per state.
+  - **T1.3 Client targeting mode (BG3-PC chain, §2.1).** Pick unit is activation focus + chip/roster
+    inspect; pick action arms from the medallion hotbar by click or number hotkey (`1–4`, shipped here,
+    not deferred — hotkeys are what make the extra steps cheap); pick target shows hover path preview +
+    hovered-enemy threat shade (VCMI lesson) + forecast card, click locks intent ring, second click/`Enter`
+    commits, `Esc`/right-click cancels one step. Pointer cursor becomes sword (melee in reach) / bow
+    (ranged). *Verify:* Playwright real-input run — mouse path and keyboard path both choose a non-nearest
+    target, cancel mid-chain, re-choose, confirm; screenshot per state.
   - **T1.4 Wait/defend stay one-click** (no target exists) but show state glyph on the stack + turn chip.
 - **Exit:** SC1 closable for mouse: a full battle played choosing every move/target; illegal clicks produce a "nope" shake/grey flash, never a silent execute.
 - **Recovery:** if intent step destabilises determinism goldens, ship behind the existing auto-policy path and keep blind buttons only in a dev-only panel.
@@ -265,7 +288,7 @@ into fake atomic tasks.
   stack-queue convention), cursor arrows snap to nearest stack/cell, Enter confirm, Esc cancel,
   wait/defend hotkeys by command kind. Settings panel: animation speed (0.5/1/2×), reduced motion,
   default grid mode, text size — persisted, available pre-battle.
-- **Blocked branch:** gamepad navigation until U1 decided.
+- **Out of scope:** gamepad navigation — recorded as technical debt TD-G1 (§10), not a blocker.
 - **Exit:** full battle completable keyboard-only in scripted real-input run; settings survive reload (SC4).
 
 ### W7 — Acceptance & visual QA gate
@@ -295,12 +318,27 @@ into fake atomic tasks.
 - **Icon soup (RO5 failure):** mitigated by T0.2 shape-first sketches + W7 blind test; tooltips are
   fallback, never the design.
 - **Scope creep into mechanics:** spells/morale/siege stay non-goals; forecast must not invent rules.
-- **Decisions for owner at gates:** U1 gamepad (W6), U3 audio (separate plan), deployment gesture
-  click-place vs drag (recommend click-place: keyboard parity, ≤2 inputs), confirm gesture
-  (recommend second-click/Enter on the intent ring).
+- **Decisions for owner at gates:** U3 audio (separate plan), deployment gesture
+  click-place vs drag (recommend click-place: keyboard parity, ≤2 inputs). Gamepad (U1) and the
+  BG3-PC interaction model (§2.1) were decided 2026-12-30 — see §10.
 
 ## 9. State protocol
 
 This file is the durable state. After each wave: update wave status, append a reconciliation note
 (§7 of RTDGP: progress vs Goal Contract, classification ALIGNED/AT RISK/MISALIGNED, discovered
 work), and link evidence. Do not rewrite history; scope changes go through a change record here.
+
+## 10. Decision log & technical debt
+
+- **DEC-1 (2026-12-30):** Interaction model is Baldur's Gate 3 PC — pick unit → pick action →
+  pick target → confirm/cancel — adapted per §2.1 (intent-ring confirm instead of BG3's
+  click-to-execute, because a legion activation bundles move+strike irreversibly). Extra
+  gestures are accepted; number hotkeys (`1–4` arm, `Tab`/`Q` cycle, `Enter`/`Esc`) ship with
+  the targeting mode in W1 so repetition stays cheap. Affects: T1.3, W2 (medallion hotbar), W6.
+- **DEC-2 (2026-12-30):** U1 resolved — gamepad is out of this plan's scope (mouse+keyboard only).
+- **TD-G1 — gamepad deferred (technical debt).** Entry criteria when picked up: explicit focus
+  system for every panel (visible focus ring), shoulder-button queue cycling bound through the
+  shell keymap, glyph prompts per button, and a D-pad-only full-battle test. Until then, no
+  gamepad-only affordance may be designed into the HUD (every control stays mouse/keyboard reachable).
+- **TD-G2 — audio feedback absent (noted, not scheduled).** U3; visual feedback (RO4) carries
+  the execution read alone until an audio plan exists.
