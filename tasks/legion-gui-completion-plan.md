@@ -397,6 +397,12 @@ into fake atomic tasks.
     between battles in one mount; hit-stop `share` keyed to defender HP loss where available
     without forking combat math (display only). *Verify:* new battle after a kill shows no
     stale corpses.
+  - **Change record C-T5.2 (2026-12-31, W5 gate):** deployment UX is quantity selection with
+    server-validated row placement, not direct click-to-place with red-ghost field preview.
+    The server contract (T5.1 placements, footprint-in-zone, named refusals) is unchanged and
+    fully enforced; the tray sends explicit placements per stack. Direct field placement with
+    ghost preview is deferred to a later deployment-depth pass (recorded debt, not silently
+    dropped). Victory rematch returns to deployment keeping tray choices (B2 fix).
 
 ### W6 — Keyboard loop & settings
 
