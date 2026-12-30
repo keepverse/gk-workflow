@@ -314,8 +314,9 @@ into fake atomic tasks.
   - **T2.1 Movement drain.** Medallion movement meter shows remaining budget after the hovered
     legal destination (cost from `legal.moves`), full again off-path; approach cost for melee
     hover shown the same way. *Verify:* screenshot pair (hover far hex → meter partly drained).
-  - **T2.2 Roster fade.** Rosters FADE→DIM when idle per S0–S9 matrix (hover/inspect restores),
-    instead of permanent opaque panels. *Verify:* screenshots S2 vs S3.
+  - **T2.2 Roster fade.** Rosters DIM while an action is armed (hover restores full opacity),
+    replacing permanent opaque panels. The time-based FADE-AFTER cells of the matrix remain a
+    recorded deviation (gate F1) — wording here matches the shipped behaviour, not the matrix. *Verify:* screenshots S2 vs S3.
   - **T2.3 Inspector icon chips.** Stat glyphs with numbers + tooltip; abilities as glyphs;
     no mono text wall. *Verify:* screenshot + deuteranopia re-check.
   - **T2.4 Turn-strip state glyphs.** Waited/defended/acted shapes on chips (extends T1.4 stance
@@ -328,6 +329,18 @@ into fake atomic tasks.
   danger-red **with** retaliation icon when the defender hits back.
 - **Exit:** playtest question "what happens if I attack X from here?" answerable without committing;
   screenshot pair before/after hover.
+- **Entry (inherited minors F1–F4 from W2 gate):** F1 wording corrected above (time-based fade
+  remains a recorded deviation); F2 token literal sweep; F3 dedup intent/hint; F4 melee-approach
+  drain evidence captured during this wave's playthrough.
+- **Tasks (decomposed JIT at wave entry):**
+  - **T3.1 W2 minor sweep.** Scene literals → `VISUAL_TOKENS` (legal fill aligned to token),
+    hint hidden while intent locked. *Verify:* tsc + screenshot (no duplicated guidance lines).
+  - **T3.2 Server threat surface.** `/legal` gains per-enemy threat heads (hexes from which that
+    enemy could strike the active stack next activation — server-computed reachability, client
+    only renders). *Verify:* unit test pins a known threat set; endpoint returns it batched.
+  - **T3.3 Threat rendering + forecast polish.** Hovering an enemy shades its threat reach on
+    our stacks (claw-tick border ticks), forecast card violation-free placement, danger styling
+    with retaliation glyph; melee approach drain screenshot (F4). *Verify:* before/after hover pair.
 
 ### W4 — Battlefield presentation depth
 
@@ -533,8 +546,8 @@ tuning data. No further owner questions are required to start W0.
 | W0 | Player-experience audit & visual-language spec | **completed** — auditor gate PASS on re-audit 2026-12-30 (blockers B1–B6 verified fixed from pixels/contrast/transform; minors N1–N5 fixed at close: token module named, citation corrected, spiral/swirl disambiguated, per-glyph fallbacks, boot cursor in states matrix) |
 | W0.5 | Runtime state spec gates (spec-legion-hud-states.md) | **completed** — gates G1/G2/G3 resolved DEC-3/5/6/7; Q4–Q7 defaults adopted under G-EXEC (overturnable at any gate); focus/inspect split lands with T1.0 implementation |
 | W1 | Intent spine: independent Move, intent step, forecast batch, dumb wave AI | **completed** — auditor gate PASS after 3 rounds (final narrow re-audit 2026-12-31: refusal restore incl. catalog exception + `_waited`, live `AiStepsThisCall` stamp, sequential outcomes playback; B1–B3/M3/M4/M6/M7 PASS earlier). Delivered: T1.1 intent (`c4becb6`), T1.2 forecast (`86cb121`), T1.0/T1.3 GUI (`802925c`+`decb6b5`+`3c4dfaf`+`eede87c`), T1.5 dumb AI (`6c193e9`+`c2796ed`). Minors F1–F5 carried as discovered work (endpoint AI test before TD-AI1; `_waited` restore test; fail-loud boundary note; create-path log auto-open + final-frame flash at W2; destructive-Snapshot doc note). Transfers honored: movement drain → W2, weights → TD-AI1, full threat → W3 |
-| W2 | Tier HUD rebuild (completes medallion content) | verification_pending — T2.1 movement drain (`f5ca50c`), T2.2 roster fade + T2.3 inspector chips + T2.4 stance glyphs (`327f703`); evidence `w2-*.png` single-build set; tsc+vitest green. Exit SC2 (no Tier-1 text wall >2 lines; deuteranopia re-check) judged at gate |
-| W3 | Forecast & threat completion | planned |
+| W2 | Tier HUD rebuild (completes medallion content) | **completed** — auditor gate PASS on narrow re-audit 2026-12-31 (B1 side-shape glyphs + real deuteranopia transform verified per-pixel, B2 F6 resolved to matrix row, B3 stance/drain evidence single-build; M2/M4 residual accepted). Delivered: T2.1 drain (`f5ca50c`), T2.2–T2.4 (`327f703`), gate repairs (`37f7101` Wait semantics, `cd0db9e` glyphs/key-match/tokens). Minors carried to W3 entry: F1 fade-timing wording (corrected), F2 token literal sweep, F3 intent/hint dedup, F4 melee-drain evidence |
+| W3 | Forecast & threat completion | verification_pending — T3.1 token sweep + hint dedup (`2146797`), T3.2 server threat surface (`a54bdca`, 31/31 legion tests), T3.3 threat rendering; evidence `w3-*.png` (Bowman forecast + FAR SHOT + threat outline; Round-2 melee armed). Auditor gate next |
 | W4 | Battlefield presentation depth | planned |
 | W5 | Lifecycle screens (deployment → victory → rematch) | planned |
 | W6 | Keyboard loop & settings | planned |
