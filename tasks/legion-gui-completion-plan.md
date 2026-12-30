@@ -350,6 +350,20 @@ into fake atomic tasks.
   activation camera: gentle centre-on-active when active stack is off-screen (toggle in settings).
 - **Exit:** execution screenshot sequence reads as playback, not teleporting tokens; reduced-motion
   setting collapses all of the above to instant state change.
+- **Settings gate note (from W1 audit):** the motion gate (speed/reduced-motion) is built *with*
+  this wave's juice, not deferred to W6 — one gate all effects route through.
+- **Tasks (decomposed JIT at wave entry):**
+  - **T4.1 Motion settings gate.** `animationSpeed` (0.5/1/2×, persisted) + `reducedMotion`
+    (persisted) in one module every tween/delay reads; default animated. *Verify:* toggle takes
+    effect immediately on the next playback; survives reload.
+  - **T4.2 Playback choreography.** Consume the outcomes queue step-by-step: move along
+    `MovementResult.path` heads (per-hex, not straight-line), melee lunge, ranged projectile
+    arc, hit flash + floating amount glyph, death fade + persistent corpse marker on the units
+    layer. Proportional hit-stop/shake scaled by damage share, capped, all through T4.1 gate.
+    *Verify:* execution screenshot sequence (start/move/hit/death) reads as playback.
+  - **T4.3 Activation camera.** When the newly active stack is off-screen, gentle pan to centre
+    it (toggle in settings, default on); never yank mid-hover (states T3). *Verify:* playthrough
+    with a stack off-screen at handoff.
 
 ### W5 — Lifecycle screens
 
@@ -547,8 +561,8 @@ tuning data. No further owner questions are required to start W0.
 | W0.5 | Runtime state spec gates (spec-legion-hud-states.md) | **completed** — gates G1/G2/G3 resolved DEC-3/5/6/7; Q4–Q7 defaults adopted under G-EXEC (overturnable at any gate); focus/inspect split lands with T1.0 implementation |
 | W1 | Intent spine: independent Move, intent step, forecast batch, dumb wave AI | **completed** — auditor gate PASS after 3 rounds (final narrow re-audit 2026-12-31: refusal restore incl. catalog exception + `_waited`, live `AiStepsThisCall` stamp, sequential outcomes playback; B1–B3/M3/M4/M6/M7 PASS earlier). Delivered: T1.1 intent (`c4becb6`), T1.2 forecast (`86cb121`), T1.0/T1.3 GUI (`802925c`+`decb6b5`+`3c4dfaf`+`eede87c`), T1.5 dumb AI (`6c193e9`+`c2796ed`). Minors F1–F5 carried as discovered work (endpoint AI test before TD-AI1; `_waited` restore test; fail-loud boundary note; create-path log auto-open + final-frame flash at W2; destructive-Snapshot doc note). Transfers honored: movement drain → W2, weights → TD-AI1, full threat → W3 |
 | W2 | Tier HUD rebuild (completes medallion content) | **completed** — auditor gate PASS on narrow re-audit 2026-12-31 (B1 side-shape glyphs + real deuteranopia transform verified per-pixel, B2 F6 resolved to matrix row, B3 stance/drain evidence single-build; M2/M4 residual accepted). Delivered: T2.1 drain (`f5ca50c`), T2.2–T2.4 (`327f703`), gate repairs (`37f7101` Wait semantics, `cd0db9e` glyphs/key-match/tokens). Minors carried to W3 entry: F1 fade-timing wording (corrected), F2 token literal sweep, F3 intent/hint dedup, F4 melee-drain evidence |
-| W3 | Forecast & threat completion | verification_pending — T3.1 token sweep + hint dedup (`2146797`), T3.2 server threat surface (`a54bdca`, 31/31 legion tests), T3.3 threat rendering; evidence `w3-*.png` (Bowman forecast + FAR SHOT + threat outline; Round-2 melee armed). Auditor gate next |
-| W4 | Battlefield presentation depth | planned |
+| W3 | Forecast & threat completion | **completed** — auditor gate PASS at gate 3 (2026-12-31; keyboard pin reachable via explicit source + hexToScreen, melee/threat/S6 evidence single-build verified per-pixel). Delivered: T3.1 (`2146797`+`207a1a1`), T3.2 (`a54bdca`+`5ebc7aa`, 33/33 legion), T3.3 + gate repairs (`079f6ab`, `4e8f243`). INFO debt: silent {0,0} anchor fallback when hexToScreen returns null; hardcoded card flip thresholds 1120/800 — carry to W6 settings pass |
+| W4 | Battlefield presentation depth | verification_pending — T4.1 motion gate (`897871a`), T4.2 path playback + T4.3 activation camera (`33b55bc`); evidence `w4-settings.png`; tsc+vitest+build green. Auditor gate next |
 | W5 | Lifecycle screens (deployment → victory → rematch) | planned |
 | W6 | Keyboard loop & settings | planned |
 | W7 | Acceptance & visual QA gate | planned |
