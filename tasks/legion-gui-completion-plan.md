@@ -307,6 +307,19 @@ into fake atomic tasks.
   chips with hover tooltip (Tier-2), abilities as glyphs; remove D2/D3 text walls and hex readout;
   log sanitised to display names + collapsed by default; title panel keeps only round/active.
 - **Exit:** SC2 — no Tier-1 text wall >2 lines; deuteranopia-sim screenshot still separates ally/enemy/active.
+- **Inherited from W1 gate (auditor-required):** movement meter depletes along the hovered path
+  (cost read from the legal surface); create-path log auto-open + no final-frame flash before
+  outcomes replay (F4); inspector icon chips replace the mono wall.
+- **Tasks (decomposed JIT at wave entry):**
+  - **T2.1 Movement drain.** Medallion movement meter shows remaining budget after the hovered
+    legal destination (cost from `legal.moves`), full again off-path; approach cost for melee
+    hover shown the same way. *Verify:* screenshot pair (hover far hex → meter partly drained).
+  - **T2.2 Roster fade.** Rosters FADE→DIM when idle per S0–S9 matrix (hover/inspect restores),
+    instead of permanent opaque panels. *Verify:* screenshots S2 vs S3.
+  - **T2.3 Inspector icon chips.** Stat glyphs with numbers + tooltip; abilities as glyphs;
+    no mono text wall. *Verify:* screenshot + deuteranopia re-check.
+  - **T2.4 Turn-strip state glyphs.** Waited/defended/acted shapes on chips (extends T1.4 stance
+    glyphs to the strip's acted state). *Verify:* screenshot after a wait.
 
 ### W3 — Forecast & threat completion
 
@@ -519,8 +532,8 @@ tuning data. No further owner questions are required to start W0.
 |---|---|---|
 | W0 | Player-experience audit & visual-language spec | **completed** — auditor gate PASS on re-audit 2026-12-30 (blockers B1–B6 verified fixed from pixels/contrast/transform; minors N1–N5 fixed at close: token module named, citation corrected, spiral/swirl disambiguated, per-glyph fallbacks, boot cursor in states matrix) |
 | W0.5 | Runtime state spec gates (spec-legion-hud-states.md) | **completed** — gates G1/G2/G3 resolved DEC-3/5/6/7; Q4–Q7 defaults adopted under G-EXEC (overturnable at any gate); focus/inspect split lands with T1.0 implementation |
-| W1 | Intent spine: independent Move, intent step, forecast batch, dumb wave AI | verification_pending — T1.1 (`c4becb6`/`446a45e`), T1.2 (`86cb121`), T1.0/T1.3 GUI wire (gk-web `802925c`: medallion, focus/inspect split, BG3-PC targeting chain, forecast card, shape-coded rings, fit-framing, sanitised log) and T1.5 dumb wave AI (gk-core `6c193e9`) all landed; verified by tests (24/24 legion) + real-input screenshots `tasks/evidence-legion-groupA/t1-final-*.png` (arm → intent lock → keyboard commit → next activation). Auditor gate next; 8 Battle golden/rate failures in tree remain the concurrent BattleModels slope-11 WIP, not this wave |
-| W2 | Tier HUD rebuild (completes medallion content) | planned |
+| W1 | Intent spine: independent Move, intent step, forecast batch, dumb wave AI | **completed** — auditor gate PASS after 3 rounds (final narrow re-audit 2026-12-31: refusal restore incl. catalog exception + `_waited`, live `AiStepsThisCall` stamp, sequential outcomes playback; B1–B3/M3/M4/M6/M7 PASS earlier). Delivered: T1.1 intent (`c4becb6`), T1.2 forecast (`86cb121`), T1.0/T1.3 GUI (`802925c`+`decb6b5`+`3c4dfaf`+`eede87c`), T1.5 dumb AI (`6c193e9`+`c2796ed`). Minors F1–F5 carried as discovered work (endpoint AI test before TD-AI1; `_waited` restore test; fail-loud boundary note; create-path log auto-open + final-frame flash at W2; destructive-Snapshot doc note). Transfers honored: movement drain → W2, weights → TD-AI1, full threat → W3 |
+| W2 | Tier HUD rebuild (completes medallion content) | in_progress — entry criterion inherited from W1: movement meter drains along hovered path; roster fade rules per S0–S9 matrix; exit per SC2 |
 | W3 | Forecast & threat completion | planned |
 | W4 | Battlefield presentation depth | planned |
 | W5 | Lifecycle screens (deployment → victory → rematch) | planned |
