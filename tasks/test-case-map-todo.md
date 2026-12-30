@@ -58,6 +58,18 @@ This file is the durable task state; conversation memory is not.
 - [ ] **T5.3** Quarantine register (owner/expiry/debt) if W3 finds flaky tests (none exists; `knownRed` is empty).
 - [ ] **T5.4** Extend the map to gk-forge/gk-web/gk-fusion and the gk-core Python suite using the same schema after gk-core W3.
 
+## Delivery record
+
+- **W0/W1 landed 2026-12-31** in root-repo commit `9773ab9` ("W2 status: T2.1-T2.4
+  landed…", another active session's commit). A shared-index race swept this
+  program's 17 staged files into that commit together with
+  `tasks/legion-gui-completion-plan.md`; the content is the final W0/W1 state and the
+  commit is already on `origin/main` (pushed by that session, not by this one). No
+  history rewrite was attempted because other sessions are active in the same
+  worktree. Verify with `git show 9773ab9 -- tools/test-map docs/testing/test-case-map.md`.
+- The full 7.4 MB case dump stays local (git-ignored); regenerate via the command in
+  [`docs/testing/test-case-map.md`](../docs/testing/test-case-map.md) §6.
+
 ## Discovered work / open points
 
 - The 2026-12-30 Guard redness is largely tree-state guard failure while multiple sessions edit the registry/docs; do not "fix" by weakening guards.
