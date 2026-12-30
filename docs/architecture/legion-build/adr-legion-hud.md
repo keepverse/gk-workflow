@@ -44,6 +44,47 @@ standard (threat overlay, path preview).
    Unit tests pin pure logic (layout math, view models); they never substitute for the
    screenshot pass.
 
+## Presentation architecture (added 2026-12-30 after the first screenshot review)
+
+The first Group A screenshot was judged — correctly — a debug combat simulator, not a
+game screen: flat hex boxes, no environment, no animation, and internal ids
+(`fantasy.spearman`, `wave:0`) leaked into player-facing text. Root cause recorded so it
+is not repeated: the work treated "build the HUD inventory + wiring" as the deliverable,
+when the deliverable is a **game presentation system**. The corrected architecture,
+studied from the VCMI battlefield in the Studio tree (`srcs/vcmi/client/battle/`):
+
+- **Explicit render layers, owned and ordered** (mirroring VCMI's
+  `EBattleFieldLayer`): corpses/wrecks → terrain & ground obstacles → walls/props →
+  stacks → foreground obstacles → stack amounts/badges → effects. Plus, above the
+  field: HUD frame, contextual interaction layer (highlights, path, forecast), and
+  modal/tooltip layer. One flat canvas of boxes is the failure mode this forbids.
+- **Units are animated actors, not tokens.** VCMI's `CreatureAnimation` plays grouped
+  sprite states (idle/move/attack/shoot/death, facing flip, selection border, speeds
+  per group) and battle events are *played* through an animation queue (movement along
+  the path, projectile and effect controllers) — never teleported between snapshots.
+  The Phaser scene must do the same with whatever art the pack owns: snapshot
+  interpolation (move along the path, attack lunge, hit reaction, floating amounts)
+  at minimum; sprite-frame animation where art exists. Static redraw-per-step is a
+  debug view, not the product.
+- **Assets:** HoMM3 `.def` creature art is original-game data and is **not** in this
+  repo (only GPL VCMI mod assets are: action/queue icons, range highlights). Creature
+  presentation therefore uses cohesive art-directed placeholder sprites generated for
+  the pack (consistent silhouette, palette, anchor, shadow), upgraded to real art
+  later without touching layout or logic. Raw geometric primitives labelled with
+  counts are acceptable only as scaffolding, never as the reviewed result.
+- **No internal identifiers in player-facing text, ever.** Display names from pack
+  data everywhere (rosters, turn strip, active label, inspector); ids, keys and
+  debug slugs stay in code, logs and tests.
+- **Two QA tracks, separately gated.** Gameplay QA (damage, order, legality,
+  determinism) and Visual QA (hierarchy, composition, depth, sprite/animation
+  quality, typography/spacing, no leaked debug text) run independently; 100% gameplay
+  QA with a debug-looking screen is a failed slice. Visual QA evidence = screenshots
+  from real play plus a written deficiency list that was then corrected
+  (research → spec → assets → implementation → screenshot review → correction loop).
+- **Definition of done for any HUD group:** the screenshot is recognizable as a real
+  RPG battle screen at target resolution, every control on it works, and no internal
+  identifier is visible. A working hex grid with buttons does not meet it.
+
 ## The inventory (19 surfaces, six groups)
 
 **Group A — Battle frame** *(one group ADR)*: turn-order strip; round/phase indicator;
