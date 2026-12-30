@@ -368,8 +368,12 @@ into fake atomic tasks.
 
 ## 8. Risks, unknowns, decisions needed
 
-- **Forecast honesty (U2/A1):** if the calculator cannot estimate read-only, forecast falls back to
-  band damage × living count labelled "estimate" — decided by T1.2 evidence, not preference.
+- **Forecast honesty (U2/A1) — spike result 2026-12-30:** calling `RunBasicAttackStep` for a
+  forecast is forbidden (Declare fires OnActivate, pays costs, commits stock — all before the hit).
+  Feasible path = the established estimator-mirror pattern (`SiegeExpectedDamage.ExpectedDamage`
+  over derived snapshots, deterministic, no RNG): legion forecast evaluates that mirror at band
+  DamageMin/Max, applies the stack living-count scale and DEC-7 range penalty, derives kills from
+  `UnitHp` boundaries; crit excluded (separate multiplier, per Siege discipline). A1 = FEASIBLE.
 - **Icon soup (RO5 failure):** mitigated by T0.2 shape-first sketches + W7 blind test; tooltips are
   fallback, never the design.
 - **Scope creep into mechanics:** spells/morale/siege stay non-goals; forecast must not invent rules.
@@ -503,12 +507,21 @@ tuning data. No further owner questions are required to start W0.
 
 | Wave | Objective slug | Status |
 |---|---|---|
-| W0 | Player-experience audit & visual-language spec | verification_pending — first gate FAIL (baseline/glyph/token/wiring findings); repairs landed 2026-12-30 (single-scale measurements, missing glyphs/tokens, deuteranopia evidence, REVIEW addendum, T1.3/W7 traces), re-audit next |
-| W0.5 | Runtime state spec gates (spec-legion-hud-states.md) | spec drafted; gates G1–G3 resolved DEC-3/5/6/7 — pending owner ratification of Q4–Q7 defaults |
-| W1 | Intent spine: independent Move, intent step, forecast batch, dumb wave AI | planned (T1.0–T1.5 defined) |
+| W0 | Player-experience audit & visual-language spec | **completed** — auditor gate PASS on re-audit 2026-12-30 (blockers B1–B6 verified fixed from pixels/contrast/transform; minors N1–N5 fixed at close: token module named, citation corrected, spiral/swirl disambiguated, per-glyph fallbacks, boot cursor in states matrix) |
+| W0.5 | Runtime state spec gates (spec-legion-hud-states.md) | **completed** — gates G1/G2/G3 resolved DEC-3/5/6/7; Q4–Q7 defaults adopted under G-EXEC (overturnable at any gate); focus/inspect split lands with T1.0 implementation |
+| W1 | Intent spine: independent Move, intent step, forecast batch, dumb wave AI | in_progress — entry spike T1.2 (A1 read-only estimate feasibility) first, then T1.1/T1.0/T1.3–T1.5 decomposed JIT |
 | W2 | Tier HUD rebuild (completes medallion content) | planned |
 | W3 | Forecast & threat completion | planned |
 | W4 | Battlefield presentation depth | planned |
 | W5 | Lifecycle screens (deployment → victory → rematch) | planned |
 | W6 | Keyboard loop & settings | planned |
 | W7 | Acceptance & visual QA gate | planned |
+
+**Reconciliation log:**
+- 2026-12-30 · W0: first auditor gate FAIL (wrong baseline scale, missing range-band/teleport
+  glyphs, absent deuteranopia evidence, broken wiring traces) → repairs (single-scale PNG
+  measurements, glyph/token completion, contrast computed from sampled pixels, simulation
+  evidence, REVIEW Addendum 4, T1.3/W7 traces) → re-audit PASS (all blockers verified from
+  pixels/contrast/transform). Classification: ALIGNED. Discovered work N1–N5 fixed at close.
+  Measurable progress: RO5/RO9 design substrate frozen; no player-facing outcome yet (spec wave —
+  consumed by T1.0/T1.3/W2/W7 per visual-language §5 traceability).

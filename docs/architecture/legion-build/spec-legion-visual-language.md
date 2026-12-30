@@ -1,7 +1,7 @@
 # Spec: Legion visual language — screenshot audit, glyphs, tokens (Wave W0)
 
-**Status:** Revised 2026-12-30 after independent audit FAIL (findings F-A1…F-A16 in plan §11
-reconciliation). **Wave W0 deliverable** (T0.1–T0.3) of
+**Status:** Revised 2026-12-30 after independent audit FAIL (blockers B1–B6, majors and minors
+in the auditor's W0 gate report); re-audit PASS same day. **Wave W0 deliverable** (T0.1–T0.3) of
 [legion-gui-completion-plan.md](../../../tasks/legion-gui-completion-plan.md).
 Companion: [spec-legion-hud-states.md](spec-legion-hud-states.md) (runtime visibility).
 **Rule:** information is carried by graphics/VFX/symbols first; text is tooltip fallback.
@@ -38,7 +38,7 @@ as a deliberate exception with its disambiguation rule.
 | Glyph | Class | Meaning | Shape | Partner / disambiguation |
 |---|---|---|---|---|
 | Boot + chevron trail | display ⚠ | Move (path delivery) | Boot sole, 3 chevrons | Boot cursor over legal cells (T1.3). ⚠ blind-test risk (may read "speed") → micro-label candidate "Move" |
-| Spiral vortex | display | Move (teleport delivery, DEC-4) | Spiral swirl | Landing hex gets burst glyph; distance reports 0 |
+| Spiral vortex | display | Move (teleport delivery, DEC-4) | Spiral swirl | Landing hex gets burst glyph; distance reports 0. Disambiguation vs the S7 busy swirl: spiral is static, inside a hotbar slot/badge; swirl is an animated pointer cursor — same family, different context, deliberate (audit N3) |
 | Flame-boot | display | Move (trail effect, DEC-4) | Boot + flame chevrons | Path hexes tinted by fired trail effect |
 | Landing burst | display | Landing effect site (DEC-4) | 8-point star at landing footprint | Preview only when action declares `landingEffect` |
 | Crossed swords | display | Melee attack | Two diagonal blades | Directional cursor variants by approach side (VCMI) |
@@ -65,10 +65,16 @@ as a deliberate exception with its disambiguation rule.
 | Clock-corner | — | *removed* | Was "waited"; unified under hourglass above | — |
 
 Placeholder parity: tier by palette band + accessory silhouette (wings/bow/lance/wide base),
-never text. Risk-flagged glyphs (boot, wings, claw-ticks) carry named micro-label fallbacks;
+never text. Risk-flagged fallbacks are per-glyph (audit N4): boot → micro-label "Move";
+wings → paired form plus micro-label "Flying" if blind test fails; claw-ticks → replaced
+wholesale by plain darker shade (VCMI) if <80%.
 W7 blind test decides keep/redesign per Hodent ≥80% rule.
 
-## 3. T0.3 — Tokens (named; mapped to one TS token module consumed by W1/W2)
+## 3. T0.3 — Tokens (named; single module `src/game/battlefield/visualTokens.ts`, consumed by W1/W2)
+
+The module exports one `VISUAL_TOKENS` object (hex numbers for Phaser) plus the matching CSS
+custom-property names (`--side-ally`, `--state-active`, …) generated from the same object —
+React HUD and Phaser scene never fork a value (audit N1, assigned at W0 close).
 
 Contrast measured with WCAG relative luminance on sampled PNG pixels (grass bright sample
 RGB 98,124,67; panel interior 4,6,9; amber-100 text #FEF3C7):
