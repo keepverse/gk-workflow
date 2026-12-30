@@ -403,6 +403,16 @@ Later / separate (do not block W1):
 - **Q9 (with DEC-4 variants):** trail-effect targeting semantics when implemented — passed hexes
   at pass time, enemies only or any stack? Decided with the effect-seam task, not now.
 
+### Wave-transfer acknowledgements (W1 gate, auditor-required, 2026-12-30)
+
+- **Movement-cost drain → W2 entry criterion.** W1 ships hover path preview; the medallion
+  movement meter depleting along the hovered path lands in W2 (plan §6 already lists it there).
+  Not silently dropped: W2 exit requires it.
+- **AI weights → TD-AI1.** The named in-code weight table is accepted interim debt for the dumb
+  policy; TD-AI1 moves scoring to pack data with the decision-tree design.
+- **Full threat-range overlay (VCMI hovered-enemy reach) → W3.** W1 ships footprint threat
+  tint + claw ticks; the full reachable-threat computation is W3 scope.
+
 ## 9. State protocol
 
 This file is the durable state. After each wave: update wave status, append a reconciliation note
