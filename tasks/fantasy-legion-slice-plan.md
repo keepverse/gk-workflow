@@ -119,3 +119,30 @@ headless auto-battle replays byte-identically from `(pack, setup, seed)`.
 
 Dependencies: T0 → T1 ∥ T2 → T3 → T4 → T5 → T6 → T7. Hard gate between T5.5 and T6:
 headless deterministic replay must pass before any view work.
+
+## Progress log
+
+- **Wave 0 — done.** Manifests: `gk-data/packs/fantasy/pack.json` +
+  `gk-data/packs/fusion/pack.json` (control). Fixture + ability inventory:
+  `gk-data/packs/fantasy/README.md`. Tier bands:
+  `data/seed/legion/_tuning/tier-bands.v1.json`. Note found while extracting: the VCMI
+  tree carries no numeric creature stats (original game data is not shipped), and its
+  data marks griffin/cavalier double-wide, angel single — the pack follows the data.
+- **Wave 1 — done.** Seed data (7 units + basic attack + ability vocab) under
+  `packs/fantasy/data/seed/legion/`; seedsmith adapter `fantasy` registered
+  (`seedsmith check --adapter fantasy` exit 0, no GAP); C# consumer
+  `LegionUnitCatalog` + 5 tests green (incl. real-pack load under `FANTASY_PACK_DIR`).
+- **Wave 2 — core done, server wiring pending.** `PackManifestLoader` +
+  `SeedImportRunner.FindPackRoot` + pack-id overload; 4 new tests green and the 13
+  pre-existing `SeedImportRunner` tests still green. Pending: `Program.cs` reads
+  `FUSIONRPG_PACK` — deferred because `Program.cs` carries uncommitted StudioSheet WIP
+  that must not be swept into this slice's commit; wire it as its own commit once that
+  work lands.
+- **Wave 3 — done except DTO (T3.3 → Wave 6).** `Battle/Legion/HexBoard.cs`: axial
+  coords, 15×11 spec, occupancy (double-wide head+tail), deterministic pathfinder
+  (flying transit vs landing rules). 7 tests green.
+- **Wave 4+ — not started.** Next: `StackBody` per `spec-stack-combatant.md`.
+
+Test evidence note: `gk-core` carries unrelated uncommitted WIP including an untracked
+non-compiling file (`Creatures/Generation/SeedsmithAnchorRowContract.cs`); slice test
+runs temporarily move it aside and restore it in the same command (verified restored).
