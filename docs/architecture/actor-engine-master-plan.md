@@ -329,5 +329,5 @@ number model is legacy trail for the default actor (not the model); do not resto
 | W4 | **Completed 2026-12-30**; CP4 final re-audit **PASS WITH NOTES** (no P0/P1) | [todo](actor-engine-todo.md); `tasks/reports/actor-engine-cp4-final-reaudit-2-20261230.md` |
 | W5 | **Completed 2026-12-30** (AE-5.1–5.5); CP5 re-audit **PASS WITH NOTES** (no P0/P1) | [todo](actor-engine-todo.md); `tasks/reports/actor-engine-cp5-reaudit-20261230.md` |
 | W6 | **Completed 2026-12-30** (AE-6.1–6.4); CP6 re-audit **PASS WITH NOTES** (no P0/P1) | [todo](actor-engine-todo.md); `tasks/reports/actor-engine-cp6-reaudit-20261230.md` |
-| W7 | **Implemented 2026-12-30** (AE-7.1/7.2); CP7 final re-audit requested; evidence `tasks/reports/actor-engine-w7-e2e-evidence-20261230.md` + closure matrix | [todo](actor-engine-todo.md) |
+| W7 | **Completed 2026-12-30** (AE-7.1/7.2); CP7 final audit **PASS WITH NOTES** (no P0/P1); repos clean/committed/pushed | [todo](actor-engine-todo.md); `tasks/reports/actor-engine-w7-e2e-evidence-20261230.md`, `tasks/reports/actor-engine-cp7-final-audit-20261230.md`, `tasks/reports/actor-engine-closure-matrix-20261230.md` |
 | Audit report | Recorded | [character-universal-audit-20261230.md](../../tasks/reports/character-universal-audit-20261230.md) |

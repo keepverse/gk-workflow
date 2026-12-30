@@ -93,7 +93,7 @@ Q1 requires), `AE-2.1` (attribution bug, P1), `AE-2.3` (split projection), `AE-2
 | W4 | Creation, preset, session binding, Studio consumer | Q1/Q3 + W2A + W2 contract frozen | blank/preset creates one actor with absolute scores; Studio session binds; engine consumes unified sheet; CP4 | **completed 2026-12-30; CP4 final re-audit PASS WITH NOTES (no P0/P1)** |
 | W5 | Delete Studio actor sheet + loader split + migration | W4 exit; absolute rules/content promoted; AE-5.1 loader split | legacy Studio sheet gone; absolute rules canonical; world/bag on split loader; guards; fresh clone; CP5 | **completed 2026-12-30; CP5 re-audit PASS WITH NOTES (no P0/P1)** |
 | W6 | Content binding gate + wiring | W2/W4/W2A | every kind binding + producer→actor→sheet→runtime test; unbound fails; 12/12 attributes wired; one vocabulary; CP6 | **completed 2026-12-30; CP6 re-audit PASS WITH NOTES (no P0/P1)** |
-| W7 | E2E + evidence + independent re-audit | W3–W6 | standard S1–S7 proven on build; closure matrix; CP7 | **implemented 2026-12-30 pending CP7 independent re-audit + commits** |
+| W7 | E2E + evidence + independent re-audit | W3–W6 | standard S1–S7 proven on build; closure matrix; CP7 | **completed 2026-12-30; CP7 independent final audit PASS WITH NOTES (no P0/P1); repos committed/pushed/clean** |
 
 ---
 
@@ -622,7 +622,7 @@ this file using the same template as W2.
 | W4 | AE-4.1 `CharacterCreation` (absolute scores) · AE-4.2 creation preset content (canonical) · AE-4.3 Studio session binding · AE-4.4 Studio engine unified consumer · AE-4.5 Studio UI host · AE-4.6 Marinara allowlist | Q1 decided, Q3, W2A, W2 contract | **completed 2026-12-30; CP4 BLOCK -> P1 fixes landed; re-audit requested** |
 | W5 | AE-5.1 loader split + promote absolute rules · AE-5.2 Keepverse deletions (Studio-only) · AE-5.3 Studio deletions · AE-5.4 data migration · AE-5.5 docs + guards | W4 exit | **completed 2026-12-30; CP5 audit requested** |
 | W6 | AE-6.1 content-binding registry · AE-6.2 wire missing kinds (incl. 5 missing attributes) · AE-6.3 vocabulary consistency · AE-6.4 gate integration | W2/W4/W2A | **completed 2026-12-30; CP6 audit requested** |
-| W7 | AE-7.1 E2E delivered build · AE-7.2 evidence + independent re-audit | W3–W6 | **implemented 2026-12-30; CP7 audit requested** |
+| W7 | AE-7.1 E2E delivered build · AE-7.2 evidence + independent re-audit | W3–W6 | **completed 2026-12-30; CP7 final audit PASS WITH NOTES (no P0/P1)** |
 
 ---
 
@@ -730,6 +730,11 @@ Report: [CP6 re-audit](reports/actor-engine-cp6-reaudit-20261230.md). Registry e
 
 - **AE-7.1 player E2E on delivered build `completed`** — real gk-core Server fresh DB + fresh web build in wwwroot (port 5188), real Studio `rpg-engine` host over Keepverse: blank create (12×1, unspent 12, HP 22, L1 XP0, idempotent replay), unified allocate (Might 2/unspent 11/revision 2), Studio session ensure then `pc-veteran` applied in-place same actor (L2, Might 3, Vigor 2, HP 24, gear slot visible, reopen same id), unified preset create, unknown preset refusal, derived has all 12 `attribute:*` sources; campaign + party + allocation + world fill + bag + projection + host restart reopen same id/level/Might/Vigor/party member; headless Chromium standalone sheet loads real actor and allocates Bulwark 1→2 with no page errors + screenshot; commander/roster and battle evidence via Commander/ProjectStanding 18/18 and AbsoluteAttributesBattle/BattleAdoption/BattleGolden 8/8; PF2e control `rpg-engine` 91/91; web 532 tests/tsc/build.
 - **AE-7.2 evidence + audit closure matrix `completed`** — W7 E2E report + JSON results + screenshot and closure matrix `actor-engine-closure-matrix-20261230.md` cover A1–D7/Q1–Q5; CP7 independent re-audit requested; commits/pushes per repo rules in progress.
+
+
+### CP7 independent final audit (2026-12-30) — **PASS WITH NOTES (no P0/P1)**
+
+Report: [CP7 final audit](reports/actor-engine-cp7-final-audit-20261230.md). All standards S1–S7, W1–W7 delivery, closure matrix A1–D7/Q1–Q5, E2E evidence, content-binding gate, W5 deletions/migration, repo commits/pushes verified. W7 exit approved; P2 notes recorded (doc-only stale rows in architecture §3.3/§6 and todo current-state table; E2E JSON additional fields; earlier P2 follow-ups remain tracked in §Discovered work).
 
 ## Owner decisions needed (blocks work)
 
@@ -891,3 +896,4 @@ Audit reports are recorded under `tasks/reports/`; findings become new task IDs 
 | 2026-12-30 | CP6 audit BLOCK (2 P1) -> fixes: truthful registry evidence/paths, full verification-boundary mapping, validator/gate hardening, doc alignment; tests/gates green | CP6 re-audit requested | owner goal |
 | 2026-12-30 | CP6 re-audit PASS WITH NOTES (no P0/P1); W6 complete; stale gate-status doc line fixed | W6 exit | owner goal |
 | 2026-12-30 | W7 AE-7.1/7.2 implemented: real Keepverse API + Studio host + browser E2E artifacts, closure matrix, PF2e control, commits; CP7 final audit requested | W7 wave | owner goal |
+| 2026-12-30 | CP7 independent final audit PASS WITH NOTES (no P0/P1); W7 complete; all repos committed/pushed/clean | goal completion | owner goal |
