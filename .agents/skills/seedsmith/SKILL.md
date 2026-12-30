@@ -184,6 +184,14 @@ See [references/actions_pipeline.md](references/actions_pipeline.md) — still s
 
 ## 7. Invariants & Rules of Engagement
 
+> **Two authoring modes, one seam.** This skill is the **API mode** runbook (local endpoint
+> answers briefs). The delegated mode — a harness sub-agent authors and may hand-edit seed
+> data while deterministic tools plan and validate — is governed by
+> [`seedsmith-delegated`](../seedsmith-delegated/SKILL.md). The modes never fall back into
+> each other: API mode without an endpoint refuses (`AUTHORING-NO-ENDPOINT`); it does not
+> become delegated mode. The hand-edit ban below is API-mode law and is lifted only inside
+> an explicit delegated run (owner ruling 2026-10-02).
+
 1. **LLMs Write Identity; Deterministic Code Writes Magnitude.**
 2. **Small Batches First** — `--dry-run` / `--limit 5` before full populations; `items fill --dry-run` before `items fill`.
 3. **Seeds vs. Concrete** — seeds are offline enums/structure; runtime `Instantiator` rolls per player.
