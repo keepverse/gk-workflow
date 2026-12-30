@@ -1,0 +1,803 @@
+{
+  "wave": "A-guard",
+  "generatedAt": "2026-12-30T18:40:00Z",
+  "scope": "FusionRpg.Guard.Tests",
+  "method": "Read-only class-first archaeology per tasks/test-archaeology-charter.md sections 4-6 and test-burden-audit.md section 0. Costs are TRX summed per-case wall seconds from gk-core-test-map.full.json (newest TRX 2026-10-01, 724 cases) and are heavily contended; outcomes in that TRX (122 failed) are stale. The authoritative current verdict is the 2026-12-30 console run: 740 tests, 729 passed, 11 failed, 575s (agent-run-20261230-partial.txt and 20261230-guard.tail.txt). No test, script, registry or CI file was modified; the only write is this report.",
+  "classes": [
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.VerificationBoundaryWorkflowTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/VerificationBoundaryWorkflowTests.cs",
+      "cases": 59,
+      "cost": { "trxSummedS": 239.6, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "guard.verification-boundaries: scripts/guard-verification-boundaries.py + scripts/lib/verification_boundaries.py validate scripts/verification-boundaries.v1.json (schema, pattern grammar, specificity, coverage walk)",
+        "verify-change.py planner contract (scope refusal, session scope, plan-only JSON, knownRed entries, selfSelect)",
+        "CI invokes the guard directly at .github/workflows/ci.yml:564"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.SplitCoreVerificationMappingTests",
+        "FusionRpg.Guard.Tests.VerificationBoundaryMappingRepairTests",
+        "FusionRpg.Guard.Tests.DocBoundaryTests"
+      ],
+      "fixtureShape": "process",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "Largest and costliest class: 59 cases / 239.6s summed TRX (max case 28.7s). Nearly every case spawns Python via RunPlanner (:34), RunPythonBoundaryGuard (:62), RunLibProbe (:98), RunKnownRedProbe (:1675) or RunTestFast (:551). The real-registry cases (Integrity_guard_passes_on_the_current_registry :564, No_real_source_file_is_silently_unhandled :991, P6 :1625, S1 :2033, S7 :2084, S8 :2099) each pay the full src/tests coverage walk; the guard's own docstring records that walk at 415s under 22 concurrent dotnet hosts and documents --skip-coverage-walk for the planner's internal pre-check (guard-verification-boundaries.py docstring). The 24 TRX failures are the stale 2026-10-01 run; in the authoritative 2026-12-30 run only Integrity_guard_passes_on_the_current_registry and P6 failed (20261230-guard.tail.txt:12-13). On 2026-12-31 the tree has 14 untracked new test files (tests/FusionRpg.Core.Tests/Characters|StudioBag|StudioSheet|StudioWorld, Studio*StoreTests.cs, etc.) the registry does not yet map, so the integrity red is concurrent-session tree-state, not an obsolete test. Speedup without weakening: share one read-only real-registry guard/planner invocation across the real-tree cases via a class fixture; template-copy the guard+lib once for the many temp roots that File.Copy the same files (:787,:902,:1323,:1537,:1849,:1944,:2045); and serve RunLibProbe/RunKnownRedProbe from one persistent Python probe process. Keep every assertion.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.DocBoundaryTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/DocBoundaryTests.cs",
+      "cases": 4,
+      "cost": { "trxSummedS": 47.4, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "verification-boundaries.v1.json boundary docs-and-assistant-config maps docs/.claude/AGENTS paths to owner and doc-citation audit",
+        "Specificity: docs/architecture/power/** owner power-ssot-doc beats the broad docs row"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.VerificationBoundaryWorkflowTests"
+      ],
+      "fixtureShape": "process",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "4 cases but 47.4s summed (max 14.6s): the three [InlineData] doc paths each spawn a separate verify-change.py --plan-only process (Plan :28-38, theory :40-51) and the specificity case spawns a fourth (:54-62). The planner already accepts multiple --paths in one invocation, so the three theory rows can be batched into one process and asserted per path, cutting 3 Python startups and three registry re-validations to one; keep the specificity case separate. TRX reports 3 failed with truncated theory display names, but the 2026-12-30 tail has no DocBoundary failure, so the red is stale/partial-log attribution, not a current defect.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.SplitCoreVerificationMappingTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/SplitCoreVerificationMappingTests.cs",
+      "cases": 3,
+      "cost": { "trxSummedS": 14.3, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "core-area-activity|delve|expeditions|passivetree|progression|scope|vfx boundaries route to existing owner groups, never core-residual",
+        "Exact-path claim outranks area wildcard (elemental-action-vfx-earth-pilot vs core-area-vfx)",
+        "Planner JSON selections/project checks match the registry"
+      ],
+      "value": "regression",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.VerificationBoundaryWorkflowTests",
+        "FusionRpg.Guard.Tests.VerificationBoundaryMappingRepairTests"
+      ],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Good batching exemplar: two pure registry assertions (:65,:89) plus ONE planner process over all 8 representative paths (:136-164). 14.3s summed is one planner walk under contention, not per-case waste. The exact-vs-wildcard rule and the control mapping (Events) are documented regression memory. No change needed; its one-process-many-paths shape is the template for DocBoundary speedup.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.TuningImmutabilityGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/TuningImmutabilityGuardTests.cs",
+      "cases": 11,
+      "cost": { "trxSummedS": 13.5, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "solid-enforcement tuning-immutability: scripts/guard-tuning-immutability.py rules T1 (published version only _meta may change), T2 (contiguous versions), T3 (deletion needs scoped correction marker), T4 (domain denylist)",
+        "scripts/tuning-domain-denylist.v1.json"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "Every scenario builds a fresh temp git repository (NewGitFixture :196-204) with git init/config/add/commit and often a second commit (Commit :209), then spawns the Python guard (RunGuard :234-248): roughly 5-7 child processes per case, ~60+ process spawns for 11 cases. The git histories genuinely differ per rule, but a single seeded template repository can be copied per case (or cloned with shared objects), removing repeated init/add/commit cost while keeping each guard invocation and assertion. The registry-row test (:186) is pure JSON. All 11 passed in TRX and none appear in the 2026-12-30 failure tail.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.RepoBoundaryGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/RepoBoundaryGuardTests.cs",
+      "cases": 11,
+      "cost": { "trxSummedS": 12.2, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "solid-enforcement repo-boundary: scripts/guard-repo-boundary.py B1 pinned ProjectReference graph, B2 no host assemblies/usings, B3 frozen tasks/plan.md+todo.md and no root SPEC.md",
+        "Unanswerable git diff must be reported GIT-FAILED, not read as clean"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "NewCleanFixture (:186-215) writes five csproj trees and runs git init/config/add/commit for nearly every case, followed by a guard-repo-boundary.py spawn (RunGuard :276-288). The seeded clean tree (including its .git) can be built once and copied per scenario; B3 mutation cases then append/commit inside the copy, preserving the diff semantics while removing ~30 repeated git process starts. The no-git case (:224) intentionally builds a different tree and stays separate. Real-tree pass (:20) and registry reachability (:151) are cheap. All pass.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.TestSubstrateGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/TestSubstrateGuardTests.cs",
+      "cases": 11,
+      "cost": { "trxSummedS": 11.7, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "scripts/guard-test-substrate.py rules swallowed-delete, temp-store, untagged-file-store, temp-corpus, temp-corpus-write (testing-standard.md; 65.5GB temp leak incident)",
+        "DiskSemantics trait escape hatch; owning-phase reachability"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "test_fast.py substrate step and .github/workflows/ci.yml static substrate gate (same guard on the real tree)"
+      ],
+      "fixtureShape": "process",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "Ten planted-probe cases each spawn the guard over a one-file ProbeTree (:58-83, RunGuard :19-46). The five negative probes (swallowed Directory.Delete :95, File.Delete :123, untagged store :153, corpus copy :213, corpus write :278) can be planted as distinct files in ONE tree and asserted by rule id from a single guard run; the positive controls (:185,:251,:311,:336) can share a second tree, roughly halving the 11 Python spawns. The real-tree case (:86) overlaps the same guard test_fast.py runs first and CI runs statically, but this class uniquely owns the planted falsifiers, so it must not be retired. Its 2026-12-30 real-tree failure (tail line 11) is tree-state from the concurrent new test files; keep.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.VocabRenameTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/VocabRenameTests.cs",
+      "cases": 35,
+      "cost": { "trxSummedS": 10.8, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "guard.vocab-rename: scripts/vocab-rename.py with scripts/vocab-rename/identity-rename.v1.json (plan D3/D4/D5)",
+        "Identifier allow-list, protected spans, grammar/residue rules, plan/apply/check/idempotency and dirty-file refusal"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "All 35 cases go through Call (:185-224), which starts a fresh python process running the 108-line Harness (:32-140); every spawn re-imports vocab-rename.py and re-reads the rules JSON (~0.3s each, 10.8s summed). The harness already speaks JSON over stdin, so converting it to a persistent request loop (one Python process serving all in-memory scan/plan/apply/check calls) preserves every assertion and cuts ~33 process starts; only the two real-tree scope cases (:446,:461), which deliberately restore REAL_TRACKED/REAL_READ (:53-60), need their own process. Those two are the TRX failures and are tree-state-sensitive (real tracked/rendered files); they are absent from the 2026-12-30 tail.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.BattleResponsibilityGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/BattleResponsibilityGuardTests.cs",
+      "cases": 13,
+      "cost": { "trxSummedS": 9.3, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "solid-remediation G2: scripts/guard-battle-responsibility.py one owner per battle mechanism, no second implementation",
+        "scripts/battle-responsibility.v1.json closed vocabulary of 19 mechanism ids (13 retracted) and module-owned allowlists"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Eleven cases run the real guard against distinct synthetic registries/trees (RunGuard :35-52), including an ACL-denied directory case that also spawns icacls twice (:225,:247); the per-scenario registry is the input under test, so batching would change the contract. Two cases are pure JSON (:347,:364). The shipped-register-green case (:326) is one of the 11 current reds (tail line 9): the 2026-12-31 tree has ~15 modified Battle/*.cs files (BattleHubCompose, LegionBattle, BattleModels, etc.) from the concurrent actor-engine/aura session, so this is tree-state; keep and re-run after that lane lands. No weakening.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.GuardRunnerTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/GuardRunnerTests.cs",
+      "cases": 11,
+      "cost": { "trxSummedS": 9.3, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "guard.guard-runner: scripts/run_guards.py masking semantics (one red guard must not hide a later one), exit-code propagation (3 not collapsed to 1), backlog never fails, --only unknown id refused, {ciRange} substitution, stderr tolerance, .ps1 dispatch/refusal"
+      ],
+      "value": "critical",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Every case deliberately runs the REAL run_guards.py (:36-52) against a FakeTree whose fake guards are themselves separate Python interpreter processes (:55-56,:272-293); the nested process tree is the contract being tested (masking, exit codes, argument substitution), so sharing a process would destroy coverage. FakeTree scaffolding could be templated but the saving is only file writes. All 11 pass. This class is the reference for why subprocess-per-test is sometimes the correct shape.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.ClassSystemGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/ClassSystemGuardTests.cs",
+      "cases": 16,
+      "cost": { "trxSummedS": 8.1, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "class-system program V2: scripts/guard-class-system.py G1 aptitude id/collision, G2 edge channels registered, G3 no double atk feed, G4 null unitClass notes, G5 single AptitudeReadFunctions, G6 no DominantPosture in resolve paths, G7 combat symbol reference"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Fourteen planted rule cases each spawn the guard with hand-written roster/catalog/tuning/source fixtures (Run :380-393), plus the real-tree green case (:27) and phase reachability (:50). The per-rule positive/negative pairs are the falsifier set and should stay; a shared fixture template could trim setup but process startup dominates. The swallowed cleanup at :397 is grandfathered by the test-substrate ratchet (the file header in TuningImmutabilityGuardTests:250-255 documents the baseline), not a reason to retire. All 16 passed in TRX.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.EnforcementRegistryGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/EnforcementRegistryGuardTests.cs",
+      "cases": 20,
+      "cost": { "trxSummedS": 0.1, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "wiring",
+      "contracts": [
+        "solid-enforcement enforcement-registry R1 (every scripts/guard-*.{py,ps1} across workspace repos catalogued; every entry script exists), R2 closed tier/status vocab, R3 backlog module, R4 local reason, R5 CI runner wiring/no hand-wired guards, R6 invariant XOR reason, R8 guard named by invariant",
+        "scripts/enforcement-registry.v1.json; docs/architecture/solid-enforcement-map.md module table"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.CiWiringGuardTests",
+        "FusionRpg.Guard.Tests.CoreTestProjectPolicyTests"
+      ],
+      "fixtureShape": "registry-json",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "20 cases in 0.1s with zero subprocesses: pure JSON/file/CI parsing plus in-memory falsifiers for every rule. R1 (:135), R5 (:275) and R8 (:336) are three of the 11 current reds (tail lines 4-6). A read-only check on 2026-12-31 explains all three: gk-core/scripts/guard-registry-wiring.py exists on disk and is hand-wired as its own CI step at .github/workflows/ci.yml:555-556, but it is absent from enforcement-registry.v1.json and names no invariant; the concurrent registry-wiring/append-safety lane has scripts/guard-registry-append-safety.py and scripts/registry-append-safety.v1.json mid-edit in the working tree. The guard is correctly red on an in-flight wiring gap, not obsolete; keep the assertions and move this class to dev-fast once the registry row lands, since it is the fastest SSOT wiring check in the suite.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.CiWiringGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/CiWiringGuardTests.cs",
+      "cases": 5,
+      "cost": { "trxSummedS": 0.2, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "wiring",
+      "contracts": [
+        "E24/B5: every tests/*.Tests.csproj appears in .github/workflows/ci.yml (named Injector/PassiveTree exemptions with reasons)",
+        "E47 AtomImporter --validate/--check/--db gate wired",
+        "R24: every tools/*.Tests.csproj has a dotnet test line immediately followed by an exit check; comment-only mentions do not count"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.CoreTestProjectPolicyTests",
+        "FusionRpg.Guard.Tests.CiPytestWiringTests"
+      ],
+      "fixtureShape": "static-source",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "Sub-second pure ci.yml/tree scans with a planted-comment falsifier (:125). The line-prefix/exit-check parser (:143-160) duplicates logic in CoreTestProjectPolicyTests.IsWiredWithDotnetTest (:48-50) and the YAML step parsing already shared via TestSupport/CiLayout.cs for CiPytestWiringTests; merge the parser into CiLayout while keeping the distinct project-presence and tools-exit-check invariants. Ideal dev-fast plane.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.CoreTestProjectPolicyTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/CoreTestProjectPolicyTests.cs",
+      "cases": 6,
+      "cost": { "trxSummedS": 0.6, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "wiring",
+      "contracts": [
+        "core-split-wiring W1-W6 against tests/core-test-projects.v1.json: csproj membership, ProjectReference subset, no test-project references test project, InternalsVisibleTo parity, ci+release wiring, BalanceGuard trait/filter parity"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.CiWiringGuardTests",
+        "FusionRpg.Guard.Tests.CiPytestWiringTests"
+      ],
+      "fixtureShape": "static-source",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "Six manifest/tree/workflow scans with no subprocess; W5 (:161) and W6 (:190) re-parse ci.yml and release.yml with the same dotnet-test line logic CiWiringGuardTests uses, so the parser should converge on CiLayout. The manifest-driven design means not-yet-split projects are intentionally vacuous until they exist (header :13-17) - that is deliberate, not a gap. Move to dev-fast; keep all six invariants.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.WorkflowExitCheckTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/WorkflowExitCheckTests.cs",
+      "cases": 4,
+      "cost": { "trxSummedS": 0.0, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "wiring",
+      "contracts": [
+        "spec-core-split-wiring W0: every dotnet test / pytest / test_sharded command in .github/workflows/*.yml is immediately followed by an $LASTEXITCODE exit check (real masked-failure CI incident 2026-08-24)"
+      ],
+      "value": "regression",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.CiWiringGuardTests"
+      ],
+      "fixtureShape": "static-source",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "Theory over every workflow file (:35) plus a planted missing-check falsifier (:45); effectively zero cost. The command-prefix list (:18-27) is the maintained surface - the class itself records how the retired test_sharded.ps1 prefix became a silent-green gap. Perfect dev-fast candidate; no merge because the exit-check invariant is distinct from project wiring.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.VerificationTopologyTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/VerificationTopologyTests.cs",
+      "cases": 10,
+      "cost": { "trxSummedS": 7.3, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "wiring",
+      "contracts": [
+        "guard.verification-topology + guard.generated-seed: explicit --ci-range mandatory in both consumers (ci.yml:537 and verify-change), release runs full CI workflow, session-boundary reviewed diff fence, zero-filter refusal, empty catalog refusal, explicit non-catch-all operational exemptions, publish_player single subprocess choke point"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.WorkflowExitCheckTests",
+        "FusionRpg.Guard.Tests.CiWiringGuardTests"
+      ],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Mixed class: static workflow/registry assertions plus Python/git child runs (RunPython :27, RunGit helpers; 9 process markers). The ExternalProcess helper itself records this class's Explicit_ci_range test failing at 12s under full-suite load while passing at 6s alone (TestSupport/ExternalProcess.cs:40-42) - direct evidence the 7.3s TRX sum is contention. Four TRX failures are stale; the 2026-12-30 tail has only Native_packaging_commands_are_each_failure_checked (:492) red (tail line 10). A 2026-12-31 static check shows scripts/publish_player.py currently contains 3 subprocess.run( call sites while :502 asserts exactly 1: this is a live committed red needing owner triage (a real choke-point bypass vs intentional publish_player evolution); classify keep, do not weaken the count, and resolve in a dedicated change. Other topology cases stay pr-contract.",
+      "confidence": "medium"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.DocCitationAuditTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/DocCitationAuditTests.cs",
+      "cases": 13,
+      "cost": { "trxSummedS": 6.5, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "guard.doc-citations: workspace-root scripts/audit-doc-citations.py EXEMPT closed list; invented/dead-directory citations report HIGH; verify-change.py runs it --strict on changed Markdown"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.DocBoundaryTests"
+      ],
+      "fixtureShape": "process",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "Five methods expand to 13 theory cases; each spawns Python with the audit harness template (:30-:69, Process.Start :69) which imports the audit module and serves one virtual document. Same persistent JSON-lines harness opportunity as VocabRename: one long-lived Python process can answer all virtual-doc cases. The class docstring records that all 13 once failed from a wrong relative script path and were fixed by passing the absolute path; the 13/13 TRX failures match that stale shape and the class is absent from the 2026-12-30 failure tail, so do not read the TRX red as current.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.TestContentRootGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/TestContentRootGuardTests.cs",
+      "cases": 6,
+      "cost": { "trxSummedS": 6.5, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "KS-F2/CS-F1-b: scripts/guard-test-content-root.py forbids hand-rolled repo-root walks escaping/missing the root; KeepverseRoots resolver contract"
+      ],
+      "value": "regression",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Real-tree pass (:135), three planted walk cases (:143,:158,:174), a runtime-loop case (:190) and phase reachability (:227), each spawning the guard. The planted literal is assembled at runtime so the test file does not violate its own guard (header :14-22) - a deliberate, correct technique. 6.5s summed is contention (max 2.5s); no safe batching beyond template trees. All passed in TRX.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.OpenIdentityGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/OpenIdentityGuardTests.cs",
+      "cases": 6,
+      "cost": { "trxSummedS": 6.4, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "solid-enforcement commander-identity SE4.4: scripts/guard-open-identity.py I1 no enum *Id(s) under Commanders/World, I2 no switch over EmpireId/CommanderRef in src/"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Four planted violations, one compliant inverse tree and one real-tree compliance run (:150), each spawning the guard over a temp root. 6.4s summed with 2.3s max is parallel-load inflation for ~0.3-0.5s child scans; hermetic fixtures mean current tree edits cannot redden the planted cases. Keep.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.StatTaxonomyGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/StatTaxonomyGuardTests.cs",
+      "cases": 8,
+      "cost": { "trxSummedS": 6.4, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "spec-stat-taxonomy.md SS6.2/T0.3: scripts/guard-stat-pairs.py P1 Contest paired, P2 symmetric, P3 no Race paired, P4 no capped Contest magnitude"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.PowerGuardTests"
+      ],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Real-tree green (:26), six planted P1-P4 cases and reachability (:19), same fixture/run shape as PowerGuardTests but a distinct guard and spec; the two are sibling contracts, not duplicates. 6.4s summed is contended. Keep.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.PvzWriteSurfaceGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/PvzWriteSurfaceGuardTests.cs",
+      "cases": 8,
+      "cost": { "trxSummedS": 6.3, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "SE2.5 spec-pvz-write-surface W2/W3 extending gk-fusion/scripts/guard-single-writer.py: four allowed writer files pinned to field lists; five retired fields never written anywhere"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.FunnelDeltaGuardTests"
+      ],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Seven fixture guard runs plus the real-tree case (:126) and registry-invariant test (:137). TRX reports 7 failed including hermetic planted cases, but the authoritative 2026-12-30 tail contains no Pvz failure and gk-fusion git status is clean on 2026-12-31; the TRX red is consistent with a dirty gk-fusion tree at the October capture or log attribution noise. Re-run this class in isolation before changing it. It is not a duplicate of FunnelDeltaGuardTests: this guards field-level write surface inside writer files, FunnelDelta guards call-level HP/grant funnels. Keep.",
+      "confidence": "medium"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.NarrativeGuardContractTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/NarrativeGuardContractTests.cs",
+      "cases": 5,
+      "cost": { "trxSummedS": 5.8, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "npc-story-events D3: scripts/guard-narrative.py maps every narrative registry row to a [Trait(\"Guard\",\"narrative\")] test class; vacuous filter/missing trait refused"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "The committed row->class map is parsed from the guard script itself (:58-70) so the test cannot drift on a hand-copied table; four cases run the real guard over planted roots (:29-48) and one over the real tree (:112). 5.8s summed is contention. Keep; the runtime trait-filter half stays CI-only by design (header :16-18).",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.DebugScopeGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/DebugScopeGuardTests.cs",
+      "cases": 6,
+      "cost": { "trxSummedS": 5.6, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "spec-debug-scope-guard.md: scripts/guard-debug-scope.py classifies /api/debug routes; any relay Send(hub,inbox,...) makes a body Game-Injector-Debug shaped; real DebugEndpoints.cs green with zero exemptions"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Five classification fixtures plus the real-endpoint green case (:205), each spawning the ported Python guard. The relay-vs-real-call distinction is pinned both directions. 5.6s summed is contended startup cost; no merge candidate. Keep.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.SimFabricationGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/SimFabricationGuardTests.cs",
+      "cases": 4,
+      "cost": { "trxSummedS": 5.4, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "RS4 owner ruling D4(b): scripts/guard-sim-fabrication.py forbids fabricated /api/test|/api/sim read-backs in scenarios and store-taking sim handlers outside the reasoned allowlist"
+      ],
+      "value": "critical",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "One real corpus/server green run (:70) and three planted falsifiers (:78,:111,:136) covering each half of the guard. Four cases at 5.4s summed shows per-process cost under load, not test excess. Keep; the allowlist-staleness case is the anti-rot mechanism.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.DalGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/DalGuardTests.cs",
+      "cases": 7,
+      "cost": { "trxSummedS": 5.4, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "Slice E DAL gate: scripts/guard-dal.py keeps SQLite/SQL inside FusionRpg.Data; csproj PackageReference/ProjectReference ownership for Server/Core/Injector"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.RepoBoundaryGuardTests"
+      ],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Two guard runs (real :31, planted :53) plus four static csproj assertions (:98-129) and reachability (:24). The csproj checks overlap RepoBoundary B1/B2 conceptually but assert the SQLite-specific package edge, so they are not duplicates. The TRX failure Injector_and_Core_csproj_have_no_Sqlite (:129) is absent from the 2026-12-30 tail and the relevant src csprojs are clean on 2026-12-31; treat as stale. Keep.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.SecondaryNoUnityGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/SecondaryNoUnityGuardTests.cs",
+      "cases": 7,
+      "cost": { "trxSummedS": 5.4, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "scripts/guard-secondary-no-unity.py: Secondary IEffectGrantPlugin code must not reference Unity/StatusExecutor/EntityStatWriter; Core csproj host-reference ban; Injector Unity allowed outside Plugins"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.RepoBoundaryGuardTests"
+      ],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Four guard scenarios plus static csproj checks and reachability; the Injector-allowed inverse case prevents over-broadening. 5.4s summed is contention. The host-assembly ban overlaps RepoBoundary B2 but this guard covers plugin source semantics the csproj graph cannot. Keep.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.PowerGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/PowerGuardTests.cs",
+      "cases": 9,
+      "cost": { "trxSummedS": 5.3, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "spec-power-guard.md T4.1: scripts/guard-power.py G1 no literal curve, G2 no private f(level), G3 power-shaped methods in inventory.json, G4 tuning version pin"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.StatTaxonomyGuardTests",
+        "FusionRpg.Guard.Tests.TuningRevisionLiteralGuardTests"
+      ],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Real-tree guard (:27) and InventoryJson parse (:35) plus planted G1-G4 cases. The real-tree guard is one of the 11 current reds (tail line 8): the working tree modifies data/tuning/power-scale.v3.json and Power/PowerTuning tests in the concurrent balance/aura session, so the red is tree-state; the planted cases remain hermetic. Re-run after the power tuning lands. Keep the G4 pin; do not silence it.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.ClassSystemPhase9ReadinessGateTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/ClassSystemPhase9ReadinessGateTests.cs",
+      "cases": 5,
+      "cost": { "trxSummedS": 4.9, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "class-system P9.0 gate_class_system_phase9.py wrapping audit-reader-census.py; NOT-READY must not be deploy-wired",
+        "Owner ruling 2026-09-26: deploy runs one positioned guard precondition, never a guard suite (GuardWiring.AssertDeployRunsNoGuardSuite)"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Three gate runs with census JSON fixtures (:23,:39,:65) and two deploy-play.py text contracts (:94,:118). The deploy-no-suite test is the sole caller of GuardWiring.AssertDeployRunsNoGuardSuite (TestSupport/GuardWiring.cs:120-167), so the helper is not duplicated elsewhere. TRX failures are the two deploy text checks; they are absent from the 2026-12-30 tail and gk-fusion is clean on 2026-12-31. Keep.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.TestShardManifestTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/TestShardManifestTests.cs",
+      "cases": 15,
+      "cost": { "trxSummedS": 4.9, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "wiring",
+      "contracts": [
+        "data-tests-sharding H1-H6: scripts/test-shards.v1.json disjoint prefix shards + one remainder, prefixes match real source, unique ids, test_sharded.py TRX replay overlap/empty-shard rules, ci.yml sharded line with exit check"
+      ],
+      "value": "regression",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.CiWiringGuardTests",
+        "FusionRpg.Guard.Tests.WorkflowExitCheckTests"
+      ],
+      "fixtureShape": "static-source",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "Twelve cases are pure manifest/source/TRX-XML logic with no Process.Start; only HT6 (:354,:367,:381) spawns scripts/test_sharded.py in --replay-results-root mode (RunSharded :335-351, three short processes). The HT5 CI-line assertions (:399+) overlap the shared ci.yml parsing family but pin the specific sharded runner. Move the static majority to dev-fast; keep the three replay cases in pr-contract if a single tier is required. 4.9s TRX sum is contention for what is sub-second isolated work.",
+      "confidence": "medium"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.FunnelDeltaGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/FunnelDeltaGuardTests.cs",
+      "cases": 7,
+      "cost": { "trxSummedS": 3.6, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "gk-fusion/scripts/guard-funnel-delta.py: HP/grant deltas only through the Funnel (plugin TakeDamage/Bag.Grant, core AddPlantHp); fa10 funnel params carry no absolute HP keys"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.PvzWriteSurfaceGuardTests"
+      ],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Five guard scenarios (the guard lives in gk-fusion/scripts) plus reachability (:14) and a static fa10 parameter check (:138). TRX shows 5 failed including the clean-tree and planted cases, but the 2026-12-30 tail lists no FunnelDelta failure and gk-fusion is clean on 2026-12-31; treat the TRX red as stale/dirty-fusion and re-run isolated. Distinct call-level funnel contract versus PvzWriteSurface field-level contract. Keep.",
+      "confidence": "medium"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.ResolverCopyParityTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/ResolverCopyParityTests.cs",
+      "cases": 3,
+      "cost": { "trxSummedS": 3.4, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-static",
+      "contracts": [
+        "Three byte-copies of keepverse_roots.py (gk-core scripts/lib, gk-fusion, gk-forge seedsmith workspace_roots.py) stay identical with the same seven accessors; bad KEEPVERSE_*_ROOT overrides are refused"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "static-source",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "W1 byte parity (:61) and W2 accessor surface (:89) are static; W3 (:120) spawns four python -c probes, one per environment accessor, which a single Python process could answer in one loop. 3.4s summed for 3 cases is contention. After collapsing W3 to one spawn the class is dev-fast; the cross-repo byte parity is the only thing preventing silent resolver drift and must stay.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.TuningVersionAgreementGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/TuningVersionAgreementGuardTests.cs",
+      "cases": 10,
+      "cost": { "trxSummedS": 3.1, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-static",
+      "contracts": [
+        "ST5.1 spec-rung-table-activation contract 3: TuningVersionAgreement scan finds versioned tuning tokens only inside string literals and refuses two readers naming different versions; build artifacts excluded"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.TuningRevisionLiteralGuardTests"
+      ],
+      "fixtureShape": "static-source",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "Zero Process.Start: ScanVersions (:46-80) is pure C# regex/file IO over src and gk-forge seedsmith, with temp fixture trees. The real-roots case (:266) reads the live tree but spawns nothing. 3.1s TRX sum is parallel contention; ideal dev-fast static contract. Distinct from TuningRevisionLiteral: this checks cross-reader version agreement, the other pins the single revision constant.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.TuningRevisionLiteralGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/TuningRevisionLiteralGuardTests.cs",
+      "cases": 5,
+      "cost": { "trxSummedS": 2.4, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-static",
+      "contracts": [
+        "strain-splice-host SSH5.2/7.1/8.4: each shipped tuning revision named once in SocketTuningFiles; every server/validator reader uses the current constant"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.TuningVersionAgreementGuardTests"
+      ],
+      "fixtureShape": "static-source",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "Source-text scans only (no subprocess). The TRX failure The_one_constant_is_what_the_server_and_the_validator_name (:104) coincides with the concurrently modified power tuning and Server reader files in the 2026-12-31 working tree and is absent from the 2026-12-30 tail, so it is tree-state. Move to dev-fast; keep the single-constant invariant.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.VerificationBoundaryMappingRepairTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/VerificationBoundaryMappingRepairTests.cs",
+      "cases": 4,
+      "cost": { "trxSummedS": 1.8, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "BCU2.12 verification-boundary repair: exact three paths map to the three real tests, boundary precedes fallback, phase0A fail-closed scripts map to manager boundary, planner selects exactly those tests"
+      ],
+      "value": "regression",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.SplitCoreVerificationMappingTests",
+        "FusionRpg.Guard.Tests.VerificationBoundaryWorkflowTests"
+      ],
+      "fixtureShape": "process",
+      "action": "merge",
+      "tier": "pr-contract",
+      "rationale": "Incident-specific repair class whose registry assertions (:66,:83) and PlanOnly planner run (:116) exercise the same registry/planner surface as SplitCoreVerificationMappingTests and VerificationBoundaryWorkflowTests. The exact-three-paths pin is brittle to legitimate registry growth (two TRX failures). Recommended future change set: fold the BCU2.12 scenario into the shared planner/registry fixture family as a named parameterized case so the incident evidence survives without a fourth planner harness; do not delete before that merge lands. Confidence medium on timing, high on overlap.",
+      "confidence": "medium"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.SubprocessPipeDrainGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/SubprocessPipeDrainGuardTests.cs",
+      "cases": 1,
+      "cost": { "trxSummedS": 1.0, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-static",
+      "contracts": [
+        "No Guard.Tests file drains a redirected child with sequential stdout then stderr ReadToEnd (documented pipe deadlock / 1h30 hung run); TestSupport/ExternalProcess.Run is the sanctioned concurrent drain"
+      ],
+      "value": "regression",
+      "overlapWith": [],
+      "fixtureShape": "static-source",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "Single source scan (:24) over the test tree; the incident and fix are documented at TestSupport/ExternalProcess.cs:7-19. Sub-second isolated and no child process of its own; dev-fast. It is the meta-guard that keeps the subprocess-heavy speedup work safe.",
+      "confidence": "high"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.CommanderPoolTransportGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/CommanderPoolTransportGuardTests.cs",
+      "cases": 5,
+      "cost": { "trxSummedS": 0.0, "source": "trx-contended" },
+      "layer": "L2-contract",
+      "species": "guard-static",
+      "contracts": [
+        "ai-empire-species EP4.18/R23: empire-keyed commander pool payload/transport/consumer wiring; Q1 owner decision 2026-12-30 retires legacy CommanderPoolFor consumers in WorldTurns/UniqueActorHubCompose/WebMatchService"
+      ],
+      "value": "regression",
+      "overlapWith": [],
+      "fixtureShape": "static-source",
+      "action": "keep",
+      "tier": "dev-fast",
+      "rationale": "Pure source-text structural proof across gk-core and gk-fusion (no Process.Start); the Injector sources cannot compile in CI so text wiring is the chosen layer (header :8-17). Every_commander_consumer_reads_by_empire_not_by_player (:71) is the first failure in the authoritative 2026-12-30 tail (tail line 3), and on 2026-12-31 the test file itself plus RpgStore.WorldTurns.cs, WebMatchService.cs and the new UniqueActorHubCompose.cs are all modified/untracked in the active actor-engine session: this is mid-edit tree-state, not an obsolete guard. Keep; the Q1 retirement assertions should land with that session. Static shape makes it a dev-fast check once the tree is green.",
+      "confidence": "high"
+    }
+  ],
+  "summary": {
+    "total": 35,
+    "casesCovered": 353,
+    "byAction": {
+      "keep": 18,
+      "speedup": 7,
+      "merge": 1,
+      "move-tier": 9,
+      "rewrite": 0,
+      "quarantine": 0,
+      "retire": 0,
+      "known-red": 0
+    },
+    "subprocessHeavy": [
+      { "class": "VerificationBoundaryWorkflowTests", "cases": 59, "trxSummedS": 239.6, "spawnShape": "~50+ python planner/guard/probe processes; several full-repo coverage walks; temp guard copies", "opportunity": "Class-scoped shared read-only registry/planner invocation; template guard+lib copy; persistent probe process" },
+      { "class": "DocBoundaryTests", "cases": 4, "trxSummedS": 47.4, "spawnShape": "4 verify-change.py planner processes", "opportunity": "Batch the 3 theory paths into one --paths invocation" },
+      { "class": "TuningImmutabilityGuardTests", "cases": 11, "trxSummedS": 13.5, "spawnShape": "11 guard python + ~40 git init/config/add/commit child processes in temp repos", "opportunity": "One seeded template git repo copied/cloned per scenario" },
+      { "class": "RepoBoundaryGuardTests", "cases": 11, "trxSummedS": 12.2, "spawnShape": "11 guard python + ~30 git processes; 5-csproj fixture rebuilt per case", "opportunity": "Build the clean git fixture once, copy per case" },
+      { "class": "TestSubstrateGuardTests", "cases": 11, "trxSummedS": 11.7, "spawnShape": "11 guard python runs over one-file probe trees", "opportunity": "Group negative probes as multiple files in one tree/run; group positive controls" },
+      { "class": "VocabRenameTests", "cases": 35, "trxSummedS": 10.8, "spawnShape": "35 python -c harness processes re-importing the same module/rules", "opportunity": "Persistent JSON-lines harness over stdin for all in-memory cases" },
+      { "class": "DocCitationAuditTests", "cases": 13, "trxSummedS": 6.5, "spawnShape": "13 python audit-harness processes", "opportunity": "Same persistent-harness pattern as VocabRename" },
+      { "class": "GuardRunnerTests", "cases": 11, "trxSummedS": 9.3, "spawnShape": "11 real runner processes each spawning 1-2 fake guard python children", "opportunity": "None without weakening the masking/exit-code contract; template FakeTree files only" },
+      { "class": "BattleResponsibilityGuardTests", "cases": 13, "trxSummedS": 9.3, "spawnShape": "11 guard processes + 2 icacls processes", "opportunity": "Template fixture trees; registry differs per case so process count stays" },
+      { "class": "ClassSystemGuardTests", "cases": 16, "trxSummedS": 8.1, "spawnShape": "15 guard python processes with hand-written JSON fixtures", "opportunity": "Shared fixture template; per-rule guard runs remain" }
+    ],
+    "mergeCandidates": [
+      {
+        "group": "BCU2.12 repair class into the verification-boundary planner family",
+        "classes": ["VerificationBoundaryMappingRepairTests", "SplitCoreVerificationMappingTests", "VerificationBoundaryWorkflowTests"],
+        "evidence": "All three read scripts/verification-boundaries.v1.json and spawn scripts/verify-change.py --plan-only for the same selection contract; MappingRepair:66,:83,:116 duplicates the registry+planner shape already in SplitCore:89,:136 and Workflow:129+.",
+        "survivor": "VerificationBoundaryWorkflowTests as the planner/guard contract home, with BCU2.12 kept as a named parameterized regression row; SplitCore stays as the split-area mapping row."
+      },
+      {
+        "group": "Nine per-class guard reachability tests into one registry-driven theory",
+        "classes": ["ActorHubGuardTests", "ClassSystemGuardTests", "DalGuardTests", "FunnelDeltaGuardTests", "PowerGuardTests", "SecondaryNoUnityGuardTests", "StatTaxonomyGuardTests", "TestContentRootGuardTests", "TestSubstrateGuardTests"],
+        "evidence": "Each calls GuardWiring.AssertGuardReachableInItsOwningPhase (TestSupport/GuardWiring.cs:73-94) with one guard id (call sites at ActorHub:52, ClassSystem:53, Dal:27, Funnel:17, Power:23, Secondary:17, StatTaxonomy:22, TestContentRoot:227, TestSubstrate:365). The helper already loads the registry, ci.yml and boundaries JSON once per call; a single theory over every gating ci/local guard id would remove nine near-identical cases and guarantee no guard is missed.",
+        "survivor": "EnforcementRegistryGuardTests (registry SSOT) with a theory enumerating registry rows; keep GuardWiring helper."
+      },
+      {
+        "group": "ci.yml line parsers converge on TestSupport/CiLayout",
+        "classes": ["CiWiringGuardTests", "CoreTestProjectPolicyTests", "CiPytestWiringTests"],
+        "evidence": "CiWiringGuardTests.FindUnwiredToolTestProjects:143 and CoreTestProjectPolicyTests.IsWiredWithDotnetTest:48 re-implement dotnet-test/exit-check line parsing while CiPytestWiringTests already shares job/step parsing via TestSupport/CiLayout.cs; W5/W6 in CoreTestProjectPolicy:161,:190 parse the same workflow text again.",
+        "survivor": "CiLayout parser module; each class keeps its distinct invariant assertions."
+      },
+      {
+        "group": "DocBoundary planner theories optionally fold into Workflow planner theories",
+        "classes": ["DocBoundaryTests", "VerificationBoundaryWorkflowTests"],
+        "evidence": "DocBoundary:40-62 is four verify-change planner invocations asserting boundary id and audit line; Workflow already owns planner selection/scope contracts with a richer fixture harness.",
+        "survivor": "Either keep DocBoundary as the docs-boundary owner or move its batched path theory into Workflow; do not merge before the multi-path batching speedup lands."
+      }
+    ],
+    "treeStateRedNotes": [
+      "Authoritative 2026-12-30 failures (20261230-guard.tail.txt, exactly the brief's 11): CommanderPoolTransportGuardTests.Every_commander_consumer_reads_by_empire_not_by_player; EnforcementRegistryGuardTests R5/R1/R8; StubRegisterTests.Every_row_points_at_a_file_that_exists; PowerGuardTests.PowerGuard_script_exits_zero_on_the_real_tree; BattleResponsibilityGuardTests.The_shipped_register_is_green_on_the_current_tree; VerificationTopologyTests.Native_packaging_commands_are_each_failure_checked; TestSubstrateGuardTests.Guard_exits_zero_on_the_current_tree; VerificationBoundaryWorkflowTests.Integrity_guard_passes_on_the_current_registry and P6_the_real_registry_resolves_seedsmith_and_tuning.",
+      "2026-12-31 read-only tree check: gk-core is its own git repo with 130 dirty entries from the concurrent actor-engine/aura/character-universal session (many Battle/*.cs, Server/Aura+ActorHub files, data/tuning/power-scale.v3.json, 14 untracked test files and new Studio*/Characters source). This explains the Battle, Power, Commander, TestSubstrate and Workflow integrity/P6 reds as concurrent-session tree-state; all classified keep, not obsolete.",
+      "EnforcementRegistry R1/R5/R8 red is a concrete in-flight wiring gap, not dirty working-tree files: guard-registry-wiring.py is tracked, is invoked as its own ci.yml step at .github/workflows/ci.yml:555-556, but has no enforcement-registry.v1.json row and no invariant; the registry-append-safety lane has guard-registry-append-safety.py and registry-append-safety.v1.json modified. Keep the red assertions until that lane registers the guard.",
+      "VerificationTopology Native_packaging red is NOT explained by a dirty file: scripts/publish_player.py is clean and currently has 3 subprocess.run( call sites versus the test's exact-1 assertion (VerificationTopologyTests.cs:502). Needs owner triage as a possible real choke-point regression or an intentional publish_player change; do not weaken the assertion.",
+      "StubRegisterTests (not given a row: 7 static cases, 0.0s) failed Every_row_points_at_a_file_that_exists on 2026-12-30; its register is workspace docs/architecture/stub-register.md and the outer Keepverse repo has an active docs/architecture reorg (decisions split into decisions/*.md). Treat as tree-state and keep.",
+      "The larger per-class failure counts in the map (Workflow 24, DocCitation 13, Pvz 7, Funnel 5, etc.) come from the 2026-10-01 TRX (122 failed project-wide) and/or the aborted agent-run partial console log with truncated theory names; they do not match the 2026-12-30 console verdict of 11 failed. Cost seconds remain TRX-contended per test-burden-audit.md section 0 and must not be read as isolated cost."
+    ],
+    "notes": [
+      "RegistryAppendSafetyTests does not exist as a C# class: scripts/guard-registry-append-safety.py + scripts/registry-append-safety.v1.json are covered by gk-core/tests/tools/test_guard_registry_append_safety.py (Python lane, Wave D). The guard and its JSON are currently modified by another session.",
+      "No class was classified obsolete, duplicate-for-retirement, quarantine or known-red: every class read protects a named guard id, registry rule, CI topology decision or recorded incident and carries planted falsifiers. Merge recommendations remove repeated harnesses/parsers or repair-specific duplication, never the invariant.",
+      "Cross-cutting speedup principle: the Python guard CLI process is the contract for planted-violation tests, so per-case spawns should be removed only by (a) batching multiple inputs into one invocation the guard already supports, (b) persistent harness processes for in-memory Python modules (vocab-rename, doc-citations), or (c) shared/template temp git fixtures. Do not replace real CLI runs with in-process imports for the guard classes whose value is the process boundary.",
+      "Cost source for every row is trx-contended (newest TRX 2026-10-01); isolated re-timing of the top suspects (Workflow, DocBoundary, TuningImmutability, RepoBoundary, VocabRename) requires owner approval to run tests and was not performed."
+    ]
+  }
+}
