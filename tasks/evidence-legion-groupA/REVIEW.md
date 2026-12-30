@@ -26,19 +26,22 @@ the real server + standalone `/legion.html?autostart=1` page in headless Edge
 Functional evidence remains: session step flow works end-to-end in the browser
 (click Basic Attack → Gryphon advances, log line appears, turn passes to Spearman).
 
-## Addendum 3 (2026-12-30, streamed animation + background attempt)
+## Addendum 3 (2026-12-30, streamed animation + background — RESOLVED)
 
 `streamed-anim-start.png` / `streamed-anim-mid.png`: real .DEF sprites at native
 scale with bbox-anchored feet; the mid shot catches the Gryphon mid-stride in its
 MOVING pose after one Basic Attack step (tween between snapshots, lunge/hit/death
-groups wired through ClipStage). Streamed battlefield *background* does not work
-yet — upstream limitation, measured not guessed: `/images/CMBKGRMT` exports a
-32×32 placeholder, and `/raw/DATA/CMBKGRMT.BMP` returns the LOD-archive bytes
-(compressed, ~445KB, no BMP header), so neither standard BMP decoders nor the
-browser can open it. The procedural ground remains as fallback until the VCMI
-export decodes battlefield BMPs through the same loader the game itself uses.
-Sprite animation (HOLDING/MOVING/ATTACK/SHOOT/HITTED/DEATH groups) is unaffected:
-those export as PNG frames correctly.
+groups wired through ClipStage).
+
+Background streaming initially measured as blocked (`/images` exported a 32×32
+placeholder; `/raw` returned LOD-archive bytes). Root cause found in the export
+path itself: `exportImage` in the VCMI client resolved images through prefix checks
+that never try the bare filename the game loads battlefield BMPs by, falling back
+to the DEFAULT placeholder. Fixed by routing export through
+`BitmapHandler::loadBitmap` (the game's own loader: bare → DATA/ → SPRITES/) —
+`/images/CMBKGRMT.BMP.png` now exports the real 800×556 battlefield (verified
+byte dimensions + screenshot `streamed-background.png`: HoMM3 grass-hills ground
+under the fight). The procedural ground remains only as the no-stream fallback.
 
 ## Addendum 2 (2026-12-30, placeholder units + HUD completion)
 
