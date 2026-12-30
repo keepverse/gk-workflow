@@ -141,7 +141,25 @@ headless deterministic replay must pass before any view work.
 - **Wave 3 — done except DTO (T3.3 → Wave 6).** `Battle/Legion/HexBoard.cs`: axial
   coords, 15×11 spec, occupancy (double-wide head+tail), deterministic pathfinder
   (flying transit vs landing rules). 7 tests green.
-- **Wave 4+ — not started.** Next: `StackBody` per `spec-stack-combatant.md`.
+- **Wave 4 — done (engine half).** `StackArithmetic` + `StackBody` (register row 21
+  added to `battle-engine-ssot.md` §3b), `UnitCount/UnitHp` + `UnitsRemaining`
+  absent-when-null, outgoing scale + `hitCount` widened to `long` at the one dispatch
+  site, heal bound in `ApplyHp`, setup validation in `ValidateActorKey`. 7/7 new tests;
+  1443/1443 Battle+DistrictAssault tests green (byte-identity); actor-hub guard OK.
+  World-side half (§6: `DistrictAssaultResolver` count round-trip) is blocked on
+  `member-stack`'s `Count` field on `WorldEntityMember`, which does not exist yet —
+  recorded, not silently skipped; the legion slice does not route through it.
+- **Wave 5 — done (headless).** `BattleEngine.LegionBattle` driver: speed-ordered
+  activations, hex movement into reach (advance-as-far-as-budget when out of reach),
+  ranged by band shots, melee retaliation bounded per round, wait/defend via the
+  `Decide` seam, every hit through `RunBasicAttackStep` → `DispatchHit` (no new damage
+  math). 4/4 tests green incl. deterministic replay and a real fantasy-pack battle
+  (spearman×10 + bowman×5 vs gryphon×5, seed 42) replaying byte-identically.
+  Known simplifications: jousting/charge-immunity are data-only until a situational
+  bonus seam exists; facing is fixed during a move.
+- **Wave 6+ — not started.** Next: server surface (`FUSIONRPG_PACK` wiring in
+  `Program.cs` once its StudioSheet WIP lands) + web hex view + manual playtest, then
+  Wave 7 contract map.
 
 Test evidence note: `gk-core` carries unrelated uncommitted WIP including an untracked
 non-compiling file (`Creatures/Generation/SeedsmithAnchorRowContract.cs`); slice test
