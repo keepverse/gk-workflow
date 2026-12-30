@@ -129,9 +129,12 @@ Non-negotiable prohibitions (each needs a 1400×1000 screenshot test):
 
 ## 6. Decision gates — must be answered before implementation waves
 
-- **G1 Enemy activation (F2).** Recommended default: player controls `squad`; `wave` is driven
-  by the server auto-policy with playback, client input locked to inspect/camera during S8.
-  Alternative: hotseat both sides (then S8 becomes a handoff banner). *Owner decision required.*
+- **G1 Enemy activation (DECIDED 2026-12-30, DEC-5).** Player controls `squad` only; `wave` is
+  server-AI driven with client playback, input locked to inspect/camera during S8. The full battle
+  AI (data-driven decision tree, later an LLM intent proposer whose structured picks the engine
+  validates) is deferred deep-design work (TD-AI1/TD-AI2 in the plan). Interim policy, built now:
+  a dumb weighted-random actor — pack-tuned weights over action kinds, target scoring biased to
+  securing kills — consuming the same legal-intent surface as the player, never bypassing it.
 - **G2 Move as an independent action (DECIDED 2026-12-30, owner; supersedes the move-only
   framing).** Fusing move into attack *as an engine-chosen behaviour* is rejected: the current
   `MoveIntoReach` auto-picks target and landing hex, and auto-advances when attack is impossible —
@@ -148,10 +151,13 @@ Non-negotiable prohibitions (each needs a 1400×1000 screenshot test):
   - Ranged attack: player picks the target; the shot resolves **from the current hex only**
     (VCMI `rangedAttack.lua` never moves the shooter). Repositioning a shooter costs the Move
     action and ends the activation.
-  - Attack reach is explicit and data-driven per action row: melee = adjacency from the landing
-    hex; ranged = declared range against distance from the firing hex (today: board-unbounded for
-    `rangedFollowsUnitRole`, to become an authored `range` field so packs can declare short/long
-    reach). Movement budget remains the band `Speed` value (HoMM semantics: speed = hexes moved).
+  - Attack reach is explicit and data-driven per action row in PF2e/5e banded style (**DEC-7**,
+    not HoMM's board-unbounded shots): `range: { normal, max, penaltyPerIncrement }` in hexes —
+    melee is `normal = max = 1` (adjacency from the landing hex); projectile rows declare normal and
+    long ranges, shots beyond `normal` take the authored penalty (forecast shows the band), shots
+    beyond `max` are illegal. Provisional fantasy-pack values (tuning data, retunable without code):
+    bowman normal 12 / max 24, cleric normal 8 / max 16. Movement budget remains the band `Speed`
+    value (HoMM semantics: speed = hexes moved).
   - The headless auto-policy may keep choosing approaches internally (that is an AI deciding,
     acceptable for `Play` regressions); an interactive session must never auto-choose.
   - **Move variants are data, not exceptions (DEC-4).** `move` is a family: each variant is its own
@@ -169,9 +175,11 @@ Non-negotiable prohibitions (each needs a 1400×1000 screenshot test):
     *semantics* (e.g. swap-with-target) still requires a new closed command + driver support;
     variants of existing semantics never do. Note: today `ParseActions` reads only
     id/command/name — the parameter block must be parsed and validated by name from W1 on.
-- **G3 Forecast + path authority.** Recommended defaults: (a) forecast for **all** legal targets
-  ships in one batch payload with `/legal` (no per-hover fetch, no stale numbers); (b) the
-  client-drawn path is the intent and the server validates it (preview can never lie).
+- **G3 Forecast + path authority (DECIDED 2026-12-30, DEC-6).** Forecast presentation follows
+  VCMI's estimate card: damage min–max, kills min–max, retaliation line (plus range-band glyph
+  when beyond normal range). Plumbing: (a) forecast for **all** legal targets ships in one batch
+  payload with `/legal` (no per-hover fetch, no stale numbers); (b) the client-drawn path is the
+  intent and the server validates it (preview can never lie).
   Commit-gesture corollary (debate D1): RO7 is amended — ≤2 inputs for in-place actions
   (wait/defend/shoot-from-here), ≤3 for move+strike; double-click commit does not exist (T5).
 

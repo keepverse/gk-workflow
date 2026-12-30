@@ -258,8 +258,9 @@ into fake atomic tasks.
     destination only, ends activation; **melee attack** = player-chosen approach head + target,
     server validates approach reachable within budget and strike-adjacent from landing; **ranged
     attack** = target only from the current hex (no bundled movement — repositioning is Move).
-    Attack reach becomes an authored per-action `range` (melee adjacency; ranged declared), checked
-    against landing/current hex. The interactive path must not call `MoveIntoReach`'s auto-targeting
+    Attack reach becomes an authored per-action banded `range {normal, max, penaltyPerIncrement}`
+    (DEC-7: melee 1/1; bowman 12/24, cleric 8/16 provisional), checked against landing/current hex;
+    beyond-max is illegal, beyond-normal carries the authored penalty. The interactive path must not call `MoveIntoReach`'s auto-targeting
     (it remains only inside the headless auto-policy). Per G3(b), the client-drawn path is the intent;
     the server validates legality only. Per DEC-4, `LegionActionDef` gains the parsed parameter block
     (`delivery`, budget mode, `trailEffect`/`landingEffect` refs; unknown values refused by name) and
@@ -281,6 +282,14 @@ into fake atomic tasks.
     *Verify:* Playwright real-input run — mouse path and keyboard path both choose a non-nearest
     target and a move-only destination, cancel mid-chain, re-choose, confirm; screenshot per state.
   - **T1.4 Wait/defend stay one-click** (no target exists) but show state glyph on the stack + turn chip.
+  - **T1.5 Dumb wave AI (interim, DEC-5).** Server drives `wave` activations through the same
+    legal-intent step as the player (never bypassing validation): weighted-random choice over
+    legal intents with pack-tuned weights (tuning doc, not code constants), target scoring biased
+    to lethal picks (can-kill > lowest HP > nearest). After a player commit, the server runs AI
+    activations until the next player activation and returns the snapshot queue for playback (S8).
+    Deterministic per `(pack, setup, seed)` — AI RNG is session-seeded. *Verify:* session test —
+    player commits, wave auto-plays to next player activation, replay byte-identical; client never
+    sends a step for the wave side.
 - **Exit:** SC1 closable for mouse: a full battle played choosing every move/target; illegal clicks produce a "nope" shake/grey flash, never a silent execute; log lines display player names only (sanitisation pulled forward from W2, audit F11).
 - **Recovery:** if intent step destabilises determinism goldens, ship behind the existing auto-policy path and keep blind buttons only in a dev-only panel.
 
@@ -367,13 +376,13 @@ into fake atomic tasks.
 ### Open owner decisions (2026-12-30 inventory)
 
 Blocking W1 (Wave 0.5 exit requires answers):
-- **Q1 / Gate G1 — who drives the enemy side?** Recommended: player controls `squad` only;
-  `wave` is server-AI-driven with client playback, input locked to inspect/camera during S8.
-  Alternative: hotseat (one machine, both sides human) → S8 becomes a handoff banner.
-- **Q2 / U2 — forecast presentation form** (feasibility by T1.2 spike): recommended VCMI-style
-  estimate card = damage min–max + kills min–max + retaliation line, or a single expected value?
-- **Q3 — ranged reach:** keep HoMM-style board-unbounded shots (penalty only), or author finite
-  per-action `range` now (DEC-3 field) with concrete values for bowman/cleric?
+- **Q1 / Gate G1 — RESOLVED (DEC-5):** player controls `squad`; `wave` is server-AI driven.
+  Interim = dumb weighted-random policy biased to kills (§10 TD-AI1/TD-AI2 defer the deep design).
+- **Q2 / U2 — RESOLVED (DEC-6):** forecast follows VCMI's estimate card (damage/kills min–max +
+  retaliation line, plus range-band glyph). Feasibility (read-only estimate) still spiked in T1.2.
+- **Q3 — RESOLVED (DEC-7):** reach is authored per action in PF2e/5e banded style
+  (`normal`/`max`/`penaltyPerIncrement`), not HoMM-unbounded. Provisional pack values:
+  bowman 12/24, cleric 8/16 hexes.
 
 Confirm-or-overturn (defaults adopted in spec/plan; silent approval acceptable):
 - **Q4:** attack ends the activation; BG3 split-movement (move after attacking) not adopted (DEC-3).
@@ -418,6 +427,22 @@ work), and link evidence. Do not rewrite history; scope changes go through a cha
   is a small follow-on task; trail/landing *damage* effects wait for a hex-targeted effect-dispatch
   seam (new task, entry criteria in W3). Affects: T1.1 (schema), pack `actions.v1.json`,
   ability-vocab (append-only), spec §6 G2.
+- **DEC-5 (2026-12-30):** Gate G1 resolved — server-side battle AI drives `wave`. Interim policy is
+  dumb-but-honest (T1.5): weighted-random over legal intents, pack-tuned weights, kill-biased target
+  scoring, session-seeded determinism. The real AI is deferred deep design: **TD-AI1** data-driven
+  decision-tree/utility policy (scoring rules as pack data, evaluated per activation);
+  **TD-AI2** LLM enhancement (LLM proposes structured intent — action/destination/target — engine
+  validates legality and executes; never free text into the sim). Both consume the same legal-intent
+  surface, so T1.5's plumbing survives the upgrade.
+- **DEC-6 (2026-12-30):** forecast presentation = VCMI estimate card: damage min–max, kills
+  min–max, retaliation line (+ range-band glyph beyond normal range, DEC-7). Resolves Q2's form;
+  T1.2 still spikes read-only feasibility (A1).
+- **DEC-7 (2026-12-30):** attack reach is authored per action in PF2e/5e banded style —
+  `range: { normal, max, penaltyPerIncrement }` in hexes; melee normal=max=1. HoMM's
+  board-unbounded shooting is rejected. Provisional fantasy values: bowman 12/24, cleric 8/16
+  (pack tuning data, retunable without code). Beyond-normal shots carry the authored penalty and
+  are forecast-flagged; beyond-max is illegal. Affects: T1.1 (schema + validation), T1.2 (band in
+  estimate), pack `actions.v1.json`.
 - **TD-G1 — gamepad deferred (technical debt).** Entry criteria when picked up: explicit focus
   system for every panel (visible focus ring), shoulder-button queue cycling bound through the
   shell keymap, glyph prompts per button, and a D-pad-only full-battle test. Until then, no
