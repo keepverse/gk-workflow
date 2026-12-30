@@ -1,398 +1,375 @@
-# Test-case map and slow-suite methodology — plan
+# Test verification system — map, archaeology and two-plane rebuild plan
 
-Status: W0/W1 in progress, 2026-12-30/31. Session `test-case-map-20261230-k7m2`.
-Scope decision (owner, 2026-12-30): **gk-core first**; this session builds the map and
-proposes triage only — **no test deletion, quarantine, runner or registry edits**.
-Measurement budget: existing TRX/console logs plus isolated re-measurement of a few
-suspect classes when a later wave approves it.
+Status: **v2, 2026-12-31** (supersedes the v1 "slow-suite map" framing; the v1
+evidence and numbers in §2 remain valid and are retained). Session
+`test-case-map-20261230-k7m2`.
 
-This is the durable plan for the program the owner framed as: *Keepverse tests are so
-slow that agents run the full suite after every few-line fix and wait hours; the team
-has no map of where time goes, so it cannot decide what to fix, move, merge or delete.*
+Owner decisions recorded 2026-12-31:
+
+1. **CI direction:** fast required gate + full regression in parallel / merge queue;
+   **a PR is created only when a human explicitly requests one** — agents do not open
+   PRs, to prevent PR inflation. The default agent path stays local scoped verification
+   plus the existing session/commit rules.
+2. **Data/content tests:** split the three test species by cadence (store behavior vs
+   real-corpus content verdict vs cold/file process).
+3. **Governance:** run read-only **Test Archaeology**, impose a **freeze on new tests**
+   until the archaeology baseline exists, and add a **testing-governance skill**.
+4. **Documentation:** write this plan v2 and a **draft ADR**
+   ([`../docs/architecture/decisions/test-verification-pipeline-draft.md`](../docs/architecture/decisions/test-verification-pipeline-draft.md)).
+
+This program does **not** rewrite the game engines. It rebuilds the **verification
+system** — its layers, cadence, selection, data strategy and governance — while
+preserving the trusted regression guard.
 
 ---
 
-## 1. Goal Contract
+## 1. Goal Contract (v2)
 
 ### Objective
 
-Build a case-level test map of `gk-core`, then use it to restore a fast, trustworthy
-verification loop: an agent or developer changes a few lines, runs the **smallest
-check that owns that change**, gets feedback in seconds-to-minutes, and leaves
-unfiltered full evidence to CI/nightly. The map is the instrument for every later
-fix/delete decision; it is not itself a deletion program.
+Turn the accumulated, undifferentiated test mass into a governed **Verification
+System** with two planes: a seconds-to-minutes development loop and an exhaustive
+release/nightly regression plane. The immediate instrument is the case-level map and a
+read-only archaeology; the end state is impact-selected verification, explicit
+test-purpose metadata, controlled test generation, and durable cost evidence.
 
 ### Required outcomes
 
-1. Every gk-core test project, class and (where TRX exists) test case is inventoried
-   with framework, traits, ownership boundary, selection level and measured cost.
-2. Cost evidence is stored with its measurement method and trust level, so contended
-   TRX durations are never mistaken for isolated cost.
-3. The actual selection path (`verify-change.py` → focused/module/seam/full, sharding,
-   trait filtering) is documented and measured on representative paths.
-4. A cost/value triage framework lets the owner decide keep / speed-up / merge /
-   move-tier / quarantine / delete with evidence per class.
-5. A prioritized, dependency-aware wave plan produces measurable loop-time wins
-   without reducing CI's unfiltered coverage.
+1. Every gk-core test project/class is mapped to layer, species, owner boundary, cost
+   and (after archaeology) protected contract and lifecycle action.
+2. Development verification for an ordinary area edit completes in **≤2–3 minutes**
+   with the correct scoped checks; full evidence remains owned by CI/nightly/release.
+3. Data/content tests are separated by species and cadence; developer tests use small
+   fixtures and a cheap store substrate; full-corpus verdicts run in the regression
+   plane.
+4. A Test Archaeology report classifies the suite (critical/contract/regression/
+   duplicate/redundant/invalid/obsolete/unknown) with evidence; retirement happens
+   only after an approved, stronger replacement exists.
+5. A testing-governance skill and freeze rule stop uncontrolled agent test growth;
+   every new test states the contract it protects and passes a duplicate/minimality
+   check.
+6. Cost and result evidence persists (TRX/JUnit/shard receipts) so trends replace
+   anecdotes.
 
 ### Success criteria
 
-- A map artifact exists in-repo and regenerates from disk with one command.
-- For a representative Core area edit, the planned check is one area project or a
-  filtered residual run (seconds), not the whole solution; for a Data edit, the
-  planned run uses the sharded runner.
-- The current red tests are owned: fixed, registered `knownRed`, or handed to the
-  session that owns the dirty tree — agents stop re-running full suites to rediscover
-  them.
-- Every later deletion/quarantine cites the map row, the contract the test protected,
-  and the replacement/stronger test. No bulk delete by age or slowness.
-- Before/after wall time is recorded with the same method and a control project.
+- A developer/agent can answer "what is the smallest sufficient evidence for this
+  diff?" with one command, and the answer is derived from the registry/dependency
+  graph — never from LLM intuition alone. Unknown impact expands scope.
+- Local loop targets: L0+L1+relevant L2 under ~60 s for a leaf module; module-level
+  L3 under ~3 min (Data via shards). These are design targets, not measured promises.
+- The release plane still runs every current test (or a proven stronger replacement);
+  **no coverage is deleted to make local numbers green**.
+- Test count and verification cost per subsystem stop growing without a matching
+  retirement/justification record.
+- The map and governance mechanisms themselves have an owner, refresh cadence and
+  retirement path (meta-entropy budget, §7).
 
 ### Constraints
 
-- Read-only against `gk-core` source/tests/registry in W0–W1. The registry
-  `verification-boundaries.v1.json` is owned by another active session
-  (`retire-stale-knownred`); this program reads it only.
-- Reuse the existing verification plane — `verify-change.py`, `test_fast.py`,
-  `test_sharded.py`, the boundary registry, the Core split manifest, `knownRed`,
-  `test.runsettings`, CI/nightly. Do not build a competing runner, filter string or
-  ownership registry.
-- CI stays the unfiltered `full` profile. Local speed comes from selection, profiles,
-  sharding and test-substrate fixes — never from weakening CI.
-- New tooling is Python (workspace rule), fail-closed, `--json`, named refusals,
-  unit-tested. Docs and code tokens are English.
-- Session fence and explicit-path git adds apply; no push unless the owner asks.
+- Reuse the existing verification plane: `verify-change.py`,
+  `verification-boundaries.v1.json`, `test_fast.py`, `test_sharded.py`,
+  `core-test-projects.v1.json`, `knownRed`, traits, `test.runsettings`, CI/nightly.
+  Do not create a competing selector or ownership registry.
+- W2+ execution waves need owner approval for test runs beyond the existing logs and
+  a few isolated measurements.
+- No production-code or test-code edits in the archaeology/freeze wave; no deletion
+  without the §6 evidence gate and owner approval.
+- The current CI rule "unfiltered `full`, no `--filter`" is a locked decision enforced
+  by a guard. Changing it is an explicit ADR + guard change in the implementation wave,
+  not a silent edit.
+- Keepverse workspace rules: English docs/code tokens, Python tooling with named
+  refusals/`--json`/tests, explicit-path git adds, push only when the owner asks,
+  session fences respected.
 
-### Non-goals (this program, first wave)
+### Non-goals
 
-- gk-fusion/gk-forge/gk-web/gk-data suites (the cross-repo inventory exists in the
-  2026-12-30 explore report and is folded into §3 as context; mapping them is a later
-  wave using the same tool).
-- Rewriting the SQLite memory-VFS architecture, replacing xUnit, or changing CI
-  topology before the map proves the bottleneck.
-- Deleting tests to make numbers green.
-- Fixing unrelated red trees owned by other active sessions.
-
-### Assumptions
-
-- The owner's pasted run and the two `.tmp-*-tests.log` files are representative of
-  the agent inner loop, not of CI hardware. CI runs Release on `windows-latest`; local
-  logs are Debug on a busy multi-session machine.
-- TRX files dated 2026-09-30/10-01 are structurally representative even where case
-  counts drifted (Data grew 1,259→1,958 cases between the audit and today).
-- Agents run full loops because the scoped path is not the path of least resistance
-  for them yet (hand-rolled `dotnet test` loops observed), not because selection is
-  missing. Evidence: §4.
-
-### Unknowns to resolve in W2
-
-- Real wall time of `verify-change.py` focused/module checks end-to-end (build +
-  filtered test) on a clean tree, including the Guard seam filter.
-- Isolated class cost for the top Data/Guard classes (TRX class sums are contended).
-- How much of today's Guard redness is cross-session tree drift vs real regressions.
-- Build time of Core + dependents after a Core edit (the hidden inner-loop cost).
-- Whether the agent harness/AGENTS instructions actually invoke `verify-change.py`
-  or still suggest `dotnet test` per project.
-
-### Authority boundaries
-
-- W0–W1 (this session): write map tool, reports, plan/todo and the map doc only.
-- W2+: any edit to tests, traits, runners, registry, CI or AGENTS instructions needs
-  owner approval per wave; deletions/quarantine are approved per class/group.
+- Rewriting Core/Data/Server/Combat engines or the SQLite architecture in this program.
+- Big-bang test rewrite or bulk deletion.
+- Mapping gk-forge/gk-web/gk-fusion in the first archaeology pass (same schema later).
+- Replacing xUnit/Vitest/pytest or introducing a new CI vendor.
 
 ---
 
-## 2. Why this is not "delete tests"
+## 2. Evidence baseline (measured 2026-09-13 → 2026-12-31)
 
-The 2026-09-13 burden audit already proved the cost is concentrated, not uniform:
-**Data.Tests was 96.7% of summed test time**, while Core's 13,369 tests summed to
-~61 s. The 2026-12-30 evidence repeats the same shape at larger size:
+### 2.1 Cost concentration (gk-core .NET)
 
-| Project | Cases (latest) | Latest wall | Evidence |
+| Project | Latest wall | Cases | Evidence |
 |---|---:|---:|---|
-| FusionRpg.Data.Tests | 1,958 | **14m12s** | `.tmp-data-tests.log` 2026-12-30 (unsharded single process, 2 fail) |
-| FusionRpg.Guard.Tests | 740 | **9m35s** | owner-pasted agent loop 2026-12-30 (11 fail) |
-| FusionRpg.E2E.Tests | 296 | ~4m09s | newest TRX run wall 2026-09-30 |
-| FusionRpg.Server.Tests | 912 | **2m59s** | `.tmp-server-tests.log` 2026-12-30 (1 fail) |
-| FusionRpg.Core.Tests (residual) | 9,753 | 48.5s | TRX 2026-09-30 (parallelization disabled by design) |
-| 66 Core satellite projects | 3–1,470 each | mostly 0.1–11s test body; ~4–5s testhost floor in old TRX | map baseline JSON |
+| `FusionRpg.Data.Tests` | **14m12s** unsharded Debug | 1,958 | `.tmp-data-tests.log` 2026-12-30 (2 fail) |
+| `FusionRpg.Guard.Tests` | **9m35s** full hand loop | 740 | owner-pasted agent loop 2026-12-30 (11 fail) |
+| `FusionRpg.E2E.Tests` | ~4m09s | 296 | TRX run wall 2026-09-30 |
+| `FusionRpg.Server.Tests` | 2m59s | 912 | `.tmp-server-tests.log` 2026-12-30 (1 fail) |
+| `FusionRpg.Core.Tests` residual | 48.5s | 9,753 | TRX 2026-09-30 (parallelization disabled by design) |
+| 66 Core satellites | mostly 0.1–11s body; ~2–5s testhost floor | 3–1,470 each | baseline JSON |
 
-The map therefore separates three different problems that a single "slow suite" label
-conflates:
+Static totals: 76 `*.Tests.csproj` (+ Bench), ~14.6k `[Fact]/[Theory]` markers,
+19,909 cases in the newest TRX set. Full data:
+[`../docs/testing/test-case-map.md`](../docs/testing/test-case-map.md) and
+`docs/testing/test-case-map/gk-core-cost-baseline.v1.json`.
 
-1. **Wrong loop granularity** — agents hand-run every project (the pasted loop
-   includes Guard, which the local default profile deliberately excludes). The
-   sanctioned selector already exists and is much narrower (§4).
-2. **Genuinely expensive substrates** — Data's SQLite memory-VFS process-global mutex
-   (root-caused in `test-architecture-audit.md`), Guard's dozens of Python child
-   processes, E2E/Server host startup, cold-process CLI import tests.
-3. **A red, concurrently-edited tree** — today's Guard failures are mostly
-   "guard exits non-zero on the current tree" (registry/stub/power/substrate/integrity
-   drift while several sessions edit). Re-running full suites to rediscover these is
-   pure waste; ownership and `knownRed` are the answer, not deletion.
+### 2.2 Data.Tests is mostly store behavior, not content volume
 
-Deleting the cheap Core tests would save almost no time and remove the densest
-contract coverage in the repo. The map exists to target the real cost and to protect
-coverage while doing it.
+Heuristic class-name split of the 1,924 TRX cases (class names are fixed identifiers,
+so pattern bucketing is valid; durations are contention-inflated):
 
----
+| Species | Classes | Cases | Summed TRX s (hint only) |
+|---|---:|---:|---:|
+| Store/state behavior (`ExpeditionStore`, `DelveAttrition`, `ContainerStore`, `UniqueActorStore`, `Cargo*`, `PowerStore`…) | 155 | 1,374 (71%) | 14,219 |
+| Content/corpus verdict (`SpeciesImport*`, `AlmanacSeed`, `ItemCardStore`, `DropTable*`, `ContentHash`…) | 49 | 454 (24%) | 5,321 |
+| Cold/file/process (`CreatureSpeciesImportCli`, `ColdArchiveCompaction`, migration/purge) | 16 | 96 (5%) | 1,311 |
 
-## 3. Evidence baseline and existing assets (do not rebuild)
+Only **5 `[Trait("Category",…)]` occurrences exist in all of Data.Tests** — the
+`Heavy`/`DiskSemantics` tier system is almost unused in the heaviest project. Only
+**17 files (36 marker lines) couple to the real corpus/gk-data**. The 2026-09 audits
+root-caused the store cost: ~58 ms first-time schema init per store plus the
+process-global SQLite in-memory VFS mutex; process sharding measured 2× and 4-shard
+total wall 86–98 s vs 351 s at 32 threads.
 
-The workspace already owns most of the instrument layer. The map joins it; it does not
-replace it.
+**Conclusion:** the user's "generated content tested forever" concern is real for the
+24% content-verdict slice and wrong as an explanation of the whole Data cost. The
+majority is a test-substrate cost over state behavior that must remain protected.
 
-- `gk-core/scripts/verification-boundaries.v1.json` — schema v5; **142 project keys,
-  556 boundaries** (304 module, 195 focused, 33 seam, 24 full), `knownRed: []`.
-- `gk-core/tests/core-test-projects.v1.json` — the 67-project Core split manifest
-  with per-project include globs, references, links and content.
-- `gk-core/scripts/test_fast.py` — local default profile, single owner of
-  `Category!=DiskSemantics&Category!=Heavy`; closed-set project list with declared
-  exclusions and `UNDECIDED-PROJECT` refusal.
-- `gk-core/scripts/test_sharded.py` + `test-shards.v1.json` — Data runs as 4
-  disjoint processes; measured 86–98 s total wall vs 351 s unsharded under load.
-- `gk-core/scripts/verify-change.py` — path → plan/run; builds once, tests
-  `--no-build`; focused runs filter by `VerificationId`; module Data delegates to the
-  sharded runner; zero-match filters are red.
-- `docs/contributing/test-burden-audit.md`, `test-architecture-audit.md`,
-  `testing-standard.md` — measurement trap, SQLite root cause, profiles and traits.
-- `docs/architecture/test-verification-boundary-ideal.md`,
-  `docs/architecture/verification-boundaries/spec-*.md` — the locked design the
-  selector implements. TVB6.1–6.5 (per-area production owners, re-keyed focused
-  boundaries) are **done**; do not re-propose them as new work.
-- `test.runsettings` — 30 min session cap, 10 min per-test hang cap, blame.
-- CI `ci.yml` — 76 `dotnet test` lines (one filtered BalanceGuard step; Data runs via
-  the sharded runner), unfiltered `full` by construction with a guard refusing added
-  `--filter` except `Category=BalanceGuard`; nightly repeats the **unsharded** Data
-  suite + leak alarm; release re-runs the 68 Core lines. CI uploads **no TRX/results
-  artifact** and caches no NuGet packages (npm only).
-- `test_fast.py` exclusion list has **7 stale paths** post-split (AtomImporter,
-  ElementEnumGen, ItemSeedValidator, PassiveTreeRosterGen, TreeBinder, Launcher,
-  Injector now live in gk-forge/gk-fusion); its closure check is one-directional
-  (disk→declared), so stale entries do not fail it. W4 cleanup.
-- `verify-change.py` writes its TRX/JUnit evidence to a temp dir and deletes it after
-  reading the executed-count; `test_sharded.py` prints per-shard wall JSON to stdout
-  only. Neither persists timing — the main reason trend data is missing.
-- Cross-repo inventory (explore agent, 2026-12-30): gk-core ~15.1k .NET methods +
-  ~3.7k Python tests; gk-forge seedsmith ~4,988 Python tests; gk-web ~3,230 Vitest +
-  207 Playwright; gk-fusion ~298 .NET. Out of v1 scope but the map schema already
-  allows a `repo` field.
+### 2.3 Selection already exists and is narrower than agent behavior
 
-New artifact this program adds:
+A seven-path `verify-change.py --plan-only` sample
+(`tasks/reports/test-case-map/selection-plan-sample.json`):
 
-- `tools/test-map/build_test_map.py` (+ `tests/test_build_map.py`) — read-only join of
-  disk projects, newest TRX, console logs, registry and split manifest.
-- `docs/testing/test-case-map/gk-core-cost-baseline.v1.json` — compact committed
-  baseline (76 projects, class heat, top cases, boundary counts).
-- `tasks/reports/test-case-map/` — full 7.4 MB case dump (git-ignored), generated
-  summary, raw logs and the sampled selector plan.
+- `Core/Battle/BattleEngine.cs`, `Core/Effects/EffectBag.cs` → focused
+  `battle-effect-math` (filtered residual Core.Tests + filtered Guard seam + guards).
+- `Core/Stats/StatSystem.cs` → bounded area group `core-area-stats-owners`.
+- `Data/Sqlite/RpgStore.cs` → `data-fallback` module → **sharded** Data + DAL/substrate
+  guards + Guard seam.
+- `Core.Aura.Tests.csproj` → Aura project only.
+
+Focused/seam checks run only group members carrying the matching `VerificationId`
+trait; module Data delegates to `test_sharded.py`; builds happen once with
+`--no-build`; zero executed tests is a red `ZERO-TESTS`. The 14m12s Data log was a
+hand-run **unsharded** `dotnet test`, not the planner path. The observed hours-long
+loops come from agents hand-rolling full project loops (the pasted `=== project ===`
+format is not a repo runner), repeated on a red, concurrently-edited tree.
+
+### 2.4 Pipeline and persistence gaps (the real "no pipeline" complaint)
+
+- One `windows-latest` CI job, 60-min cap, ~76 sequential `dotnet test` lines + Data
+  shards + web/Playwright + generators/guards; **no staged fast/regression split**.
+- CI uploads **no TRX/results** and caches no NuGet packages (npm only).
+- Nightly runs Data **unsharded**; release re-runs the 68 Core lines.
+- `verify-change` deletes its temp TRX/JUnit after reading counts; shard wall JSON is
+  stdout-only. No duration history, no flaky/quarantine register (`knownRed: []`, zero
+  `Skip=`).
+- `test_fast.py` has **7 stale exclusion paths** moved to gk-forge/gk-fusion after the
+  split; its closure check is one-directional.
+- Today's Guard redness is mostly tree-state guards (registry/integrity/stub/substrate)
+  while multiple sessions edit the tree — a red-tree tax, not proven product defects.
 
 ---
 
-## 4. What the selector actually does today (measured sample)
+## 3. Diagnosis: verification entropy, not engine failure
 
-`verify-change.py --plan-only --allow-unscoped --format json` over seven representative
-paths (full JSON: `tasks/reports/test-case-map/selection-plan-sample.json`):
+The quoted "test-suite entropy" pattern matches this repo's agent history: each session
+adds tests to prove its change; old tests are rarely re-evaluated; the suite grows
+faster than anyone's understanding; every small fix pays the accumulated cost. Two
+entropy kinds amplify each other:
 
-| Changed path | Owner boundary | Level | What the plan runs |
+- **Product entropy** in production code (the engines are comparatively well-owned:
+  1,414/1,414 production `.cs` files resolve to a narrow registry owner; ADRs and
+  single-writer/contract boundaries exist).
+- **Verification entropy** in the test mass: unknown purpose, duplication,
+  implementation-coupled tests, corpus-scale cases in the dev loop, missing lifecycle.
+
+The dangerous agent-specific failure is **correlated error**: model-written code and
+model-written tests can share the same wrong assumption and both pass. A green
+agent-authored test is evidence only when it asserts an externally defined contract
+(ADR, spec, receipt, recorded incident, golden behavior) and is shown to fail when the
+contract is broken.
+
+Therefore: **do not rebuild the engines; rebuild the verification system.** Do not
+big-bang rewrite tests either — preserve the trusted guard/contract/regression core and
+retire the rest only through archaeology evidence.
+
+---
+
+## 4. Target architecture: two planes × five layers
+
+### 4.1 Planes and cadence
+
+| Plane | When | Contents | Time budget (design target) |
 |---|---|---|---|
-| `Core/Battle/BattleEngine.cs` | `battle-effect-math` | focused | residual `FusionRpg.Core.Tests` filtered by `core.battle-effect-math` + filtered Guard seam + 2 guards |
-| `Core/Effects/EffectBag.cs` | `battle-effect-math` | focused | same shape |
-| `Core/Stats/StatSystem.cs` | `core-area-stats` | module | `core-area-stats-owners` group (ActorHub/ActorSurface/Atoms/…) + Guard seam |
-| `Data/Sqlite/RpgStore.cs` | `data-fallback` | module | **Data.Tests through the sharded runner** + Guard seam + dal/substrate guards |
-| `Server/Program.cs` | `actor-hud-player-preferences` | focused | Data.Tests focused filter + seam |
-| `scripts/guard-dal.py` | `dal-guard` | module | guard script check |
-| `Core.Aura.Tests.csproj` | `core-aura` | module | Aura test project only |
+| **A. Development verification** | Every edit, before commit; agent default | L0 static + L1 impacted units + L2 impacted contracts + selected L3 | leaf area ≤60 s; module ≤3 min |
+| **B. Release regression** | Human-requested PR, merge queue, nightly, release tag, pre-deploy | Full L3/L4, full corpus/content verdicts, balance/sweep harnesses, Python suites, Playwright, legacy-save/migration, live smoke | tens of minutes; sharded, cached, artifacted |
 
-Two corrections to the first hypothesis, recorded so the next session does not repeat
-it:
+A PR is a **human-gated event**. Agents verify locally with Plane A and follow the
+existing session/commit rules; they do not open PRs. When a human requests a PR, CI
+runs the fast required gate (impact + critical contract suite) and the full regression
+in parallel; merge-queue/release requires the full plane. Push-to-main CI keeps the
+current broad safety net until the staged topology is proven, then the ADR's CI
+migration flips it.
 
-1. **Selection is not "every Core change runs 68 projects".** TVB area ownership and
-   focused `VerificationId` filtering landed. A residual/area run is the normal Core
-   cost. The coarse `core-fallback` glob still exists for unmapped Core paths, but the
-   sampled real files resolve narrowly.
-2. **A Guard seam check is not the 9m35s full Guard run.** For a focused/seam
-   `verificationId`, the runner selects only group members carrying that trait
-   (`verify-change.py:890-892`). The 9m35s figure is the owner's hand-rolled full loop
-   / CI full profile, not the scoped seam.
+### 4.2 Layers mapped to existing assets
 
-The remaining loop problems are therefore adoption and the cost of the few genuinely
-heavy module checks (Data even sharded; Guard when its module/full suite is selected;
-E2E/Server), plus the red-tree tax. W2 must measure the real end-to-end scoped time to
-prove the adoption fix is enough for ordinary edits.
-
----
-
-## 5. Methodology — Measure → Map → Classify → Act → Guard
-
-### Phase 0 — Stop the bleeding (no deletion)
-
-1. Triage the current red tests against active session fences. Today's sample:
-   Data `CreatureSpeciesImportCliTests` (2), Server
-   `PassiveTreeEndpointsTests` (1), Expeditions (1), Guard ~11 — several Guard failures
-   are tree-state guards (registry/integrity/stub/substrate) expected while other
-   sessions edit those files.
-2. For reds that reproduce on a clean tree and are not owned by an active session:
-   fix or register one `knownRed` row `{project, test, debt}` pointing at a stub/issue
-   record. The list only shrinks; a passing `knownRed` is itself a failure.
-3. Give agents the one-command scoped loop (W4 wrapper around `verify-change.py`
-   over the session fence / git diff) and make it the default in the relevant
-   AGENTS/skill text. Do not edit those instruction files in W0–W1 without approval.
-
-### Phase 1 — Static map (done in W1)
-
-Run the map builder; it counts markers, joins TRX and registry, and emits the
-committed baseline. No test execution. Re-run after each structural change so the map
-never becomes a one-off document.
-
-```powershell
-python tools/test-map/build_test_map.py `
-  --console-log tasks/reports/test-case-map/agent-run-20261230-partial.txt `
-  --console-log tasks/reports/test-case-map/20261230-data-tests.tail.txt `
-  --console-log tasks/reports/test-case-map/20261230-server-tests.tail.txt `
-  --console-log tasks/reports/test-case-map/20261230-guard.tail.txt
-```
-
-### Phase 2 — Cost validation (W2, needs approval to run selected tests)
-
-- Project wall: prefer console/CI timestamps; TRX `Times` wall is second best.
-- Class/case cost: **isolated re-run only** for the top ~20 suspect classes. The
-  burden audit proved full-suite TRX class sums inflate 53–230× for Data.
-- Measure the scoped loop itself: `verify-change.py` on 3–5 representative paths,
-  timing build vs test vs guard, on a tree whose reds are owned.
-- Measure the hidden build cost after a Core edit (one Release build of Core +
-  dependents).
-- Record machine load; comparative same-box back-to-back numbers beat absolute ones.
-
-### Phase 3 — Value classification (W3)
-
-For each hot class, answer: what contract does it protect (ADR/decision, guard, spec,
-player loop, incident)? Then assign one action from §6. Tests are classified by the
-contract they verify, never by speed alone.
-
-### Phase 4 — Action, smallest ROI first (W4)
-
-1. Adoption: scoped wrapper + instruction/skill wiring; agents stop hand-rolling full
-   loops. (Biggest immediate win; no test changes.)
-2. Red-tree ownership and `knownRed` hygiene.
-3. Data: keep the 4-process shard as the local module path; extend sharding only if
-   isolated class data shows remaining concentration; move genuinely cold/volume
-   cases to `Heavy`/`DiskSemantics` where the trait is honest (never just to hide
-   slowness).
-4. Guard: audit why the suite grew 248→740 cases and 53s→9m35s; share Python
-   fixtures/processes, parallelize independent guard processes, keep every guard
-   assertion. Do not weaken guards to gain time.
-5. Server/E2E: reduce host startup and polling sleeps only where behavior is
-   unchanged; keep the in-memory host and existing collections.
-6. Merge/delete only through the §6 evidence gate, one reviewed group per commit.
-
-### Phase 5 — Prevent regression (W5)
-
-- CI uploads TRX + a duration summary artifact (today it uploads none); a small report
-  compares project/class wall against the baseline and flags new >threshold outliers
-  (reporting first, blocking later). Add NuGet cache to cut restore time.
-- Persist `verify-change` receipts and `test_sharded` per-shard wall JSON into a
-  history directory instead of deleting temp TRX / stdout-only output; the map's
-  isolated-cost store then has a durable source.
-- Map freshness: a guard/test asserts every test project and test file is mapped in
-  the registry (the registry integrity guard already covers files/projects; extend to
-  the map baseline only if needed — do not duplicate the registry).
-- New slow test rule: a test ≥20s or cold-process/file-bound carries `Heavy` or
-  `DiskSemantics` at authoring time (the standard already says this; add a
-  review/guard signal if enforcement is missing).
-- Flaky/quarantine register with owner, expiry and debt id; no silent skip (none
-  exists today: zero `Skip=` and `knownRed: []`).
-- Clean the 7 stale `test_fast.py` exclusion paths and decide whether the closure
-  check should also refuse declared-but-absent projects.
-
----
-
-## 6. Triage decision table (the fix/delete rule)
-
-| Evidence about the test | Action | Requirements |
-|---|---|---|
-| Protects a locked invariant/guard, save/migration, ledger, player loop, or a real incident | **Keep**, optimize substrate if slow | Never delete for speed; measure isolated cost first |
-| Slow because of setup/IO/process, assertions are valuable | **Speed up** | In-memory/shared fixture, process shard, reuse host; before/after wall + same assertions |
-| Same contract covered by a stronger/faster test | **Merge** into the stronger test | Name the surviving test; show the overlapping input class; one commit |
-| File/cold/long-run by nature, valuable in full | **Move tier** (`DiskSemantics`/`Heavy` → nightly/CI) | Trait honest to the standard; still runs unfiltered in CI; never green-skip |
-| Flaky or environment-dependent, owner can fix later | **Quarantine** | Owner + expiry + debt id + tracked issue; auto-fails when expired; not a bare `Skip` |
-| Red on current tree due to another session's WIP | **Hand off / `knownRed`** | Session fence evidence; never delete to make the lane green |
-| Tests removed/frozen behavior with no remaining consumer (cite ADR/freeze) | **Delete** | Separate commit; state the removed contract; owner approval; map row updated |
-| Pure implementation mirror (private call sequence/mock interactions), no observable contract | **Replace then delete** | First add the behavior-level test that catches the same regression class |
-| Duplicate/golden restatement of generated data with no invariant | **Collapse to structural assertion** | Per validation-SSOT: assert envelope/closed enum/join, not a population count/text |
-| Dead/skipped with no owner and no issue for >1 release | **Delete after review** | Search history/incidents first; record rationale in the map |
-
-Deletion is the last row, not the first. The expected outcome of a correct map is that
-**most slow tests are kept and made cheaper or moved to the right tier**, and only a
-small tail is deleted.
-
----
-
-## 7. Principles (binding for this program)
-
-1. Evidence before verdict; a number carried from an old report is a claim — re-derive
-   or date it.
-2. The TRX contention trap is real: full-suite per-case durations are not cost for
-   Data/Guard; isolate suspects.
-3. Map before delete; every decision cites a map row and a contract.
-4. Value is contract-based, not count-based; coverage counts are not evidence.
-5. Cost is multi-dimensional: build, testhost floor, substrate, child processes,
-   browser, contention, flakiness, and repeated agent runs.
-6. Selection before full; full evidence belongs to CI/nightly/release and
-   cross-module/feature-finish moments.
-7. Move tiers rather than delete coverage; CI stays unfiltered.
-8. Deletion/quarantine are separate, reviewed, reversible-in-history changes with
-   owner, reason and expiry.
-9. Reuse one verification plane; the map reads the registry/manifest, it never forks
-   them.
-10. Fix the agent loop as product: the correct scoped command must be the easiest
-    command; a methodology agents do not invoke has not shipped.
-11. Measure before/after with the same method and a control; no optimization claim
-    without a number.
-12. Respect session fences and the live multi-session tree; another session's red is
-    information, not permission.
-13. Durable state lives in these files and the map JSON, not conversation memory.
-14. Tooling follows workspace Python rules: fail closed, named refusal, `--json`,
-    unit tests, no machine-local paths in committed output.
-
----
-
-## 8. Waves and exit criteria
-
-| Wave | Content | Exit criterion | Status |
+| Layer | Purpose | Existing Keepverse assets | Plane |
 |---|---|---|---|
-| W0 | Session fence, evidence capture, Goal Contract, red-tree triage plan | Session check clean; logs preserved; plan/todo committed | **done for artifacts; red triage pending owner** |
-| W1 | Static map + cost baseline + selector sample + tool tests | 76 projects mapped; baseline JSON + map doc; `python -m unittest` green; one-command regeneration | **done 2026-12-31** |
-| W2 | Approved isolated timing of top Data/Guard classes; scoped `verify-change` end-to-end; build cost | Cost table with trusted isolated numbers; scoped-loop wall recorded | proposed, needs approval to run tests |
-| W3 | Contract/value annotation for hot classes; triage proposals | Every top-30 hot class has contract + proposed action + evidence | proposed |
-| W4 | Adoption wrapper + instruction wiring; approved quick wins (shard/trait/fixture/Guard process reuse) | Typical Core edit verifies in ≤2–3 min; Data module via shard; no CI coverage lost | proposed |
-| W5 | CI duration artifact/trend; map freshness; quarantine register | Nightly publishes durations; new unmapped/slow test is visible; register exists | proposed |
+| **L0 Static** | compile, schema, lint, guards, generated-tree staleness, registry integrity | `dotnet build`, `guard-*.py` (~35), audit-overflow/magic-numbers, generator `--check`, `guard-test-substrate`, `guard-verification-boundaries`, TypeScript/vite build | A (seconds) |
+| **L1 Unit** | isolated domain logic | 66 `FusionRpg.Core.*` satellites, most of residual Core.Tests, Vitest unit | A, impact-selected |
+| **L2 Contract** | ownership, boundaries, receipts, idempotency, fail-closed, registry/guard behavior | `FusionRpg.Guard.Tests`, verification-boundary workflow tests, DAL/single-writer/funnel guards, `knownRed`, contract/schema tests | A always for touched boundary; full in B |
+| **L3 Integration** | real store/server/module lifecycle | `Data.Tests` (sharded), `Server.Tests`, selected Core.Tests, gk-core Python `tests/tools` | A selected (persistence/API edits); B full |
+| **L4 E2E/System** | gameplay loop, process hosts, browser, balance, live | `E2E.Tests`, Playwright, `SquadHarness`, balance/prove tools, seedsmith corpus, live smoke | B; a tiny critical smoke subset may run in A/PR |
+
+Not every change runs every layer: a damage-formula edit runs L0 + impacted L1 +
+combat L2 + selected L3; a persistence edit runs L0–L3 plus migration/save L4; an
+authority-boundary edit runs the full contract/integration set, never unit-only.
+
+### 4.3 Data/content: three species, three cadences
+
+1. **Store/state behavior (fixture-driven, Plane A).** Schema, constraints,
+   upsert/watermark, idempotency, ledger and transition tests construct small
+   in-memory stores through `DataTestStore` and synthetic rows via
+   `StructureCorpusOverlay`/fixture builders. No shipped-corpus copy (the substrate
+   guard already bans it). Optimize the per-test store cost: shared schema/fixture with
+   explicit reset, transaction rollback or row cleanup where isolation allows; keep
+   process sharding for the mutex-bound remainder.
+2. **Generator/mechanism correctness (small deterministic fixtures, Plane A/PR).**
+   Generator logic is tested on tiny pinned seeds with invariants/property checks;
+   `--check` staleness guards stay because they are generator gates, not per-record
+   content tests.
+3. **Real-corpus/content verdict (Plane B; also PR when content paths change).**
+   Full import, corpus hash, balance/dominance, drop-rate and scale tests run against
+   the real pack in nightly/release/content-PR, sharded by class/namespace with a
+   record budget and sampling for scale properties. A code-only PR does not run the
+   million-record verdict; a content PR does. The "gate over a fixture proves nothing
+   about content" concern is preserved by keeping the real-corpus gate — at the cadence
+   where content is actually reviewed.
+
+Cold/file/process tests stay tagged `DiskSemantics`/`Heavy`; the missing tagging pass
+is an implementation task, not a new category system.
+
+### 4.4 Impact selection and the dependency graph
+
+- Selection stays registry/graph-driven: path → owner boundary → level → targets,
+  with the Core `ProductionMap` area ownership and `VerificationId` trait filtering.
+- **No agent may decide by prose intuition which tests are safe to skip.** If the
+  registry has no owner, the dependency is unknown, or a shared contract/fixture
+  changed, scope **expands** (area group → module → relevant full slice), never
+  shrinks.
+- The future Test Impact Analysis extends the existing graph with case-level
+  `covers`/contract metadata from archaeology; it does not replace the registry.
+
+### 4.5 Verification-cost metrics (replace coverage-only thinking)
+
+Track per diff and per plane: local feedback wall, selected-check wall, build wall,
+full-plane wall, flaky count, red-tree reruns, tests added vs retired, and
+verification cost per subsystem. Coverage remains a diagnostic, not the goal.
 
 ---
 
-## 9. Decisions needed from the owner
+## 5. Test Archaeology (first execution program)
 
-1. Approve W2 test execution budget (isolated class runs + a few scoped
-   `verify-change` runs; no full suite).
-2. Who owns the current red tests (Data CLI import, Server passive-tree endpoint,
-   Expeditions, Guard tree-state guards) — the active sessions or a repair lane?
-3. Where the future `test-triage.v1.json` decisions live (proposed:
-   `docs/testing/test-case-map/` beside the baseline) and whether triage rows need
-   owner sign-off per class or per group.
-4. Whether W4 may edit agent instruction files (root/gk-core `AGENTS.md`, skills) to
-   make `verify-change.py`/the wrapper the default loop.
-5. Whether the map program extends to gk-forge/gk-web/gk-fusion after gk-core W3.
+Charter: [`test-archaeology-charter.md`](test-archaeology-charter.md). One read-only
+session/program classifies the existing suite before any rebuild or retirement:
+
+- Freeze new test creation (exception process in §6).
+- Produce `test-archaeology.v1.json` + a markdown report: per class (and per hot case)
+  species, layer, protected contract, evidence, duplication, cost, proposed action.
+- Start with Data/Guard/Server/E2E and the largest Core classes; satellites follow.
+- Unknown-purpose tests are **quarantined**, not deleted.
 
 ---
 
-## 10. References
+## 6. Governance: stop entropy at the source
 
-- Map doc: [`docs/testing/test-case-map.md`](../docs/testing/test-case-map.md)
-- Baseline data: `docs/testing/test-case-map/gk-core-cost-baseline.v1.json`
-- Generated evidence: `tasks/reports/test-case-map/`
-- Tool: `tools/test-map/build_test_map.py`
-- [`../docs/contributing/test-burden-audit.md`](../docs/contributing/test-burden-audit.md)
-- [`../docs/contributing/test-architecture-audit.md`](../docs/contributing/test-architecture-audit.md)
-- [`../docs/contributing/testing-standard.md`](../docs/contributing/testing-standard.md)
-- [`../docs/gk-tests-topology-reconciliation.md`](../docs/gk-tests-topology-reconciliation.md)
-- `tasks/test-verification-boundary-todo.md` (TVB6.1–6.5 done; do not redo)
+The testing-governance skill lives at
+[`../.agents/skills/testing-governance/SKILL.md`](../.agents/skills/testing-governance/SKILL.md).
+Binding rules for agents and humans:
+
+1. **Purpose first:** every new test states the behavior/contract/invariant it
+   protects and why existing tests do not already cover it.
+2. **Duplicate check before creation:** search the owning project, class and contract
+   id; extend an existing parameterized/fixture test instead of adding a parallel one.
+3. **Minimality:** fewest cases that prove the contract; one concept per test;
+   parameterize data, do not copy methods.
+4. **Fixture doctrine:** in-memory/synthetic by default; real files/processes/corpus
+   only when that boundary is the subject, tagged `DiskSemantics`/`Heavy`.
+5. **Layer and ownership:** place the test in the correct layer/project and register
+   it; a new test project needs a registry row and CI wiring (guards already enforce).
+6. **Determinism:** no wall-clock races, random seeds fixed, no order dependence, no
+   network unless the test owns that boundary.
+7. **Lifecycle:** when a contract changes, update/merge/retire its tests in the same
+   change; a test without a current contract is a quarantine candidate.
+8. **Evidence:** a test must be seen to fail when its contract is broken (mutation or
+   fault injection for critical paths); green alone is not evidence.
+9. **Entropy budget:** each subsystem has a soft test-count and wall-time budget;
+   exceeding it requires either retirement/merge or an explicit owner-approved
+   justification. Adding a test is not automatically an improvement.
+
+### Retirement evidence gate (unchanged from v1)
+
+Delete/retire only when one is proven: duplicate of a stronger test; contract no longer
+exists (cite ADR/freeze); assertion is meaningless; test locks unstable implementation
+detail; behavior is better protected at another layer; or the test is dead with no
+owner. Quarantine (owner + expiry + debt id) is the default for *unknown* value.
+Deletion is a separate reviewed commit stating the removed contract.
+
+### Meta-entropy: govern the governance mechanisms
+
+Every mechanism added to control entropy — this map, the baseline JSON, the archaeology
+register, the governance skill, future dashboards — must have: an owner, a refresh
+cadence, a stated purpose, a self-check, and a retirement path. Concretely:
+
+- `build_test_map.py` and its baseline are **measurement snapshots**, not a second
+  registry; the boundary registry remains the SSOT for selection/ownership.
+- The baseline is regenerated after structural test changes; if W2–W4 do not consume
+  it, the snapshot is deleted rather than left to rot.
+- The archaeology register becomes the only case-level purpose store; it must link to
+  registry/contract ids, not invent a parallel ownership model.
+
+---
+
+## 7. Revised waves
+
+| Wave | Objective | Exit criteria | Status |
+|---|---|---|---|
+| **W0** | Fence, evidence, red-tree ownership | Session clean; logs preserved; red tests owned/registered | artifacts done; red ownership pending owner |
+| **W1** | Case map + cost baseline + selector sample | 76 projects mapped; tool tests green; baseline committed | **done 2026-12-31** |
+| **W2** | Trusted cost + archaeology seed | Isolated top-class timings; scoped-loop/build wall; worksheet generated | proposed, needs run approval |
+| **W3** | **Test Archaeology** (read-only) + freeze enforcement | Class/case classification for hot projects; `test-archaeology.v1.json`; no production edits | charter ready; execution pending |
+| **W4** | Plane A adoption | `test-changed` wrapper over `verify-change`; governance skill wired into agent instructions; stale `test_fast` exclusions removed; red/knownRed cleanup | proposed |
+| **W5** | Data/content cadence + substrate | Three-species split, fixture/shared-store work, honest tagging, content-verdict stage definition | proposed after ADR acceptance |
+| **W6** | Plane B pipeline + persistence | ADR implemented: staged CI/merge-queue, TRX/JUnit + shard receipts persisted, NuGet cache, duration trend, quarantine register | proposed |
+| **W7** | Subsystem migration + retirement | Per-subsystem layer migration; approved merges/retirements with before/after evidence; map extension to forge/web/fusion/Python | proposed |
+
+---
+
+## 8. Decisions and open points
+
+**Decided by owner (2026-12-31):** two-plane direction; three-species data cadence;
+archaeology + freeze + governance skill; plan v2 + draft ADR; PRs only on human
+request.
+
+**Still open:**
+
+1. Exact fast-gate contents (which L2/critical L4 smoke are mandatory for every diff).
+2. Whether code-only PRs keep any real-corpus smoke (recommended: tiny pinned fixture
+   corpus, not the full pack).
+3. Owner of the current red tests and the Guard tree-state failures.
+4. Where archaeology results live long-term (proposed:
+   `docs/testing/test-case-map/test-archaeology.v1.json` + markdown report).
+5. Entropy-budget numbers per subsystem (set after archaeology, not guessed now).
+6. Whether the governance skill is referenced from root/gk-core `AGENTS.md` in W4
+   (instruction-file edit needs explicit approval).
+
+---
+
+## 9. References
+
+- Map: [`../docs/testing/test-case-map.md`](../docs/testing/test-case-map.md)
+- Draft ADR: [`../docs/architecture/decisions/test-verification-pipeline-draft.md`](../docs/architecture/decisions/test-verification-pipeline-draft.md)
+- Archaeology charter: [`test-archaeology-charter.md`](test-archaeology-charter.md)
+- Governance skill: [`../.agents/skills/testing-governance/SKILL.md`](../.agents/skills/testing-governance/SKILL.md)
+- v1 evidence: `tasks/reports/test-case-map/` (baseline JSON, summary, logs, selector sample)
+- Existing binding docs: `docs/contributing/testing-standard.md`,
+  `test-burden-audit.md`, `test-architecture-audit.md`,
+  `docs/gk-tests-topology-reconciliation.md`,
+  `docs/architecture/test-verification-boundary-ideal.md`,
+  `tasks/test-verification-boundary-todo.md` (TVB6.1–6.5 done).

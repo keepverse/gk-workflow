@@ -9,15 +9,18 @@
     "tasks/sessions/test-case-map-20261230-k7m2.json",
     "tasks/test-case-map-plan.md",
     "tasks/test-case-map-todo.md",
+    "tasks/test-archaeology-charter.md",
     "tasks/reports/test-case-map/**",
     "tools/test-map/**",
     "docs/testing/test-case-map.md",
     "docs/testing/test-case-map/**",
-    "docs/testing/INDEX.md"
+    "docs/testing/INDEX.md",
+    "docs/architecture/decisions/test-verification-pipeline-draft.md",
+    ".agents/skills/testing-governance/**"
   ],
   "started": "2026-12-30T16:42:00Z",
   "status": "active",
-  "scopeNote": "gk-core only for the first map. Read-only against gk-core source, tests, TRX and the verification registry; this session writes only root-repo docs/tasks/tools paths listed above. It does NOT edit gk-core/scripts/verification-boundaries.v1.json (owned by session retire-stale-knownred), does not change CI, test code, traits or runners, and does not delete tests. Measurement uses existing TRX/logs plus isolated re-measurement of a few suspect classes only if explicitly approved later.",
+  "scopeNote": "gk-core only for the first map. W0/W1: read-only against gk-core source, tests, TRX and the verification registry. Owner decisions 2026-12-31 approved plan v2 documentation: two-plane/five-layer verification architecture, data/content test cadence split, a read-only Test Archaeology charter, a testing-governance agent skill, and a DRAFT ADR. This session still does NOT edit gk-core code/tests/CI/registry, does not delete tests, and does not change locked decisions/index files; the ADR is a draft proposal only. PRs are created only when a human explicitly requests one.",
   "notes": [
     "User decision 2026-12-30: scope gk-core first; authority is map + proposals only; measurement budget is existing TRX/logs plus isolated checks when needed; deliverables live in the Keepverse root repo in English.",
     "Existing assets reused, not replaced: gk-core/scripts/verify-change.py, test_fast.py, test_sharded.py, verification-boundaries.v1.json, tests/core-test-projects.v1.json, docs/contributing/test-burden-audit.md and test-architecture-audit.md.",

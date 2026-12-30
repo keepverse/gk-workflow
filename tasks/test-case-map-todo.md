@@ -6,6 +6,23 @@ Session: `test-case-map-20261230-k7m2`. Last updated: 2026-12-31.
 Status legend: `[x]` done with evidence · `[~]` partially done · `[ ]` proposed/blocked.
 This file is the durable task state; conversation memory is not.
 
+## v2 update — 2026-12-31 (owner decisions)
+
+The program was reframed from "slow-suite map" to a **two-plane verification system**
+(dev loop vs release regression) with test lifecycle governance. See plan v2 and the
+[draft ADR](../docs/architecture/decisions/test-verification-pipeline-draft.md).
+
+- [x] **V2.1** Owner decisions recorded: fast gate + full parallel/merge-queue; PRs only on human request; data/content three-species cadence split; archaeology + freeze + governance skill; plan v2 + draft ADR.
+- [x] **V2.2** Plan rewritten to v2 (`tasks/test-case-map-plan.md`).
+- [x] **V2.3** Draft ADR created (not indexed/accepted): `docs/architecture/decisions/test-verification-pipeline-draft.md`.
+- [x] **V2.4** Testing-governance skill created: `.agents/skills/testing-governance/SKILL.md`.
+- [x] **V2.5** Read-only Test Archaeology charter created: `tasks/test-archaeology-charter.md`.
+- [ ] **V2.6** Owner review of draft ADR; on acceptance merge decision rows into `docs/architecture/decisions/repo-tooling.md` + `decisions.md` index.
+- [ ] **V2.7** Launch archaeology Wave A (Data + Guard) in a separate read-only session per charter; freeze enforcement begins.
+- [ ] **V2.8** W2 isolated cost measurements (needs run approval) feed the archaeology register.
+- [ ] **V2.9** W4 Plane A wrapper + instruction/skill wiring (needs approval to edit `AGENTS.md`).
+- [ ] **V2.10** W5 data/content species split + substrate work; W6 CI artifact/topology + ADR implementation.
+
 ## W0 — Stop the bleeding and fence the work
 
 - [x] **T0.1** Confirm target repo and scope with owner (gk-core first; map + proposals only; existing logs + isolated measurement; store in Keepverse). Evidence: owner answers 2026-12-30.
