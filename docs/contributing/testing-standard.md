@@ -301,6 +301,16 @@ classes' memory methods from the default profile — the file-bound method is na
 reason is visible, and moving a tag down to the method is the smaller change if the owner prefers the
 narrower exclusion.
 
+**Updated 2026-12-31 (test archaeology Wave A).** The narrower placement was applied to three of the
+mixed classes — `ExpeditionRewardApplyTests`, `WebGameIsolationTests`, `EmpireFreeRespecTests`: their
+constructors use the in-memory `DataTestStore.Create()` and exactly one method per class calls
+`CreateFileBacked()`, so the `DiskSemantics` trait moved from the class to that method. The other
+in-memory cases (22 total across the three classes) now run in the default profile; the three file
+cases stay excluded from it. Verified: the default filter runs 22/22 and excludes the file methods, and
+an unfiltered run passes 25/25. `SoulLedgerTrimTests` keeps the class-level trait because every method
+drives a file-only archive entry point. The static guard reads the trait string anywhere in the file, so
+method-level placement keeps `untagged-file-store` satisfied.
+
 **Added 2026-09-23 (`diskw-fix2`).** Six structure-corpus fixtures in this project used to copy the shipped
 `gk-data/packs/fusion/data/seed/structures` corpus into `%TEMP%` on every run and layer one test row over the copy:
 `CargoCommandResolveTests`, `CargoTransferTests`, `WonderBuildTests`, `WonderReachTests`, and the two BU6 did
