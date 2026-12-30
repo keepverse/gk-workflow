@@ -499,7 +499,7 @@ tuning data. No further owner questions are required to start W0.
 
 | Wave | Objective slug | Status |
 |---|---|---|
-| W0 | Player-experience audit & visual-language spec | planned |
+| W0 | Player-experience audit & visual-language spec | verification_pending — `spec-legion-visual-language.md` + `w0-audit-annotated.png` evidence (2026-12-30), auditor gate next |
 | W0.5 | Runtime state spec gates (spec-legion-hud-states.md) | spec drafted; gates G1–G3 resolved DEC-3/5/6/7 — pending owner ratification of Q4–Q7 defaults |
 | W1 | Intent spine: independent Move, intent step, forecast batch, dumb wave AI | planned (T1.0–T1.5 defined) |
 | W2 | Tier HUD rebuild (completes medallion content) | planned |
