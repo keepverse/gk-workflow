@@ -26,6 +26,18 @@ the real server + standalone `/legion.html?autostart=1` page in headless Edge
 Functional evidence remains: session step flow works end-to-end in the browser
 (click Basic Attack → Gryphon advances, log line appears, turn passes to Spearman).
 
+## Addendum 2 (2026-12-30, placeholder units + HUD completion)
+
+`placeholder-units-start.png`: generated archetype sprites are on the board
+(wings encode flying, palette encodes tier, count badge per stack, gold selection
+ring on the active Gryphon), inspector shows band stats/abilities/retaliation, and
+the action bar still renders from pack data. Known defects, recorded not hidden:
+squad deployment at the left edge sits partly under the top-left/roster panels
+(camera framing vs panel overlap — resolve when the deployment screen lands);
+placeholder figures are crude silhouettes by design until streamed VCMI assets
+arrive (animation playback deferred with them per owner direction); environment
+is still flat procedural ground (M4 terrain depth not done).
+
 ## Addendum (2026-12-30, layout correction after owner review)
 
 Verdict on the layout above: **not acceptable** — DOM blocks stacked in page flow
