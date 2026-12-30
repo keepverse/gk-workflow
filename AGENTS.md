@@ -111,6 +111,13 @@ path `gk-core` owns both resolve, and the plan names the repository that carries
 a foreign one. `--plan-only` prints the plan without running anything;
 `--format json` is the machine-readable form.
 
+For the per-edit agent loop prefer the thin wrapper
+`python gk-core/scripts/test_changed.py --session <active-session-id>` (or
+`--plan --paths <files>`): it collects the working-tree diff and forwards to
+`verify-change.py`, and refuses an unscoped run over a shared dirty tree (more
+than 40 changed paths) unless `--session`, explicit `--paths`, `--base`, or
+`--allow-broad` scopes it. Do not hand-loop every test project after a small edit.
+
 The boundary registry is `gk-core/scripts/verification-boundaries.v1.json`; the
 enforcement registry and the guard catalog are
 `gk-core/scripts/enforcement-registry.v1.json`. Neither is copied into a
