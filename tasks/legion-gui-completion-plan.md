@@ -364,6 +364,14 @@ into fake atomic tasks.
   - **T4.3 Activation camera.** When the newly active stack is off-screen, gentle pan to centre
     it (toggle in settings, default on); never yank mid-hover (states T3). *Verify:* playthrough
     with a stack off-screen at handoff.
+  - **Change record C-T4.2 (2026-12-31, gate-driven):** the first T4.2 delivery claimed path
+    playback but `syncActors` killed the leg tweens in the same call stack (auditor B1) and the
+    step path lacked `deferSceneSync`. Repair makes the server path own movement
+    (`pathOwned` guard, teleport snap, per-leg chaining), applies defer to `step()` too, routes
+    pan/floater/intent-pulse through the motion gate (intent pulse holds steady under reduced
+    motion instead of strobing), and implements the originally-scoped projectile arc,
+    proportional hit-stop/shake, and persistent corpse markers. CSS micro-durations
+    (roster fade, meter drain, nope shake) remain ungated — recorded minor, not hidden.
 
 ### W5 — Lifecycle screens
 
