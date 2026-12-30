@@ -364,6 +364,28 @@ into fake atomic tasks.
   click-place vs drag (recommend click-place: keyboard parity, ≤2 inputs). Gamepad (U1) and the
   BG3-PC interaction model (§2.1) were decided 2026-12-30 — see §10.
 
+### Open owner decisions (2026-12-30 inventory)
+
+Blocking W1 (Wave 0.5 exit requires answers):
+- **Q1 / Gate G1 — who drives the enemy side?** Recommended: player controls `squad` only;
+  `wave` is server-AI-driven with client playback, input locked to inspect/camera during S8.
+  Alternative: hotseat (one machine, both sides human) → S8 becomes a handoff banner.
+- **Q2 / U2 — forecast presentation form** (feasibility by T1.2 spike): recommended VCMI-style
+  estimate card = damage min–max + kills min–max + retaliation line, or a single expected value?
+- **Q3 — ranged reach:** keep HoMM-style board-unbounded shots (penalty only), or author finite
+  per-action `range` now (DEC-3 field) with concrete values for bowman/cleric?
+
+Confirm-or-overturn (defaults adopted in spec/plan; silent approval acceptable):
+- **Q4:** attack ends the activation; BG3 split-movement (move after attacking) not adopted (DEC-3).
+- **Q5:** movement budget = band `Speed` (HoMM semantics), vs a separate per-unit movement stat.
+- **Q6:** deployment gesture = click-place (keyboard parity), not drag.
+- **Q7:** commit gesture = intent ring + second-click/`Enter`, `Esc` steps back (DEC-2 chain).
+
+Later / separate (do not block W1):
+- **Q8 / U3:** audio feedback — separate plan, or explicitly never? (TD-G2 until answered.)
+- **Q9 (with DEC-4 variants):** trail-effect targeting semantics when implemented — passed hexes
+  at pass time, enemies only or any stack? Decided with the effect-seam task, not now.
+
 ## 9. State protocol
 
 This file is the durable state. After each wave: update wave status, append a reconciliation note
