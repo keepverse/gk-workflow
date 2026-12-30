@@ -162,6 +162,13 @@ Locked for v1. Change here before changing code. **This table is an index**: one
 | **The stale-generated-artifact cascade is a checklist, not an investigation (2026-10-04)** | [content-gen](decisions/content-gen.md) |
 | **Every generator writer pins its newline; `seedsmith-lf` gates it (2026-10-04)** | [repo-tooling](decisions/repo-tooling.md) |
 | **A guard must be proven to fail on the tree it is about to fix (2026-10-04)** | [repo-tooling](decisions/repo-tooling.md) |
+| **Studio named-actor sheet UI (2026-12-30)** | [presentation](decisions/presentation.md) |
+| **Universal character & one ActorSheet (2026-12-30)** | [stats](decisions/stats.md) · [presentation](decisions/presentation.md) |
+| **Character number model — absolute attributes (2026-12-30)** | [stats](decisions/stats.md) · [progression](decisions/progression.md) |
+| **Traits are read-time contributors (2026-12-30)** | [stats](decisions/stats.md) |
+| **Studio session↔actor binding (2026-12-30)** | [persistence](decisions/persistence.md) |
+| **Surface catalog fixture follows booted v3 (2026-12-30)** | [presentation](decisions/presentation.md) |
+| **Aura — data-driven actor toggle skill (2026-12-30)** | [combat](decisions/combat.md) · [stats](decisions/stats.md) |
 
 ## Why REST and SignalR together
 

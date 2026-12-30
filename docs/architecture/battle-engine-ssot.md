@@ -154,6 +154,7 @@ are now the closed register** — a battle mechanism not on this list has no per
 | 18 | **Retaliation / reflect** | A separate resolution step after mitigation, not part of the damage calculator | `CombatDamageDispatcher.TryReflect` — **lawn-only** |
 | 19 | **Determinism and seeded RNG streams** | Not a feature — a *property* the law needs. A mode whose randomness is not seeded per stream cannot be replayed or proven | `SeededRng`, per-system streams; battle only |
 | 20 | **Victory / defeat and settlement** | What the battle *meant* — who won, what persists, what is lost | Per mode today; delve has `ExtractionSettlement`, others differ |
+| 21 | **Stack body — a combatant made of N identical units** | Living units, outgoing scale and the heal bound span the calculator (#1) and body state (#15); a stack of *N* is *N* units, not a balance number | `StackBody` over `StackArithmetic`: living units from the HP pool, outgoing damage × living units at the one dispatch site, overflow by construction, heal bounded to living units. Every mode; null count is the identity. Landed 2026-12-30 (fantasy legion slice Wave 4; world-side `Count` round-trip awaits `member-stack`'s member field) |
 
 ### 3c. What the battle engine is NOT — the determinism boundary
 

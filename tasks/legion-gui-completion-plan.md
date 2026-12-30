@@ -414,6 +414,18 @@ into fake atomic tasks.
   available pre-battle.
 - **Out of scope:** gamepad navigation — recorded as technical debt TD-G1 (§10), not a blocker.
 - **Exit:** full battle completable keyboard-only in scripted real-input run; settings survive reload (SC4).
+- **Tasks (decomposed JIT at wave entry):**
+  - **T6.1 Shell keymap + queue toggle.** Bind Tab/Q cycle, `Z` queue-strip visibility (persisted,
+    default shown, never auto-hidden by battle state), guarded so typing in inputs is unaffected.
+    *Verify:* scripted run toggles `Z` twice across a reload, value persists; Tab still cycles.
+  - **T6.2 Cursor snap + confirm/cancel polish.** Arrows snap to nearest stack/cell in the pressed
+    direction (not raw grid steps when a stack is nearer); Enter/Esc semantics already shipped in
+    W1 are re-verified end-to-end (lock, commit, cancel-one-step). *Verify:* keyboard-only battle
+    segment to victory in the acceptance run.
+  - **T6.3 Settings completion.** Default grid mode and UI text size join the persisted panel
+    (animation speed/reduced-motion/centre already shipped in W4); forecast card flip thresholds
+    derive from the real container size instead of 1120/800 literals. *Verify:* SC4 reload
+    persistence for every setting; card flip screenshot at a narrow viewport.
 
 ### W7 — Acceptance & visual QA gate
 
@@ -594,8 +606,8 @@ tuning data. No further owner questions are required to start W0.
 | W2 | Tier HUD rebuild (completes medallion content) | **completed** — auditor gate PASS on narrow re-audit 2026-12-31 (B1 side-shape glyphs + real deuteranopia transform verified per-pixel, B2 F6 resolved to matrix row, B3 stance/drain evidence single-build; M2/M4 residual accepted). Delivered: T2.1 drain (`f5ca50c`), T2.2–T2.4 (`327f703`), gate repairs (`37f7101` Wait semantics, `cd0db9e` glyphs/key-match/tokens). Minors carried to W3 entry: F1 fade-timing wording (corrected), F2 token literal sweep, F3 intent/hint dedup, F4 melee-drain evidence |
 | W3 | Forecast & threat completion | **completed** — auditor gate PASS at gate 3 (2026-12-31; keyboard pin reachable via explicit source + hexToScreen, melee/threat/S6 evidence single-build verified per-pixel). Delivered: T3.1 (`2146797`+`207a1a1`), T3.2 (`a54bdca`+`5ebc7aa`, 33/33 legion), T3.3 + gate repairs (`079f6ab`, `4e8f243`). INFO debt: silent {0,0} anchor fallback when hexToScreen returns null; hardcoded card flip thresholds 1120/800 — carry to W6 settings pass |
 | W4 | Battlefield presentation depth | **completed** — auditor gate PASS on narrow re-audit 2026-12-31 (pathOwned guard makes server path own movement, step defer, pan/floater/pulse gated, projectile + proportional hit-stop/shake + persistent corpses; single-build evidence incl. kill playback + reduced-motion persistence). Delivered: T4.1 (`897871a`), T4.2/T4.3 (`33b55bc`+`4c6de11`). Minors carried: CSS micro-durations ungated, hit-stop share keyed to attacker HP, corpse/scene state not reset between battles (→ T5.4), straight-tween pre-drift before legs, teleport comment drift |
-| W5 | Lifecycle screens (deployment → victory → rematch) | verification_pending — T5.1 contract (`b22830f`, 35/35 legion), T5.4 scene reset (`d6f3290`), T5.2 deployment tray + T5.3 casualty bars (`506a5c9`); evidence `w5-*.png` (custom army fielded end-to-end). Auditor gate next |
-| W6 | Keyboard loop & settings | planned |
+| W5 | Lifecycle screens (deployment → victory → rematch) | **completed** — auditor gate PASS at final narrow re-audit 2026-12-31 (full resetBattleState destroys containers + clears legal/marker graphics, start counts from request armies exact, quantity-tray scope recorded C-T5.2; single-build evidence incl. victory + clean back-to-deploy). Delivered: T5.1 (`b22830f`+`62c6d51`, 38/38), T5.2/T5.3 (`506a5c9`), T5.4 (`d6f3290`+`816a9c8`+`5fe2bd3`). INFO debt: one-shot projectile/floater effects not tracked for reset (<1s self-ending), double-wide custom-placement not pinned by a real-pack test |
+| W6 | Keyboard loop & settings | in_progress — T6.1 keymap + Z toggle, T6.2 cursor snap, T6.3 settings completion |
 | W7 | Acceptance & visual QA gate | planned |
 
 **Reconciliation log:**

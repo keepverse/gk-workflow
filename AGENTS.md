@@ -51,6 +51,28 @@ Categories are the same twelve in both files: `combat` · `content-gen` ·
 `game-host` · `launcher` · `persistence` · `power-caps` · `presentation` ·
 `progression` · `repo-tooling` · `stats` · `transport` · `world`.
 
+## Long-running work — RTDGP (binding)
+
+For complex, multi-stage, open-ended, or long-running work (master plans,
+multi-repo programs such as `actor-engine`), load and follow
+[.agents/skills/recursive-task-decomposition-goal-preservation/SKILL.md](.agents/skills/recursive-task-decomposition-goal-preservation/SKILL.md):
+
+- Write the **Goal Contract** first: objective, required outcomes, success
+  criteria, hard/soft constraints, non-goals, assumptions, unknowns, authority
+  boundaries.
+- Keep durable project state in docs/tasks files (the program's master plan,
+  task graph, current state, decisions, verification log) — never conversation
+  memory alone. Resume by reading that state, not by re-planning from memory.
+- Decompose just in time; do not one-shot a huge task list. Every executable
+  task passes the readiness gate (inputs, scope, output, verification,
+  authority, parent alignment).
+- Group work into dependency-aware waves with entry/exit criteria and evidence;
+  reconcile each wave against the Goal Contract before advancing.
+- Discover missing work during execution and give it stable IDs; record scope
+  evolution or goal change as a proposal instead of disguising it as replanning.
+- A task is complete only when its acceptance criteria are met and evidence is
+  recorded; unverified work is reported as unverified.
+
 ## The original-IP test
 
 Every repo except `gk-fusion` must build, run, test and make sense **if Plants vs.

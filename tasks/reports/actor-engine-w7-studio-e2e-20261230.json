@@ -1,0 +1,65 @@
+{
+  "initial": {
+    "ok": true,
+    "characterId": "fbd7d1465baf422ab672d8185eaa2eca",
+    "actorId": "fbd7d1465baf422ab672d8185eaa2eca",
+    "partyMembers": []
+  },
+  "createPreset": {
+    "ok": true,
+    "characterId": "fbd7d1465baf422ab672d8185eaa2eca",
+    "sameAsInitial": true,
+    "displayName": "W7 Hero",
+    "level": 2,
+    "Might": 3,
+    "unspent": 12,
+    "equipmentSlots": 1
+  },
+  "allocate": {
+    "ok": true,
+    "revision": 4,
+    "Vigor": 3,
+    "hpMax": 26,
+    "unspent": 11
+  },
+  "world": {
+    "ok": true,
+    "nodes": 2
+  },
+  "bag": {
+    "ok": true,
+    "items": [
+      {
+        "entryId": "keepverse.item.earth-tablet",
+        "itemKind": "keepverse-item",
+        "itemId": "keepverse.item.earth-tablet",
+        "name": "keepverse.item.earth-tablet",
+        "nameKey": "keepverse.item.earth-tablet",
+        "category": "artifact",
+        "quantity": 1,
+        "equipped": false,
+        "weight": 1,
+        "totalWeight": 1
+      }
+    ]
+  },
+  "projection": {
+    "ok": true,
+    "characterId": "fbd7d1465baf422ab672d8185eaa2eca",
+    "displayName": "W7 Hero",
+    "level": 2,
+    "Might": 3,
+    "fabricatedKeysAbsent": true
+  },
+  "reopen": {
+    "ok": true,
+    "characterId": "fbd7d1465baf422ab672d8185eaa2eca",
+    "sameActor": true,
+    "level": 2,
+    "Might": 3,
+    "Vigor": 3,
+    "partyMembers": [
+      "fbd7d1465baf422ab672d8185eaa2eca"
+    ]
+  }
+}

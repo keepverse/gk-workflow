@@ -1,0 +1,72 @@
+{
+  "blank": {
+    "actorId": "106f348220f74f32a8ca669dfcba71c5",
+    "scores": {
+      "Might": 1,
+      "Fortitude": 1,
+      "Vigor": 1,
+      "Onslaught": 1,
+      "Agility": 1,
+      "Composure": 1,
+      "Pierce": 1,
+      "Focus": 1,
+      "Bulwark": 1,
+      "Retribution": 1,
+      "Precision": 1,
+      "Ferocity": 1
+    },
+    "unspent": 12,
+    "hp": [
+      22,
+      22
+    ],
+    "level": 1,
+    "xp": 0,
+    "revision": 1
+  },
+  "allocated": {
+    "Might": 2,
+    "unspent": 11,
+    "revision": 2
+  },
+  "studio": {
+    "actorId": "bbc1fbe1fd464b4c923eacaec88ccd8a",
+    "level": 2,
+    "scores": {
+      "Might": 3,
+      "Vigor": 2
+    },
+    "hp": [
+      24,
+      24
+    ],
+    "equipmentSlots": 1,
+    "equipmentMods": [],
+    "reopenedSameId": true,
+    "presetId": "pc-veteran"
+  },
+  "veteranViaCharacters": {
+    "actorId": "686b6dbd3a31412ea0836cbfe20e94f4",
+    "level": 2,
+    "Might": 3,
+    "slots": 1
+  },
+  "derivedAttributeSources": [
+    "attribute:Agility",
+    "attribute:Bulwark",
+    "attribute:Composure",
+    "attribute:Ferocity",
+    "attribute:Focus",
+    "attribute:Fortitude",
+    "attribute:Might",
+    "attribute:Onslaught",
+    "attribute:Pierce",
+    "attribute:Precision",
+    "attribute:Retribution",
+    "attribute:Vigor"
+  ],
+  "unknownPreset": {
+    "error": "unknown_preset",
+    "detail": "unknown preset 'pc-unknown'"
+  }
+}

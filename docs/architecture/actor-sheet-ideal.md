@@ -95,11 +95,11 @@ still forbids `idWords` on a player band; the file path is now the tuning catalo
 | File | Owns | Does not own |
 |---|---|---|
 | `gk-core/data/tuning/aptitude-catalog.v1.json` | Rows: id, posture, ordinal, displayName, role, reading | Edges / pointEconomy (`aptitudes.v7.json`) |
-| `gk-core/data/tuning/derived-stat-catalog.v2.json` | Families, **expand** (not overloaded axis), sheetGroup, compose, unitClass, locale `displayName`/`reading`, icon, gauge, cap **ref**; tabs + status/action category variants | Caps/numbers stay in `derived-stats.v2.json` |
+| `gk-core/data/tuning/derived-stat-catalog.v3.json` | Families, **expand** (not overloaded axis), sheetGroup, compose, unitClass, locale `displayName`/`reading`, icon, gauge, cap **ref**; tabs + status/action category variants | Caps/numbers stay in `derived-stats.v2.json` |
 | ~~`derived-stat-catalog.v1.json`~~ | Kept on disk for history; **boot uses v2** | Leaf status rows were a defect — rejected by v2 loader |
 | `gk-core/data/tuning/status-catalog.v1.json` | Ids: kind, categories, stacking, payload kinds, displayName, reading, hudToken, color | Policy numbers (`status.v1.json`) |
 | `gk-core/data/tuning/resource-catalog.v1.json` | Ids, class, exhaustion, actionCost, plant/zombie labels, icon, color, meter kind | Pool math |
-| `gk-core/data/tuning/element-catalog.v1.json` | Concrete roster + omni presentation (name, ordinal, color). Matchup **completeness** checked at load | Shield vs combat matrix *values* |
+| `gk-core/data/tuning/element-catalog.v2.json` | Concrete roster + omni presentation (name, ordinal, color). Matchup **completeness** checked at load | Shield vs combat matrix *values* |
 | `gk-core/data/tuning/actor-sheet.v1.json` | Tab **order**, labels, which catalog groups bind to which **kind**, default-open group, kit role ids + `(role_id, frame)` display words | New renderer kinds; item budget weights (`core.v1.json`) |
 | `gk-core/data/tuning/actor-hud.v4.json` | Screen geometry (keep); stop inventing glyphs here — HUD reads `hudToken`/`color` from status/resource catalogs | Gameplay |
 

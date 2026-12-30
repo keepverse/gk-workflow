@@ -1,6 +1,6 @@
 {
   "wave": "A-data",
-  "generatedAt": "2026-12-30T18:50:38Z",
+  "generatedAt": "2026-12-30T18:54:09Z",
   "scope": "FusionRpg.Data.Tests",
   "classes": [
     {
@@ -150,7 +150,7 @@
       "fixtureShape": "in-memory",
       "action": "speedup",
       "tier": "pr-contract",
-      "rationale": "The grammar/vocab theory cases (:25-93) are pure Core-type checks that do not use the store, yet the ctor pays full DataTestStore.Init for every test (:14-18); moving those cases to a Core/non-store fixture would cut schema cycles without losing the exactly-once store coverage. No duplicate AchievementId grammar suite exists elsewhere in Data.Tests (checked). TRX 307.4s/20 is contended.",
+      "rationale": "Only the Id-grammar theory plus Long_id (:25-43) are pure AchievementId.IsValid checks that do not touch the store; the vocabulary/bundle/faucet cases deliberately run through TryRegisterAchievementDefinition (:48-93), so only the grammar subset can move to a Core fixture, while the rest follow the shared-schema opportunity. No duplicate AchievementId grammar suite exists elsewhere in Data.Tests (checked). TRX 307.4s/20 is contended.",
       "confidence": "high",
       "owner": null,
       "reviewedBy": "archaeology-wave-a"

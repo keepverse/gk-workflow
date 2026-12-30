@@ -67,3 +67,5 @@ Build order: `content-completeness-core` → `{items, actions, creatures, dungeo
 - Any content-quality improvement beyond "the field exists and is current" — e.g. this program
   does not judge whether backfilled English content is as good as a human-reviewed first pass,
   only whether it exists and matches the current pipeline/schema version.
+
+- **Content binding gate / seedsmith spec:** [content-binding-gate.md](../content-binding-gate.md) and [spec-content-binding.md](spec-content-binding.md) — `content_completeness` is missing-field only; generated kinds must register a content-binding row and pass the gate.
