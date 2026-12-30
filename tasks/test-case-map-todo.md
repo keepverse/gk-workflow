@@ -1,0 +1,66 @@
+# Test-case map — task graph and status
+
+Program: `test-case-map-and-speed-methodology`. Plan: [`test-case-map-plan.md`](test-case-map-plan.md).
+Session: `test-case-map-20261230-k7m2`. Last updated: 2026-12-31.
+
+Status legend: `[x]` done with evidence · `[~]` partially done · `[ ]` proposed/blocked.
+This file is the durable task state; conversation memory is not.
+
+## W0 — Stop the bleeding and fence the work
+
+- [x] **T0.1** Confirm target repo and scope with owner (gk-core first; map + proposals only; existing logs + isolated measurement; store in Keepverse). Evidence: owner answers 2026-12-30.
+- [x] **T0.2** Read binding gate docs: `DESIGN-GATE.md` repo-tooling row, `PRINCIPLES.md` §7, `session-boundary.md`, testing standard, both test audits, topology reconciliation, TVB history.
+- [x] **T0.3** Create session record `tasks/sessions/test-case-map-20261230-k7m2.json`; `session-boundary-check.py --session` = clean.
+- [x] **T0.4** Preserve raw evidence: owner-pasted agent loop, Data/Server/Guard console tails → `tasks/reports/test-case-map/`.
+- [~] **T0.5** Triage current red tests against active session fences. Evidence collected (Guard failures are mostly tree-state guards; Data CLI import ×2, Server passive-tree ×1, Expeditions ×1). **Blocked on owner decision**: hand to owning sessions, repair lane, or `knownRed`. No registry edit by this session (file owned by `retire-stale-knownred`).
+
+## W1 — Static map and cost baseline (no test execution)
+
+- [x] **T1.1** Inventory gk-core projects: 76 `*.Tests.csproj` + Bench; ~14.6k static markers (14,591 at final regeneration on a live tree); 72 projects with TRX; 19,909 TRX cases.
+- [x] **T1.2** Build read-only joiner `tools/test-map/build_test_map.py` (projects + markers + newest TRX + console summaries + boundary registry + split manifest), with duration-trust labels and portable relative paths.
+- [x] **T1.3** Unit tests `tools/test-map/tests/test_build_map.py` (7 tests: durations, console parsing, TRX class/wall, boundary group resolution, live-registry shape) — all pass.
+- [x] **T1.4** Generate committed baseline `docs/testing/test-case-map/gk-core-cost-baseline.v1.json` and local full dump + markdown summary under `tasks/reports/test-case-map/` (full 7.4 MB JSON git-ignored as reproducible).
+- [x] **T1.5** Sample the real selector: 7 representative paths through `verify-change.py --plan-only`; save `selection-plan-sample.json`; correct the record that focused/area selection already works and seam checks are filtered.
+- [x] **T1.6** Write durable map doc `docs/testing/test-case-map.md` and `docs/testing/INDEX.md`.
+- [x] **T1.7** Cross-repo inventory from explore agent folded into plan §3 as context (gk-forge seedsmith, gk-web Vitest/Playwright, gk-fusion); out of v1 scope.
+
+## W2 — Trusted cost validation (needs owner approval to run selected tests)
+
+- [ ] **T2.1** Isolated wall time for top Data classes (ExpeditionStore, DelveAttritionSettlement, SpeciesImportRunner, AtomStore, ItemCardStore, CreatureSpeciesImportCli) — one class per `dotnet test --filter`, Release, idle machine; compare with TRX class sums.
+- [ ] **T2.2** Isolated wall time for Guard `VerificationBoundaryWorkflowTests` and top Guard classes; identify Python child-process count and reuse opportunities.
+- [ ] **T2.3** End-to-end `verify-change.py` timing on 5 paths (Core focused, Core area module, Data module, Server focused, guard script): build / test / guard split.
+- [ ] **T2.4** Measure Core Release build + dependent test-project build cost after a one-line Core edit (the hidden inner-loop cost).
+- [ ] **T2.5** Re-measure Data through `test_sharded.py` locally vs the 14m12s unsharded log; confirm the shard path the planner chooses.
+- [ ] **T2.6** Record machine load and a control project for every before/after number; append to `tasks/reports/test-case-map/measurements.md`.
+
+## W3 — Value classification and triage proposals
+
+- [ ] **T3.1** Annotate every top-30 hot class with protected contract (ADR/spec/guard/player loop/incident), owner boundary, and overlap/duplication notes.
+- [ ] **T3.2** Produce `docs/testing/test-case-map/test-triage.v1.json` rows: action ∈ keep/speedup/merge/move-tier/quarantine/delete/known-red, with reason + evidence + owner.
+- [ ] **T3.3** Owner review per class group; no deletion before approval.
+- [ ] **T3.4** Identify tests that only restate generated data and can become structural assertions (validation-SSOT).
+
+## W4 — Loop and substrate actions (each its own approved change)
+
+- [ ] **T4.0** Clean the 7 stale `test_fast.py` exclusion paths (moved to gk-forge/gk-fusion after the split) and consider making its closure check bidirectional.
+- [ ] **T4.1** Add `test-changed.py` wrapper: git/session fence paths → `verify-change.py`; one command for agents; fail closed with the same refusal codes.
+- [ ] **T4.2** Wire the wrapper as the default agent loop in root/gk-core `AGENTS.md` and relevant skills (owner approval; instruction-file change).
+- [ ] **T4.3** Red-tree cleanup / `knownRed` entries with debt ids (coordinate with `retire-stale-knownred`).
+- [ ] **T4.4** Data substrate quick wins from W2 evidence (shard default for module checks, honest `Heavy`/`DiskSemantics` tagging, fixture reuse).
+- [ ] **T4.5** Guard suite process/fixture reuse and safe parallelization without weakening assertions.
+- [ ] **T4.6** Server/E2E host-startup and polling-delay reductions proven by unchanged assertions.
+- [ ] **T4.7** Approved merge/delete groups, one group per commit with contract/rationale.
+
+## W5 — Continuous map and regression protection
+
+- [ ] **T5.1** CI uploads TRX + duration summary artifact (none today) and caches NuGet; report top outliers vs baseline (report-only first).
+- [ ] **T5.2** Persist `verify-change` receipts and `test_sharded` wall JSON to a history dir (temp TRX is currently deleted); map refresh after structural test changes; consider a CI freshness check.
+- [ ] **T5.3** Quarantine register (owner/expiry/debt) if W3 finds flaky tests (none exists; `knownRed` is empty).
+- [ ] **T5.4** Extend the map to gk-forge/gk-web/gk-fusion and the gk-core Python suite using the same schema after gk-core W3.
+
+## Discovered work / open points
+
+- The 2026-12-30 Guard redness is largely tree-state guard failure while multiple sessions edit the registry/docs; do not "fix" by weakening guards.
+- `verify-change.py` has no prune/retire command for `knownRed` (recorded by session `retire-stale-knownred`); W4 may add one if that session does not.
+- The full 7.4 MB case dump is intentionally not committed; regenerate with the documented command.
+- TRX corpus is 2026-09-30/10-01; counts drifted since (Data 1,259→1,958). Treat class ranking as leads, not current truth — W2 re-measures.

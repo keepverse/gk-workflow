@@ -1,0 +1,275 @@
+{
+  "paths": [
+    "scripts/guard-dal.py",
+    "src/FusionRpg.Core/Battle/BattleEngine.cs",
+    "src/FusionRpg.Core/Effects/EffectBag.cs",
+    "src/FusionRpg.Core/Stats/StatSystem.cs",
+    "src/FusionRpg.Data/Sqlite/RpgStore.cs",
+    "src/FusionRpg.Server/Program.cs",
+    "tests/FusionRpg.Core.Aura.Tests/FusionRpg.Core.Aura.Tests.csproj"
+  ],
+  "selections": [
+    {
+      "path": "scripts/guard-dal.py",
+      "boundary": "dal-guard",
+      "project": null,
+      "verificationId": null,
+      "level": "module",
+      "guards": [
+        "dal",
+        "battle-responsibility"
+      ],
+      "testFiles": [],
+      "selfSelect": false
+    },
+    {
+      "path": "src/FusionRpg.Core/Battle/BattleEngine.cs",
+      "boundary": "battle-effect-math",
+      "project": "core",
+      "verificationId": "core.battle-effect-math",
+      "level": "focused",
+      "guards": [
+        "battle-responsibility",
+        "funnel-delta"
+      ],
+      "testFiles": [],
+      "selfSelect": false
+    },
+    {
+      "path": "src/FusionRpg.Core/Battle/BattleEngine.cs",
+      "boundary": "unique-allocation-reader-seam",
+      "project": "guard",
+      "verificationId": "guard.unique-allocation-reader",
+      "level": "seam",
+      "guards": [],
+      "testFiles": [],
+      "selfSelect": false
+    },
+    {
+      "path": "src/FusionRpg.Core/Effects/EffectBag.cs",
+      "boundary": "battle-effect-math",
+      "project": "core",
+      "verificationId": "core.battle-effect-math",
+      "level": "focused",
+      "guards": [
+        "battle-responsibility",
+        "funnel-delta"
+      ],
+      "testFiles": [],
+      "selfSelect": false
+    },
+    {
+      "path": "src/FusionRpg.Core/Effects/EffectBag.cs",
+      "boundary": "unique-allocation-reader-seam",
+      "project": "guard",
+      "verificationId": "guard.unique-allocation-reader",
+      "level": "seam",
+      "guards": [],
+      "testFiles": [],
+      "selfSelect": false
+    },
+    {
+      "path": "src/FusionRpg.Core/Stats/StatSystem.cs",
+      "boundary": "core-area-stats",
+      "project": "core-area-stats-owners",
+      "verificationId": null,
+      "level": "module",
+      "guards": [],
+      "testFiles": [],
+      "selfSelect": false
+    },
+    {
+      "path": "src/FusionRpg.Core/Stats/StatSystem.cs",
+      "boundary": "unique-allocation-reader-seam",
+      "project": "guard",
+      "verificationId": "guard.unique-allocation-reader",
+      "level": "seam",
+      "guards": [],
+      "testFiles": [],
+      "selfSelect": false
+    },
+    {
+      "path": "src/FusionRpg.Data/Sqlite/RpgStore.cs",
+      "boundary": "data-fallback",
+      "project": "data",
+      "verificationId": null,
+      "level": "module",
+      "guards": [
+        "dal",
+        "test-substrate"
+      ],
+      "testFiles": [],
+      "selfSelect": false
+    },
+    {
+      "path": "src/FusionRpg.Data/Sqlite/RpgStore.cs",
+      "boundary": "unique-allocation-reader-seam",
+      "project": "guard",
+      "verificationId": "guard.unique-allocation-reader",
+      "level": "seam",
+      "guards": [],
+      "testFiles": [],
+      "selfSelect": false
+    },
+    {
+      "path": "src/FusionRpg.Server/Program.cs",
+      "boundary": "actor-hud-player-preferences",
+      "project": "data",
+      "verificationId": "data.user-settings",
+      "level": "focused",
+      "guards": [
+        "dal",
+        "injector-compile"
+      ],
+      "testFiles": [],
+      "selfSelect": false
+    },
+    {
+      "path": "src/FusionRpg.Server/Program.cs",
+      "boundary": "unique-allocation-reader-seam",
+      "project": "guard",
+      "verificationId": "guard.unique-allocation-reader",
+      "level": "seam",
+      "guards": [],
+      "testFiles": [],
+      "selfSelect": false
+    },
+    {
+      "path": "tests/FusionRpg.Core.Aura.Tests/FusionRpg.Core.Aura.Tests.csproj",
+      "boundary": "core-aura",
+      "project": "core-aura",
+      "verificationId": null,
+      "level": "module",
+      "guards": [],
+      "testFiles": [],
+      "selfSelect": false
+    }
+  ],
+  "checks": [
+    {
+      "kind": "guard",
+      "id": "battle-responsibility",
+      "level": "module",
+      "path": "scripts/guard-dal.py"
+    },
+    {
+      "kind": "guard",
+      "id": "dal",
+      "level": "module",
+      "path": "scripts/guard-dal.py"
+    },
+    {
+      "kind": "guard",
+      "id": "funnel-delta",
+      "level": "focused",
+      "path": "src/FusionRpg.Core/Battle/BattleEngine.cs"
+    },
+    {
+      "kind": "guard",
+      "id": "injector-compile",
+      "level": "focused",
+      "path": "src/FusionRpg.Server/Program.cs"
+    },
+    {
+      "kind": "guard",
+      "id": "test-substrate",
+      "level": "module",
+      "path": "src/FusionRpg.Data/Sqlite/RpgStore.cs"
+    },
+    {
+      "kind": "test",
+      "id": "core",
+      "verificationId": "core.battle-effect-math",
+      "level": "focused",
+      "path": "src/FusionRpg.Core/Battle/BattleEngine.cs",
+      "runner": "dotnet",
+      "targets": [
+        "tests/FusionRpg.Core.Tests/FusionRpg.Core.Tests.csproj"
+      ]
+    },
+    {
+      "kind": "test",
+      "id": "core-area-stats-owners",
+      "verificationId": null,
+      "level": "module",
+      "path": "src/FusionRpg.Core/Stats/StatSystem.cs",
+      "runner": "dotnet",
+      "targets": [
+        "tests/FusionRpg.Core.ActorHub.Tests/FusionRpg.Core.ActorHub.Tests.csproj",
+        "tests/FusionRpg.Core.ActorSurface.Tests/FusionRpg.Core.ActorSurface.Tests.csproj",
+        "tests/FusionRpg.Core.Atoms.Tests/FusionRpg.Core.Atoms.Tests.csproj",
+        "tests/FusionRpg.Core.Aura.Tests/FusionRpg.Core.Aura.Tests.csproj",
+        "tests/FusionRpg.Core.Balance.Tests/FusionRpg.Core.Balance.Tests.csproj",
+        "tests/FusionRpg.Core.ClassSystem.Tests/FusionRpg.Core.ClassSystem.Tests.csproj",
+        "tests/FusionRpg.Core.Commanders.Tests/FusionRpg.Core.Commanders.Tests.csproj",
+        "tests/FusionRpg.Core.Diagnostics.Tests/FusionRpg.Core.Diagnostics.Tests.csproj",
+        "tests/FusionRpg.Core.EffectOfflineKitTests.Tests/FusionRpg.Core.EffectOfflineKitTests.Tests.csproj",
+        "tests/FusionRpg.Core.Effects.Tests/FusionRpg.Core.Effects.Tests.csproj",
+        "tests/FusionRpg.Core.Events.Tests/FusionRpg.Core.Events.Tests.csproj",
+        "tests/FusionRpg.Core.Expeditions.Tests/FusionRpg.Core.Expeditions.Tests.csproj",
+        "tests/FusionRpg.Core.Hud.Tests/FusionRpg.Core.Hud.Tests.csproj",
+        "tests/FusionRpg.Core.Items.Tests/FusionRpg.Core.Items.Tests.csproj",
+        "tests/FusionRpg.Core.PassiveTree.Tests/FusionRpg.Core.PassiveTree.Tests.csproj",
+        "tests/FusionRpg.Core.Power.Tests/FusionRpg.Core.Power.Tests.csproj",
+        "tests/FusionRpg.Core.PvzStatsApplyGateTests.Tests/FusionRpg.Core.PvzStatsApplyGateTests.Tests.csproj",
+        "tests/FusionRpg.Core.PvzStatsSheetComposerTests.Tests/FusionRpg.Core.PvzStatsSheetComposerTests.Tests.csproj",
+        "tests/FusionRpg.Core.SimEngineMatchIsolationTests.Tests/FusionRpg.Core.SimEngineMatchIsolationTests.Tests.csproj",
+        "tests/FusionRpg.Core.StatSystemTests.Tests/FusionRpg.Core.StatSystemTests.Tests.csproj",
+        "tests/FusionRpg.Core.Stats.Tests/FusionRpg.Core.Stats.Tests.csproj",
+        "tests/FusionRpg.Core.Status.Tests/FusionRpg.Core.Status.Tests.csproj",
+        "tests/FusionRpg.Core.Tests/FusionRpg.Core.Tests.csproj",
+        "tests/FusionRpg.Core.UniqueBindingsTests.Tests/FusionRpg.Core.UniqueBindingsTests.Tests.csproj",
+        "tests/FusionRpg.Core.Vfx.Tests/FusionRpg.Core.Vfx.Tests.csproj",
+        "tests/FusionRpg.Core.Vocabulary.Tests/FusionRpg.Core.Vocabulary.Tests.csproj",
+        "tests/FusionRpg.Data.Tests/FusionRpg.Data.Tests.csproj",
+        "tests/FusionRpg.E2E.Tests/FusionRpg.E2E.Tests.csproj",
+        "tests/FusionRpg.Server.Tests/FusionRpg.Server.Tests.csproj"
+      ]
+    },
+    {
+      "kind": "test",
+      "id": "core-aura",
+      "verificationId": null,
+      "level": "module",
+      "path": "tests/FusionRpg.Core.Aura.Tests/FusionRpg.Core.Aura.Tests.csproj",
+      "runner": "dotnet",
+      "targets": [
+        "tests/FusionRpg.Core.Aura.Tests/FusionRpg.Core.Aura.Tests.csproj"
+      ]
+    },
+    {
+      "kind": "test",
+      "id": "data",
+      "verificationId": null,
+      "level": "module",
+      "path": "src/FusionRpg.Data/Sqlite/RpgStore.cs",
+      "runner": "sharded",
+      "targets": [
+        "tests/FusionRpg.Data.Tests/FusionRpg.Data.Tests.csproj"
+      ]
+    },
+    {
+      "kind": "test",
+      "id": "data",
+      "verificationId": "data.user-settings",
+      "level": "focused",
+      "path": "src/FusionRpg.Server/Program.cs",
+      "runner": "dotnet",
+      "targets": [
+        "tests/FusionRpg.Data.Tests/FusionRpg.Data.Tests.csproj"
+      ]
+    },
+    {
+      "kind": "test",
+      "id": "guard",
+      "verificationId": "guard.unique-allocation-reader",
+      "level": "seam",
+      "path": "src/FusionRpg.Core/Battle/BattleEngine.cs",
+      "runner": "dotnet",
+      "targets": [
+        "tests/FusionRpg.Guard.Tests/FusionRpg.Guard.Tests.csproj"
+      ]
+    }
+  ],
+  "fullEvidenceOwner": "CI/nightly/release"
+}

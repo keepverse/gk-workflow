@@ -1,0 +1,6004 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30T17:13:31Z",
+  "scope": "gk-core",
+  "workspaceRootLabel": "keepverse-root (sibling gk-core checkout)",
+  "sources": {
+    "registry": "gk-core/scripts/verification-boundaries.v1.json",
+    "manifest": "gk-core/tests/core-test-projects.v1.json",
+    "consoleLogs": [
+      "tasks/reports/test-case-map/agent-run-20261230-partial.txt",
+      "tasks/reports/test-case-map/20261230-data-tests.tail.txt",
+      "tasks/reports/test-case-map/20261230-server-tests.tail.txt",
+      "tasks/reports/test-case-map/20261230-guard.tail.txt"
+    ],
+    "trxSelection": "newest *.trx under each project's TestResults/"
+  },
+  "caveats": [
+    "TRX per-case durations are wall time under parallel load; see durationTrust per project.",
+    "Static markers count [Fact]/[Theory] attributes, not expanded Theory rows.",
+    "Console summaries dated 2026-12-30 are the newest project wall evidence; TRX files are dated 2026-09-30/10-01.",
+    "This map is read-only evidence; triage decisions live in test-triage.v1.json (later wave)."
+  ],
+  "totals": {
+    "projects": 76,
+    "staticMarkers": 14591,
+    "trxProjects": 72,
+    "trxCases": 19909,
+    "trxFailed": 163,
+    "consoleProjects": 8
+  },
+  "projects": [
+    {
+      "name": "FusionRpg.Data.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Data.Tests/FusionRpg.Data.Tests.csproj",
+      "csFiles": 231,
+      "staticMarkers": 1933,
+      "factMarkers": 1921,
+      "theoryMarkers": 12,
+      "manifestIncludes": null,
+      "inCoreGroup": false,
+      "durationTrust": "contended: in-process SQLite memory-VFS serializes opens and full-suite TRX durations showed 53x-230x inflation (test-burden-audit.md §0)",
+      "latestWallS": 852.0,
+      "latestWallSource": "console-2026-12-30",
+      "console": {
+        "project": "FusionRpg.Data.Tests",
+        "dll": "FusionRpg.Data.Tests",
+        "verdict": "Failed",
+        "total": 1958,
+        "passed": 1956,
+        "failed": 2,
+        "skipped": 0,
+        "duration_s": 852.0,
+        "source": "tasks/reports/test-case-map/20261230-data-tests.tail.txt",
+        "marker_path": null
+      },
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Data.Tests/TestResults/final.trx",
+        "start": "2026-09-30T15:46:06.0091031+07:00",
+        "finish": "2026-09-30T15:57:28.2999782+07:00",
+        "runWallS": 682.29,
+        "summedCaseS": 20851.31,
+        "cases": 1924,
+        "outcomes": {
+          "Passed": 1921,
+          "Failed": 3
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Data.Tests.ExpeditionStoreTests",
+            "durationS": 436.06,
+            "cases": 13,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Data.Tests.Delve.DelveAttritionSettlementTests",
+            "durationS": 381.78,
+            "cases": 44,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Data.Tests.Seed.SpeciesImportRunnerTests",
+            "durationS": 362.42,
+            "cases": 5,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Data.Tests.AtomStoreTests",
+            "durationS": 336.94,
+            "cases": 23,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Data.Tests.AchievementRegistryTests",
+            "durationS": 307.42,
+            "cases": 20,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Data.Tests.AlmanacSeedTests",
+            "durationS": 301.25,
+            "cases": 23,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Data.Tests.Items.ItemCardStoreTests",
+            "durationS": 290.87,
+            "cases": 24,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Data.Tests.CreatureSpeciesImportCliTests",
+            "durationS": 287.83,
+            "cases": 2,
+            "failed": 2
+          },
+          {
+            "class": "FusionRpg.Data.Tests.ContainerStoreTests",
+            "durationS": 286.01,
+            "cases": 17,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Data.Tests.SpeciesImportStoreTests",
+            "durationS": 267.57,
+            "cases": 17,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 80,
+        "levels": {
+          "focused": 40,
+          "module": 35,
+          "seam": 5
+        },
+        "groups": [
+          "core-area-achievements-owners",
+          "core-area-actions-owners",
+          "core-area-activity-owners",
+          "core-area-battle-owners",
+          "core-area-combat-owners",
+          "core-area-commanders-owners",
+          "core-area-creatures-owners",
+          "core-area-delve-owners",
+          "core-area-dungeon-owners",
+          "core-area-effects-owners",
+          "core-area-expeditions-owners",
+          "core-area-hud-owners",
+          "core-area-match-owners",
+          "core-area-overlay-owners",
+          "core-area-passivetree-owners",
+          "core-area-power-owners",
+          "core-area-progression-owners",
+          "core-area-saves-owners",
+          "core-area-stats-owners",
+          "core-area-status-owners",
+          "core-area-vfx-owners",
+          "core-area-world-owners",
+          "core-item-equip-seam",
+          "data"
+        ],
+        "sampleIds": [
+          "data-action-catalog",
+          "data-action-unlock",
+          "data-almanac-seed",
+          "data-aptitude-preset",
+          "data-cache-field-access",
+          "data-cargo-transfer",
+          "data-channel-policy",
+          "data-charm-carry"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Guard.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Guard.Tests/FusionRpg.Guard.Tests.csproj",
+      "csFiles": 124,
+      "staticMarkers": 659,
+      "factMarkers": 629,
+      "theoryMarkers": 30,
+      "manifestIncludes": null,
+      "inCoreGroup": false,
+      "durationTrust": "subprocess-heavy: cases spawn python/dotnet guard processes; per-case wall includes child waits and parallel contention",
+      "latestWallS": 575.0,
+      "latestWallSource": "console-2026-12-30",
+      "console": {
+        "project": "FusionRpg.Guard.Tests",
+        "dll": "FusionRpg.Guard.Tests",
+        "verdict": "Failed",
+        "total": 740,
+        "passed": 729,
+        "failed": 11,
+        "skipped": 0,
+        "duration_s": 575.0,
+        "source": "tasks/reports/test-case-map/agent-run-20261230-partial.txt",
+        "marker_path": "tests/FusionRpg.Guard.Tests/FusionRpg.Guard.Tests.csproj"
+      },
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Guard.Tests/TestResults/NeneScarlet_DESKTOP-3829UUI_2026-10-01_00_07_05_net8.0.trx",
+        "start": "2026-10-01T00:07:04.8179547+07:00",
+        "finish": "2026-10-01T00:11:05.6601061+07:00",
+        "runWallS": 240.84,
+        "summedCaseS": 489.83,
+        "cases": 724,
+        "outcomes": {
+          "Passed": 602,
+          "Failed": 122
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Guard.Tests.VerificationBoundaryWorkflowTests",
+            "durationS": 239.62,
+            "cases": 59,
+            "failed": 24
+          },
+          {
+            "class": "FusionRpg.Guard.Tests.DocBoundaryTests",
+            "durationS": 47.43,
+            "cases": 4,
+            "failed": 3
+          },
+          {
+            "class": "FusionRpg.Guard.Tests.SplitCoreVerificationMappingTests",
+            "durationS": 14.31,
+            "cases": 3,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Guard.Tests.TuningImmutabilityGuardTests",
+            "durationS": 13.53,
+            "cases": 11,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Guard.Tests.RepoBoundaryGuardTests",
+            "durationS": 12.16,
+            "cases": 11,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Guard.Tests.TestSubstrateGuardTests",
+            "durationS": 11.73,
+            "cases": 11,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Guard.Tests.VocabRenameTests",
+            "durationS": 10.83,
+            "cases": 35,
+            "failed": 2
+          },
+          {
+            "class": "FusionRpg.Guard.Tests.BattleResponsibilityGuardTests",
+            "durationS": 9.33,
+            "cases": 13,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Guard.Tests.GuardRunnerTests",
+            "durationS": 9.29,
+            "cases": 11,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Guard.Tests.ClassSystemGuardTests",
+            "durationS": 8.14,
+            "cases": 16,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 43,
+        "levels": {
+          "focused": 18,
+          "module": 21,
+          "seam": 4
+        },
+        "groups": [
+          "guard"
+        ],
+        "sampleIds": [
+          "battle-responsibility-guard",
+          "gen-checks-scripts",
+          "fe-debt-register",
+          "guard-tests-fallback",
+          "guard-verification-boundary-tests",
+          "ci-workflows",
+          "enforcement-registry",
+          "guard-runner"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.E2E.Tests",
+      "csproj": "gk-core/tests/FusionRpg.E2E.Tests/FusionRpg.E2E.Tests.csproj",
+      "csFiles": 63,
+      "staticMarkers": 296,
+      "factMarkers": 296,
+      "theoryMarkers": 0,
+      "manifestIncludes": null,
+      "inCoreGroup": false,
+      "durationTrust": "process-host-heavy: cases boot real server/process hosts; per-case wall is host startup plus scenario",
+      "latestWallS": 248.73,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.E2E.Tests/TestResults/m.trx",
+        "start": "2026-09-30T16:55:43.2865270+07:00",
+        "finish": "2026-09-30T16:59:52.0199533+07:00",
+        "runWallS": 248.73,
+        "summedCaseS": 239.92,
+        "cases": 296,
+        "outcomes": {
+          "Passed": 289,
+          "Failed": 7
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.E2E.Tests.RpgSimProcessHostTests",
+            "durationS": 50.53,
+            "cases": 3,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.E2E.Tests.RpgSimInProcHostTests",
+            "durationS": 46.59,
+            "cases": 4,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.E2E.Tests.RpgSimClockOffsetTests",
+            "durationS": 39.75,
+            "cases": 2,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.E2E.Tests.RpgSimRunnerTests",
+            "durationS": 32.74,
+            "cases": 4,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.E2E.Tests.RpgSimGoldenTests",
+            "durationS": 9.12,
+            "cases": 2,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.E2E.Tests.LeadNamesBootE2ETests",
+            "durationS": 7.99,
+            "cases": 1,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.E2E.Tests.SimEffectGateHostTests",
+            "durationS": 7.97,
+            "cases": 2,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.E2E.Tests.ActionBudgetReportTests",
+            "durationS": 7.7,
+            "cases": 1,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.E2E.Tests.StorageE2ETests",
+            "durationS": 6.73,
+            "cases": 7,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.E2E.Tests.CatalogAndStressE2ETests",
+            "durationS": 4.77,
+            "cases": 6,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 25,
+        "levels": {
+          "module": 23,
+          "focused": 1,
+          "seam": 1
+        },
+        "groups": [
+          "core-area-actions-owners",
+          "core-area-battle-owners",
+          "core-area-combat-owners",
+          "core-area-commanders-owners",
+          "core-area-creatures-owners",
+          "core-area-effects-owners",
+          "core-area-expeditions-owners",
+          "core-area-hud-owners",
+          "core-area-match-owners",
+          "core-area-overlay-owners",
+          "core-area-power-owners",
+          "core-area-progression-owners",
+          "core-area-saves-owners",
+          "core-area-stats-owners",
+          "core-area-status-owners",
+          "core-area-vfx-owners",
+          "core-area-world-owners",
+          "e2e"
+        ],
+        "sampleIds": [
+          "e2e-tests-fallback",
+          "e2e-scenario-fixtures",
+          "rpgsim-tool",
+          "e2e-action-unlock",
+          "e2e-action-budget-report",
+          "tuning-action-unlock",
+          "core-area-expeditions",
+          "core-area-progression"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Server.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Server.Tests/FusionRpg.Server.Tests.csproj",
+      "csFiles": 135,
+      "staticMarkers": 885,
+      "factMarkers": 876,
+      "theoryMarkers": 9,
+      "manifestIncludes": null,
+      "inCoreGroup": false,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 179.0,
+      "latestWallSource": "console-2026-12-30",
+      "console": {
+        "project": "FusionRpg.Server.Tests",
+        "dll": "FusionRpg.Server.Tests",
+        "verdict": "Failed",
+        "total": 912,
+        "passed": 911,
+        "failed": 1,
+        "skipped": 0,
+        "duration_s": 179.0,
+        "source": "tasks/reports/test-case-map/20261230-server-tests.tail.txt",
+        "marker_path": null
+      },
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Server.Tests/TestResults/NeneScarlet_DESKTOP-3829UUI_2026-09-30_23_01_18_net8.0.trx",
+        "start": "2026-09-30T23:01:16.5035776+07:00",
+        "finish": "2026-09-30T23:04:15.3289344+07:00",
+        "runWallS": 178.83,
+        "summedCaseS": 104.95,
+        "cases": 899,
+        "outcomes": {
+          "Passed": 893,
+          "Failed": 6
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Server.Tests.LawnQuickStartEndpointTests",
+            "durationS": 29.25,
+            "cases": 19,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Server.Tests.GameStateEndpointTests",
+            "durationS": 10.75,
+            "cases": 3,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Server.Tests.DelveBattleSessionTests",
+            "durationS": 6.59,
+            "cases": 7,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Server.Tests.DelveBattleSessionManagerTests",
+            "durationS": 5.3,
+            "cases": 19,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Server.Tests.DelveRoomEncounterTests",
+            "durationS": 5.09,
+            "cases": 5,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Server.Tests.Gates.AptitudePresetActivationTests",
+            "durationS": 3.44,
+            "cases": 15,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Server.Tests.CompiledPushTests",
+            "durationS": 2.27,
+            "cases": 20,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Server.Tests.Notifications.CacheNotifySourceTests",
+            "durationS": 2.05,
+            "cases": 6,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Server.Tests.DelveWildEndpointsTests",
+            "durationS": 1.92,
+            "cases": 18,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Server.Tests.PlayerRoutingTests",
+            "durationS": 1.43,
+            "cases": 6,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 79,
+        "levels": {
+          "focused": 30,
+          "module": 48,
+          "seam": 1
+        },
+        "groups": [
+          "core-area-actions-owners",
+          "core-area-activity-owners",
+          "core-area-actorsurface-owners",
+          "core-area-aura-owners",
+          "core-area-battle-owners",
+          "core-area-combat-owners",
+          "core-area-commanders-owners",
+          "core-area-creatures-owners",
+          "core-area-delve-owners",
+          "core-area-dungeon-owners",
+          "core-area-effects-owners",
+          "core-area-expeditions-owners",
+          "core-area-match-owners",
+          "core-area-overlay-owners",
+          "core-area-passivetree-owners",
+          "core-area-power-owners",
+          "core-area-progression-owners",
+          "core-area-saves-owners",
+          "core-area-stats-owners",
+          "core-area-status-owners",
+          "core-area-world-owners",
+          "core-item-equip-seam",
+          "server"
+        ],
+        "sampleIds": [
+          "server-liveness-invalidation",
+          "server-aura-catalog",
+          "server-delve-live-push",
+          "server-derived-audit",
+          "server-derived-surface",
+          "server-build-preset",
+          "server-fallback",
+          "server-item-workbench"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Tests/FusionRpg.Core.Tests.csproj",
+      "csFiles": 623,
+      "staticMarkers": 5622,
+      "factMarkers": 5340,
+      "theoryMarkers": 282,
+      "manifestIncludes": null,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 48.5,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Tests/TestResults/NeneScarlet_DESKTOP-3829UUI_2026-09-30_20_11_10_net8.0.trx",
+        "start": "2026-09-30T20:11:08.8684072+07:00",
+        "finish": "2026-09-30T20:11:57.3660245+07:00",
+        "runWallS": 48.5,
+        "summedCaseS": 46.77,
+        "cases": 9753,
+        "outcomes": {
+          "Passed": 9753
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.World.Turn.DistrictAssaultResolverTests",
+            "durationS": 12.3,
+            "cases": 20,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Battle.HybridAtbSweepTests",
+            "durationS": 3.46,
+            "cases": 3,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Creatures.CreatureRecipeCatalogTests",
+            "durationS": 3.29,
+            "cases": 23,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Delve.Domains.DomainEncounterCoverageTests",
+            "durationS": 1.91,
+            "cases": 11,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Creatures.ConcreteSpeciesSeedReaderTests",
+            "durationS": 1.85,
+            "cases": 10,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Actions.ResolvableHereTests",
+            "durationS": 1.74,
+            "cases": 14,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Battle.Siege.SiegeAiTests",
+            "durationS": 1.65,
+            "cases": 22,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.World.Topology.ReconnectionCostBench",
+            "durationS": 0.94,
+            "cases": 1,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Creatures.CorpusDumpTests",
+            "durationS": 0.89,
+            "cases": 12,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Creatures.CreatureQualityReportTests",
+            "durationS": 0.89,
+            "cases": 2,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 123,
+        "levels": {
+          "focused": 30,
+          "module": 91,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-actions-owners",
+          "core-area-activity-owners",
+          "core-area-aura-owners",
+          "core-area-balance-owners",
+          "core-area-battle-owners",
+          "core-area-combat-owners",
+          "core-area-commanders-owners",
+          "core-area-creatures-owners",
+          "core-area-delve-owners",
+          "core-area-diagnostics-owners",
+          "core-area-dungeon-owners",
+          "core-area-effects-owners",
+          "core-area-expeditions-owners",
+          "core-area-match-owners",
+          "core-area-passivetree-owners",
+          "core-area-power-owners",
+          "core-area-saves-owners",
+          "core-area-scope-owners",
+          "core-area-stats-owners",
+          "core-area-status-owners",
+          "core-area-vfx-owners",
+          "core-area-world-owners",
+          "core-item-equip-seam",
+          "tuning-equipment-requirements-seam"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.ClassSystem.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.ClassSystem.Tests/FusionRpg.Core.ClassSystem.Tests.csproj",
+      "csFiles": 23,
+      "staticMarkers": 214,
+      "factMarkers": 204,
+      "theoryMarkers": 10,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 11.0,
+      "latestWallSource": "console-2026-12-30",
+      "console": {
+        "project": "FusionRpg.Core.ClassSystem.Tests",
+        "dll": "FusionRpg.Core.ClassSystem.Tests",
+        "verdict": "Passed",
+        "total": 238,
+        "passed": 238,
+        "failed": 0,
+        "skipped": 0,
+        "duration_s": 11.0,
+        "source": "tasks/reports/test-case-map/agent-run-20261230-partial.txt",
+        "marker_path": "tests/FusionRpg.Core.ClassSystem.Tests/FusionRpg.Core.ClassSystem.Tests.csproj"
+      },
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.ClassSystem.Tests/TestResults/m.trx",
+        "start": "2026-09-30T16:55:31.7806798+07:00",
+        "finish": "2026-09-30T16:55:38.9871695+07:00",
+        "runWallS": 7.21,
+        "summedCaseS": 1.34,
+        "cases": 238,
+        "outcomes": {
+          "Passed": 227,
+          "Failed": 11
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.ClassSystem.ReaderCensusTests",
+            "durationS": 0.96,
+            "cases": 3,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ClassSystem.AptitudeMatrixTests",
+            "durationS": 0.14,
+            "cases": 12,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ClassSystem.PowerIndexHydrationTests",
+            "durationS": 0.07,
+            "cases": 3,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ClassSystem.AptitudeTuningTests",
+            "durationS": 0.04,
+            "cases": 43,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ClassSystem.AptitudeSubsystemTests",
+            "durationS": 0.03,
+            "cases": 18,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ClassSystem.AptitudeResolverTests",
+            "durationS": 0.02,
+            "cases": 24,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ClassSystem.AptitudeReadFunctionsTests",
+            "durationS": 0.02,
+            "cases": 31,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ClassSystem.AptitudeAllocationTests",
+            "durationS": 0.01,
+            "cases": 19,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ClassSystem.AptitudeCatalogTests",
+            "durationS": 0.01,
+            "cases": 9,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ClassSystem.PoiseResourceTests",
+            "durationS": 0.01,
+            "cases": 7,
+            "failed": 3
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 106,
+        "levels": {
+          "focused": 30,
+          "module": 74,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-battle-owners",
+          "core-area-commanders-owners",
+          "core-area-power-owners",
+          "core-area-saves-owners",
+          "core-area-stats-owners",
+          "core-classsystem"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Balance.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Balance.Tests/FusionRpg.Core.Balance.Tests.csproj",
+      "csFiles": 21,
+      "staticMarkers": 192,
+      "factMarkers": 178,
+      "theoryMarkers": 14,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 10.29,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Balance.Tests/TestResults/m.trx",
+        "start": "2026-09-30T17:00:05.0216442+07:00",
+        "finish": "2026-09-30T17:00:15.3145208+07:00",
+        "runWallS": 10.29,
+        "summedCaseS": 9.36,
+        "cases": 211,
+        "outcomes": {
+          "Passed": 210,
+          "Failed": 1
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Balance.ResidualFitLoopTests",
+            "durationS": 4.56,
+            "cases": 7,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Balance.DominanceBaselineTests",
+            "durationS": 2.3,
+            "cases": 3,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Balance.RealDataAggregateTests",
+            "durationS": 0.89,
+            "cases": 2,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Balance.TerminationGuardTests",
+            "durationS": 0.59,
+            "cases": 11,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Balance.ProvePredictorTests",
+            "durationS": 0.36,
+            "cases": 1,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Balance.ResolverMatchesSimulatorTests",
+            "durationS": 0.34,
+            "cases": 2,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Balance.ComboPricingBoundGuardTests",
+            "durationS": 0.13,
+            "cases": 1,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Balance.GearedCornerTests",
+            "durationS": 0.08,
+            "cases": 11,
+            "failed": 1
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Balance.DominanceGuardTests",
+            "durationS": 0.05,
+            "cases": 8,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Balance.ActionScheduleMatchesCorePolicyTests",
+            "durationS": 0.03,
+            "cases": 3,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 111,
+        "levels": {
+          "focused": 30,
+          "module": 79,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-actions-owners",
+          "core-area-balance-owners",
+          "core-area-battle-owners",
+          "core-area-combat-owners",
+          "core-area-effects-owners",
+          "core-area-match-owners",
+          "core-area-power-owners",
+          "core-area-stats-owners",
+          "core-balance",
+          "core-item-equip-seam"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Dungeon.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Dungeon.Tests/FusionRpg.Core.Dungeon.Tests.csproj",
+      "csFiles": 2,
+      "staticMarkers": 57,
+      "factMarkers": 55,
+      "theoryMarkers": 2,
+      "manifestIncludes": 2,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 7.18,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Dungeon.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.6262921+07:00",
+        "finish": "2026-09-30T14:46:35.8033304+07:00",
+        "runWallS": 7.18,
+        "summedCaseS": 2.47,
+        "cases": 61,
+        "outcomes": {
+          "Passed": 61
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Dungeon.DungeonTuningTests",
+            "durationS": 2.39,
+            "cases": 31,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Dungeon.DungeonRegistryTests",
+            "durationS": 0.08,
+            "cases": 30,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-dungeon-owners",
+          "core-dungeon"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Items.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Items.Tests/FusionRpg.Core.Items.Tests.csproj",
+      "csFiles": 82,
+      "staticMarkers": 1184,
+      "factMarkers": 1148,
+      "theoryMarkers": 36,
+      "manifestIncludes": 78,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 6.29,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Items.Tests/TestResults/after.trx",
+        "start": "2026-09-30T15:23:41.9755249+07:00",
+        "finish": "2026-09-30T15:23:48.2626296+07:00",
+        "runWallS": 6.29,
+        "summedCaseS": 5.36,
+        "cases": 1470,
+        "outcomes": {
+          "Passed": 1467,
+          "Failed": 3
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Items.LootPipelineTests",
+            "durationS": 0.95,
+            "cases": 42,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Items.UniqueCorpusTests",
+            "durationS": 0.93,
+            "cases": 19,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Items.ThresholdGrantCorpusTests",
+            "durationS": 0.61,
+            "cases": 19,
+            "failed": 1
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Items.ItemCardTests",
+            "durationS": 0.44,
+            "cases": 61,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Items.ItemGrantedActionTests",
+            "durationS": 0.24,
+            "cases": 55,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Items.WorldSectorLootSourceTests",
+            "durationS": 0.14,
+            "cases": 16,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Items.CharmCarryCorpusTests",
+            "durationS": 0.14,
+            "cases": 15,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Items.RarityOverlapSimulatorTests",
+            "durationS": 0.13,
+            "cases": 9,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Items.ItemSurfaceTests",
+            "durationS": 0.12,
+            "cases": 32,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Items.SalvagePolicyTests",
+            "durationS": 0.1,
+            "cases": 16,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 113,
+        "levels": {
+          "focused": 30,
+          "module": 81,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-actions-owners",
+          "core-area-balance-owners",
+          "core-area-battle-owners",
+          "core-area-creatures-owners",
+          "core-area-effects-owners",
+          "core-area-expeditions-owners",
+          "core-area-match-owners",
+          "core-area-power-owners",
+          "core-area-stats-owners",
+          "core-area-world-owners",
+          "core-item-equip-seam",
+          "core-items",
+          "tuning-equipment-requirements-seam"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.EffectScenarioRunnerTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.EffectScenarioRunnerTests.Tests/FusionRpg.Core.EffectScenarioRunnerTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 2,
+      "factMarkers": 1,
+      "theoryMarkers": 1,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.81,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.EffectScenarioRunnerTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.4791336+07:00",
+        "finish": "2026-09-30T14:46:33.2886133+07:00",
+        "runWallS": 4.81,
+        "summedCaseS": 0.25,
+        "cases": 20,
+        "outcomes": {
+          "Passed": 20
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.EffectScenarioRunnerTests",
+            "durationS": 0.25,
+            "cases": 20,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-effects-owners",
+          "core-effectscenariorunnertests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.GameProfileConstantsTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.GameProfileConstantsTests.Tests/FusionRpg.Core.GameProfileConstantsTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 3,
+      "factMarkers": 3,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.81,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.GameProfileConstantsTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.5353285+07:00",
+        "finish": "2026-09-30T14:46:33.3469609+07:00",
+        "runWallS": 4.81,
+        "summedCaseS": 0.19,
+        "cases": 3,
+        "outcomes": {
+          "Passed": 3
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.GameProfileConstantsTests",
+            "durationS": 0.19,
+            "cases": 3,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 99,
+        "levels": {
+          "focused": 30,
+          "module": 67,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-gameprofileconstantstests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.UniqueBindingsTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.UniqueBindingsTests.Tests/FusionRpg.Core.UniqueBindingsTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 15,
+      "factMarkers": 15,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.78,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.UniqueBindingsTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.2552793+07:00",
+        "finish": "2026-09-30T14:46:33.0311098+07:00",
+        "runWallS": 4.78,
+        "summedCaseS": 0.31,
+        "cases": 15,
+        "outcomes": {
+          "Passed": 15
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.UniqueLoadoutSpecTests",
+            "durationS": 0.29,
+            "cases": 5,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.UniqueBindingsTests",
+            "durationS": 0.01,
+            "cases": 8,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.UniqueOwnerBinderTests",
+            "durationS": 0.0,
+            "cases": 2,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 101,
+        "levels": {
+          "focused": 30,
+          "module": 69,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-match-owners",
+          "core-area-stats-owners",
+          "core-uniquebindingstests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.AchievementTitlesTuningTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.AchievementTitlesTuningTests.Tests/FusionRpg.Core.AchievementTitlesTuningTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 3,
+      "factMarkers": 2,
+      "theoryMarkers": 1,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.77,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.AchievementTitlesTuningTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.6504597+07:00",
+        "finish": "2026-09-30T14:46:33.4189369+07:00",
+        "runWallS": 4.77,
+        "summedCaseS": 0.12,
+        "cases": 15,
+        "outcomes": {
+          "Passed": 15
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.AchievementTitlesTuningTests",
+            "durationS": 0.12,
+            "cases": 15,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-achievementtitles",
+          "core-area-achievements-owners"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.RpgXpAwardMapTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.RpgXpAwardMapTests.Tests/FusionRpg.Core.RpgXpAwardMapTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 12,
+      "factMarkers": 9,
+      "theoryMarkers": 3,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.74,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.RpgXpAwardMapTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.5502270+07:00",
+        "finish": "2026-09-30T14:46:33.2920914+07:00",
+        "runWallS": 4.74,
+        "summedCaseS": 0.28,
+        "cases": 20,
+        "outcomes": {
+          "Passed": 20
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.RpgXpAwardMapTests",
+            "durationS": 0.28,
+            "cases": 20,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 101,
+        "levels": {
+          "focused": 30,
+          "module": 69,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-activity-owners",
+          "core-area-progression-owners",
+          "core-rpgxpawardmaptests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.OnboardingCheckpointEvaluatorTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.OnboardingCheckpointEvaluatorTests.Tests/FusionRpg.Core.OnboardingCheckpointEvaluatorTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 6,
+      "factMarkers": 6,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.71,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.OnboardingCheckpointEvaluatorTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.5506857+07:00",
+        "finish": "2026-09-30T14:46:33.2584800+07:00",
+        "runWallS": 4.71,
+        "summedCaseS": 0.2,
+        "cases": 6,
+        "outcomes": {
+          "Passed": 6
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.OnboardingCheckpointEvaluatorTests",
+            "durationS": 0.2,
+            "cases": 6,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-onboardingcheckpointevaluatortests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.CombatFanoutTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.CombatFanoutTests.Tests/FusionRpg.Core.CombatFanoutTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 5,
+      "factMarkers": 5,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.68,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.CombatFanoutTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.2873653+07:00",
+        "finish": "2026-09-30T14:46:32.9633329+07:00",
+        "runWallS": 4.68,
+        "summedCaseS": 0.35,
+        "cases": 5,
+        "outcomes": {
+          "Passed": 5
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.CombatFanoutTests",
+            "durationS": 0.35,
+            "cases": 5,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 101,
+        "levels": {
+          "focused": 30,
+          "module": 69,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-combat-owners",
+          "core-area-effects-owners",
+          "core-combatfanouttests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Effects.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Effects.Tests/FusionRpg.Core.Effects.Tests.csproj",
+      "csFiles": 2,
+      "staticMarkers": 12,
+      "factMarkers": 12,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.63,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Effects.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.6963586+07:00",
+        "finish": "2026-09-30T14:46:33.3237518+07:00",
+        "runWallS": 4.63,
+        "summedCaseS": 0.34,
+        "cases": 12,
+        "outcomes": {
+          "Passed": 12
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.PatronAuraScopeTests",
+            "durationS": 0.34,
+            "cases": 7,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.OverlayFilterInstakillTests",
+            "durationS": 0.0,
+            "cases": 5,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 102,
+        "levels": {
+          "focused": 30,
+          "module": 70,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-creatures-owners",
+          "core-area-effects-owners",
+          "core-area-stats-owners",
+          "core-effects"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.SimEngineMatchOverlayTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.SimEngineMatchOverlayTests.Tests/FusionRpg.Core.SimEngineMatchOverlayTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 8,
+      "factMarkers": 8,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.47,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.SimEngineMatchOverlayTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.3185650+07:00",
+        "finish": "2026-09-30T14:46:32.7932252+07:00",
+        "runWallS": 4.47,
+        "summedCaseS": 0.4,
+        "cases": 8,
+        "outcomes": {
+          "Passed": 8
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.SimEngineMatchOverlayTests",
+            "durationS": 0.27,
+            "cases": 6,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.MatchDataBanGuardTests",
+            "durationS": 0.13,
+            "cases": 2,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-match-owners",
+          "core-simenginematchoverlaytests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Events.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Events.Tests/FusionRpg.Core.Events.Tests.csproj",
+      "csFiles": 9,
+      "staticMarkers": 89,
+      "factMarkers": 87,
+      "theoryMarkers": 2,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.45,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Events.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.1043202+07:00",
+        "finish": "2026-09-30T14:46:32.5494863+07:00",
+        "runWallS": 4.45,
+        "summedCaseS": 0.76,
+        "cases": 95,
+        "outcomes": {
+          "Passed": 95
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Events.DeferredForgetQueueTests",
+            "durationS": 0.43,
+            "cases": 4,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Events.EventDrainIntegrationTests",
+            "durationS": 0.2,
+            "cases": 7,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Events.ProcMergeMathTests",
+            "durationS": 0.07,
+            "cases": 8,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Events.EventDrainTests",
+            "durationS": 0.02,
+            "cases": 38,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Events.EntityLivenessTests",
+            "durationS": 0.02,
+            "cases": 13,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Events.GameEventRecTests",
+            "durationS": 0.01,
+            "cases": 8,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Events.EventCoalescerTests",
+            "durationS": 0.0,
+            "cases": 11,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Events.AttackerPowerByPtrTests",
+            "durationS": 0.0,
+            "cases": 1,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Events.GameEventRingTests",
+            "durationS": 0.0,
+            "cases": 5,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 104,
+        "levels": {
+          "focused": 30,
+          "module": 72,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-combat-owners",
+          "core-area-effects-owners",
+          "core-area-stats-owners",
+          "core-area-status-owners",
+          "core-events"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.PvzStatsApplyGateTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.PvzStatsApplyGateTests.Tests/FusionRpg.Core.PvzStatsApplyGateTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 12,
+      "factMarkers": 10,
+      "theoryMarkers": 2,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.4,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.PvzStatsApplyGateTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:29.9709490+07:00",
+        "finish": "2026-09-30T14:46:34.3670843+07:00",
+        "runWallS": 4.4,
+        "summedCaseS": 0.22,
+        "cases": 18,
+        "outcomes": {
+          "Passed": 18
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.PvzStatsApplyGateTests",
+            "durationS": 0.17,
+            "cases": 12,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.PvzStatsResolveGateTests",
+            "durationS": 0.04,
+            "cases": 5,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.PvzStatsPluginOrderTests",
+            "durationS": 0.01,
+            "cases": 1,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-stats-owners",
+          "core-pvzstatsapplygatetests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Vfx.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Vfx.Tests/FusionRpg.Core.Vfx.Tests.csproj",
+      "csFiles": 19,
+      "staticMarkers": 163,
+      "factMarkers": 159,
+      "theoryMarkers": 4,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.31,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Vfx.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:29.6717730+07:00",
+        "finish": "2026-09-30T14:46:33.9776327+07:00",
+        "runWallS": 4.31,
+        "summedCaseS": 0.44,
+        "cases": 182,
+        "outcomes": {
+          "Passed": 182
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Vfx.VfxImpactStampTuningTests",
+            "durationS": 0.19,
+            "cases": 10,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Vfx.StatusVfxIdentityCollisionTests",
+            "durationS": 0.05,
+            "cases": 23,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Vfx.VfxAuraMathTests",
+            "durationS": 0.04,
+            "cases": 23,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Vfx.VfxCueMapperAndFunnelElementsTests",
+            "durationS": 0.04,
+            "cases": 6,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Vfx.StatusVfxCuesTests",
+            "durationS": 0.02,
+            "cases": 5,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Vfx.StatusVfxIdentityAuditTests",
+            "durationS": 0.02,
+            "cases": 17,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Vfx.VfxRulesAndCatalogTests",
+            "durationS": 0.01,
+            "cases": 5,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Vfx.StatusFxCategoryClosureTests",
+            "durationS": 0.01,
+            "cases": 2,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Vfx.StatusVfxEndTests",
+            "durationS": 0.01,
+            "cases": 6,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Vfx.UnitFrameTests",
+            "durationS": 0.01,
+            "cases": 20,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 103,
+        "levels": {
+          "focused": 30,
+          "module": 71,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-effects-owners",
+          "core-area-stats-owners",
+          "core-area-status-owners",
+          "core-area-vfx-owners",
+          "core-vfx"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Saves.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Saves.Tests/FusionRpg.Core.Saves.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 8,
+      "factMarkers": 6,
+      "theoryMarkers": 2,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.22,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Saves.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.5502343+07:00",
+        "finish": "2026-09-30T14:46:32.7694399+07:00",
+        "runWallS": 4.22,
+        "summedCaseS": 0.24,
+        "cases": 11,
+        "outcomes": {
+          "Passed": 11
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Saves.NewSaveEmpiresTests",
+            "durationS": 0.24,
+            "cases": 11,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 101,
+        "levels": {
+          "focused": 30,
+          "module": 69,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-commanders-owners",
+          "core-area-saves-owners",
+          "core-saves"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.CombatDotTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.CombatDotTests.Tests/FusionRpg.Core.CombatDotTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 9,
+      "factMarkers": 9,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.21,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.CombatDotTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.2288286+07:00",
+        "finish": "2026-09-30T14:46:32.4401620+07:00",
+        "runWallS": 4.21,
+        "summedCaseS": 0.71,
+        "cases": 9,
+        "outcomes": {
+          "Passed": 9
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.CombatDotTests",
+            "durationS": 0.71,
+            "cases": 9,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 102,
+        "levels": {
+          "focused": 30,
+          "module": 70,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-combat-owners",
+          "core-area-effects-owners",
+          "core-area-status-owners",
+          "core-combatdottests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.SimEngineShieldTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.SimEngineShieldTests.Tests/FusionRpg.Core.SimEngineShieldTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 6,
+      "factMarkers": 6,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.2,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.SimEngineShieldTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.2752902+07:00",
+        "finish": "2026-09-30T14:46:32.4707574+07:00",
+        "runWallS": 4.2,
+        "summedCaseS": 0.35,
+        "cases": 6,
+        "outcomes": {
+          "Passed": 6
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.SimEngineShieldTests",
+            "durationS": 0.35,
+            "cases": 6,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 99,
+        "levels": {
+          "focused": 30,
+          "module": 67,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-simengineshieldtests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.PvzActivityRollupBuilderTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.PvzActivityRollupBuilderTests.Tests/FusionRpg.Core.PvzActivityRollupBuilderTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 8,
+      "factMarkers": 8,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.17,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.PvzActivityRollupBuilderTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.6331556+07:00",
+        "finish": "2026-09-30T14:46:32.8073147+07:00",
+        "runWallS": 4.17,
+        "summedCaseS": 0.17,
+        "cases": 8,
+        "outcomes": {
+          "Passed": 8
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.PvzActivityRollupBuilderTests",
+            "durationS": 0.17,
+            "cases": 8,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-activity-owners",
+          "core-pvzactivityrollupbuildertests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.StatMathAndSimTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.StatMathAndSimTests.Tests/FusionRpg.Core.StatMathAndSimTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 14,
+      "factMarkers": 14,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.15,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.StatMathAndSimTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.1108294+07:00",
+        "finish": "2026-09-30T14:46:32.2605052+07:00",
+        "runWallS": 4.15,
+        "summedCaseS": 0.45,
+        "cases": 14,
+        "outcomes": {
+          "Passed": 14
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.StatMathTests",
+            "durationS": 0.24,
+            "cases": 3,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.SimEngineTests",
+            "durationS": 0.22,
+            "cases": 11,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 99,
+        "levels": {
+          "focused": 30,
+          "module": 67,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-statmathandsimtests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.BoardProjectionTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.BoardProjectionTests.Tests/FusionRpg.Core.BoardProjectionTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 7,
+      "factMarkers": 7,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.08,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.BoardProjectionTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.1956220+07:00",
+        "finish": "2026-09-30T14:46:32.2726354+07:00",
+        "runWallS": 4.08,
+        "summedCaseS": 0.44,
+        "cases": 7,
+        "outcomes": {
+          "Passed": 7
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.BoardProjectionTests",
+            "durationS": 0.44,
+            "cases": 7,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-match-owners",
+          "core-boardprojectiontests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.OverlayApplyGuardTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.OverlayApplyGuardTests.Tests/FusionRpg.Core.OverlayApplyGuardTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 3,
+      "factMarkers": 3,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.07,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.OverlayApplyGuardTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.2384651+07:00",
+        "finish": "2026-09-30T14:46:32.3049443+07:00",
+        "runWallS": 4.07,
+        "summedCaseS": 0.26,
+        "cases": 3,
+        "outcomes": {
+          "Passed": 3
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.OverlayApplyGuardTests",
+            "durationS": 0.26,
+            "cases": 3,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-effects-owners",
+          "core-overlayapplyguardtests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.PvzStatsSheetComposerTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.PvzStatsSheetComposerTests.Tests/FusionRpg.Core.PvzStatsSheetComposerTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 2,
+      "factMarkers": 2,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 4.05,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.PvzStatsSheetComposerTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:30.1243517+07:00",
+        "finish": "2026-09-30T14:46:34.1731483+07:00",
+        "runWallS": 4.05,
+        "summedCaseS": 0.2,
+        "cases": 2,
+        "outcomes": {
+          "Passed": 2
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.PvzStatsSheetComposerTests",
+            "durationS": 0.2,
+            "cases": 2,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-stats-owners",
+          "core-pvzstatssheetcomposertests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.MatchRuntimeTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.MatchRuntimeTests.Tests/FusionRpg.Core.MatchRuntimeTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 40,
+      "factMarkers": 40,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 3.72,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.MatchRuntimeTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.1975057+07:00",
+        "finish": "2026-09-30T14:46:31.9209222+07:00",
+        "runWallS": 3.72,
+        "summedCaseS": 0.28,
+        "cases": 40,
+        "outcomes": {
+          "Passed": 40
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.MatchRuntimeTests",
+            "durationS": 0.28,
+            "cases": 40,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-match-owners",
+          "core-matchruntimetests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.EffectGrantSessionTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.EffectGrantSessionTests.Tests/FusionRpg.Core.EffectGrantSessionTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 5,
+      "factMarkers": 5,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 3.49,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.EffectGrantSessionTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:30.1259480+07:00",
+        "finish": "2026-09-30T14:46:33.6114024+07:00",
+        "runWallS": 3.49,
+        "summedCaseS": 0.18,
+        "cases": 5,
+        "outcomes": {
+          "Passed": 5
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.EffectGrantSessionTests",
+            "durationS": 0.18,
+            "cases": 5,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-effects-owners",
+          "core-effectgrantsessiontests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Stats.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Stats.Tests/FusionRpg.Core.Stats.Tests.csproj",
+      "csFiles": 24,
+      "staticMarkers": 227,
+      "factMarkers": 208,
+      "theoryMarkers": 19,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 3.45,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Stats.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:34.4057089+07:00",
+        "finish": "2026-09-30T14:46:37.8584908+07:00",
+        "runWallS": 3.45,
+        "summedCaseS": 0.49,
+        "cases": 291,
+        "outcomes": {
+          "Passed": 291
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Stats.SpawnHpPinTests",
+            "durationS": 0.11,
+            "cases": 11,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Stats.Aptitudes.PointBudgetTests",
+            "durationS": 0.07,
+            "cases": 21,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Stats.Aptitudes.AptitudeAllocationJsonTests",
+            "durationS": 0.06,
+            "cases": 3,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Stats.Aptitudes.UniqueCreatureAllocationTests",
+            "durationS": 0.05,
+            "cases": 7,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Stats.ChannelModsHubParityTests",
+            "durationS": 0.04,
+            "cases": 7,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Stats.AtomDerivedSubsystemTests",
+            "durationS": 0.02,
+            "cases": 18,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Stats.AptitudePresetCaptureTests",
+            "durationS": 0.02,
+            "cases": 11,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Stats.GrantedDerivedAtomReaderTests",
+            "durationS": 0.02,
+            "cases": 23,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Stats.ActorChannelsTests",
+            "durationS": 0.01,
+            "cases": 12,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Stats.Derived.SpeciesLayerSubsystemTests",
+            "durationS": 0.01,
+            "cases": 17,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 110,
+        "levels": {
+          "focused": 30,
+          "module": 78,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-battle-owners",
+          "core-area-combat-owners",
+          "core-area-commanders-owners",
+          "core-area-creatures-owners",
+          "core-area-effects-owners",
+          "core-area-expeditions-owners",
+          "core-area-power-owners",
+          "core-area-progression-owners",
+          "core-area-saves-owners",
+          "core-area-scope-owners",
+          "core-area-stats-owners",
+          "core-stats"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.MatchInjectContractTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.MatchInjectContractTests.Tests/FusionRpg.Core.MatchInjectContractTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 11,
+      "factMarkers": 11,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 3.32,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.MatchInjectContractTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:33.4169478+07:00",
+        "finish": "2026-09-30T14:46:36.7360815+07:00",
+        "runWallS": 3.32,
+        "summedCaseS": 0.14,
+        "cases": 11,
+        "outcomes": {
+          "Passed": 11
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.MatchInjectContractTests",
+            "durationS": 0.14,
+            "cases": 11,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-match-owners",
+          "core-matchinjectcontracttests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Lawn.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Lawn.Tests/FusionRpg.Core.Lawn.Tests.csproj",
+      "csFiles": 2,
+      "staticMarkers": 15,
+      "factMarkers": 15,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 3.06,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Lawn.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.5775645+07:00",
+        "finish": "2026-09-30T14:46:31.6421226+07:00",
+        "runWallS": 3.06,
+        "summedCaseS": 0.27,
+        "cases": 15,
+        "outcomes": {
+          "Passed": 15
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Lawn.MoveQueueTests",
+            "durationS": 0.27,
+            "cases": 7,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Lawn.MoveDecisionPolicyTests",
+            "durationS": 0.0,
+            "cases": 8,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-lawn-owners",
+          "core-lawn"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.EffectPluginLifecycleTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.EffectPluginLifecycleTests.Tests/FusionRpg.Core.EffectPluginLifecycleTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 10,
+      "factMarkers": 10,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 3.03,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.EffectPluginLifecycleTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:33.0919211+07:00",
+        "finish": "2026-09-30T14:46:36.1208469+07:00",
+        "runWallS": 3.03,
+        "summedCaseS": 0.21,
+        "cases": 10,
+        "outcomes": {
+          "Passed": 10
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.EffectPluginLifecycleTests",
+            "durationS": 0.21,
+            "cases": 10,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-effects-owners",
+          "core-effectpluginlifecycletests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.TargetResolverTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.TargetResolverTests.Tests/FusionRpg.Core.TargetResolverTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 18,
+      "factMarkers": 18,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.99,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.TargetResolverTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:34.2223991+07:00",
+        "finish": "2026-09-30T14:46:37.2105443+07:00",
+        "runWallS": 2.99,
+        "summedCaseS": 0.12,
+        "cases": 18,
+        "outcomes": {
+          "Passed": 18
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.TargetResolverTests",
+            "durationS": 0.12,
+            "cases": 18,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-combat-owners",
+          "core-targetresolvertests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Match.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Match.Tests/FusionRpg.Core.Match.Tests.csproj",
+      "csFiles": 19,
+      "staticMarkers": 167,
+      "factMarkers": 167,
+      "theoryMarkers": 0,
+      "manifestIncludes": 9,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.98,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Match.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:37.5374482+07:00",
+        "finish": "2026-09-30T14:46:40.5169631+07:00",
+        "runWallS": 2.98,
+        "summedCaseS": 1.31,
+        "cases": 182,
+        "outcomes": {
+          "Passed": 182
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Match.ModsAbsorptionTests",
+            "durationS": 0.96,
+            "cases": 6,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Match.Ai.LawnDecisionLoopViewTests",
+            "durationS": 0.19,
+            "cases": 4,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Match.Ai.LawnDecisionLoopTests",
+            "durationS": 0.03,
+            "cases": 4,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Match.Ai.LawnCoreContractScanTests",
+            "durationS": 0.02,
+            "cases": 7,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Match.UniqueEquipmentAtomMappingTests",
+            "durationS": 0.02,
+            "cases": 9,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Match.Ai.LawnDecisionBudgetTests",
+            "durationS": 0.01,
+            "cases": 8,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Match.Ai.LawnHeldActionSetsTests",
+            "durationS": 0.01,
+            "cases": 13,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Match.ScopeMembershipEventsTests",
+            "durationS": 0.01,
+            "cases": 4,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Match.Ai.ZombossDeployRosterTests",
+            "durationS": 0.01,
+            "cases": 14,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Match.Ai.LawnOrderQueueTests",
+            "durationS": 0.01,
+            "cases": 13,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 102,
+        "levels": {
+          "focused": 30,
+          "module": 70,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-battle-owners",
+          "core-area-creatures-owners",
+          "core-area-match-owners",
+          "core-match"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.ActorSurface.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.ActorSurface.Tests/FusionRpg.Core.ActorSurface.Tests.csproj",
+      "csFiles": 4,
+      "staticMarkers": 34,
+      "factMarkers": 34,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.96,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.ActorSurface.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:34.1962291+07:00",
+        "finish": "2026-09-30T14:46:37.1547379+07:00",
+        "runWallS": 2.96,
+        "summedCaseS": 0.31,
+        "cases": 34,
+        "outcomes": {
+          "Passed": 34
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.ActorSurface.DerivedAuditCoverageTests",
+            "durationS": 0.2,
+            "cases": 3,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ActorSurface.DerivedStatSurfaceCatalogRejectionTests",
+            "durationS": 0.06,
+            "cases": 14,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ActorSurface.ActorSurfaceCatalogTests",
+            "durationS": 0.05,
+            "cases": 15,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ActorSurface.DerivedStatSurfaceVocabularyTests",
+            "durationS": 0.0,
+            "cases": 2,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 102,
+        "levels": {
+          "focused": 30,
+          "module": 70,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-actorsurface",
+          "core-area-actorsurface-owners",
+          "core-area-stats-owners",
+          "core-area-status-owners"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.DamageFxPaletteTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.DamageFxPaletteTests.Tests/FusionRpg.Core.DamageFxPaletteTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 4,
+      "factMarkers": 4,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.95,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.DamageFxPaletteTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:33.8437169+07:00",
+        "finish": "2026-09-30T14:46:36.7972343+07:00",
+        "runWallS": 2.95,
+        "summedCaseS": 0.13,
+        "cases": 4,
+        "outcomes": {
+          "Passed": 4
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.DamageFxPaletteTests",
+            "durationS": 0.13,
+            "cases": 4,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-effects-owners",
+          "core-damagefxpalettetests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.MatchValidatorTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.MatchValidatorTests.Tests/FusionRpg.Core.MatchValidatorTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 9,
+      "factMarkers": 9,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.94,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.MatchValidatorTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:33.8980595+07:00",
+        "finish": "2026-09-30T14:46:36.8365054+07:00",
+        "runWallS": 2.94,
+        "summedCaseS": 0.17,
+        "cases": 9,
+        "outcomes": {
+          "Passed": 9
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.MatchValidatorTests",
+            "durationS": 0.17,
+            "cases": 9,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-match-owners",
+          "core-matchvalidatortests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.SimEngineMatchIsolationTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.SimEngineMatchIsolationTests.Tests/FusionRpg.Core.SimEngineMatchIsolationTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 1,
+      "factMarkers": 1,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.89,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.SimEngineMatchIsolationTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:34.2067187+07:00",
+        "finish": "2026-09-30T14:46:37.1014775+07:00",
+        "runWallS": 2.89,
+        "summedCaseS": 0.16,
+        "cases": 1,
+        "outcomes": {
+          "Passed": 1
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.SimEngineMatchIsolationTests",
+            "durationS": 0.16,
+            "cases": 1,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-stats-owners",
+          "core-simenginematchisolationtests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Notify.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Notify.Tests/FusionRpg.Core.Notify.Tests.csproj",
+      "csFiles": 2,
+      "staticMarkers": 29,
+      "factMarkers": 25,
+      "theoryMarkers": 4,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.88,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Notify.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:33.4142750+07:00",
+        "finish": "2026-09-30T14:46:36.2941045+07:00",
+        "runWallS": 2.88,
+        "summedCaseS": 0.19,
+        "cases": 41,
+        "outcomes": {
+          "Passed": 41
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Notify.NotificationCatalogTests",
+            "durationS": 0.1,
+            "cases": 15,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Notify.NotificationDtoTests",
+            "durationS": 0.09,
+            "cases": 26,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 99,
+        "levels": {
+          "focused": 30,
+          "module": 67,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-notify"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.EffectPluginHostTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.EffectPluginHostTests.Tests/FusionRpg.Core.EffectPluginHostTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 2,
+      "factMarkers": 2,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.85,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.EffectPluginHostTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:33.8441862+07:00",
+        "finish": "2026-09-30T14:46:36.6980732+07:00",
+        "runWallS": 2.85,
+        "summedCaseS": 0.14,
+        "cases": 2,
+        "outcomes": {
+          "Passed": 2
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.EffectPluginHostTests",
+            "durationS": 0.14,
+            "cases": 2,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-effects-owners",
+          "core-effectpluginhosttests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Commanders.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Commanders.Tests/FusionRpg.Core.Commanders.Tests.csproj",
+      "csFiles": 8,
+      "staticMarkers": 50,
+      "factMarkers": 43,
+      "theoryMarkers": 7,
+      "manifestIncludes": 8,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.82,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Commanders.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:34.9312613+07:00",
+        "finish": "2026-09-30T14:46:37.7487885+07:00",
+        "runWallS": 2.82,
+        "summedCaseS": 0.17,
+        "cases": 66,
+        "outcomes": {
+          "Passed": 66
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Commanders.CommanderDirectoryTests",
+            "durationS": 0.11,
+            "cases": 24,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Commanders.CommanderRosterTests",
+            "durationS": 0.03,
+            "cases": 4,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Commanders.CommanderResourcePoolsTests",
+            "durationS": 0.01,
+            "cases": 5,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Commanders.MatchCommanderSnapshotTests",
+            "durationS": 0.01,
+            "cases": 15,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Commanders.PlayerEmpireCommandersTests",
+            "durationS": 0.0,
+            "cases": 5,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Commanders.CommanderIdTests",
+            "durationS": 0.0,
+            "cases": 12,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Commanders.ThirdCommanderOpenClosedTests",
+            "durationS": 0.0,
+            "cases": 1,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 105,
+        "levels": {
+          "focused": 30,
+          "module": 73,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-actions-owners",
+          "core-area-battle-owners",
+          "core-area-commanders-owners",
+          "core-area-match-owners",
+          "core-area-saves-owners",
+          "core-area-stats-owners",
+          "core-commanders"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.EffectOfflineKitTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.EffectOfflineKitTests.Tests/FusionRpg.Core.EffectOfflineKitTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 24,
+      "factMarkers": 24,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.75,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.EffectOfflineKitTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:34.2409496+07:00",
+        "finish": "2026-09-30T14:46:36.9895484+07:00",
+        "runWallS": 2.75,
+        "summedCaseS": 0.28,
+        "cases": 24,
+        "outcomes": {
+          "Passed": 24
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.EffectOfflineKitTests",
+            "durationS": 0.28,
+            "cases": 24,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 102,
+        "levels": {
+          "focused": 30,
+          "module": 70,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-effects-owners",
+          "core-area-stats-owners",
+          "core-area-status-owners",
+          "core-effectofflinekittests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.CapPolicyTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.CapPolicyTests.Tests/FusionRpg.Core.CapPolicyTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 12,
+      "factMarkers": 12,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.72,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.CapPolicyTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:34.0883270+07:00",
+        "finish": "2026-09-30T14:46:36.8129755+07:00",
+        "runWallS": 2.72,
+        "summedCaseS": 0.17,
+        "cases": 12,
+        "outcomes": {
+          "Passed": 12
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.CapPolicyTests",
+            "durationS": 0.17,
+            "cases": 12,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-match-owners",
+          "core-cappolicytests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.EffectClock.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.EffectClock.Tests/FusionRpg.Core.EffectClock.Tests.csproj",
+      "csFiles": 2,
+      "staticMarkers": 10,
+      "factMarkers": 10,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.7,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.EffectClock.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:33.7665132+07:00",
+        "finish": "2026-09-30T14:46:36.4629905+07:00",
+        "runWallS": 2.7,
+        "summedCaseS": 0.13,
+        "cases": 10,
+        "outcomes": {
+          "Passed": 10
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.EffectClock.AdvancedEffectClockTests",
+            "durationS": 0.12,
+            "cases": 6,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Time.ServerClockTests",
+            "durationS": 0.01,
+            "cases": 4,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 101,
+        "levels": {
+          "focused": 31,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-effects-owners",
+          "core-effectclock"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.CombatCounterTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.CombatCounterTests.Tests/FusionRpg.Core.CombatCounterTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 4,
+      "factMarkers": 4,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.69,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.CombatCounterTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:33.7657852+07:00",
+        "finish": "2026-09-30T14:46:36.4525689+07:00",
+        "runWallS": 2.69,
+        "summedCaseS": 0.16,
+        "cases": 4,
+        "outcomes": {
+          "Passed": 4
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.CombatCounterTests",
+            "durationS": 0.16,
+            "cases": 4,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 102,
+        "levels": {
+          "focused": 30,
+          "module": 70,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-combat-owners",
+          "core-area-effects-owners",
+          "core-area-status-owners",
+          "core-combatcountertests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.MatchAdmitTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.MatchAdmitTests.Tests/FusionRpg.Core.MatchAdmitTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 24,
+      "factMarkers": 24,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.65,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.MatchAdmitTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:34.5134754+07:00",
+        "finish": "2026-09-30T14:46:37.1595528+07:00",
+        "runWallS": 2.65,
+        "summedCaseS": 0.11,
+        "cases": 24,
+        "outcomes": {
+          "Passed": 24
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.MatchAdmitTests",
+            "durationS": 0.11,
+            "cases": 24,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-match-owners",
+          "core-matchadmittests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.LawnCoordMathTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.LawnCoordMathTests.Tests/FusionRpg.Core.LawnCoordMathTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 4,
+      "factMarkers": 4,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.64,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.LawnCoordMathTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:34.0266370+07:00",
+        "finish": "2026-09-30T14:46:36.6630300+07:00",
+        "runWallS": 2.64,
+        "summedCaseS": 0.09,
+        "cases": 4,
+        "outcomes": {
+          "Passed": 4
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.LawnCoordMathTests",
+            "durationS": 0.09,
+            "cases": 4,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 101,
+        "levels": {
+          "focused": 30,
+          "module": 69,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-effects-owners",
+          "core-area-lawn-owners",
+          "core-lawncoordmathtests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.CombatHitEmitPolicyTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.CombatHitEmitPolicyTests.Tests/FusionRpg.Core.CombatHitEmitPolicyTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 5,
+      "factMarkers": 5,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.63,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.CombatHitEmitPolicyTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:34.9975346+07:00",
+        "finish": "2026-09-30T14:46:37.6282476+07:00",
+        "runWallS": 2.63,
+        "summedCaseS": 0.12,
+        "cases": 5,
+        "outcomes": {
+          "Passed": 5
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.CombatHitEmitPolicyTests",
+            "durationS": 0.12,
+            "cases": 5,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-effects-owners",
+          "core-combathitemitpolicytests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.EffectEventAdapterCoreTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.EffectEventAdapterCoreTests.Tests/FusionRpg.Core.EffectEventAdapterCoreTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 7,
+      "factMarkers": 7,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.61,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.EffectEventAdapterCoreTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:34.2331383+07:00",
+        "finish": "2026-09-30T14:46:36.8389738+07:00",
+        "runWallS": 2.61,
+        "summedCaseS": 0.14,
+        "cases": 7,
+        "outcomes": {
+          "Passed": 7
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.EffectEventAdapterCoreTests",
+            "durationS": 0.14,
+            "cases": 7,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-effects-owners",
+          "core-effecteventadaptercoretests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Diagnostics.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Diagnostics.Tests/FusionRpg.Core.Diagnostics.Tests.csproj",
+      "csFiles": 4,
+      "staticMarkers": 32,
+      "factMarkers": 30,
+      "theoryMarkers": 2,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.53,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Diagnostics.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:35.2263261+07:00",
+        "finish": "2026-09-30T14:46:37.7612161+07:00",
+        "runWallS": 2.53,
+        "summedCaseS": 0.17,
+        "cases": 36,
+        "outcomes": {
+          "Passed": 36
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Diagnostics.PerfProbeTests",
+            "durationS": 0.12,
+            "cases": 8,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Diagnostics.PerfProbeValueTests",
+            "durationS": 0.03,
+            "cases": 10,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Diagnostics.LawnPerfBudgetTuningTests",
+            "durationS": 0.02,
+            "cases": 11,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Diagnostics.LawnPerfBudgetSectionShareTests",
+            "durationS": 0.0,
+            "cases": 7,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 109,
+        "levels": {
+          "focused": 33,
+          "module": 74,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-balance-owners",
+          "core-area-combat-owners",
+          "core-area-commanders-owners",
+          "core-area-diagnostics-owners",
+          "core-area-power-owners",
+          "core-area-saves-owners",
+          "core-area-stats-owners",
+          "core-diagnostics"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Atoms.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Atoms.Tests/FusionRpg.Core.Atoms.Tests.csproj",
+      "csFiles": 76,
+      "staticMarkers": 1062,
+      "factMarkers": 1005,
+      "theoryMarkers": 57,
+      "manifestIncludes": 74,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.06,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Atoms.Tests/TestResults/m.trx",
+        "start": "2026-09-30T16:59:59.9666892+07:00",
+        "finish": "2026-09-30T17:00:02.0239406+07:00",
+        "runWallS": 2.06,
+        "summedCaseS": 1.05,
+        "cases": 1366,
+        "outcomes": {
+          "Passed": 1365,
+          "Failed": 1
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Atoms.Generation.FamilyExpansionTests",
+            "durationS": 0.24,
+            "cases": 36,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Atoms.MigrationParityTests",
+            "durationS": 0.13,
+            "cases": 73,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Atoms.PredicateEquivalenceTests",
+            "durationS": 0.08,
+            "cases": 4,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Atoms.EffectCatalogExecutionParityTests",
+            "durationS": 0.06,
+            "cases": 21,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Atoms.ContentValidationTests",
+            "durationS": 0.06,
+            "cases": 34,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Atoms.InstantiatorTests",
+            "durationS": 0.03,
+            "cases": 13,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Atoms.PushContractTests",
+            "durationS": 0.03,
+            "cases": 27,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Atoms.ChannelExtensionTests",
+            "durationS": 0.02,
+            "cases": 20,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Atoms.PowerAiContractTests",
+            "durationS": 0.02,
+            "cases": 6,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Atoms.PowerReadsTests",
+            "durationS": 0.02,
+            "cases": 24,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 107,
+        "levels": {
+          "focused": 30,
+          "module": 75,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-battle-owners",
+          "core-area-combat-owners",
+          "core-area-effects-owners",
+          "core-area-match-owners",
+          "core-area-power-owners",
+          "core-area-stats-owners",
+          "core-area-status-owners",
+          "core-atoms"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Overlay.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Overlay.Tests/FusionRpg.Core.Overlay.Tests.csproj",
+      "csFiles": 8,
+      "staticMarkers": 93,
+      "factMarkers": 76,
+      "theoryMarkers": 17,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 2.01,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Overlay.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:36.8326901+07:00",
+        "finish": "2026-09-30T14:46:38.8430749+07:00",
+        "runWallS": 2.01,
+        "summedCaseS": 0.14,
+        "cases": 134,
+        "outcomes": {
+          "Passed": 134
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Overlay.OverlaySwitchStateTests",
+            "durationS": 0.1,
+            "cases": 28,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Overlay.RiftMenuPlacementTests",
+            "durationS": 0.01,
+            "cases": 11,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Overlay.RiftMenuSurfacePolicyTests",
+            "durationS": 0.01,
+            "cases": 3,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Overlay.OverlayTuningRiftMenuParseTests",
+            "durationS": 0.0,
+            "cases": 2,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Overlay.OverlayHostSelectionTests",
+            "durationS": 0.0,
+            "cases": 16,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Overlay.OverlayViewPolicyTests",
+            "durationS": 0.0,
+            "cases": 37,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Overlay.RiftMenuAnchorTests",
+            "durationS": 0.0,
+            "cases": 6,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Overlay.OverlaySwitchLayoutTests",
+            "durationS": 0.0,
+            "cases": 16,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Overlay.OverlayPausePolicyTests",
+            "durationS": 0.0,
+            "cases": 12,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Overlay.OverlayFallbackPolicyTests",
+            "durationS": 0.0,
+            "cases": 3,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-overlay-owners",
+          "core-overlay"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.OverlayProcTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.OverlayProcTests.Tests/FusionRpg.Core.OverlayProcTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 2,
+      "factMarkers": 2,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 1.81,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.OverlayProcTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:37.3537614+07:00",
+        "finish": "2026-09-30T14:46:39.1646282+07:00",
+        "runWallS": 1.81,
+        "summedCaseS": 0.14,
+        "cases": 2,
+        "outcomes": {
+          "Passed": 2
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.OverlayProcTests",
+            "durationS": 0.14,
+            "cases": 2,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 101,
+        "levels": {
+          "focused": 30,
+          "module": 69,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-combat-owners",
+          "core-area-effects-owners",
+          "core-overlayproctests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.StatSystemTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.StatSystemTests.Tests/FusionRpg.Core.StatSystemTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 30,
+      "factMarkers": 30,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 1.77,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.StatSystemTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:36.8328799+07:00",
+        "finish": "2026-09-30T14:46:38.6016531+07:00",
+        "runWallS": 1.77,
+        "summedCaseS": 0.12,
+        "cases": 30,
+        "outcomes": {
+          "Passed": 30
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.StatSystemTests",
+            "durationS": 0.12,
+            "cases": 30,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-stats-owners",
+          "core-statsystemtests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.UniqueEquipmentCatalogTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.UniqueEquipmentCatalogTests.Tests/FusionRpg.Core.UniqueEquipmentCatalogTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 10,
+      "factMarkers": 10,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 1.7,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.UniqueEquipmentCatalogTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:37.4338806+07:00",
+        "finish": "2026-09-30T14:46:39.1330000+07:00",
+        "runWallS": 1.7,
+        "summedCaseS": 0.13,
+        "cases": 10,
+        "outcomes": {
+          "Passed": 10
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.UniqueEquipmentCatalogTests",
+            "durationS": 0.13,
+            "cases": 10,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-match-owners",
+          "core-uniqueequipmentcatalogtests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.EffectGrantSessionRecorderTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.EffectGrantSessionRecorderTests.Tests/FusionRpg.Core.EffectGrantSessionRecorderTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 6,
+      "factMarkers": 6,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 1.65,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.EffectGrantSessionRecorderTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:37.9213421+07:00",
+        "finish": "2026-09-30T14:46:39.5712300+07:00",
+        "runWallS": 1.65,
+        "summedCaseS": 0.18,
+        "cases": 6,
+        "outcomes": {
+          "Passed": 6
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.EffectGrantSessionRecorderTests",
+            "durationS": 0.18,
+            "cases": 6,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-effects-owners",
+          "core-effectgrantsessionrecordertests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.RpgProgressionBalanceTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.RpgProgressionBalanceTests.Tests/FusionRpg.Core.RpgProgressionBalanceTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 4,
+      "factMarkers": 4,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 1.65,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.RpgProgressionBalanceTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:37.8049935+07:00",
+        "finish": "2026-09-30T14:46:39.4523535+07:00",
+        "runWallS": 1.65,
+        "summedCaseS": 0.1,
+        "cases": 4,
+        "outcomes": {
+          "Passed": 4
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.RpgProgressionBalanceTests",
+            "durationS": 0.1,
+            "cases": 4,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-progression-owners",
+          "core-rpgprogressionbalancetests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.TitleLifecyclePolicyTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.TitleLifecyclePolicyTests.Tests/FusionRpg.Core.TitleLifecyclePolicyTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 2,
+      "factMarkers": 1,
+      "theoryMarkers": 1,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 1.42,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.TitleLifecyclePolicyTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:38.9726751+07:00",
+        "finish": "2026-09-30T14:46:40.3912930+07:00",
+        "runWallS": 1.42,
+        "summedCaseS": 0.09,
+        "cases": 7,
+        "outcomes": {
+          "Passed": 7
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.TitleLifecyclePolicyTests",
+            "durationS": 0.09,
+            "cases": 7,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-achievements-owners",
+          "core-titlelifecyclepolicytests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.PassiveTree.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.PassiveTree.Tests/FusionRpg.Core.PassiveTree.Tests.csproj",
+      "csFiles": 36,
+      "staticMarkers": 299,
+      "factMarkers": 272,
+      "theoryMarkers": 27,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 1.24,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.PassiveTree.Tests/TestResults/after.trx",
+        "start": "2026-09-30T15:23:50.4595913+07:00",
+        "finish": "2026-09-30T15:23:51.6974368+07:00",
+        "runWallS": 1.24,
+        "summedCaseS": 0.37,
+        "cases": 411,
+        "outcomes": {
+          "Passed": 411
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.PassiveTree.Binding.ReflectHasNoBattlePathTests",
+            "durationS": 0.08,
+            "cases": 3,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.PassiveTree.GateCounters.GateCounterBoundaryGuardTests",
+            "durationS": 0.04,
+            "cases": 4,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.PassiveTree.PassiveTreeTuningTests",
+            "durationS": 0.04,
+            "cases": 30,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.PassiveTree.Binding.TreeBinderRunTests",
+            "durationS": 0.03,
+            "cases": 12,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.PassiveTree.Catalog.PassiveTreeCatalogLoaderTests",
+            "durationS": 0.02,
+            "cases": 31,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.PassiveTree.Resolve.TreeAtomSourceTests",
+            "durationS": 0.02,
+            "cases": 27,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.PassiveTree.Binding.AffixComposerTests",
+            "durationS": 0.02,
+            "cases": 10,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.PassiveTree.Catalog.CatalogFilenameVersionTests",
+            "durationS": 0.01,
+            "cases": 7,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.PassiveTree.GateCounters.GateCounterAllocationInvarianceTests",
+            "durationS": 0.01,
+            "cases": 1,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.PassiveTree.Resolve.UniqueCreatureSpeciesTreeGateTests",
+            "durationS": 0.01,
+            "cases": 2,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 105,
+        "levels": {
+          "focused": 30,
+          "module": 73,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-combat-owners",
+          "core-area-effects-owners",
+          "core-area-passivetree-owners",
+          "core-area-power-owners",
+          "core-area-stats-owners",
+          "core-area-status-owners",
+          "core-passivetree"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.ActorHub.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.ActorHub.Tests/FusionRpg.Core.ActorHub.Tests.csproj",
+      "csFiles": 13,
+      "staticMarkers": 96,
+      "factMarkers": 90,
+      "theoryMarkers": 6,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 1.19,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.ActorHub.Tests/TestResults/m.trx",
+        "start": "2026-09-30T16:59:53.9930766+07:00",
+        "finish": "2026-09-30T16:59:55.1860166+07:00",
+        "runWallS": 1.19,
+        "summedCaseS": 0.16,
+        "cases": 498,
+        "outcomes": {
+          "Passed": 492,
+          "Failed": 6
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.ActorHub.DerivedStatRegistryTests",
+            "durationS": 0.03,
+            "cases": 401,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ActorHub.StatTaxonomyTests",
+            "durationS": 0.03,
+            "cases": 9,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ActorHub.ResolveDerivedWithContributionsTests",
+            "durationS": 0.02,
+            "cases": 3,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ActorHub.ActorHubResolveTests",
+            "durationS": 0.02,
+            "cases": 20,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ActorHub.AtomCatalogSsotDriftTests",
+            "durationS": 0.01,
+            "cases": 4,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ActorHub.SpecChannelClaimTests",
+            "durationS": 0.01,
+            "cases": 2,
+            "failed": 1
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ActorHub.UnitsCorrectionDriftTests",
+            "durationS": 0.01,
+            "cases": 5,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ActorHub.CapConsolidationTests",
+            "durationS": 0.01,
+            "cases": 5,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ActorHub.DerivedComposerTests",
+            "durationS": 0.01,
+            "cases": 1,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.ActorHub.SeedCatalogTests",
+            "durationS": 0.01,
+            "cases": 7,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 106,
+        "levels": {
+          "focused": 30,
+          "module": 74,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-actorhub",
+          "core-area-battle-owners",
+          "core-area-commanders-owners",
+          "core-area-effects-owners",
+          "core-area-power-owners",
+          "core-area-saves-owners",
+          "core-area-stats-owners",
+          "core-area-status-owners"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Hud.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Hud.Tests/FusionRpg.Core.Hud.Tests.csproj",
+      "csFiles": 14,
+      "staticMarkers": 82,
+      "factMarkers": 77,
+      "theoryMarkers": 5,
+      "manifestIncludes": 2,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 1.18,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Hud.Tests/TestResults/auditB.trx",
+        "start": "2026-09-30T20:13:50.0488607+07:00",
+        "finish": "2026-09-30T20:13:51.2262595+07:00",
+        "runWallS": 1.18,
+        "summedCaseS": 0.1,
+        "cases": 97,
+        "outcomes": {
+          "Passed": 97
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Hud.ActorHudWireSerializerTests",
+            "durationS": 0.05,
+            "cases": 8,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Hud.ActorHudBuilderTests",
+            "durationS": 0.01,
+            "cases": 1,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Hud.ActorHudShieldStacksTests",
+            "durationS": 0.01,
+            "cases": 5,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Hud.ActorHudTuningLoaderTests",
+            "durationS": 0.01,
+            "cases": 10,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Hud.ActorHudLayoutTests",
+            "durationS": 0.0,
+            "cases": 13,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Hud.ActorHudDerivedPinTests",
+            "durationS": 0.0,
+            "cases": 6,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Hud.ActorHudComposerTests",
+            "durationS": 0.0,
+            "cases": 10,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Hud.ActorHudCacheTests",
+            "durationS": 0.0,
+            "cases": 5,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Hud.ActorHudDisplayTokensTests",
+            "durationS": 0.0,
+            "cases": 16,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Hud.ActorHudScreenAnchorTests",
+            "durationS": 0.0,
+            "cases": 6,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 105,
+        "levels": {
+          "focused": 30,
+          "module": 73,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-actorsurface-owners",
+          "core-area-combat-owners",
+          "core-area-hud-owners",
+          "core-area-match-owners",
+          "core-area-stats-owners",
+          "core-area-status-owners",
+          "core-hud"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Status.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Status.Tests/FusionRpg.Core.Status.Tests.csproj",
+      "csFiles": 19,
+      "staticMarkers": 195,
+      "factMarkers": 182,
+      "theoryMarkers": 13,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 1.06,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Status.Tests/TestResults/m.trx",
+        "start": "2026-09-30T17:00:17.1990300+07:00",
+        "finish": "2026-09-30T17:00:18.2594593+07:00",
+        "runWallS": 1.06,
+        "summedCaseS": 0.2,
+        "cases": 170,
+        "outcomes": {
+          "Passed": 169,
+          "Failed": 1
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Status.StatusScenarioTests",
+            "durationS": 0.06,
+            "cases": 25,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Status.StatusSpreadTests",
+            "durationS": 0.06,
+            "cases": 6,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Status.StatusCatalogParityTests",
+            "durationS": 0.01,
+            "cases": 3,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Status.StatusDerivedOrderSensitivityTests",
+            "durationS": 0.01,
+            "cases": 2,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Status.ResistanceEvaluatorTests",
+            "durationS": 0.01,
+            "cases": 34,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Status.StatusStatPayloadTests",
+            "durationS": 0.01,
+            "cases": 27,
+            "failed": 1
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Status.StatusStatApplierSeamTests",
+            "durationS": 0.01,
+            "cases": 4,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Status.StatusFreshApplicationTests",
+            "durationS": 0.01,
+            "cases": 6,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Status.PlantSideStatusTargetingTests",
+            "durationS": 0.0,
+            "cases": 19,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Status.StatusDerivedModReaderTests",
+            "durationS": 0.0,
+            "cases": 10,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 104,
+        "levels": {
+          "focused": 30,
+          "module": 72,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-actorsurface-owners",
+          "core-area-combat-owners",
+          "core-area-effects-owners",
+          "core-area-stats-owners",
+          "core-area-status-owners",
+          "core-status"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Vocabulary.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Vocabulary.Tests/FusionRpg.Core.Vocabulary.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 13,
+      "factMarkers": 13,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 1.01,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Vocabulary.Tests/TestResults/m.trx",
+        "start": "2026-09-30T16:59:56.9656030+07:00",
+        "finish": "2026-09-30T16:59:57.9773945+07:00",
+        "runWallS": 1.01,
+        "summedCaseS": 0.24,
+        "cases": 13,
+        "outcomes": {
+          "Failed": 2,
+          "Passed": 11
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Vocabulary.SingleDeclarationTests",
+            "durationS": 0.24,
+            "cases": 13,
+            "failed": 2
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 102,
+        "levels": {
+          "focused": 30,
+          "module": 70,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-combat-owners",
+          "core-area-stats-owners",
+          "core-area-status-owners",
+          "core-vocabulary"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Workspace.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Workspace.Tests/FusionRpg.Core.Workspace.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 20,
+      "factMarkers": 20,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 1.01,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Workspace.Tests/TestResults/NeneScarlet_DESKTOP-3829UUI_2026-09-30_20_11_59_net8.0.trx",
+        "start": "2026-09-30T20:11:59.1044313+07:00",
+        "finish": "2026-09-30T20:12:00.1134782+07:00",
+        "runWallS": 1.01,
+        "summedCaseS": 0.22,
+        "cases": 20,
+        "outcomes": {
+          "Passed": 20
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Workspace.KeepverseRootsTests",
+            "durationS": 0.22,
+            "cases": 20,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 99,
+        "levels": {
+          "focused": 30,
+          "module": 67,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-workspace"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.RpgXpApplyTests.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.RpgXpApplyTests.Tests/FusionRpg.Core.RpgXpApplyTests.Tests.csproj",
+      "csFiles": 1,
+      "staticMarkers": 5,
+      "factMarkers": 5,
+      "theoryMarkers": 0,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 0.9,
+      "latestWallSource": "trx",
+      "console": null,
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.RpgXpApplyTests.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:47.1667692+07:00",
+        "finish": "2026-09-30T14:46:48.0706229+07:00",
+        "runWallS": 0.9,
+        "summedCaseS": 0.07,
+        "cases": 5,
+        "outcomes": {
+          "Passed": 5
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.RpgXpApplyTests",
+            "durationS": 0.07,
+            "cases": 5,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-progression-owners",
+          "core-rpgxpapplytests"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Power.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Power.Tests/FusionRpg.Core.Power.Tests.csproj",
+      "csFiles": 10,
+      "staticMarkers": 98,
+      "factMarkers": 84,
+      "theoryMarkers": 14,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 0.69,
+      "latestWallSource": "console-2026-12-30",
+      "console": {
+        "project": "FusionRpg.Core.Power.Tests",
+        "dll": "FusionRpg.Core.Power.Tests",
+        "verdict": "Passed",
+        "total": 145,
+        "passed": 145,
+        "failed": 0,
+        "skipped": 0,
+        "duration_s": 0.694,
+        "source": "tasks/reports/test-case-map/agent-run-20261230-partial.txt",
+        "marker_path": "tests/FusionRpg.Core.Power.Tests/FusionRpg.Core.Power.Tests.csproj"
+      },
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Power.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.4903528+07:00",
+        "finish": "2026-09-30T14:46:33.2549312+07:00",
+        "runWallS": 4.76,
+        "summedCaseS": 0.77,
+        "cases": 145,
+        "outcomes": {
+          "Passed": 145
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Power.PowerLadderTests",
+            "durationS": 0.28,
+            "cases": 22,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Power.ContentScaleTests",
+            "durationS": 0.22,
+            "cases": 14,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Power.ContentIndexTests",
+            "durationS": 0.18,
+            "cases": 9,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Power.PowerTuningTests",
+            "durationS": 0.03,
+            "cases": 34,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Power.RateParityTests",
+            "durationS": 0.02,
+            "cases": 7,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Power.PowerAxisReportTests",
+            "durationS": 0.02,
+            "cases": 10,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Power.BattleMagnitudeParityTests",
+            "durationS": 0.01,
+            "cases": 13,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Power.PowerIndexTests",
+            "durationS": 0.0,
+            "cases": 15,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Power.CapsReconcileTests",
+            "durationS": 0.0,
+            "cases": 6,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Power.LadderScaleTests",
+            "durationS": 0.0,
+            "cases": 15,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 104,
+        "levels": {
+          "focused": 30,
+          "module": 72,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-battle-owners",
+          "core-area-effects-owners",
+          "core-area-expeditions-owners",
+          "core-area-power-owners",
+          "core-area-stats-owners",
+          "core-power"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Expeditions.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Expeditions.Tests/FusionRpg.Core.Expeditions.Tests.csproj",
+      "csFiles": 4,
+      "staticMarkers": 31,
+      "factMarkers": 29,
+      "theoryMarkers": 2,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 0.67,
+      "latestWallSource": "console-2026-12-30",
+      "console": {
+        "project": "FusionRpg.Core.Expeditions.Tests",
+        "dll": "FusionRpg.Core.Expeditions.Tests",
+        "verdict": "Failed",
+        "total": 38,
+        "passed": 37,
+        "failed": 1,
+        "skipped": 0,
+        "duration_s": 0.668,
+        "source": "tasks/reports/test-case-map/agent-run-20261230-partial.txt",
+        "marker_path": "tests/FusionRpg.Core.Expeditions.Tests/FusionRpg.Core.Expeditions.Tests.csproj"
+      },
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Expeditions.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.0432795+07:00",
+        "finish": "2026-09-30T14:46:32.6941217+07:00",
+        "runWallS": 4.65,
+        "summedCaseS": 1.06,
+        "cases": 38,
+        "outcomes": {
+          "Passed": 38
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Expeditions.CreatureYieldTests",
+            "durationS": 0.6,
+            "cases": 14,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Expeditions.ExpeditionResolverTests",
+            "durationS": 0.44,
+            "cases": 11,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Expeditions.ExpeditionTuningTests",
+            "durationS": 0.02,
+            "cases": 13,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 105,
+        "levels": {
+          "focused": 30,
+          "module": 73,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-battle-owners",
+          "core-area-creatures-owners",
+          "core-area-effects-owners",
+          "core-area-expeditions-owners",
+          "core-area-power-owners",
+          "core-area-stats-owners",
+          "core-expeditions"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Aura.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Aura.Tests/FusionRpg.Core.Aura.Tests.csproj",
+      "csFiles": 4,
+      "staticMarkers": 29,
+      "factMarkers": 28,
+      "theoryMarkers": 1,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 0.52,
+      "latestWallSource": "console-2026-12-30",
+      "console": {
+        "project": "FusionRpg.Core.Aura.Tests",
+        "dll": "FusionRpg.Core.Aura.Tests",
+        "verdict": "Passed",
+        "total": 30,
+        "passed": 30,
+        "failed": 0,
+        "skipped": 0,
+        "duration_s": 0.518,
+        "source": "tasks/reports/test-case-map/agent-run-20261230-partial.txt",
+        "marker_path": "tests/FusionRpg.Core.Aura.Tests/FusionRpg.Core.Aura.Tests.csproj"
+      },
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Aura.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:28.4805111+07:00",
+        "finish": "2026-09-30T14:46:33.1788299+07:00",
+        "runWallS": 4.7,
+        "summedCaseS": 0.26,
+        "cases": 30,
+        "outcomes": {
+          "Passed": 30
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Aura.AuraMagnitudeTests",
+            "durationS": 0.24,
+            "cases": 7,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Aura.AuraContentCatalogTests",
+            "durationS": 0.01,
+            "cases": 8,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Aura.AuraTuningTests",
+            "durationS": 0.0,
+            "cases": 8,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Aura.AuraMagnitudeReferenceChannelValueTests",
+            "durationS": 0.0,
+            "cases": 7,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 102,
+        "levels": {
+          "focused": 30,
+          "module": 70,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-aura-owners",
+          "core-area-battle-owners",
+          "core-area-stats-owners",
+          "core-aura"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.Core.Progression.Tests",
+      "csproj": "gk-core/tests/FusionRpg.Core.Progression.Tests/FusionRpg.Core.Progression.Tests.csproj",
+      "csFiles": 3,
+      "staticMarkers": 29,
+      "factMarkers": 26,
+      "theoryMarkers": 3,
+      "manifestIncludes": 1,
+      "inCoreGroup": true,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": 0.37,
+      "latestWallSource": "console-2026-12-30",
+      "console": {
+        "project": "FusionRpg.Core.Progression.Tests",
+        "dll": "FusionRpg.Core.Progression.Tests",
+        "verdict": "Passed",
+        "total": 33,
+        "passed": 33,
+        "failed": 0,
+        "skipped": 0,
+        "duration_s": 0.369,
+        "source": "tasks/reports/test-case-map/agent-run-20261230-partial.txt",
+        "marker_path": "tests/FusionRpg.Core.Progression.Tests/FusionRpg.Core.Progression.Tests.csproj"
+      },
+      "trx": {
+        "file": "gk-core/tests/FusionRpg.Core.Progression.Tests/TestResults/gkcore-trx.trx",
+        "start": "2026-09-30T14:46:33.4910203+07:00",
+        "finish": "2026-09-30T14:46:36.6159375+07:00",
+        "runWallS": 3.12,
+        "summedCaseS": 0.14,
+        "cases": 33,
+        "outcomes": {
+          "Passed": 33
+        },
+        "topClasses": [
+          {
+            "class": "FusionRpg.Core.Tests.Progression.SpeciesProgressionTests",
+            "durationS": 0.12,
+            "cases": 10,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Progression.EmpireLevelGrantsTests",
+            "durationS": 0.02,
+            "cases": 13,
+            "failed": 0
+          },
+          {
+            "class": "FusionRpg.Core.Tests.Progression.ProgressionTuningTests",
+            "durationS": 0.01,
+            "cases": 10,
+            "failed": 0
+          }
+        ]
+      },
+      "boundaries": {
+        "count": 100,
+        "levels": {
+          "focused": 30,
+          "module": 68,
+          "seam": 2
+        },
+        "groups": [
+          "core",
+          "core-area-progression-owners",
+          "core-progression"
+        ],
+        "sampleIds": [
+          "battle-effect-math",
+          "channel-policy-tuning",
+          "commander-directory",
+          "new-save-empires-registry",
+          "contracts-fallback",
+          "bridge-shared",
+          "core-creature-catalog-generator",
+          "creaturespeciesgen-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.CheatCore.Tests",
+      "csproj": "gk-core/tests/FusionRpg.CheatCore.Tests/FusionRpg.CheatCore.Tests.csproj",
+      "csFiles": 5,
+      "staticMarkers": 41,
+      "factMarkers": 41,
+      "theoryMarkers": 0,
+      "manifestIncludes": null,
+      "inCoreGroup": false,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": null,
+      "latestWallSource": null,
+      "console": null,
+      "trx": null,
+      "boundaries": {
+        "count": 1,
+        "levels": {
+          "module": 1
+        },
+        "groups": [
+          "cheatcore"
+        ],
+        "sampleIds": [
+          "cheatcore-fallback"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.FileMove.Tests",
+      "csproj": "gk-core/tests/FusionRpg.FileMove.Tests/FusionRpg.FileMove.Tests.csproj",
+      "csFiles": 5,
+      "staticMarkers": 51,
+      "factMarkers": 50,
+      "theoryMarkers": 1,
+      "manifestIncludes": null,
+      "inCoreGroup": false,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": null,
+      "latestWallSource": null,
+      "console": null,
+      "trx": null,
+      "boundaries": {
+        "count": 2,
+        "levels": {
+          "module": 2
+        },
+        "groups": [
+          "filemove"
+        ],
+        "sampleIds": [
+          "filemove-fallback",
+          "filemove-slnx"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.SquadHarness.Tests",
+      "csproj": "gk-core/tests/FusionRpg.SquadHarness.Tests/FusionRpg.SquadHarness.Tests.csproj",
+      "csFiles": 18,
+      "staticMarkers": 187,
+      "factMarkers": 185,
+      "theoryMarkers": 2,
+      "manifestIncludes": null,
+      "inCoreGroup": false,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": null,
+      "latestWallSource": null,
+      "console": null,
+      "trx": null,
+      "boundaries": {
+        "count": 3,
+        "levels": {
+          "module": 3
+        },
+        "groups": [
+          "squadharness"
+        ],
+        "sampleIds": [
+          "squadharness-tests-fallback",
+          "hybrid-viability-tool",
+          "squad-harness-tool"
+        ]
+      }
+    },
+    {
+      "name": "FusionRpg.TestSplitAnalyzer.Tests",
+      "csproj": "gk-core/tests/FusionRpg.TestSplitAnalyzer.Tests/FusionRpg.TestSplitAnalyzer.Tests.csproj",
+      "csFiles": 7,
+      "staticMarkers": 33,
+      "factMarkers": 32,
+      "theoryMarkers": 1,
+      "manifestIncludes": null,
+      "inCoreGroup": false,
+      "durationTrust": "normal: no documented contention caveat",
+      "latestWallS": null,
+      "latestWallSource": null,
+      "console": null,
+      "trx": null,
+      "boundaries": {
+        "count": 1,
+        "levels": {
+          "module": 1
+        },
+        "groups": [
+          "testsplitanalyzer"
+        ],
+        "sampleIds": [
+          "testsplitanalyzer-fallback"
+        ]
+      }
+    }
+  ],
+  "globalTopCases": [
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.CreatureSpeciesImportCliTests",
+      "name": "FusionRpg.Data.Tests.CreatureSpeciesImportCliTests.A_stale_committed_file_refuses_the_whole_import_and_writes_nothing",
+      "outcome": "Failed",
+      "durationS": 286.147
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Seed.SpeciesImportRunnerTests",
+      "name": "FusionRpg.Data.Tests.Seed.SpeciesImportRunnerTests.A_second_call_is_a_no_op_and_does_not_re_write_the_roster",
+      "outcome": "Passed",
+      "durationS": 208.045
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ExpeditionStoreTests",
+      "name": "FusionRpg.Data.Tests.ExpeditionStoreTests.Independent_handles_cannot_both_activate_the_same_specimen",
+      "outcome": "Passed",
+      "durationS": 200.369
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Seed.SpeciesImportRunnerTests",
+      "name": "FusionRpg.Data.Tests.Seed.SpeciesImportRunnerTests.A_fresh_store_self_heals_the_roster_from_the_committed_tree",
+      "outcome": "Passed",
+      "durationS": 129.367
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ExpeditionStoreTests",
+      "name": "FusionRpg.Data.Tests.ExpeditionStoreTests.Concurrent_collect_across_handles_applies_once_and_returns_the_same_manifest",
+      "outcome": "Passed",
+      "durationS": 100.153
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Actions.ActionUnlockGrantWiringTests",
+      "name": "FusionRpg.Data.Tests.Actions.ActionUnlockGrantWiringTests.ALevelGainCrossingMultipleThresholdsAttemptsOneRollPerLevelGained",
+      "outcome": "Passed",
+      "durationS": 58.579
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.WorldGraphDiffTests",
+      "name": "FusionRpg.Data.Tests.WorldGraphDiffTests.Five_hundred_random_mutations_all_round_trip_through_the_diff_path_unchanged",
+      "outcome": "Passed",
+      "durationS": 46.143
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Delve.Domains.DomainRealPipelineTests",
+      "name": "FusionRpg.Data.Tests.Delve.Domains.DomainRealPipelineTests.DryRun_against_the_real_six_domains_reports_the_same_refusals_as_a_real_run",
+      "outcome": "Passed",
+      "durationS": 41.18
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.DataTestStoreTests",
+      "name": "FusionRpg.Data.Tests.DataTestStoreTests.CreateFileBacked_returns_an_initialized_file_store_with_a_unique_dir",
+      "outcome": "Passed",
+      "durationS": 40.328
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.TreeStateVolumeTests",
+      "name": "FusionRpg.Data.Tests.TreeStateVolumeTests.Two_thousand_actors_times_forty_nodes_stores_exactly_eighty_thousand_rows",
+      "outcome": "Passed",
+      "durationS": 34.805
+    },
+    {
+      "project": "FusionRpg.E2E.Tests",
+      "class": "FusionRpg.E2E.Tests.RpgSimProcessHostTests",
+      "name": "FusionRpg.E2E.Tests.RpgSimProcessHostTests.The_same_scenario_file_runs_on_the_real_process_and_in_process_and_the_digests_are_compared",
+      "outcome": "Passed",
+      "durationS": 30.674
+    },
+    {
+      "project": "FusionRpg.E2E.Tests",
+      "class": "FusionRpg.E2E.Tests.RpgSimClockOffsetTests",
+      "name": "FusionRpg.E2E.Tests.RpgSimClockOffsetTests.The_real_process_host_applies_the_declared_offset",
+      "outcome": "Passed",
+      "durationS": 29.864
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.VerificationBoundaryWorkflowTests",
+      "name": "FusionRpg.Guard.Tests.VerificationBoundaryWorkflowTests.P6_the_real_registry_resolves_seedsmith_and_tuning",
+      "outcome": "Failed",
+      "durationS": 28.679
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.RpgStoreStoragePlanTests",
+      "name": "FusionRpg.Data.Tests.RpgStoreStoragePlanTests.Memory_stores_are_independent_under_parallel_creation",
+      "outcome": "Passed",
+      "durationS": 27.956
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ExpeditionStoreTests",
+      "name": "FusionRpg.Data.Tests.ExpeditionStoreTests.Init_upgrades_a_pre_manifest_schema_and_installs_the_unique_active_boundary",
+      "outcome": "Passed",
+      "durationS": 27.83
+    },
+    {
+      "project": "FusionRpg.E2E.Tests",
+      "class": "FusionRpg.E2E.Tests.RpgSimInProcHostTests",
+      "name": "FusionRpg.E2E.Tests.RpgSimInProcHostTests.RS_F27_measures_progression_ledger_non_vacuity_across_real_runs",
+      "outcome": "Passed",
+      "durationS": 27.233
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Actions.ActionCorpusImporterTests",
+      "name": "FusionRpg.Data.Tests.Actions.ActionCorpusImporterTests.AllFourCommittedRoundsParseAndReconcileThroughTheRealImporter",
+      "outcome": "Passed",
+      "durationS": 26.732
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ColdArchiveCompactionTests",
+      "name": "FusionRpg.Data.Tests.ColdArchiveCompactionTests.Xp_overflow_trims_when_watermark_covers",
+      "outcome": "Passed",
+      "durationS": 25.57
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Delve.DelveSteeringRecordTests",
+      "name": "FusionRpg.Data.Tests.Delve.DelveSteeringRecordTests.An_old_schema_row_gets_the_column_but_does_not_default_to_selector_zero",
+      "outcome": "Passed",
+      "durationS": 25.373
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.WorldWaveOneAcceptanceTests",
+      "name": "FusionRpg.Data.Tests.WorldWaveOneAcceptanceTests.The_same_script_and_seed_replay_to_the_same_twenty_hashes",
+      "outcome": "Passed",
+      "durationS": 25.068
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.EligibilityAxisMigrationTests",
+      "name": "FusionRpg.Data.Tests.EligibilityAxisMigrationTests.A_pre_module_database_gains_the_new_columns_and_still_loads_with_their_defaults",
+      "outcome": "Passed",
+      "durationS": 24.422
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.EmpireFreeRespecTests",
+      "name": "FusionRpg.Data.Tests.EmpireFreeRespecTests.The_stock_survives_a_compaction_run_on_a_file_backed_store",
+      "outcome": "Passed",
+      "durationS": 23.783
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.SpeciesModLedgerTests",
+      "name": "FusionRpg.Data.Tests.SpeciesModLedgerTests.After_a_real_boot_a_save_that_never_fused_has_no_layer_1b_rows",
+      "outcome": "Passed",
+      "durationS": 23.295
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Saves.SaveIdentityTierATests",
+      "name": "FusionRpg.Data.Tests.Saves.SaveIdentityTierATests.An_old_shape_store_is_rebuilt_rows_copied_and_the_legacy_tables_kept",
+      "outcome": "Passed",
+      "durationS": 23.086
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ExpeditionRewardApplyTests",
+      "name": "FusionRpg.Data.Tests.ExpeditionRewardApplyTests.Soul_trim_keeps_a_mixed_earn_spend_ledger_consistent",
+      "outcome": "Passed",
+      "durationS": 22.816
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.WebMatchStoreTests",
+      "name": "FusionRpg.Data.Tests.WebMatchStoreTests.Old_databases_gain_the_stamp_column_and_legacy_rows_read_null",
+      "outcome": "Passed",
+      "durationS": 22.783
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ColdArchiveCompactionTests",
+      "name": "FusionRpg.Data.Tests.ColdArchiveCompactionTests.Reset_clears_archive_dir_and_catalog",
+      "outcome": "Passed",
+      "durationS": 22.61
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ColdArchiveCompactionTests",
+      "name": "FusionRpg.Data.Tests.ColdArchiveCompactionTests.TrimHotTailsNow_trims_activity_overflow_when_watermark_covers",
+      "outcome": "Passed",
+      "durationS": 22.389
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.WorldWaveOneAcceptanceTests",
+      "name": "FusionRpg.Data.Tests.WorldWaveOneAcceptanceTests.The_campaign_leaves_the_still_guarded_sector_unclaimed",
+      "outcome": "Passed",
+      "durationS": 22.302
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.PassiveTreeStateTests",
+      "name": "FusionRpg.Data.Tests.PassiveTreeStateTests.LoadTreeStateBatch_serves_2000_keys_without_hitting_sqlites_expression_depth_limit",
+      "outcome": "Passed",
+      "durationS": 22.023
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Delve.WebMatchDecisionsTests",
+      "name": "FusionRpg.Data.Tests.Delve.WebMatchDecisionsTests.An_old_schema_database_missing_profile_id_migrates_and_keeps_its_existing_row",
+      "outcome": "Passed",
+      "durationS": 21.895
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Delve.Domains.DomainRealPipelineTests",
+      "name": "FusionRpg.Data.Tests.Delve.Domains.DomainRealPipelineTests.ImportDungeonDomains_against_the_real_six_domains_refuses_on_row_6_for_every_domain_and_writes_nothing",
+      "outcome": "Passed",
+      "durationS": 21.381
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.SpecimenMaterialisedRollTests",
+      "name": "FusionRpg.Data.Tests.SpecimenMaterialisedRollTests.A_specimens_pickable_atoms_are_its_empires_ledger_instance_or_else_the_preview",
+      "outcome": "Passed",
+      "durationS": 21.281
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.SpecimenMaterialisedRollTests",
+      "name": "FusionRpg.Data.Tests.SpecimenMaterialisedRollTests.A_specimen_whose_species_has_no_ledger_row_composes_nothing_ruling_behaviour_1",
+      "outcome": "Passed",
+      "durationS": 21.179
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ColdArchiveCompactionTests",
+      "name": "FusionRpg.Data.Tests.ColdArchiveCompactionTests.Activity_overflow_trims_when_watermark_covers",
+      "outcome": "Passed",
+      "durationS": 21.108
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.SpeciesImportStoreTests",
+      "name": "FusionRpg.Data.Tests.SpeciesImportStoreTests.A_reimport_with_the_same_rank_is_unchanged_and_a_changed_rank_rewrites",
+      "outcome": "Passed",
+      "durationS": 21.101
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.RpgStoreStoragePlanTests",
+      "name": "FusionRpg.Data.Tests.RpgStoreStoragePlanTests.All_three_public_doors_build_a_usable_store",
+      "outcome": "Passed",
+      "durationS": 21.098
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ColdArchiveCompactionTests",
+      "name": "FusionRpg.Data.Tests.ColdArchiveCompactionTests.Xp_overflow_refused_without_watermark_cover",
+      "outcome": "Passed",
+      "durationS": 21.039
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.AlmanacSeedTests",
+      "name": "FusionRpg.Data.Tests.AlmanacSeedTests.Rebuild_idempotent_on_unchanged_source_data",
+      "outcome": "Passed",
+      "durationS": 21.022
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.SpeciesMagnitudeSynthTests",
+      "name": "FusionRpg.Data.Tests.SpeciesMagnitudeSynthTests.Importing_a_species_with_no_magnitudes_produces_no_container",
+      "outcome": "Passed",
+      "durationS": 21.007
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.AlmanacSeedTests",
+      "name": "FusionRpg.Data.Tests.AlmanacSeedTests.Rebuild_transaction_rolls_back_on_malformed_row",
+      "outcome": "Passed",
+      "durationS": 20.975
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.SpeciesImportStoreTests",
+      "name": "FusionRpg.Data.Tests.SpeciesImportStoreTests.Reimporting_with_a_changed_pass_through_field_is_not_treated_as_unchanged",
+      "outcome": "Passed",
+      "durationS": 20.953
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Delve.BossFirstClearGrantTests",
+      "name": "FusionRpg.Data.Tests.Delve.BossFirstClearGrantTests.A_boss_room_clear_with_a_relic_authored_mints_and_banks_a_real_instance_never_in_a_pack",
+      "outcome": "Passed",
+      "durationS": 20.95
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.SpecimenMaterialisedRollTests",
+      "name": "FusionRpg.Data.Tests.SpecimenMaterialisedRollTests.A_real_specimens_own_instanceId_resolves_to_its_empires_ledger_instance",
+      "outcome": "Passed",
+      "durationS": 20.949
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Delve.Domains.DomainProgressStoreTests",
+      "name": "FusionRpg.Data.Tests.Delve.Domains.DomainProgressStoreTests.ReadDomainProgressForPlayer_returns_every_found_domain_in_ordinal_order",
+      "outcome": "Passed",
+      "durationS": 20.931
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.WorldWaveOneAcceptanceTests",
+      "name": "FusionRpg.Data.Tests.WorldWaveOneAcceptanceTests.The_pure_engine_reproduces_the_stored_hashes_from_the_command_log_alone",
+      "outcome": "Passed",
+      "durationS": 20.922
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.AlmanacSeedTests",
+      "name": "FusionRpg.Data.Tests.AlmanacSeedTests.Cost_parsing_all_three_statuses(costText: \"花费：<color=red>100</color>\\n冷却时间：<color=red>7.5.5秒<\"···, expectedStatus: \"unparsed\", expectedCost: null, expectedCooldown: null)",
+      "outcome": "Passed",
+      "durationS": 20.889
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Delve.Domains.DomainProgressStoreTests",
+      "name": "FusionRpg.Data.Tests.Delve.Domains.DomainProgressStoreTests.RecordFound_creates_a_progress_row_with_no_clears",
+      "outcome": "Passed",
+      "durationS": 20.865
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ContainerStoreTests",
+      "name": "FusionRpg.Data.Tests.ContainerStoreTests.Containers_list_in_stable_id_order_because_E8_hashes_them",
+      "outcome": "Passed",
+      "durationS": 20.824
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.CreatureLawnDeployMagnitudeTests",
+      "name": "FusionRpg.Data.Tests.CreatureLawnDeployMagnitudeTests.A_species_with_no_magnitude_data_deploys_with_zero_magnitude_bindings",
+      "outcome": "Passed",
+      "durationS": 20.748
+    }
+  ]
+}

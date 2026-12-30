@@ -1,0 +1,26 @@
+{
+  "session": "test-case-map-20261230-k7m2",
+  "program": "test-case-map-and-speed-methodology",
+  "problem": "Build the gk-core test-case map (inventory + measured cost + ownership join) and propose a cost/value triage methodology so agents stop running the full suite for small fixes. Map and proposals only; no test deletion, quarantine, or runner/registry changes in this session.",
+  "mode": "direct",
+  "branch": "main",
+  "worktree": null,
+  "paths": [
+    "tasks/sessions/test-case-map-20261230-k7m2.json",
+    "tasks/test-case-map-plan.md",
+    "tasks/test-case-map-todo.md",
+    "tasks/reports/test-case-map/**",
+    "tools/test-map/**",
+    "docs/testing/test-case-map.md",
+    "docs/testing/test-case-map/**",
+    "docs/testing/INDEX.md"
+  ],
+  "started": "2026-12-30T16:42:00Z",
+  "status": "active",
+  "scopeNote": "gk-core only for the first map. Read-only against gk-core source, tests, TRX and the verification registry; this session writes only root-repo docs/tasks/tools paths listed above. It does NOT edit gk-core/scripts/verification-boundaries.v1.json (owned by session retire-stale-knownred), does not change CI, test code, traits or runners, and does not delete tests. Measurement uses existing TRX/logs plus isolated re-measurement of a few suspect classes only if explicitly approved later.",
+  "notes": [
+    "User decision 2026-12-30: scope gk-core first; authority is map + proposals only; measurement budget is existing TRX/logs plus isolated checks when needed; deliverables live in the Keepverse root repo in English.",
+    "Existing assets reused, not replaced: gk-core/scripts/verify-change.py, test_fast.py, test_sharded.py, verification-boundaries.v1.json, tests/core-test-projects.v1.json, docs/contributing/test-burden-audit.md and test-architecture-audit.md.",
+    "Other active sessions own overlapping product areas; no path overlap with this fence."
+  ]
+}

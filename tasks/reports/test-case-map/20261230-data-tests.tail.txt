@@ -1,0 +1,6 @@
+Test run for D:\Works\source\Keepverse\gk-core\tests\FusionRpg.Data.Tests\bin\Debug\net8.0\FusionRpg.Data.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:11:37.54]     FusionRpg.Data.Tests.CreatureSpeciesImportCliTests.A_stale_committed_file_refuses_the_whole_import_and_writes_nothing [FAIL]
+[xUnit.net 00:11:37.69]     FusionRpg.Data.Tests.CreatureSpeciesImportCliTests.A_real_import_against_the_real_committed_tree_succeeds_and_writes_a_real_store [FAIL]
+
+Failed!  - Failed:     2, Passed:  1956, Skipped:     0, Total:  1958, Duration: 14 m 12 s - FusionRpg.Data.Tests.dll (net8.0)
