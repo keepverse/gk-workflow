@@ -132,9 +132,28 @@ Non-negotiable prohibitions (each needs a 1400×1000 screenshot test):
 - **G1 Enemy activation (F2).** Recommended default: player controls `squad`; `wave` is driven
   by the server auto-policy with playback, client input locked to inspect/camera during S8.
   Alternative: hotseat both sides (then S8 becomes a handoff banner). *Owner decision required.*
-- **G2 Move-only semantics (debate D3).** Recommended default: confirming a legal empty cell
-  with no target = move there and end that stack's activation (HoMM rule). This extends the
-  server intent step (T1.1) — destination without target is a first-class legal intent.
+- **G2 Move as an independent action (DECIDED 2026-12-30, owner; supersedes the move-only
+  framing).** Fusing move into attack *as an engine-chosen behaviour* is rejected: the current
+  `MoveIntoReach` auto-picks target and landing hex, and auto-advances when attack is impossible —
+  that removes the player's movement decision entirely. Corrected activation model (HoMM-shaped,
+  BG3 preview principles):
+  - `move` is a first-class pack command (new row `fantasy.move`, added to the closed command set):
+    choose a legal landing footprint within the movement budget → activation ends. Bấm ô trống =
+    Move; không có “attack fallback advance”.
+  - Melee attack: player picks the target; preview shows the approach landing hex + path + cost
+    (VCMI `meleeAttack.lua`: approach chosen from the target, `isReachable` + `canStrikeFrom`
+    validated, movement distance passed into the strike for jousting). Confirm = move to approach
+    + strike; the activation ends — **no movement after attacking**. Unreachable approach =
+    illegal intent, refused; the player must choose Move instead.
+  - Ranged attack: player picks the target; the shot resolves **from the current hex only**
+    (VCMI `rangedAttack.lua` never moves the shooter). Repositioning a shooter costs the Move
+    action and ends the activation.
+  - Attack reach is explicit and data-driven per action row: melee = adjacency from the landing
+    hex; ranged = declared range against distance from the firing hex (today: board-unbounded for
+    `rangedFollowsUnitRole`, to become an authored `range` field so packs can declare short/long
+    reach). Movement budget remains the band `Speed` value (HoMM semantics: speed = hexes moved).
+  - The headless auto-policy may keep choosing approaches internally (that is an AI deciding,
+    acceptable for `Play` regressions); an interactive session must never auto-choose.
 - **G3 Forecast + path authority.** Recommended defaults: (a) forecast for **all** legal targets
   ships in one batch payload with `/legal` (no per-hover fetch, no stale numbers); (b) the
   client-drawn path is the intent and the server validates it (preview can never lie).
@@ -170,6 +189,9 @@ Non-negotiable prohibitions (each needs a 1400×1000 screenshot test):
 | Input lock (emergent) | Sending a command clears active stack; next activation returns early while animations non-empty; hover suppressed during animations; count box hidden for acting stack, target box locked until hit lands; animations pause under covering windows | Animation queue empties → next activation | `BattleInterface.cpp:281-298,643-656,839-910`; `BattleStacksController.cpp:252-350` |
 | Intro lock | Battle start: UI blocked, any key/click consumed to skip intro | First input | `BattleInterface.cpp:99-107,114-195` |
 | Grid borders | `cellBorders` setting (`F6`, default **false**) — independent from movement shade | Toggle redraws | `BattleFieldController.cpp:606-617` |
+| Move action (empty hex) | Separate legal entry chosen by hovered empty hex: `canMove() && movementRange>0`; cursor `combatMove`/`combatFly`, shaded = destination hexes | Hovering a unit selects attack/info entries instead | `scripts/battleAction/move.lua:6-53` |
+| Melee attack (approach bundled, player-chosen) | Player picks target; approaches = hexes reaching strike range; preview shades landing hex, directional hit cursor, estimate incl. retaliation | `isReachable(approach)` or `canStrikeFrom` false → problem refused; apply moves to approach then strikes with travelled distance | `scripts/battleAction/meleeAttack.lua:26-33,76-109,145-177` |
+| Ranged attack (no movement) | `canShoot(unit)` from current hex; penalty cursor when shooting penalty applies; estimate + shots-left in preview text | Cannot shoot → refused; repositioning requires the Move entry | `scripts/battleAction/rangedAttack.lua:27-98` |
 
 **Explicit absences in VCMI:** no max-vs-current movement two-tone (image loaded, never drawn);
 no war-machine panel; no turn banner/camera (fixed 800×600 field, no pan/zoom — our free camera

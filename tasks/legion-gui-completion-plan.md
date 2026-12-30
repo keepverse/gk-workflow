@@ -28,8 +28,9 @@ objective: >
 
 required_outcomes:
   - id: RO1
-    description: "Player-chosen play: the player picks destination and target; attacks are
-      previewed then confirmed, never click-to-execute blind."
+    description: "Player-chosen play: move is an independent pack action; the player picks
+      destination and target, sees approach landing hex and forecast, then confirms — never
+      click-to-execute blind, never an engine-chosen approach (DEC-3)."
   - id: RO2
     description: "Tier-1 state at a glance (peripheral, permanent): active stack, turn order,
       living count + HP, movement budget, shots/retaliation state — as meters, pips and
@@ -251,11 +252,18 @@ into fake atomic tasks.
   - **T1.0 Medallion frame (pulled forward from W2).** Bottom-centre medallion shell: active glyph,
     HP/movement pips, hotbar slots bound to pack actions, shape-coded rings (active/inspect/intent).
     S4–S6 are unreadable without it (audit reorder). *Verify:* screenshot at S2/S4/S6.
-  - **T1.1 Server intent step.** `Step` accepts optional destination head + target key; validates
-    against the same reachability `LegalForActive` computes; illegal intent refused by name.
-    Per G2, destination-without-target is a legal **move-only** intent (move, end activation).
-    Per G3(b), the client-drawn path is the intent; the server validates legality only.
-    *Verify:* unit tests — legal move-only executes, legal strike executes, illegal (enemy-occupied/illegal target) refused, auto-battle byte-identical regression green.
+  - **T1.1 Server intent step + independent Move (DEC-3).** Add `move` to the closed command set
+    (`KnownCommands`, `LegionActionKind`) and author pack row `fantasy.move`; every unit declares it.
+    `Step` accepts destination head + optional target key with per-kind semantics: **move** =
+    destination only, ends activation; **melee attack** = player-chosen approach head + target,
+    server validates approach reachable within budget and strike-adjacent from landing; **ranged
+    attack** = target only from the current hex (no bundled movement — repositioning is Move).
+    Attack reach becomes an authored per-action `range` (melee adjacency; ranged declared), checked
+    against landing/current hex. The interactive path must not call `MoveIntoReach`'s auto-targeting
+    (it remains only inside the headless auto-policy). Per G3(b), the client-drawn path is the intent;
+    the server validates legality only. *Verify:* unit tests — move-only executes; melee strike from a
+    player-chosen approach executes; ranged strike from current hex executes; unreachable approach,
+    out-of-range target, enemy-occupied landing refused by name; auto-battle byte-identical regression green.
   - **T1.2 Forecast substrate (A1/U2 spike → decision).** Read-only estimate on the engine path:
     expected/min–max damage, retaliation yes/no, shots cost — shipped as **one batch payload for all
     legal targets with `/legal`** (Gate G3a; per-hover fetch is forbidden, stale numbers must be
@@ -265,8 +273,10 @@ into fake atomic tasks.
     not deferred — hotkeys are what make the extra steps cheap); pick target shows hover path preview +
     hovered-enemy threat shade (VCMI lesson) + forecast card, click locks intent ring, second click/`Enter`
     commits, `Esc`/right-click cancels one step. Pointer cursor becomes sword (melee in reach) / bow
-    (ranged). *Verify:* Playwright real-input run — mouse path and keyboard path both choose a non-nearest
-    target, cancel mid-chain, re-choose, confirm; screenshot per state.
+    (ranged). Empty-cell hover arms Move (DEC-3): preview path + landing footprint, confirm ends
+    activation there; enemy hover shows approach landing hex for melee / current-hex validity for ranged.
+    *Verify:* Playwright real-input run — mouse path and keyboard path both choose a non-nearest
+    target and a move-only destination, cancel mid-chain, re-choose, confirm; screenshot per state.
   - **T1.4 Wait/defend stay one-click** (no target exists) but show state glyph on the stack + turn chip.
 - **Exit:** SC1 closable for mouse: a full battle played choosing every move/target; illegal clicks produce a "nope" shake/grey flash, never a silent execute; log lines display player names only (sanitisation pulled forward from W2, audit F11).
 - **Recovery:** if intent step destabilises determinism goldens, ship behind the existing auto-policy path and keep blind buttons only in a dev-only panel.
@@ -365,6 +375,12 @@ work), and link evidence. Do not rewrite history; scope changes go through a cha
   gestures are accepted; number hotkeys (`1–4` arm, `Tab`/`Q` cycle, `Enter`/`Esc`) ship with
   the targeting mode in W1 so repetition stays cheap. Affects: T1.3, W2 (medallion hotbar), W6.
 - **DEC-2 (2026-12-30):** U1 resolved — gamepad is out of this plan's scope (mouse+keyboard only).
+- **DEC-3 (2026-12-30):** the fused auto-move inside attack is a design error. Move becomes an
+  independent, pack-declared action; melee approach is player-chosen and previewed (VCMI
+  `meleeAttack.lua` semantics incl. travelled distance for jousting); ranged attacks never bundle
+  movement (VCMI `rangedAttack.lua`); attack reach is authored per action. BG3's split-movement
+  pool is explicitly *not* adopted — a legion activation stays HoMM-shaped (attack ends it).
+  Resolves spec Gate G2. Affects: T1.1, T1.3, W3 forecast (approach-dependent), pack `actions.v1.json`.
 - **TD-G1 — gamepad deferred (technical debt).** Entry criteria when picked up: explicit focus
   system for every panel (visible focus ring), shoulder-button queue cycling bound through the
   shell keymap, glyph prompts per button, and a D-pad-only full-battle test. Until then, no
