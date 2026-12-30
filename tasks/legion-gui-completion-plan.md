@@ -261,7 +261,10 @@ into fake atomic tasks.
     Attack reach becomes an authored per-action `range` (melee adjacency; ranged declared), checked
     against landing/current hex. The interactive path must not call `MoveIntoReach`'s auto-targeting
     (it remains only inside the headless auto-policy). Per G3(b), the client-drawn path is the intent;
-    the server validates legality only. *Verify:* unit tests — move-only executes; melee strike from a
+    the server validates legality only. Per DEC-4, `LegionActionDef` gains the parsed parameter block
+    (`delivery`, budget mode, `trailEffect`/`landingEffect` refs; unknown values refused by name) and
+    movement returns a `MovementResult` (path heads, distance travelled, landing footprint, delivery)
+    as the single effect-hook seam. *Verify:* unit tests — move-only executes; melee strike from a
     player-chosen approach executes; ranged strike from current hex executes; unreachable approach,
     out-of-range target, enemy-occupied landing refused by name; auto-battle byte-identical regression green.
   - **T1.2 Forecast substrate (A1/U2 spike → decision).** Read-only estimate on the engine path:
@@ -381,6 +384,18 @@ work), and link evidence. Do not rewrite history; scope changes go through a cha
   movement (VCMI `rangedAttack.lua`); attack reach is authored per action. BG3's split-movement
   pool is explicitly *not* adopted — a legion activation stays HoMM-shaped (attack ends it).
   Resolves spec Gate G2. Affects: T1.1, T1.3, W3 forecast (approach-dependent), pack `actions.v1.json`.
+- **DEC-4 (2026-12-30):** Move is a data-driven family, consistent with the active-action /
+  passive-ability split. Variants (e.g. whole-board teleport for an Infernal archdevil, fire-trail
+  movement) are pack action rows sharing `command: "move"` plus a parameter block
+  (`delivery`, budget mode, `trailEffect`/`landingEffect` refs) that the engine parses/validates —
+  today `ParseActions` reads only id/command/name, so W1 must extend `LegionActionDef`.
+  Movement returns a `MovementResult` (path, distance, landing, delivery) as the effect hook seam:
+  jousting reads distance, trail/landing effects read path/landing. Which variants a unit holds is
+  granted by pack unit rows + passive-shaped `legion.*` grants; no per-unit-id branches in engine.
+  Scope: W1 implements base `path` move + parameter schema + `MovementResult`; `teleport` delivery
+  is a small follow-on task; trail/landing *damage* effects wait for a hex-targeted effect-dispatch
+  seam (new task, entry criteria in W3). Affects: T1.1 (schema), pack `actions.v1.json`,
+  ability-vocab (append-only), spec §6 G2.
 - **TD-G1 — gamepad deferred (technical debt).** Entry criteria when picked up: explicit focus
   system for every panel (visible focus ring), shoulder-button queue cycling bound through the
   shell keymap, glyph prompts per button, and a D-pad-only full-battle test. Until then, no

@@ -154,6 +154,21 @@ Non-negotiable prohibitions (each needs a 1400×1000 screenshot test):
     reach). Movement budget remains the band `Speed` value (HoMM semantics: speed = hexes moved).
   - The headless auto-policy may keep choosing approaches internally (that is an AI deciding,
     acceptable for `Play` regressions); an interactive session must never auto-choose.
+  - **Move variants are data, not exceptions (DEC-4).** `move` is a family: each variant is its own
+    pack action row (own id/name/glyph/hotkey slot) sharing the closed `command: "move"`, distinguished
+    by a parameter block the engine reads — `delivery` (`path` | `teleport` | …), budget mode
+    (movement points | whole-board), `trailEffect` and `landingEffect` (effect-id references or none).
+    Example targets this schema must absorb without engine edits: an Infernal archdevil whose move
+    teleports across the whole board; a trail move that deals fire damage to stacks on passed hexes.
+    Which variants a unit holds follows the existing split — active rows declared per unit in pack
+    data, granted/upgraded through the passive-shaped ability vocabulary (`legion.*`); the engine
+    contains no per-unit-id branches. Movement resolution returns a `MovementResult`
+    (path heads, distance travelled, landing footprint, delivery) that effects hook: jousting reads
+    distance, trail effects read path hexes, landing effects read the landing footprint. Teleport
+    reports distance 0 (no charge bonus unless an effect declares otherwise). A genuinely new
+    *semantics* (e.g. swap-with-target) still requires a new closed command + driver support;
+    variants of existing semantics never do. Note: today `ParseActions` reads only
+    id/command/name — the parameter block must be parsed and validated by name from W1 on.
 - **G3 Forecast + path authority.** Recommended defaults: (a) forecast for **all** legal targets
   ships in one batch payload with `/legal` (no per-hover fetch, no stale numbers); (b) the
   client-drawn path is the intent and the server validates it (preview can never lie).
