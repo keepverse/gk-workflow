@@ -1,0 +1,2744 @@
+{
+  "schemaVersion": 1,
+  "scope": "gk-core",
+  "method": "read-only class-first archaeology; cost source labeled per row",
+  "waveCount": 2,
+  "classes": [
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ExpeditionStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/ExpeditionStoreTests.cs",
+      "cases": 13,
+      "cost": {
+        "trxSummedS": 436.1,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "D2 expedition soft-lock membership both directions (ExpeditionStoreTests.cs:10-14)",
+        "Dispatch row/lock/due computation and tier-slot/ownership validation (:55,:73)",
+        "Manifest collect exactly-once across handles/replay (:183,:233)",
+        "Pre-manifest schema upgrade installs unique active boundary (:278); unknown schema version refused (:324)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "ExpeditionRewardApplyTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Thirteen tests assert durable rows, receipts and cross-handle concurrency (same manifest returned, single pay), not internals; schema-upgrade and unknown-version cases guard save compatibility. Every test gets a fresh DataTestStore (ctor :20-24), so a schema-template/reset fixture is the speedup lever, but the concurrency cases need isolated stores. TRX 436.1s/13 is contended per audit section 0, not isolated cost.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Delve.DelveAttritionSettlementTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/Delve/DelveAttritionSettlementTests.cs",
+      "cases": 44,
+      "cost": {
+        "trxSummedS": 381.8,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "D2.23 spec-delve-attrition.md sections 1/7/9: CloseDelve attrition settlement, recovery ritual, cross-delve counters",
+        "D3.16 spec-dungeon-loot.md section 7: souls_unbanked Accrue/Spend and CloseDelve loot hook in one transaction",
+        "D4.8 MarkRoom resolvedKind (:264); D4.14 quest offer/verdict merge (:300)",
+        "Backward-compat: CloseDelve without tuning byte-identical (:131); old party JSON nulls (:172)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "DelveScopeTests",
+        "DelvePackSettlementTests",
+        "ExpeditionRewardApplyTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "44 observable-state tests covering settlement, idempotent replay (:534), atomic cross-hook rollback (:773-802) and save-shape compatibility. The ctor re-loads and parses the real dungeon registry plus dungeon.v3.json from disk for every one of the 44 tests (:42-46); those immutable catalogs can be shared via a static/IClassFixture while keeping a fresh store per test, the clearest fixture-sharing win in the wave. TRX 381.8s/44 is contention-inflated.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Seed.SpeciesImportRunnerTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/Seed/SpeciesImportRunnerTests.cs",
+      "cases": 5,
+      "cost": {
+        "trxSummedS": 362.4,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "generator-mechanism",
+      "contracts": [
+        "E46 player-content-boot / CS-F3 owner ruling 2026-09-23: RunSelfHealing makes a fresh install boot (SpeciesImportRunnerTests.cs:8-17)",
+        "All-or-nothing import: one unreadable file writes no roster (:112-126); underscore siblings skipped by all three readers (:95-101)",
+        "Second run is a true no-op with null Outcome (:67-78); missing tree reported, never throws (:81)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "SpeciesImportStoreTests",
+        "CreatureSpeciesImportCliTests",
+        "SeedImportRunnerTests"
+      ],
+      "fixtureShape": "real-corpus",
+      "action": "keep",
+      "tier": "regression-full",
+      "rationale": "The committed species tree on disk is the subject for the boot test (:46-65), with throwaway trees for failure cases; assertions cover roster/snapshot identity and transaction rollback. Tagged DiskSemantics and already excluded from the default profile; keep on the full/nightly/gate plane. TRX 362.4s/5 reflects disk+schema contention, not five slow assertions.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.AtomStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/AtomStoreTests.cs",
+      "cases": 23,
+      "cost": {
+        "trxSummedS": 336.9,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "E4 acceptance spec-atom-schema.md: whole-row rejection with typed reason; one bad row never takes its file down (AtomStoreTests.cs:7-10)",
+        "Atom id/grammar/key/trigger validation (:109-211); byte-identical round trip and revision bump (:52,:70)",
+        "E8 stable id ordering (:247); catalog revision semantics (:258)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "AtomRowWiringTests",
+        "AtomImportTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "23 tests assert persisted rows, typed AtomRejectionReason values and revision/hash behavior through the real store. Fresh schema per test (:16-20) makes it a template-clone speedup candidate; validation cases could share a read-only schema. TRX 336.9s/23 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.AchievementRegistryTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/AchievementRegistryTests.cs",
+      "cases": 20,
+      "cost": {
+        "trxSummedS": 307.4,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "T1 registry grammars, closed vocabs, per-row isolation, exactly-once unlocks (AchievementRegistryTests.cs:7-8)",
+        "Id grammar theory and length bound (:25-43); bundle/vocab/graph/faucet validation (:44-128)",
+        "Double append returns the canonical replay receipt (:130)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "AchievementEvalTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "The grammar/vocab theory cases (:25-93) are pure Core-type checks that do not use the store, yet the ctor pays full DataTestStore.Init for every test (:14-18); moving those cases to a Core/non-store fixture would cut schema cycles without losing the exactly-once store coverage. No duplicate AchievementId grammar suite exists elsewhere in Data.Tests (checked). TRX 307.4s/20 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.AlmanacSeedTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/AlmanacSeedTests.cs",
+      "cases": 23,
+      "cost": {
+        "trxSummedS": 301.3,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "VerificationId data.almanac-seed; RebuildAlmanacSeed projection contract (AlmanacSeedTests.cs:10)",
+        "Rebuild is one transaction that rolls back on a malformed row (:255-278); idempotent on unchanged source (:303)",
+        "Culture-invariant cooldown parsing (:137); ContractVersion/Utc stamp on every row (:344)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "AlmanacSeedEnrichmentTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "19 distinct base-name cases assert projected DTO fields, rollback and stale-row deletion through the store; synthetic dumps keep the class in-memory. The enrichment sibling shares the VerificationId and tables but covers name matching, not rebuild; keep both. TRX 301.3s/23 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Items.ItemCardStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/Items/ItemCardStoreTests.cs",
+      "cases": 24,
+      "cost": {
+        "trxSummedS": 290.9,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "VerificationIds data.item-card + data.item-socket; DAL card must be byte-identical to hand-assembled input via DisplayModel.Fingerprint (ItemCardStoreTests.cs:36-42)",
+        "Socket/recipe combination reachability and filled-socket lookup refusal (:730,:789)",
+        "Set block, rarity ladder, enhancement ledger and equip gate composed from their own tables (:597,:610,:870)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "Items.ItemSocketStoreTests",
+        "Items.ItemSetStoreTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "24 tests assert the rendered card, refusal reasons and byte equality against a hand-built model (:362), a strong observable read-model contract; a few cases read real set/action/display corpus files (:114,:649-670) but the store itself is in-memory. The dedicated socket/set store classes own the underlying tables; this class owns composition, so overlap is layering, not duplication. Heavy per-test seeding makes it a fixture-builder speedup candidate.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.CreatureSpeciesImportCliTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/CreatureSpeciesImportCliTests.cs",
+      "cases": 2,
+      "cost": {
+        "trxSummedS": 287.8,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L4-e2e",
+      "species": "cold-file-process",
+      "contracts": [
+        "T4.6 CLI acceptance: real cold process imports the committed tree; stale generated tree refuses the whole import (CreatureSpeciesImportCliTests.cs:8-13)",
+        "Process launch/drain and 300s bounded wait (:53-81); apphost presence assertion (:94-95)",
+        "TRX final.trx 2026-09-30: exit 2 \"could not locate data/seed/creatures/species\" at :109 and stale case expected 1 actual 2 at :133"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "SpeciesImportRunnerTests",
+        "SpeciesImportStoreTests"
+      ],
+      "fixtureShape": "process",
+      "action": "known-red",
+      "tier": "nightly",
+      "rationale": "Both cases are red in the 2026-09-30 TRX and the 2026-12-30 console tail (2 failed, knownRed registry empty). The seed-path root cause was fixed in gk-forge/tools/CreatureSpeciesImport/Program.cs:39-65 (FromPack) on 2026-10-02, after the TRX, but the 12-30 run still shows the pair failing without captured error text, so current state needs an approved isolated re-run; do not retire a live boot/CLI contract. Cold process + real tree + 300s cap fits nightly once green.",
+      "confidence": "medium",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ContainerStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/ContainerStoreTests.cs",
+      "cases": 17,
+      "cost": {
+        "trxSummedS": 286.0,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "E5 storage half: round trips, seq ordering, whole-container replacement, append-only rarity ordinals (ContainerStoreTests.cs:7-11)",
+        "Re-upsert replaces contents rather than merging (:213); ordinal owned by another band refused (:304); inverted tier window refused (:316)"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "dev-module",
+      "rationale": "17 tests assert persisted rows, stable order and rejection reasons; the validator itself lives in Core per the class doc, so this is the database-only slice. Fresh store plus SeedAtoms in ctor (:17-22); standard speedup candidate. TRX 286.0s/17 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.SpeciesImportStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/SpeciesImportStoreTests.cs",
+      "cases": 17,
+      "cost": {
+        "trxSummedS": 267.6,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "generator-mechanism",
+      "contracts": [
+        "T4.6 species-import DAL: one bad row writes nothing; no-op reimport touches nothing; absent species deleted (SpeciesImportStoreTests.cs:9-14)",
+        "Duplicate/empty id refusal naming first failure (:111,:120); changed pass-through detection (:80); cascade delete of magnitude rows (:177)",
+        "Rank null sentinel and reimport rank rewrite (:205,:213)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "SpeciesImportRunnerTests",
+        "CreatureSpeciesImportCliTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "17 tests pin the import transaction, diff/skip and delete semantics at the store boundary; the class doc explicitly assigns the CLI stale-tree preflight to the CLI class, so the layers are deliberately split. TRX 267.6s/17 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.UniqueActorStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/UniqueActorStoreTests.cs",
+      "cases": 39,
+      "cost": {
+        "trxSummedS": 267.4,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "Unique actor lifecycle Roster/Deploying/ActiveBound/Recovering/Retired with idempotent correlation (UniqueActorStoreTests.cs:26-61)",
+        "Lawn kill XP exactly-once and terminal settlement rollback of receipt+XP+recovery (:613,:701-702)",
+        "Equipment mods/grants rebuild and same-item-two-slot leak guard (:475,:540-548); abandoned-run sweep frees specimens (:349,:400)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "ExpeditionStoreTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "39 tests cover receipts, rollback, sweep and equipment persistence with observable phase/row assertions; it joins the LawnAttritionTuning collection for static tuning. Largest case count in the top store classes, each with a fresh schema (:15-20), so shared schema/template plus a reset strategy is the main speedup opportunity. TRX 267.4s/39 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.AllocationRespecTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/AllocationRespecTests.cs",
+      "cases": 15,
+      "cost": {
+        "trxSummedS": 255.6,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "EP1.8 spec-specimen-respec-price.md R18: TryReallocate/QuoteReallocation one gate for UniqueCreature and Commander scopes (AllocationRespecTests.cs:11-16)",
+        "Priced take-back escalation/decay and separate counters (:101,:124,:143); correlation replay charges once (:184)",
+        "Ownership, non-human payer, missing correlation and scope refusals write nothing (:229-337)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "EmpireFreeRespecTests",
+        "SpeciesRespecTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "15 tests assert balances, ledger rows, counters and replay receipts, including the \"refusal writes nothing\" invariant; ctor configures two tuning hubs (:24-42) which are process-global and already isolated by xUnit class. Money-path contract; keep in PR plane. TRX 255.6s/15 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Delve.Domains.DomainProgressStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/Delve/Domains/DomainProgressStoreTests.cs",
+      "cases": 18,
+      "cost": {
+        "trxSummedS": 252.5,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "D4.18 spec-domain-catalog.md section 5: three domain tables; discovery first-wins; clear exactly-once per (player,domain,rung) (DomainProgressStoreTests.cs:7-12)",
+        "Unlocked writers compose into caller transaction and never self-commit (:165,:186); pre-discovery clear is no-op (:125)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "DomainImportTests",
+        "DomainSchemaMigrationTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "18 small tests assert rows, ordering, replay and transaction ownership. This is the audit section 0 example: TRX reported 222.2s in-suite and ~1.0s isolated, direct evidence the 252.5s/18 sum is contention, not cost. Keep; no speedup work justified without isolated re-measure.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ColdArchiveCompactionTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/ColdArchiveCompactionTests.cs",
+      "cases": 12,
+      "cost": {
+        "trxSummedS": 249.0,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "cold-file-process",
+      "contracts": [
+        "DiskSemantics archive subject: promote closed run to archive/*.sqlite and clear hot capture (ColdArchiveCompactionTests.cs:11,:20-25)",
+        "Open-run promotion refused (:29); write failure leaves hot capture intact (:116); missing archive re-archives (:215)",
+        "Watermark-gated XP/activity trim and KeepLastN promotion (:153,:286,:350,:372)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "StoragePurgeTests",
+        "SoulLedgerTrimTests",
+        "EmpireFreeRespecTests",
+        "WebGameIsolationTests",
+        "RpgStoreStoragePlanTests"
+      ],
+      "fixtureShape": "file",
+      "action": "keep",
+      "tier": "regression-full",
+      "rationale": "12 file-backed tests assert real archive files, hot-table counts and failure atomicity through the leak-proof helper. Already DiskSemantics and excluded from default; the archive/purge/trim classes are one data-safety family with distinct verbs, so keep separate. TRX 249.0s/12 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Items.DropTableStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/Items/DropTableStoreTests.cs",
+      "cases": 15,
+      "cost": {
+        "trxSummedS": 245.9,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "drop-volume item module 11: eight tables, one persist transaction, idempotency key, pity keyed on rung ids, no socket_count column (DropTableStoreTests.cs:10-14)",
+        "Shipped loot corpus imports and reads back identically (:46); invalid corpus imports nothing (:88); retry mints nothing (:109)",
+        "Pity + first clear in one transaction (:151); tail trim keeps row drops payload (:215)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "Items.LootContentViewStoreTests",
+        "Items.LootCreditStoreTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "15 tests mix DAL invariants with full shipped-corpus import/pipeline cases; the corpus cases are content-sensitive and could be split into a nightly corpus-verdict class if isolated timing ever justifies it, but the transaction/schema cases belong in PR. TRX 245.9s/15 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.AtomRowWiringTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/AtomRowWiringTests.cs",
+      "cases": 16,
+      "cost": {
+        "trxSummedS": 241.6,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "E4 validator wiring of E1/E2/E3: predicate tree, value spec and curve load-time refusals (AtomRowWiringTests.cs:8-14)",
+        "Depth/unknown-leaf/ambiguous-subject/empty-node rejection (:54-92); range/roll-policy/curve refusals (:129-192)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "AtomStoreTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "dev-module",
+      "rationale": "16 tests assert typed AtomRejectionReason values through UpsertAtom; the class doc explains it deliberately fills seams the first E4 cut missed, so the overlap with AtomStore is intentional layering (schema vs predicate/value validation), not duplication. TRX 241.6s/16 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.LegionCargo.LegionCargoStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/LegionCargo/LegionCargoStoreTests.cs",
+      "cases": 28,
+      "cost": {
+        "trxSummedS": 237.2,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "Task 1.1 spec-legion-cargo.md Design 2-5: cargo overlay table, load/unload verbs, legion transfer (LegionCargoStoreTests.cs:14-18)",
+        "Exact spec column shape and absence of ownership column (:158,:175); capacity counts all members incl. zero-bearer legion (:209,:237)",
+        "Load/transfer atomic under forced failure (:490,:514); cross-empire and over-weight/slot refusals write nothing"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "CargoTransferTests",
+        "CargoCommands.BudgetDebitTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "28 tests assert rows, stock/instance movement, capacity math and rollback. The ctor builds and customizes a full FirstLight world for every test (:42-78); the immutable template could be built once and copied/reset, a concrete fixture speedup. TRX 237.2s/28 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.CargoTransfer.CargoTransferTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/CargoTransfer/CargoTransferTests.cs",
+      "cases": 20,
+      "cost": {
+        "trxSummedS": 214.9,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "Task 2.1 spec-cargo-transfer.md Design 1-3: sector deposit/withdraw and legion transfer (CargoTransferTests.cs:16)",
+        "Move never copies by row count; ownership/disposition/stock untouched by transfer cycle (:210,:227,:471)",
+        "Atomic under forced failure both directions (:428,:448); wrong faction/not-present/over-capacity refusals write nothing"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "LegionCargoStoreTests",
+        "SectorStorage.SectorStorageTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "20 tests with strong no-write-on-refusal and forced-failure atomicity assertions; shares the StructureCatalogSwap xUnit collection because it mutates a process-global catalog (:29-36). Ctor rebuilds world + structure overlay per test (:58-103), a sharing/reset opportunity. TRX 214.9s/20 is contended; the 2026-09-23 diskw-fix2 note confirms the corpus copy was already replaced by in-memory overlay rows.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.PowerStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/PowerStoreTests.cs",
+      "cases": 21,
+      "cost": {
+        "trxSummedS": 200.0,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "E9 spec-power-vector.md: price tables and power_json backfill; proposals never edit shipped tables (PowerStoreTests.cs:9-15)",
+        "Proposal vs adoption hash behavior (:96,:112); backfill idempotent and moves hash once (:160,:217); schema version 9 (:317)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "PowerCoefficientImportTests",
+        "Power.PowerTableSeedTests",
+        "ContentHashStoreTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "21 tests assert coefficients, hash movement and idempotent backfill through the store; the hash cases overlap conceptually with ContentHashStoreTests but protect power-specific rules. TRX 200.0s/21 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Delve.DelveScopeTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/Delve/DelveScopeTests.cs",
+      "cases": 20,
+      "cost": {
+        "trxSummedS": 199.7,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "D1.12-D1.17 spec-delve-scope.md gate G1: delve is a kind=delve WorldState row; profile validation; no Step path (DelveScopeTests.cs:10-14)",
+        "Delve id sorting before map id incident guard (:113-114); CreateDelve correlation replay (:321); backward-compatible optional params (:167-173)",
+        "MoveParty one-way/gated doors (:359-411); turn/command submission refused on delve worlds (:287,:301)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "DelveAttritionSettlementTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "20 tests cover world-kind isolation, validation profiles, door rules and replay receipts. Ctor loads the dungeon registry from disk per test (:26-30); shareable immutable catalog. TRX 199.7s/20 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Items.CharmCarryStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/Items/CharmCarryStoreTests.cs",
+      "cases": 19,
+      "cost": {
+        "trxSummedS": 191.9,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "ssot-charms.md section 4.2 five tables, pouch and run-hold lifecycle (CharmCarryStoreTests.cs:10-14)",
+        "Partial unique index plus raw SQL insert cannot double-hold a charm (:222,:237); replay seal writes nothing (:210)",
+        "Real generated charm corpus and 10 resonance rows round-trip (:59); capacity never SQL-defaulted (:109)"
+      ],
+      "value": "critical",
+      "overlapWith": [],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "19 tests assert exclusivity at both the index and raw-insert layers, replay and corpus round-trip; the double-hold guard prevents item duplication, so PR plane is warranted. Corpus is read-only fixture; store is in-memory. TRX 191.9s/19 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.WorldCommandStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/WorldCommandStoreTests.cs",
+      "cases": 12,
+      "cost": {
+        "trxSummedS": 189.3,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "W5 spec-turn-engine.md Persistence: command log keyed (world,turn,commander,commandId); idempotent submission; no cross-commander overwrite (WorldCommandStoreTests.cs:8-12)",
+        "Replay changes nothing (:51); two commanders may reuse commandId (:66); stable ordering (:77); old payload JSON null-compat (:204)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "WorldCommandTurnGuardTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "12 tests assert log rows, replay flags, ordering and backward-compatible payload hydration; ctor seeds one world (:17-23). TRX 189.3s/12 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ContentHashStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/ContentHashStoreTests.cs",
+      "cases": 22,
+      "cost": {
+        "trxSummedS": 181.2,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "E8 spec-content-hash.md: content is hashed, player state is not; which tables participate (ContentHashStoreTests.cs:8-14)",
+        "Edit/insert/disable/child-row hash movement and identical-rewrite stability (:129-267); every covered table participates (:279)",
+        "Unknown registry version refused before query (:384); web match stamp persistence (:394)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "PowerStoreTests",
+        "AtomImportTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "22 tests pin the hash contract that downstream replay verdicts depend on, including insert-order independence and empty-catalog hash. Cross-cutting integrity contract; keep in PR plane. TRX 181.2s/22 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ActionStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/ActionStoreTests.cs",
+      "cases": 18,
+      "cost": {
+        "trxSummedS": 175.0,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "T1/T2/T3 spec-action-model.md section 9: action/cost/scope round trips, closed grant schema, ordinal resolution (ActionStoreTests.cs:8-12)",
+        "Grant table closed against extra columns (:216); basic collision never double-counted (:240); withdraw by source only (:277)",
+        "T24 spec-grant-seam.md S6 grant identity (:220)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "Actions.ActionCorpusImporterTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "18 tests assert persisted rows, closed schema and grant resolution; ctor seeds five atom/container pairs (:18-28). The corpus importer class covers file composition; this class owns the store contract. TRX 175.0s/18 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.FusionStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/FusionStoreTests.cs",
+      "cases": 21,
+      "cost": {
+        "trxSummedS": 171.6,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "F4-F6 fusion schema, Retired filtering and ExecuteFusion transaction (FusionStoreTests.cs:9)",
+        "Merge replay returns stored outcome without respend (:125); forced mid-merge failure leaves zero rows (:395,:414)",
+        "Discovery bonus once ever (:455); contract slots released on consume (:109); expedition members refused both roles (:380); rank floors (:518)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "ExpeditionStoreTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "21 money/material/contract-slot tests with rollback and replay assertions; strong observable-state coverage of a duplication-prone merge path. TRX 171.6s/21 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.EmpireFreeRespecTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/EmpireFreeRespecTests.cs",
+      "cases": 15,
+      "cost": {
+        "trxSummedS": 166.8,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "EP4.5 spec-respec-free-counter.md R18: free respec stock is sum of the ledger; empire-level grants keyed by level (EmpireFreeRespecTests.cs:18-22)",
+        "Replay returns original payment on either ledger (:406); human/Zomboss stocks isolated (:231,:464); compaction never names the ledger and stock survives a file compaction (:503,:526)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "AllocationRespecTests",
+        "SoulLedgerTrimTests",
+        "ColdArchiveCompactionTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "14 of 15 tests are in-memory money/stock invariants; one compaction-survival test needs the file plan, yet the class-level DiskSemantics tag excludes the whole class from default (:25-29). Method-level tagging is the documented narrower fix. TRX 166.8s/15 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.AtomImportTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/AtomImportTests.cs",
+      "cases": 22,
+      "cost": {
+        "trxSummedS": 153.3,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "generator-mechanism",
+      "contracts": [
+        "E14a spec-authoring-and-validation.md: import all-or-nothing and repeat import changes neither hash nor revision (AtomImportTests.cs:8-15)",
+        "One bad row/container rolls back the batch (:118,:150); check run writes nothing but reports same refusals (:357,:375); seed tree imports end to end (:393)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "AtomStoreTests",
+        "AffixImportPathTests",
+        "PowerCoefficientImportTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "22 tests cover the file/tree import pipeline, idempotency and provenance of refusals; temp dirs hold seed trees but the store is in-memory. Same import-contract family as Affix/PowerCoefficient but distinct content type; keep separate. TRX 153.3s/22 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Actions.ActionCorpusImporterTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/Actions/ActionCorpusImporterTests.cs",
+      "cases": 11,
+      "cost": {
+        "trxSummedS": 132.8,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "generator-mechanism",
+      "contracts": [
+        "T59.4 spec-action-instance-and-grant.md section 1: real composer through Upsert guards, proven by double import revisions (ActionCorpusImporterTests.cs:12-17)",
+        "All four committed rounds parse/reconcile (:288); cross-file id collision guard (:315,:343); previously-imported now-refusing brief is disabled (:362)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "Actions.ActionStoreTests",
+        "Actions.ActionCorpusRealContentQualityTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "11 tests mix synthetic mechanism with the real committed action rounds; the real-corpus assertions are content-sensitive but also prove the importer against shipped files, so keep in PR plane for now and consider splitting corpus verdicts with the quality class. TRX 132.8s/11 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.AffixImportPathTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/AffixImportPathTests.cs",
+      "cases": 11,
+      "cost": {
+        "trxSummedS": 130.9,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "generator-mechanism",
+      "contracts": [
+        "E32 spec-affix-import-path.md: authored affix load path, optional class derivation, pool-key rename (AffixImportPathTests.cs:6-12)",
+        "Re-import idempotent (:72); reindent changes neither row nor content hash (:93); planted violations refused naming both refs (:148,:216,:239)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "AtomImportTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "11 tests assert import rows, hash stability and violation naming; the swept-folder scanner half lives in AtomImporter.Tests per the class doc, so cross-project overlap is deliberate. TRX 130.9s/11 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.DataTestStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/DataTestStoreTests.cs",
+      "cases": 10,
+      "cost": {
+        "trxSummedS": 125.4,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "cold-file-process",
+      "contracts": [
+        "test-store-helper module: Create memory plan, CreateFileBacked unique dir, Reopen, pre-init legacy hot, leak-proof delete (DataTestStoreTests.cs:13-18)",
+        "Pooled-connection directory delete after ClearAllPools (:140); failed cleanup throws (:160); memory helper adds no substrate gate entry (:132)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "RpgStoreStoragePlanTests",
+        "RpgStoreSmokeTests"
+      ],
+      "fixtureShape": "file",
+      "action": "keep",
+      "tier": "regression-full",
+      "rationale": "This is the substrate every other class depends on; its file-plan rows legitimately need DiskSemantics while memory rows are fast, but splitting the helper proof offers little gain. Keep on full/nightly/gate. TRX 125.4s/10 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.PassiveTree.TreeCatalogMigrationTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/PassiveTree/TreeCatalogMigrationTests.cs",
+      "cases": 8,
+      "cost": {
+        "trxSummedS": 124.3,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "generator-mechanism",
+      "contracts": [
+        "Task C5 spec-tree-catalog.md section 4 / spec-tree-state.md section 4: migration rules R1-R4/R6 and retirement write path (TreeCatalogMigrationTests.cs:9-12)",
+        "Dropped node retired in place with original revision, never deleted/reissued (:145,:166,:179); retuning changes no id and migrates no per-actor row (:199)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "TreeCatalogImportTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Eight tests protect passive-tree save compatibility across corpus versions; R5 intentionally lives in TreeCatalogImportTests. Keep both; migration rules are player-allocation safety. TRX 124.3s/8 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.RpgStoreStoragePlanTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/RpgStoreStoragePlanTests.cs",
+      "cases": 13,
+      "cost": {
+        "trxSummedS": 119.1,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "memory-storage-plan T3: three public doors, keeper-held memory DBs, URI trap, archive throws on memory, schema parity (RpgStoreStoragePlanTests.cs:9-15)",
+        "Memory schema is full relational schema and identical to file (:45,:177); archive entry points throw StorePlanException (:212,:222); parallel creation independent (:120)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "MemoryStoragePlanTests",
+        "DataTestStoreTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "13 tests pin the storage substrate every in-memory test relies on; the T2 connection-factory class is the natural merge partner but the T2/T3 split is documented. TRX 119.1s/13 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.SeedImportRunnerTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/SeedImportRunnerTests.cs",
+      "cases": 7,
+      "cost": {
+        "trxSummedS": 107.9,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "generator-mechanism",
+      "contracts": [
+        "E46 spec-player-content-boot.md section 5: RunSelfHealing is the shared CLI/server boot repair (SeedImportRunnerTests.cs:7-14)",
+        "Clean install imports and bumps revision (:66); missing tree reports code fallback (:89); corrupt file fails visibly but boots fallback (:122); zero revision repairs once (:187)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "SpeciesImportRunnerTests",
+        "Seed.SeedImportRunnerFindUpTests"
+      ],
+      "fixtureShape": "real-corpus",
+      "action": "keep",
+      "tier": "regression-full",
+      "rationale": "Seven disk-semantics tests use temp trees plus owned-folder sweeps; the routine is the actual production boot path, so keep on full/nightly/gate. TRX 107.9s/7 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Saves.SaveIdentityLegacyZombossTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/Saves/SaveIdentityMigrationTests.cs",
+      "cases": 9,
+      "cost": {
+        "trxSummedS": 100.7,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "save-identity SE4.16: is the legacy Zomboss row also a save? Zomboss-only iff every reference is a Zomboss-path write; tie goes to save (SaveIdentityMigrationTests.cs:78-84)",
+        "One evidence kind per test (:96-202); save rows keep both empires and are not archived (:536); zomboss-only row archived with codex (:518)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "SaveIdentityMigrationTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Nine classification tests share the migration file and fixture but own the SE4.16 verdict; they are save-identity safety and should stay in PR plane. TRX 100.7s/9 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.PowerCoefficientImportTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/PowerCoefficientImportTests.cs",
+      "cases": 8,
+      "cost": {
+        "trxSummedS": 95.9,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "generator-mechanism",
+      "contracts": [
+        "E44 criterion 0 spec-power-sweep.md section 4.1: coefficient seed path through AtomSeedFile/ImportContent (PowerCoefficientImportTests.cs:12-18)",
+        "Same file twice moves neither hash nor revision (:118); second file adds (:96); zero scale refused (:152); empty import leaves table (:79)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "PowerStoreTests",
+        "AtomImportTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Eight tests reuse the generic import/idempotency contract for the coefficient content type; distinct spec module and table, so keep separate. TRX 95.9s/8 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Delve.Domains.DomainImportTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/Delve/Domains/DomainImportTests.cs",
+      "cases": 12,
+      "cost": {
+        "trxSummedS": 88.9,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "generator-mechanism",
+      "contracts": [
+        "D4.16 spec-domain-catalog.md sections 1-3: ImportDungeonDomains validate-first one-transaction all-or-nothing (DomainImportTests.cs:10-16)",
+        "Null args throw (:56); one bad domain refuses whole batch (:129); reimport upserts/replaces pools (:140,:158); dry run writes nothing (:170)",
+        "Pre-F13 database gains first_clear_ref at boot (:237)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "DomainProgressStoreTests",
+        "DomainSchemaMigrationTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "12 tests cover the import writer and its schema-compat case using hand-built passing fixtures; the doc notes real domains currently refuse preflight (documented content gap), which is itself asserted as the correct verdict. TRX 88.9s/12 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ExpeditionRewardApplyTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/ExpeditionRewardApplyTests.cs",
+      "cases": 6,
+      "cost": {
+        "trxSummedS": 83.0,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "Exactly-once expedition reward transaction across crashed-collect retries (ExpeditionRewardApplyTests.cs:8,:47)",
+        "Soul headroom throws instead of clamping (:79); bad material applies nothing (:108); mixed earn/spend ledger trim consistency (:152)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "ExpeditionStoreTests",
+        "SoulLedgerTrimTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "Five of six tests are in-memory; only Soul_trim... drives the file-only archive entry point, yet the class-level DiskSemantics tag removes all six from the default profile (:11-15). The testing-standard itself notes method-level tagging is the smaller change; narrowing the trait to the one disk method returns the reward contract to fast loops. Keep the disk case on regression-full. TRX 83.0s/6 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.PassiveTree.TreeCatalogImportTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/PassiveTree/TreeCatalogImportTests.cs",
+      "cases": 8,
+      "cost": {
+        "trxSummedS": 80.8,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "generator-mechanism",
+      "contracts": [
+        "Task C4 spec-tree-catalog.md section 6: all-or-nothing import, revision bump once, R5 batched refusal (TreeCatalogImportTests.cs:8-10)",
+        "Bad tree refuses whole batch (:139); existing allocations naming unknown ids refuse with all offenders (:154); refused import leaves allocations loadable (:174)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "TreeCatalogMigrationTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Eight tests pin import atomicity and forward-compat of retired node ids; distinct from the migration-rule class by task C4/C5. TRX 80.8s/8 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.ShardRungsMigrationTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/ShardRungsMigrationTests.cs",
+      "cases": 5,
+      "cost": {
+        "trxSummedS": 80.0,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "seed-to-concrete T4.1 spec-rarity-migration.md sections 4/7: legacy shard ids rewrite to ten-rung ids; no player loses materials (ShardRungsMigrationTests.cs:8-11)",
+        "Idempotent re-Init migration (:96,:102); both-held legacy+live stacks merge by sum (:80,:85-86)"
+      ],
+      "value": "critical",
+      "overlapWith": [],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Five tests seed legacy rows through the public write path and re-run Init exactly as a real boot does (:14-17); strong save-economy guard. TRX 80.0s/5 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.RpgStoreSmokeTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/RpgStoreSmokeTests.cs",
+      "cases": 5,
+      "cost": {
+        "trxSummedS": 70.5,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "cold-file-process",
+      "contracts": [
+        "DiskSemantics Init smoke: hot/media files created, player/setting round trip, board-start run, media recreated when missing (RpgStoreSmokeTests.cs:9,:18-23)",
+        "Fresh init leaves no legacy mono file (:32); Reset clears test data (:67)"
+      ],
+      "value": "regression",
+      "overlapWith": [
+        "RpgStoreDalSmokeTests",
+        "DataTestStoreTests"
+      ],
+      "fixtureShape": "file",
+      "action": "merge",
+      "tier": "regression-full",
+      "rationale": "Five file-backed smoke cases substantially overlap RpgStoreDalSmokeTests (Init creates hot/media, player round trip, event/run insert, almanac promotion); the two classes are the natural merge pair, with the surviving class keeping the media-missing recovery case. TRX 70.5s/5 is contended.",
+      "confidence": "medium",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.StoragePurgeTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/StoragePurgeTests.cs",
+      "cases": 8,
+      "cost": {
+        "trxSummedS": 70.4,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "cold-file-process",
+      "contracts": [
+        "Purge/delete refuse open runs and ActiveBound actors; closed-run purge clears hot capture but keeps the run row (StoragePurgeTests.cs:9,:18-23)",
+        "Archive file + catalog removal with path-escape refusal (:73); summary counts (:129)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "ColdArchiveCompactionTests"
+      ],
+      "fixtureShape": "file",
+      "action": "keep",
+      "tier": "regression-full",
+      "rationale": "Eight file-backed tests assert deletion/refusal counts, real file removal and path-traversal rejection; deletion safety warrants the disk plane. TRX 70.4s/8 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.RpgStoreDalSmokeTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/RpgStoreDalSmokeTests.cs",
+      "cases": 7,
+      "cost": {
+        "trxSummedS": 64.2,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "cold-file-process",
+      "contracts": [
+        "DiskSemantics DAL smoke: WAL journal mode on hot/media, real files, icon/provenance/almanac/activity/seed canaries (RpgStoreDalSmokeTests.cs:11,:20-25)",
+        "WAL assertion only possible on file plan (:28,:42); media/hot table split (:71-72)"
+      ],
+      "value": "regression",
+      "overlapWith": [
+        "RpgStoreSmokeTests",
+        "DataTestStoreTests"
+      ],
+      "fixtureShape": "file",
+      "action": "merge",
+      "tier": "regression-full",
+      "rationale": "Seven broad canary tests overlap the smaller RpgStoreSmokeTests on Init/file existence and almanac/activity round trips; merging the two smoke fixtures would remove a duplicate class-level file cycle while preserving every assertion. Keep the WAL/provenance/media-split cases; do not convert to memory (testing-standard Group 1). TRX 64.2s/7 is contended.",
+      "confidence": "medium",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.GateCounterSeedTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/GateCounterSeedTests.cs",
+      "cases": 9,
+      "cost": {
+        "trxSummedS": 63.0,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "Task G5 D43/spec-gate-counters.md section 16 OQ1: SeedExistingSaveGateCounters fixture-save behavior (GateCounterSeedTests.cs:9-14)",
+        "Idempotent twice (:110,:134); never overwrites organic credit (:146); owners independent (:181); reset allows reseed (:194)"
+      ],
+      "value": "feature",
+      "overlapWith": [
+        "GateCounterStoreTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "dev-module",
+      "rationale": "Nine store-level tests cover the seeding routine; proxy math itself lives in Core ExistingSaveSeedTests per the class doc, so overlap is split by layer. TRX 63.0s/9 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.WorldSeedStoreTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/WorldSeedStoreTests.cs",
+      "cases": 6,
+      "cost": {
+        "trxSummedS": 61.1,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "T5.1 spec-world-seed.md: seed rolled once at player creation, never regenerated; legacy zero rows backfilled distinct (WorldSeedStoreTests.cs:7-11)",
+        "Reload/reinit stability (:44,:66); derived roll seed reproduces from stored seed + catalog revision (:79)"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Six small tests protect world identity and save backfill; cross-save determinism contract. TRX 61.1s/6 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.AlmanacSeedEnrichmentTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/AlmanacSeedEnrichmentTests.cs",
+      "cases": 8,
+      "cost": {
+        "trxSummedS": 54.7,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "data.almanac-seed enrichment: name matching normalization, side isolation, no core-column contamination (AlmanacSeedEnrichmentTests.cs:6)",
+        "Reimport updates rather than duplicates (:126); absent name reported unmatched (:29)"
+      ],
+      "value": "feature",
+      "overlapWith": [
+        "AlmanacSeedTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "dev-module",
+      "rationale": "Eight focused tests cover the enrichment sub-feature against the same tables; distinct matching contract from the rebuild class, so merge is optional and not required. TRX 54.7s/8 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.WebGameIsolationTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/WebGameIsolationTests.cs",
+      "cases": 4,
+      "cost": {
+        "trxSummedS": 51.1,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "2026-08-21 pollution guards: web events share ingest but must not move type catalog/metrics/almanac XP (WebGameIsolationTests.cs:8)",
+        "Runs stamped by game profile (:56); web kills earn souls/player XP but no almanac type XP (:91); closed web runs exempt from capture archive (:105)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "ColdArchiveCompactionTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "Three of four tests are in-memory isolation assertions; only the archive-exemption case needs a file-backed store, but the class-level DiskSemantics tag excludes all four from default (:12-16). Narrow the trait to that method to restore fast coverage of the pollution guard. TRX 51.1s/4 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.EligibilityAxisMigrationTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/EligibilityAxisMigrationTests.cs",
+      "cases": 3,
+      "cost": {
+        "trxSummedS": 48.8,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "A-E1 spec-eligibility-axis.md section 6a gate 2: six additive rpg_action columns with old-row defaults (EligibilityAxisMigrationTests.cs:8-14)",
+        "Pre-module hand-built table loads after EnsureColumn migration (:119); new fields round-trip (:54); unset row defaults general/none (:89)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "ActionStoreTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Three tests cover both the fresh API and an old-schema database via the repo pre-init helper; additive migration compatibility. TRX 48.8s/3 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Actions.ActionCorpusRealContentQualityTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/Actions/ActionCorpusRealContentQualityTests.cs",
+      "cases": 3,
+      "cost": {
+        "trxSummedS": 39.7,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "corpus-verdict",
+      "contracts": [
+        "T59.5 spec-action-instance-and-grant.md criterion 2: real shipped corpus import verdict and per-row structure budget (ActionCorpusRealContentQualityTests.cs:14)",
+        "Documents a real content gap: only 3/24 briefs resolve while atom families are missing (:23-28); liveness asserts prevent vacuous pass (:123,:153)"
+      ],
+      "value": "regression",
+      "overlapWith": [
+        "Actions.ActionCorpusImporterTests"
+      ],
+      "fixtureShape": "real-corpus",
+      "action": "move-tier",
+      "tier": "nightly",
+      "rationale": "All three tests iterate the real committed action corpus and assert a content-quality verdict that changes when authored content changes, not when store code changes; this is the clearest corpus-verdict/nightly candidate. Keep the liveness assertions and the honest refusal accounting; do not delete for being red-adjacent (it currently passes). TRX 39.7s/3 is contended.",
+      "confidence": "medium",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Saves.SaveIdentityMigrationTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/Saves/SaveIdentityMigrationTests.cs",
+      "cases": 3,
+      "cost": {
+        "trxSummedS": 28.0,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "save-identity SE4.15: migration gate, marker and one transaction; SE4.20 boot ordering (SaveIdentityMigrationTests.cs:17-21,:50)",
+        "Fresh boot writes marker and second run no-ops (:46,:70); injected failure leaves no marker and later run works (:57); step-five failure rolls back schema+marker (:603)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "SaveIdentityLegacyZombossTests",
+        "SaveIdentityBackupDiskTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "The map class owns the three shell tests (46/57/70); the same 625-line file also contains LegacyZomboss and rehoming classes with their own rows, so per-class case counts differ from file fact counts. In-memory migration shell; disk backup is the sibling class. TRX 28.0s/3 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.LegacyMonoMigratorTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/LegacyMonoMigratorTests.cs",
+      "cases": 4,
+      "cost": {
+        "trxSummedS": 27.7,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "cold-file-process",
+      "contracts": [
+        "Legacy mono rpg.sqlite split into hot+media without deleting the original; .bak sidecar (LegacyMonoMigratorTests.cs:8,:24-39)",
+        "No-op when hot exists; media-exists/hot-missing overwrite; orphan media tables healed (:46,:63,:87)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "SaveIdentityMigrationTests",
+        "RpgStoreSmokeTests"
+      ],
+      "fixtureShape": "file",
+      "action": "keep",
+      "tier": "regression-full",
+      "rationale": "Four file-process migration tests assert bytes/rows survive and originals remain, a save-compatibility guard that cannot run in memory. Keep on full/nightly/gate per testing-standard Group 1. TRX 27.7s/4 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Saves.SaveIdentityBackupDiskTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/Saves/SaveIdentityBackupDiskTests.cs",
+      "cases": 2,
+      "cost": {
+        "trxSummedS": 25.9,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "cold-file-process",
+      "contracts": [
+        "save-identity SE4.15: VACUUM INTO backup exists before first write and is never reused/overwritten (SaveIdentityBackupDiskTests.cs:11-15)",
+        "Failed backup writes nothing and propagates (:71,:81); baseline .bak cleaned in ctor (:27-30)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "SaveIdentityMigrationTests"
+      ],
+      "fixtureShape": "file",
+      "action": "keep",
+      "tier": "regression-full",
+      "rationale": "Two disk-subject tests assert backup byte identity and failure atomicity through the leak-proof file helper. Keep DiskSemantics; the in-memory migration shell lives in the sibling class. TRX 25.9s/2 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Delve.Domains.DomainSchemaMigrationTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/Delve/Domains/DomainSchemaMigrationTests.cs",
+      "cases": 2,
+      "cost": {
+        "trxSummedS": 19.4,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "store-behavior",
+      "contracts": [
+        "f13-schema regression: first_clear_ref additive column on pre-existing dungeon_domain table (DomainSchemaMigrationTests.cs:9,:20-25)",
+        "Pre-init hot DDL omits only the named column; Init adds it and rows still read (:65,:99-106); second Init changes nothing (:115)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "DomainProgressStoreTests",
+        "DomainImportTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Two focused migration tests use the honest old-shape DDL helper rather than a file; cheap save-compat guard. TRX 19.4s/2 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.SoulLedgerTrimTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/SoulLedgerTrimTests.cs",
+      "cases": 2,
+      "cost": {
+        "trxSummedS": 17.4,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "cold-file-process",
+      "contracts": [
+        "spec-soul-economy success criterion 4: after trim the soul balance and earned/spent totals are byte-identical (SoulLedgerTrimTests.cs:9)",
+        "Trim archives ledger tail to a souls-a1-*.sqlite slice and retains the limit (:39,:66); no trim under limit (:68)"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "ExpeditionRewardApplyTests",
+        "EmpireFreeRespecTests",
+        "ColdArchiveCompactionTests"
+      ],
+      "fixtureShape": "file",
+      "action": "keep",
+      "tier": "regression-full",
+      "rationale": "Two focused file tests protect the money ledger during archival; class is DiskSemantics because TrimSoulLedgerTails refuses the memory plan (:16-18). Keep on full/nightly/gate. TRX 17.4s/2 is contended.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.MemoryStoragePlanTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/MemoryStoragePlanTests.cs",
+      "cases": 5,
+      "cost": {
+        "trxSummedS": 1.3,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "store-behavior",
+      "contracts": [
+        "memory-storage-plan T2: named shared-memory URI opens one shared DB; file paths unchanged; read-only memory rejected (MemoryStoragePlanTests.cs:7-11)",
+        "Shared URI two connections one database (:38); file path still creates file (:62,:76)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "RpgStoreStoragePlanTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "merge",
+      "tier": "pr-contract",
+      "rationale": "Five fast connection-factory tests (1.3s TRX) cover T2 while RpgStoreStoragePlanTests covers T3; merging the two tiny substrate classes would consolidate the module without losing assertions, though the documented T2/T3 split is a reason to keep.",
+      "confidence": "medium",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Seed.SeedImportRunnerFindUpTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/Seed/SeedImportRunnerFindUpTests.cs",
+      "cases": 6,
+      "cost": {
+        "trxSummedS": 0.5,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "generator-mechanism",
+      "contracts": [
+        "data.seed-findup: FindUp must locate data/seed, data/tuning and data/generated from bin directories and legacy checkouts (SeedImportRunnerFindUpTests.cs:24-29)",
+        "Monorepo layout byte-identical to old walk (:111-122); nowhere path returns null without throw (:157)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "SeedImportRunnerTests"
+      ],
+      "fixtureShape": "file",
+      "action": "keep",
+      "tier": "dev-fast",
+      "rationale": "Six fast filesystem path tests (0.5s TRX) use real temp trees because Directory.Exists is the subject, but no store and no DiskSemantics tag; correctly in the fast plane. Keep.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.Power.PowerTableSeedTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/Power/PowerTableSeedTests.cs",
+      "cases": 5,
+      "cost": {
+        "trxSummedS": 0.3,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L3-integration",
+      "species": "corpus-verdict",
+      "contracts": [
+        "Shipped power seed covers every trigger the real atom corpus uses and every Authored default rate (PowerTableSeedTests.cs:15-19,:59,:168)",
+        "Zero rate refused at import boundary (:115); repeat import does not bump revision (:102); collection restores global tuning (:21-24)"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "PowerStoreTests",
+        "PowerCoefficientImportTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Five tests include a whole-real-corpus trigger coverage verdict, but the class is cheap (0.3s TRX) and doubles as the seed import/idempotency guard, so moving it would save nothing; keep in PR plane.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.SeedContentCoverageTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/SeedContentCoverageTests.cs",
+      "cases": 1,
+      "cost": {
+        "trxSummedS": 0.0,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L1-unit",
+      "species": "generator-mechanism",
+      "contracts": [
+        "E46 player-content-boot test 6 / spec-player-content-boot.md section 5: ImportContent must reference every list property SeedContent declares (SeedContentCoverageTests.cs:11-17)",
+        "Reflection guard fails when a new seed list is not imported (:35,:56)"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "dev-fast",
+      "rationale": "One reflection-based anti-drift test (0.0s) that prevents a repeat of the Affixes-not-imported gap; pure static contract guard, keep in dev-fast.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.DeferredColdPathTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/DeferredColdPathTests.cs",
+      "cases": 1,
+      "cost": {
+        "trxSummedS": 0.0,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L1-unit",
+      "species": "cold-file-process",
+      "contracts": [
+        "VerificationId data.deferred-cold-path: deferred cold-path stubs remain unimplemented (DeferredColdPathTests.cs:6,:9-13)"
+      ],
+      "value": "regression",
+      "overlapWith": [
+        "ColdArchiveCompactionTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "dev-fast",
+      "rationale": "One sentinel test asserts IsImplemented is false on both deferred types, guarding against accidentally enabling an unfinished archive path; 0.0s, keep.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Data.Tests",
+      "class": "FusionRpg.Data.Tests.SealedCompactionPolicyTests",
+      "file": "gk-core/tests/FusionRpg.Data.Tests/SealedCompactionPolicyTests.cs",
+      "cases": 1,
+      "cost": {
+        "trxSummedS": 0.0,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L1-unit",
+      "species": "cold-file-process",
+      "contracts": [
+        "Sealed compaction limits match the reviewed checklist (SealedCompactionPolicyTests.cs:8-15): retain tails, KeepLastN, snapshot schema versions"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "ColdArchiveCompactionTests"
+      ],
+      "fixtureShape": "in-memory",
+      "action": "keep",
+      "tier": "dev-fast",
+      "rationale": "One constant-seal test prevents silent tuning drift in the archive policy; it is a deliberate change detector rather than a behavioral test, so keep in dev-fast despite looking tautological.",
+      "confidence": "medium",
+      "owner": null,
+      "reviewedBy": "archaeology-wave-a",
+      "wave": "A-data"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.VerificationBoundaryWorkflowTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/VerificationBoundaryWorkflowTests.cs",
+      "cases": 59,
+      "cost": {
+        "trxSummedS": 239.6,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "guard.verification-boundaries: scripts/guard-verification-boundaries.py + scripts/lib/verification_boundaries.py validate scripts/verification-boundaries.v1.json (schema, pattern grammar, specificity, coverage walk)",
+        "verify-change.py planner contract (scope refusal, session scope, plan-only JSON, knownRed entries, selfSelect)",
+        "CI invokes the guard directly at .github/workflows/ci.yml:564"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.SplitCoreVerificationMappingTests",
+        "FusionRpg.Guard.Tests.VerificationBoundaryMappingRepairTests",
+        "FusionRpg.Guard.Tests.DocBoundaryTests"
+      ],
+      "fixtureShape": "process",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "Largest and costliest class: 59 cases / 239.6s summed TRX (max case 28.7s). Nearly every case spawns Python via RunPlanner (:34), RunPythonBoundaryGuard (:62), RunLibProbe (:98), RunKnownRedProbe (:1675) or RunTestFast (:551). The real-registry cases (Integrity_guard_passes_on_the_current_registry :564, No_real_source_file_is_silently_unhandled :991, P6 :1625, S1 :2033, S7 :2084, S8 :2099) each pay the full src/tests coverage walk; the guard's own docstring records that walk at 415s under 22 concurrent dotnet hosts and documents --skip-coverage-walk for the planner's internal pre-check (guard-verification-boundaries.py docstring). The 24 TRX failures are the stale 2026-10-01 run; in the authoritative 2026-12-30 run only Integrity_guard_passes_on_the_current_registry and P6 failed (20261230-guard.tail.txt:12-13). On 2026-12-31 the tree has 14 untracked new test files (tests/FusionRpg.Core.Tests/Characters|StudioBag|StudioSheet|StudioWorld, Studio*StoreTests.cs, etc.) the registry does not yet map, so the integrity red is concurrent-session tree-state, not an obsolete test. Speedup without weakening: share one read-only real-registry guard/planner invocation across the real-tree cases via a class fixture; template-copy the guard+lib once for the many temp roots that File.Copy the same files (:787,:902,:1323,:1537,:1849,:1944,:2045); and serve RunLibProbe/RunKnownRedProbe from one persistent Python probe process. Keep every assertion.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.DocBoundaryTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/DocBoundaryTests.cs",
+      "cases": 4,
+      "cost": {
+        "trxSummedS": 47.4,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "verification-boundaries.v1.json boundary docs-and-assistant-config maps docs/.claude/AGENTS paths to owner and doc-citation audit",
+        "Specificity: docs/architecture/power/** owner power-ssot-doc beats the broad docs row"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.VerificationBoundaryWorkflowTests"
+      ],
+      "fixtureShape": "process",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "4 cases but 47.4s summed (max 14.6s): the three [InlineData] doc paths each spawn a separate verify-change.py --plan-only process (Plan :28-38, theory :40-51) and the specificity case spawns a fourth (:54-62). The planner already accepts multiple --paths in one invocation, so the three theory rows can be batched into one process and asserted per path, cutting 3 Python startups and three registry re-validations to one; keep the specificity case separate. TRX reports 3 failed with truncated theory display names, but the 2026-12-30 tail has no DocBoundary failure, so the red is stale/partial-log attribution, not a current defect.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.SplitCoreVerificationMappingTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/SplitCoreVerificationMappingTests.cs",
+      "cases": 3,
+      "cost": {
+        "trxSummedS": 14.3,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "core-area-activity|delve|expeditions|passivetree|progression|scope|vfx boundaries route to existing owner groups, never core-residual",
+        "Exact-path claim outranks area wildcard (elemental-action-vfx-earth-pilot vs core-area-vfx)",
+        "Planner JSON selections/project checks match the registry"
+      ],
+      "value": "regression",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.VerificationBoundaryWorkflowTests",
+        "FusionRpg.Guard.Tests.VerificationBoundaryMappingRepairTests"
+      ],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Good batching exemplar: two pure registry assertions (:65,:89) plus ONE planner process over all 8 representative paths (:136-164). 14.3s summed is one planner walk under contention, not per-case waste. The exact-vs-wildcard rule and the control mapping (Events) are documented regression memory. No change needed; its one-process-many-paths shape is the template for DocBoundary speedup.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.TuningImmutabilityGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/TuningImmutabilityGuardTests.cs",
+      "cases": 11,
+      "cost": {
+        "trxSummedS": 13.5,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "solid-enforcement tuning-immutability: scripts/guard-tuning-immutability.py rules T1 (published version only _meta may change), T2 (contiguous versions), T3 (deletion needs scoped correction marker), T4 (domain denylist)",
+        "scripts/tuning-domain-denylist.v1.json"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "Every scenario builds a fresh temp git repository (NewGitFixture :196-204) with git init/config/add/commit and often a second commit (Commit :209), then spawns the Python guard (RunGuard :234-248): roughly 5-7 child processes per case, ~60+ process spawns for 11 cases. The git histories genuinely differ per rule, but a single seeded template repository can be copied per case (or cloned with shared objects), removing repeated init/add/commit cost while keeping each guard invocation and assertion. The registry-row test (:186) is pure JSON. All 11 passed in TRX and none appear in the 2026-12-30 failure tail.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.RepoBoundaryGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/RepoBoundaryGuardTests.cs",
+      "cases": 11,
+      "cost": {
+        "trxSummedS": 12.2,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "solid-enforcement repo-boundary: scripts/guard-repo-boundary.py B1 pinned ProjectReference graph, B2 no host assemblies/usings, B3 frozen tasks/plan.md+todo.md and no root SPEC.md",
+        "Unanswerable git diff must be reported GIT-FAILED, not read as clean"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "NewCleanFixture (:186-215) writes five csproj trees and runs git init/config/add/commit for nearly every case, followed by a guard-repo-boundary.py spawn (RunGuard :276-288). The seeded clean tree (including its .git) can be built once and copied per scenario; B3 mutation cases then append/commit inside the copy, preserving the diff semantics while removing ~30 repeated git process starts. The no-git case (:224) intentionally builds a different tree and stays separate. Real-tree pass (:20) and registry reachability (:151) are cheap. All pass.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.TestSubstrateGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/TestSubstrateGuardTests.cs",
+      "cases": 11,
+      "cost": {
+        "trxSummedS": 11.7,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "scripts/guard-test-substrate.py rules swallowed-delete, temp-store, untagged-file-store, temp-corpus, temp-corpus-write (testing-standard.md; 65.5GB temp leak incident)",
+        "DiskSemantics trait escape hatch; owning-phase reachability"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "test_fast.py substrate step and .github/workflows/ci.yml static substrate gate (same guard on the real tree)"
+      ],
+      "fixtureShape": "process",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "Ten planted-probe cases each spawn the guard over a one-file ProbeTree (:58-83, RunGuard :19-46). The five negative probes (swallowed Directory.Delete :95, File.Delete :123, untagged store :153, corpus copy :213, corpus write :278) can be planted as distinct files in ONE tree and asserted by rule id from a single guard run; the positive controls (:185,:251,:311,:336) can share a second tree, roughly halving the 11 Python spawns. The real-tree case (:86) overlaps the same guard test_fast.py runs first and CI runs statically, but this class uniquely owns the planted falsifiers, so it must not be retired. Its 2026-12-30 real-tree failure (tail line 11) is tree-state from the concurrent new test files; keep.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.VocabRenameTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/VocabRenameTests.cs",
+      "cases": 35,
+      "cost": {
+        "trxSummedS": 10.8,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "guard.vocab-rename: scripts/vocab-rename.py with scripts/vocab-rename/identity-rename.v1.json (plan D3/D4/D5)",
+        "Identifier allow-list, protected spans, grammar/residue rules, plan/apply/check/idempotency and dirty-file refusal"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "All 35 cases go through Call (:185-224), which starts a fresh python process running the 108-line Harness (:32-140); every spawn re-imports vocab-rename.py and re-reads the rules JSON (~0.3s each, 10.8s summed). The harness already speaks JSON over stdin, so converting it to a persistent request loop (one Python process serving all in-memory scan/plan/apply/check calls) preserves every assertion and cuts ~33 process starts; only the two real-tree scope cases (:446,:461), which deliberately restore REAL_TRACKED/REAL_READ (:53-60), need their own process. Those two are the TRX failures and are tree-state-sensitive (real tracked/rendered files); they are absent from the 2026-12-30 tail.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.BattleResponsibilityGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/BattleResponsibilityGuardTests.cs",
+      "cases": 13,
+      "cost": {
+        "trxSummedS": 9.3,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "solid-remediation G2: scripts/guard-battle-responsibility.py one owner per battle mechanism, no second implementation",
+        "scripts/battle-responsibility.v1.json closed vocabulary of 19 mechanism ids (13 retracted) and module-owned allowlists"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Eleven cases run the real guard against distinct synthetic registries/trees (RunGuard :35-52), including an ACL-denied directory case that also spawns icacls twice (:225,:247); the per-scenario registry is the input under test, so batching would change the contract. Two cases are pure JSON (:347,:364). The shipped-register-green case (:326) is one of the 11 current reds (tail line 9): the 2026-12-31 tree has ~15 modified Battle/*.cs files (BattleHubCompose, LegionBattle, BattleModels, etc.) from the concurrent actor-engine/aura session, so this is tree-state; keep and re-run after that lane lands. No weakening.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.GuardRunnerTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/GuardRunnerTests.cs",
+      "cases": 11,
+      "cost": {
+        "trxSummedS": 9.3,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "guard.guard-runner: scripts/run_guards.py masking semantics (one red guard must not hide a later one), exit-code propagation (3 not collapsed to 1), backlog never fails, --only unknown id refused, {ciRange} substitution, stderr tolerance, .ps1 dispatch/refusal"
+      ],
+      "value": "critical",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Every case deliberately runs the REAL run_guards.py (:36-52) against a FakeTree whose fake guards are themselves separate Python interpreter processes (:55-56,:272-293); the nested process tree is the contract being tested (masking, exit codes, argument substitution), so sharing a process would destroy coverage. FakeTree scaffolding could be templated but the saving is only file writes. All 11 pass. This class is the reference for why subprocess-per-test is sometimes the correct shape.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.ClassSystemGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/ClassSystemGuardTests.cs",
+      "cases": 16,
+      "cost": {
+        "trxSummedS": 8.1,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "class-system program V2: scripts/guard-class-system.py G1 aptitude id/collision, G2 edge channels registered, G3 no double atk feed, G4 null unitClass notes, G5 single AptitudeReadFunctions, G6 no DominantPosture in resolve paths, G7 combat symbol reference"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Fourteen planted rule cases each spawn the guard with hand-written roster/catalog/tuning/source fixtures (Run :380-393), plus the real-tree green case (:27) and phase reachability (:50). The per-rule positive/negative pairs are the falsifier set and should stay; a shared fixture template could trim setup but process startup dominates. The swallowed cleanup at :397 is grandfathered by the test-substrate ratchet (the file header in TuningImmutabilityGuardTests:250-255 documents the baseline), not a reason to retire. All 16 passed in TRX.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.EnforcementRegistryGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/EnforcementRegistryGuardTests.cs",
+      "cases": 20,
+      "cost": {
+        "trxSummedS": 0.1,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "wiring",
+      "contracts": [
+        "solid-enforcement enforcement-registry R1 (every scripts/guard-*.{py,ps1} across workspace repos catalogued; every entry script exists), R2 closed tier/status vocab, R3 backlog module, R4 local reason, R5 CI runner wiring/no hand-wired guards, R6 invariant XOR reason, R8 guard named by invariant",
+        "scripts/enforcement-registry.v1.json; docs/architecture/solid-enforcement-map.md module table"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.CiWiringGuardTests",
+        "FusionRpg.Guard.Tests.CoreTestProjectPolicyTests"
+      ],
+      "fixtureShape": "registry-json",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "20 cases in 0.1s with zero subprocesses: pure JSON/file/CI parsing plus in-memory falsifiers for every rule. R1 (:135), R5 (:275) and R8 (:336) are three of the 11 current reds (tail lines 4-6). A read-only check on 2026-12-31 explains all three: gk-core/scripts/guard-registry-wiring.py exists on disk and is hand-wired as its own CI step at .github/workflows/ci.yml:555-556, but it is absent from enforcement-registry.v1.json and names no invariant; the concurrent registry-wiring/append-safety lane has scripts/guard-registry-append-safety.py and scripts/registry-append-safety.v1.json mid-edit in the working tree. The guard is correctly red on an in-flight wiring gap, not obsolete; keep the assertions and move this class to dev-fast once the registry row lands, since it is the fastest SSOT wiring check in the suite.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.CiWiringGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/CiWiringGuardTests.cs",
+      "cases": 5,
+      "cost": {
+        "trxSummedS": 0.2,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "wiring",
+      "contracts": [
+        "E24/B5: every tests/*.Tests.csproj appears in .github/workflows/ci.yml (named Injector/PassiveTree exemptions with reasons)",
+        "E47 AtomImporter --validate/--check/--db gate wired",
+        "R24: every tools/*.Tests.csproj has a dotnet test line immediately followed by an exit check; comment-only mentions do not count"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.CoreTestProjectPolicyTests",
+        "FusionRpg.Guard.Tests.CiPytestWiringTests"
+      ],
+      "fixtureShape": "static-source",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "Sub-second pure ci.yml/tree scans with a planted-comment falsifier (:125). The line-prefix/exit-check parser (:143-160) duplicates logic in CoreTestProjectPolicyTests.IsWiredWithDotnetTest (:48-50) and the YAML step parsing already shared via TestSupport/CiLayout.cs for CiPytestWiringTests; merge the parser into CiLayout while keeping the distinct project-presence and tools-exit-check invariants. Ideal dev-fast plane.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.CoreTestProjectPolicyTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/CoreTestProjectPolicyTests.cs",
+      "cases": 6,
+      "cost": {
+        "trxSummedS": 0.6,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "wiring",
+      "contracts": [
+        "core-split-wiring W1-W6 against tests/core-test-projects.v1.json: csproj membership, ProjectReference subset, no test-project references test project, InternalsVisibleTo parity, ci+release wiring, BalanceGuard trait/filter parity"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.CiWiringGuardTests",
+        "FusionRpg.Guard.Tests.CiPytestWiringTests"
+      ],
+      "fixtureShape": "static-source",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "Six manifest/tree/workflow scans with no subprocess; W5 (:161) and W6 (:190) re-parse ci.yml and release.yml with the same dotnet-test line logic CiWiringGuardTests uses, so the parser should converge on CiLayout. The manifest-driven design means not-yet-split projects are intentionally vacuous until they exist (header :13-17) - that is deliberate, not a gap. Move to dev-fast; keep all six invariants.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.WorkflowExitCheckTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/WorkflowExitCheckTests.cs",
+      "cases": 4,
+      "cost": {
+        "trxSummedS": 0.0,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "wiring",
+      "contracts": [
+        "spec-core-split-wiring W0: every dotnet test / pytest / test_sharded command in .github/workflows/*.yml is immediately followed by an $LASTEXITCODE exit check (real masked-failure CI incident 2026-08-24)"
+      ],
+      "value": "regression",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.CiWiringGuardTests"
+      ],
+      "fixtureShape": "static-source",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "Theory over every workflow file (:35) plus a planted missing-check falsifier (:45); effectively zero cost. The command-prefix list (:18-27) is the maintained surface - the class itself records how the retired test_sharded.ps1 prefix became a silent-green gap. Perfect dev-fast candidate; no merge because the exit-check invariant is distinct from project wiring.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.VerificationTopologyTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/VerificationTopologyTests.cs",
+      "cases": 10,
+      "cost": {
+        "trxSummedS": 7.3,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "wiring",
+      "contracts": [
+        "guard.verification-topology + guard.generated-seed: explicit --ci-range mandatory in both consumers (ci.yml:537 and verify-change), release runs full CI workflow, session-boundary reviewed diff fence, zero-filter refusal, empty catalog refusal, explicit non-catch-all operational exemptions, publish_player single subprocess choke point"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.WorkflowExitCheckTests",
+        "FusionRpg.Guard.Tests.CiWiringGuardTests"
+      ],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Mixed class: static workflow/registry assertions plus Python/git child runs (RunPython :27, RunGit helpers; 9 process markers). The ExternalProcess helper itself records this class's Explicit_ci_range test failing at 12s under full-suite load while passing at 6s alone (TestSupport/ExternalProcess.cs:40-42) - direct evidence the 7.3s TRX sum is contention. Four TRX failures are stale; the 2026-12-30 tail has only Native_packaging_commands_are_each_failure_checked (:492) red (tail line 10). A 2026-12-31 static check shows scripts/publish_player.py currently contains 3 subprocess.run( call sites while :502 asserts exactly 1: this is a live committed red needing owner triage (a real choke-point bypass vs intentional publish_player evolution); classify keep, do not weaken the count, and resolve in a dedicated change. Other topology cases stay pr-contract.",
+      "confidence": "medium",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.DocCitationAuditTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/DocCitationAuditTests.cs",
+      "cases": 13,
+      "cost": {
+        "trxSummedS": 6.5,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "guard.doc-citations: workspace-root scripts/audit-doc-citations.py EXEMPT closed list; invented/dead-directory citations report HIGH; verify-change.py runs it --strict on changed Markdown"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.DocBoundaryTests"
+      ],
+      "fixtureShape": "process",
+      "action": "speedup",
+      "tier": "pr-contract",
+      "rationale": "Five methods expand to 13 theory cases; each spawns Python with the audit harness template (:30-:69, Process.Start :69) which imports the audit module and serves one virtual document. Same persistent JSON-lines harness opportunity as VocabRename: one long-lived Python process can answer all virtual-doc cases. The class docstring records that all 13 once failed from a wrong relative script path and were fixed by passing the absolute path; the 13/13 TRX failures match that stale shape and the class is absent from the 2026-12-30 failure tail, so do not read the TRX red as current.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.TestContentRootGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/TestContentRootGuardTests.cs",
+      "cases": 6,
+      "cost": {
+        "trxSummedS": 6.5,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "KS-F2/CS-F1-b: scripts/guard-test-content-root.py forbids hand-rolled repo-root walks escaping/missing the root; KeepverseRoots resolver contract"
+      ],
+      "value": "regression",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Real-tree pass (:135), three planted walk cases (:143,:158,:174), a runtime-loop case (:190) and phase reachability (:227), each spawning the guard. The planted literal is assembled at runtime so the test file does not violate its own guard (header :14-22) - a deliberate, correct technique. 6.5s summed is contention (max 2.5s); no safe batching beyond template trees. All passed in TRX.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.OpenIdentityGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/OpenIdentityGuardTests.cs",
+      "cases": 6,
+      "cost": {
+        "trxSummedS": 6.4,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "solid-enforcement commander-identity SE4.4: scripts/guard-open-identity.py I1 no enum *Id(s) under Commanders/World, I2 no switch over EmpireId/CommanderRef in src/"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Four planted violations, one compliant inverse tree and one real-tree compliance run (:150), each spawning the guard over a temp root. 6.4s summed with 2.3s max is parallel-load inflation for ~0.3-0.5s child scans; hermetic fixtures mean current tree edits cannot redden the planted cases. Keep.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.StatTaxonomyGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/StatTaxonomyGuardTests.cs",
+      "cases": 8,
+      "cost": {
+        "trxSummedS": 6.4,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "spec-stat-taxonomy.md SS6.2/T0.3: scripts/guard-stat-pairs.py P1 Contest paired, P2 symmetric, P3 no Race paired, P4 no capped Contest magnitude"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.PowerGuardTests"
+      ],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Real-tree green (:26), six planted P1-P4 cases and reachability (:19), same fixture/run shape as PowerGuardTests but a distinct guard and spec; the two are sibling contracts, not duplicates. 6.4s summed is contended. Keep.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.PvzWriteSurfaceGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/PvzWriteSurfaceGuardTests.cs",
+      "cases": 8,
+      "cost": {
+        "trxSummedS": 6.3,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "SE2.5 spec-pvz-write-surface W2/W3 extending gk-fusion/scripts/guard-single-writer.py: four allowed writer files pinned to field lists; five retired fields never written anywhere"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.FunnelDeltaGuardTests"
+      ],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Seven fixture guard runs plus the real-tree case (:126) and registry-invariant test (:137). TRX reports 7 failed including hermetic planted cases, but the authoritative 2026-12-30 tail contains no Pvz failure and gk-fusion git status is clean on 2026-12-31; the TRX red is consistent with a dirty gk-fusion tree at the October capture or log attribution noise. Re-run this class in isolation before changing it. It is not a duplicate of FunnelDeltaGuardTests: this guards field-level write surface inside writer files, FunnelDelta guards call-level HP/grant funnels. Keep.",
+      "confidence": "medium",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.NarrativeGuardContractTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/NarrativeGuardContractTests.cs",
+      "cases": 5,
+      "cost": {
+        "trxSummedS": 5.8,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "npc-story-events D3: scripts/guard-narrative.py maps every narrative registry row to a [Trait(\"Guard\",\"narrative\")] test class; vacuous filter/missing trait refused"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "The committed row->class map is parsed from the guard script itself (:58-70) so the test cannot drift on a hand-copied table; four cases run the real guard over planted roots (:29-48) and one over the real tree (:112). 5.8s summed is contention. Keep; the runtime trait-filter half stays CI-only by design (header :16-18).",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.DebugScopeGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/DebugScopeGuardTests.cs",
+      "cases": 6,
+      "cost": {
+        "trxSummedS": 5.6,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "spec-debug-scope-guard.md: scripts/guard-debug-scope.py classifies /api/debug routes; any relay Send(hub,inbox,...) makes a body Game-Injector-Debug shaped; real DebugEndpoints.cs green with zero exemptions"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Five classification fixtures plus the real-endpoint green case (:205), each spawning the ported Python guard. The relay-vs-real-call distinction is pinned both directions. 5.6s summed is contended startup cost; no merge candidate. Keep.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.SimFabricationGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/SimFabricationGuardTests.cs",
+      "cases": 4,
+      "cost": {
+        "trxSummedS": 5.4,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "RS4 owner ruling D4(b): scripts/guard-sim-fabrication.py forbids fabricated /api/test|/api/sim read-backs in scenarios and store-taking sim handlers outside the reasoned allowlist"
+      ],
+      "value": "critical",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "One real corpus/server green run (:70) and three planted falsifiers (:78,:111,:136) covering each half of the guard. Four cases at 5.4s summed shows per-process cost under load, not test excess. Keep; the allowlist-staleness case is the anti-rot mechanism.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.DalGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/DalGuardTests.cs",
+      "cases": 7,
+      "cost": {
+        "trxSummedS": 5.4,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "Slice E DAL gate: scripts/guard-dal.py keeps SQLite/SQL inside FusionRpg.Data; csproj PackageReference/ProjectReference ownership for Server/Core/Injector"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.RepoBoundaryGuardTests"
+      ],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Two guard runs (real :31, planted :53) plus four static csproj assertions (:98-129) and reachability (:24). The csproj checks overlap RepoBoundary B1/B2 conceptually but assert the SQLite-specific package edge, so they are not duplicates. The TRX failure Injector_and_Core_csproj_have_no_Sqlite (:129) is absent from the 2026-12-30 tail and the relevant src csprojs are clean on 2026-12-31; treat as stale. Keep.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.SecondaryNoUnityGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/SecondaryNoUnityGuardTests.cs",
+      "cases": 7,
+      "cost": {
+        "trxSummedS": 5.4,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "scripts/guard-secondary-no-unity.py: Secondary IEffectGrantPlugin code must not reference Unity/StatusExecutor/EntityStatWriter; Core csproj host-reference ban; Injector Unity allowed outside Plugins"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.RepoBoundaryGuardTests"
+      ],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Four guard scenarios plus static csproj checks and reachability; the Injector-allowed inverse case prevents over-broadening. 5.4s summed is contention. The host-assembly ban overlaps RepoBoundary B2 but this guard covers plugin source semantics the csproj graph cannot. Keep.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.PowerGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/PowerGuardTests.cs",
+      "cases": 9,
+      "cost": {
+        "trxSummedS": 5.3,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "spec-power-guard.md T4.1: scripts/guard-power.py G1 no literal curve, G2 no private f(level), G3 power-shaped methods in inventory.json, G4 tuning version pin"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.StatTaxonomyGuardTests",
+        "FusionRpg.Guard.Tests.TuningRevisionLiteralGuardTests"
+      ],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Real-tree guard (:27) and InventoryJson parse (:35) plus planted G1-G4 cases. The real-tree guard is one of the 11 current reds (tail line 8): the working tree modifies data/tuning/power-scale.v3.json and Power/PowerTuning tests in the concurrent balance/aura session, so the red is tree-state; the planted cases remain hermetic. Re-run after the power tuning lands. Keep the G4 pin; do not silence it.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.ClassSystemPhase9ReadinessGateTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/ClassSystemPhase9ReadinessGateTests.cs",
+      "cases": 5,
+      "cost": {
+        "trxSummedS": 4.9,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "class-system P9.0 gate_class_system_phase9.py wrapping audit-reader-census.py; NOT-READY must not be deploy-wired",
+        "Owner ruling 2026-09-26: deploy runs one positioned guard precondition, never a guard suite (GuardWiring.AssertDeployRunsNoGuardSuite)"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Three gate runs with census JSON fixtures (:23,:39,:65) and two deploy-play.py text contracts (:94,:118). The deploy-no-suite test is the sole caller of GuardWiring.AssertDeployRunsNoGuardSuite (TestSupport/GuardWiring.cs:120-167), so the helper is not duplicated elsewhere. TRX failures are the two deploy text checks; they are absent from the 2026-12-30 tail and gk-fusion is clean on 2026-12-31. Keep.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.TestShardManifestTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/TestShardManifestTests.cs",
+      "cases": 15,
+      "cost": {
+        "trxSummedS": 4.9,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "wiring",
+      "contracts": [
+        "data-tests-sharding H1-H6: scripts/test-shards.v1.json disjoint prefix shards + one remainder, prefixes match real source, unique ids, test_sharded.py TRX replay overlap/empty-shard rules, ci.yml sharded line with exit check"
+      ],
+      "value": "regression",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.CiWiringGuardTests",
+        "FusionRpg.Guard.Tests.WorkflowExitCheckTests"
+      ],
+      "fixtureShape": "static-source",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "Twelve cases are pure manifest/source/TRX-XML logic with no Process.Start; only HT6 (:354,:367,:381) spawns scripts/test_sharded.py in --replay-results-root mode (RunSharded :335-351, three short processes). The HT5 CI-line assertions (:399+) overlap the shared ci.yml parsing family but pin the specific sharded runner. Move the static majority to dev-fast; keep the three replay cases in pr-contract if a single tier is required. 4.9s TRX sum is contention for what is sub-second isolated work.",
+      "confidence": "medium",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.FunnelDeltaGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/FunnelDeltaGuardTests.cs",
+      "cases": 7,
+      "cost": {
+        "trxSummedS": 3.6,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "gk-fusion/scripts/guard-funnel-delta.py: HP/grant deltas only through the Funnel (plugin TakeDamage/Bag.Grant, core AddPlantHp); fa10 funnel params carry no absolute HP keys"
+      ],
+      "value": "critical",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.PvzWriteSurfaceGuardTests"
+      ],
+      "fixtureShape": "process",
+      "action": "keep",
+      "tier": "pr-contract",
+      "rationale": "Five guard scenarios (the guard lives in gk-fusion/scripts) plus reachability (:14) and a static fa10 parameter check (:138). TRX shows 5 failed including the clean-tree and planted cases, but the 2026-12-30 tail lists no FunnelDelta failure and gk-fusion is clean on 2026-12-31; treat the TRX red as stale/dirty-fusion and re-run isolated. Distinct call-level funnel contract versus PvzWriteSurface field-level contract. Keep.",
+      "confidence": "medium",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.ResolverCopyParityTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/ResolverCopyParityTests.cs",
+      "cases": 3,
+      "cost": {
+        "trxSummedS": 3.4,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-static",
+      "contracts": [
+        "Three byte-copies of keepverse_roots.py (gk-core scripts/lib, gk-fusion, gk-forge seedsmith workspace_roots.py) stay identical with the same seven accessors; bad KEEPVERSE_*_ROOT overrides are refused"
+      ],
+      "value": "contract",
+      "overlapWith": [],
+      "fixtureShape": "static-source",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "W1 byte parity (:61) and W2 accessor surface (:89) are static; W3 (:120) spawns four python -c probes, one per environment accessor, which a single Python process could answer in one loop. 3.4s summed for 3 cases is contention. After collapsing W3 to one spawn the class is dev-fast; the cross-repo byte parity is the only thing preventing silent resolver drift and must stay.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.TuningVersionAgreementGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/TuningVersionAgreementGuardTests.cs",
+      "cases": 10,
+      "cost": {
+        "trxSummedS": 3.1,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-static",
+      "contracts": [
+        "ST5.1 spec-rung-table-activation contract 3: TuningVersionAgreement scan finds versioned tuning tokens only inside string literals and refuses two readers naming different versions; build artifacts excluded"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.TuningRevisionLiteralGuardTests"
+      ],
+      "fixtureShape": "static-source",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "Zero Process.Start: ScanVersions (:46-80) is pure C# regex/file IO over src and gk-forge seedsmith, with temp fixture trees. The real-roots case (:266) reads the live tree but spawns nothing. 3.1s TRX sum is parallel contention; ideal dev-fast static contract. Distinct from TuningRevisionLiteral: this checks cross-reader version agreement, the other pins the single revision constant.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.TuningRevisionLiteralGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/TuningRevisionLiteralGuardTests.cs",
+      "cases": 5,
+      "cost": {
+        "trxSummedS": 2.4,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-static",
+      "contracts": [
+        "strain-splice-host SSH5.2/7.1/8.4: each shipped tuning revision named once in SocketTuningFiles; every server/validator reader uses the current constant"
+      ],
+      "value": "contract",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.TuningVersionAgreementGuardTests"
+      ],
+      "fixtureShape": "static-source",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "Source-text scans only (no subprocess). The TRX failure The_one_constant_is_what_the_server_and_the_validator_name (:104) coincides with the concurrently modified power tuning and Server reader files in the 2026-12-31 working tree and is absent from the 2026-12-30 tail, so it is tree-state. Move to dev-fast; keep the single-constant invariant.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.VerificationBoundaryMappingRepairTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/VerificationBoundaryMappingRepairTests.cs",
+      "cases": 4,
+      "cost": {
+        "trxSummedS": 1.8,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-subprocess",
+      "contracts": [
+        "BCU2.12 verification-boundary repair: exact three paths map to the three real tests, boundary precedes fallback, phase0A fail-closed scripts map to manager boundary, planner selects exactly those tests"
+      ],
+      "value": "regression",
+      "overlapWith": [
+        "FusionRpg.Guard.Tests.SplitCoreVerificationMappingTests",
+        "FusionRpg.Guard.Tests.VerificationBoundaryWorkflowTests"
+      ],
+      "fixtureShape": "process",
+      "action": "merge",
+      "tier": "pr-contract",
+      "rationale": "Incident-specific repair class whose registry assertions (:66,:83) and PlanOnly planner run (:116) exercise the same registry/planner surface as SplitCoreVerificationMappingTests and VerificationBoundaryWorkflowTests. The exact-three-paths pin is brittle to legitimate registry growth (two TRX failures). Recommended future change set: fold the BCU2.12 scenario into the shared planner/registry fixture family as a named parameterized case so the incident evidence survives without a fourth planner harness; do not delete before that merge lands. Confidence medium on timing, high on overlap.",
+      "confidence": "medium",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.SubprocessPipeDrainGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/SubprocessPipeDrainGuardTests.cs",
+      "cases": 1,
+      "cost": {
+        "trxSummedS": 1.0,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-static",
+      "contracts": [
+        "No Guard.Tests file drains a redirected child with sequential stdout then stderr ReadToEnd (documented pipe deadlock / 1h30 hung run); TestSupport/ExternalProcess.Run is the sanctioned concurrent drain"
+      ],
+      "value": "regression",
+      "overlapWith": [],
+      "fixtureShape": "static-source",
+      "action": "move-tier",
+      "tier": "dev-fast",
+      "rationale": "Single source scan (:24) over the test tree; the incident and fix are documented at TestSupport/ExternalProcess.cs:7-19. Sub-second isolated and no child process of its own; dev-fast. It is the meta-guard that keeps the subprocess-heavy speedup work safe.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    },
+    {
+      "project": "FusionRpg.Guard.Tests",
+      "class": "FusionRpg.Guard.Tests.CommanderPoolTransportGuardTests",
+      "file": "gk-core/tests/FusionRpg.Guard.Tests/CommanderPoolTransportGuardTests.cs",
+      "cases": 5,
+      "cost": {
+        "trxSummedS": 0.0,
+        "isolatedS": null,
+        "source": "trx-contended"
+      },
+      "layer": "L2-contract",
+      "species": "guard-static",
+      "contracts": [
+        "ai-empire-species EP4.18/R23: empire-keyed commander pool payload/transport/consumer wiring; Q1 owner decision 2026-12-30 retires legacy CommanderPoolFor consumers in WorldTurns/UniqueActorHubCompose/WebMatchService"
+      ],
+      "value": "regression",
+      "overlapWith": [],
+      "fixtureShape": "static-source",
+      "action": "keep",
+      "tier": "dev-fast",
+      "rationale": "Pure source-text structural proof across gk-core and gk-fusion (no Process.Start); the Injector sources cannot compile in CI so text wiring is the chosen layer (header :8-17). Every_commander_consumer_reads_by_empire_not_by_player (:71) is the first failure in the authoritative 2026-12-30 tail (tail line 3), and on 2026-12-31 the test file itself plus RpgStore.WorldTurns.cs, WebMatchService.cs and the new UniqueActorHubCompose.cs are all modified/untracked in the active actor-engine session: this is mid-edit tree-state, not an obsolete guard. Keep; the Q1 retirement assertions should land with that session. Static shape makes it a dev-fast check once the tree is green.",
+      "confidence": "high",
+      "owner": null,
+      "reviewedBy": "A-guard",
+      "wave": "A-guard"
+    }
+  ],
+  "caseOverrides": []
+}
