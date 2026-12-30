@@ -25,3 +25,21 @@ the real server + standalone `/legion.html?autostart=1` page in headless Edge
 
 Functional evidence remains: session step flow works end-to-end in the browser
 (click Basic Attack → Gryphon advances, log line appears, turn passes to Spearman).
+
+## Addendum (2026-12-30, layout correction after owner review)
+
+Verdict on the layout above: **not acceptable** — DOM blocks stacked in page flow
+with the canvas squeezed between them violates game-view composition. Corrected to
+the standard structure and re-screenshotted (`layout-fullviewport-*.png`): the
+Phaser battlefield fills the whole viewport (free camera: drag pan, wheel
+zoom-to-pointer, native 1:1 framing for oversized fields), and every HUD element is
+an absolutely-positioned overlay panel above it — title/round top-left, turn-order
+strip top-center, army rosters left/right, data-driven action bar bottom-left,
+grid modes + collapsible log bottom-right. Panels show/hide independently (log
+toggle; session-gated groups) without reflowing the battlefield.
+
+**Overall verdict remains not-yet-pass**: layout architecture now correct, but
+presentation is unfinished — no unit rendering/animation yet (milestones M4/M5 of
+the battlefield plan), environment is a flat procedural ground. Do not declare the
+screen done until units are animated actors on a layered field and a fresh
+screenshot review passes the ADR's Visual QA checklist.
