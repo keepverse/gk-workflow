@@ -449,3 +449,62 @@ work), and link evidence. Do not rewrite history; scope changes go through a cha
   gamepad-only affordance may be designed into the HUD (every control stays mouse/keyboard reachable).
 - **TD-G2 — audio feedback absent (noted, not scheduled).** U3; visual feedback (RO4) carries
   the execution read alone until an audio plan exists.
+- **TD-AI1 — decision-tree battle AI (deferred deep design).** Utility scoring rules as pack data
+  (target value, threat avoidance, positioning), evaluated per activation over the legal-intent
+  surface. Entry: T1.5 dumb AI shipping and stable; design spec before code.
+- **TD-AI2 — LLM-enhanced battle AI (deferred).** LLM proposes structured intent only
+  (action/destination/target); engine validates legality and executes; invalid proposals fall back
+  to TD-AI1/dumb policy. Requires a real-LLM verification run — fixtures never substitute. Entry:
+  TD-AI1 spec exists.
+
+## 11. Execution charter — delivering this master plan (owner principles, 2026-12-30)
+
+**Program goal G-EXEC:** execute Waves W0 → W0.5 → W1 → W2 → W3 → W4 → W5 → W6 → W7 in order
+(existing dependency order in §6), until the Goal Contract RO1–RO10 is satisfied on the delivered
+build. The master plan is **not** one task: each wave is decomposed just-in-time into READY tasks
+(readiness gate, §7 table format) immediately before execution; distant waves stay at work-package
+level until their entry gate. If a task proves too large to execute and verify inside one reasoning
+unit mid-flight, it is split further on the spot (stable IDs, parent link preserved) — a task that
+cannot be verified as a single unit was never READY.
+
+**Outcome-based completion (a task without outcome is not complete):** a task counts complete only
+when ALL hold, evidenced — not on the author's word:
+1. Its acceptance criteria pass with recorded evidence (tests, real-input playthrough, screenshots).
+2. **Wired:** it is reachable on the player's default path from the real entry point (no dev-only
+   flags, no exported-but-unused code, no unreachable UI branch).
+3. **Consumed:** a downstream consumer exists and produces a user-visible outcome from it — or the
+   task itself is the final delivery surface. Code that nothing consumes, UI rendered from no real
+   data, and stubs behind TODOs are classified in-progress/debt, never done.
+4. **Independently audited** (below). Review is by value delivered to the player, not by lines or
+   boxes ticked.
+
+**Independent auditor throughout:** at every wave gate, a fresh auditor session (no author context)
+receives the wave's tasks, diff, and evidence, and attacks them: wiring trace entry→task→outcome,
+screenshot inspection at 1400×1000, stale/debug-text checks, determinism/control cases. Verdict is
+evidence-based PASS / FAIL with findings; a wave does not close on a FAIL, and author self-report is
+never evidence. Auditor findings that reveal missing work enter the task graph as discovered work
+(RTDGP §5) instead of being argued away.
+
+**Per-wave loop:** decompose JIT → execute READY tasks → verify with evidence → auditor gate →
+reconcile vs Goal Contract (RO traceability, assumptions checked, scope drift recorded) → update
+this file's wave status → next wave. Any wave may loop back for repair; replanning touches the
+smallest affected portion first.
+
+**Residual unknowns are engineered, not blocking:** A1 forecast feasibility = T1.2 spike with a
+defined fallback; Q4–Q7 defaults adopted (overturnable by owner at any gate); Q8 audio = TD-G2;
+Q9 trail semantics decide with the effect-seam task; provisional range/weight numbers are pack
+tuning data. No further owner questions are required to start W0.
+
+**Wave status:**
+
+| Wave | Objective slug | Status |
+|---|---|---|
+| W0 | Player-experience audit & visual-language spec | planned |
+| W0.5 | Runtime state spec gates (spec-legion-hud-states.md) | spec drafted; gates G1–G3 resolved DEC-3/5/6/7 — pending owner ratification of Q4–Q7 defaults |
+| W1 | Intent spine: independent Move, intent step, forecast batch, dumb wave AI | planned (T1.0–T1.5 defined) |
+| W2 | Tier HUD rebuild (completes medallion content) | planned |
+| W3 | Forecast & threat completion | planned |
+| W4 | Battlefield presentation depth | planned |
+| W5 | Lifecycle screens (deployment → victory → rematch) | planned |
+| W6 | Keyboard loop & settings | planned |
+| W7 | Acceptance & visual QA gate | planned |
