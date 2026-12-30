@@ -127,6 +127,23 @@ Per the binding burden audit (`docs/contributing/test-burden-audit.md` §0):
   number; the 2026-12-30 logs are Debug local runs on a busy multi-session box, so
   compare back-to-back same-box numbers, not against CI minutes.
 
+## 5b. Plane A command (added 2026-12-31)
+
+Agents do not hand-loop all projects. The changed-path wrapper collects the diff and
+forwards to `verify-change.py`:
+
+```powershell
+python gk-core/scripts/test_changed.py --session <session-id>   # your working-tree changes
+python gk-core/scripts/test_changed.py --plan --paths <file>    # plan only
+```
+
+It refuses an automatic collection larger than 40 paths in a shared dirty worktree
+unless `--session`/`--paths`/`--base` scope it or `--allow-broad` is set. Measured
+2026-12-31: a leaf satellite project (`Core.Vocabulary.Tests`, 13 tests) runs in
+**3.3 s wall** (`--no-build`), versus the unsharded Data assembly at **852 s**. The
+wrapper and its 13 unit tests live in `gk-core/scripts/test_changed.py` and
+`test_changed_wrapper.py` (gk-core commits `4d05bb6`, `98cb7e9`, `47ffff6`).
+
 ## 6. How to regenerate
 
 ```powershell
