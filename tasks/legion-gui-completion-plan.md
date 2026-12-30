@@ -1,0 +1,306 @@
+# Legion battlefield GUI completion — RTDGP plan
+
+**Status:** Planned 2026-12-30. **Method:** recursive-task-decomposition-goal-preservation
+(Goal Contract → outcome map → dependency-aware waves → just-in-time decomposition; waves are
+reconciled against the goal before advancing). **Predecessors:**
+[fantasy-legion-slice-plan.md](fantasy-legion-slice-plan.md) (Waves 0–7 engine/data, closed),
+[adr-legion-hud.md](../docs/architecture/legion-build/adr-legion-hud.md) (19-surface inventory,
+Groups A–F), [REVIEW.md](evidence-legion-groupA/REVIEW.md) (screenshot evidence, verdict still
+"not-yet-pass").
+
+**Player-perspective rule (owner direction):** every task is judged by what a *player* sees and
+decides, never by what an agent can prove in code. Information is carried by graphics, VFX and
+symbol language first; text is the fallback and the tooltip, not the wall.
+
+## 1. Goal Contract
+
+```yaml
+goal_id: G-LEGION-GUI
+title: "Legion battlefield GUI is usable by a player as a modern game screen"
+
+objective: >
+  A player who has never seen the code can open the legion battlefield, set up an army,
+  and play a full battle to victory by reading the screen — turn order, reachable cells,
+  threats, and the consequence of an attack are all visible as graphics/VFX/symbols
+  before the player commits, on mouse and keyboard, with no debug text anywhere.
+
+required_outcomes:
+  - id: RO1
+    description: "Player-chosen play: the player picks destination and target; attacks are
+      previewed then confirmed, never click-to-execute blind."
+  - id: RO2
+    description: "Tier-1 state at a glance (peripheral, permanent): active stack, turn order,
+      living count + HP, movement budget, shots/retaliation state — as meters, pips and
+      glyphs, not sentences."
+  - id: RO3
+    description: "Tier-2 context on hover/focus: path preview, hovered enemy threat shade,
+      damage forecast with retaliation warning, cursor that changes with affordance
+      (sword/bow/hand), all affected hexes highlighted."
+  - id: RO4
+    description: "Every committed action plays back with proportional multi-signal feedback:
+      move along path, lunge/shoot, hit reaction, floating amounts, death — intensity scaled
+      to impact, reducible in settings."
+  - id: RO5
+    description: "Icon language: each action/stat/state has a glyph recognisable without a
+      label (blind test ≥80% or the glyph is redesigned); colour is never the only channel
+      (shape/icon redundancy for colour-vision deficiency)."
+  - id: RO6
+    description: "Full battle lifecycle on screen: deployment (choose units/counts, place in
+      two columns) → battle → victory/casualty report → rematch, with no hardcoded preset
+      presented as the only battle."
+  - id: RO7
+    description: "Keyboard completes the whole loop (cycle stacks, snap cursor, confirm/cancel,
+      wait/defend) with a visible focus ring; primary actions reachable in ≤2 inputs."
+  - id: RO8
+    description: "Settings are first-class and persisted: animation speed, reduced
+      motion/shake/flash, default grid mode, UI text size; reachable before the battle starts."
+  - id: RO9
+    description: "No player-facing debug text: no internal ids, coordinates, or raw server log
+      lines with actor keys anywhere on screen."
+  - id: RO10
+    description: "Visual QA pass: fresh screenshots at target resolution are recognisable as a
+      real RPG battle screen per the ADR checklist, recorded in REVIEW.md."
+
+success_criteria:
+  - id: SC1
+    description: "A human (or scripted real-input playthrough) finishes a full fantasy battle
+      choosing every move and target, from clean boot to victory report, without touching
+      keyboard-only fallbacks or dev panels."
+  - id: SC2
+    description: "Screenshot set (deploy / activate / plan-hover / forecast / execution /
+      victory) at 1400×1000 shows zero debug strings and zero text walls in Tier-1 areas."
+  - id: SC3
+    description: "Fusion-pack control still boots and battles unchanged (pack-generic GUI)."
+  - id: SC4
+    description: "Reduced-motion + text-size settings take effect immediately and survive reload."
+
+constraints:
+  hard:
+    - "Keepverse gk-web Phaser stage only; server decides all legality (no client rules)."
+    - "Actions remain pack-data-driven; glyphs bind to pack command kinds, never hardcoded buttons."
+    - "No new combat mechanics or damage formulas in this plan (forecast reads the engine, never forks it)."
+    - "Streamed VCMI art stays player-cache only; placeholders must still pass the silhouette check."
+  soft:
+    - "Desktop mouse+keyboard is the primary modality; gamepad is a later explicit decision."
+    - "1400×1000 is the visual-QA baseline resolution."
+
+non_goals:
+  - "Spells, morale/luck, siege/war machines, upgraded variants, obstacles/LOS rules."
+  - "Studio/Marinara/VCMI-UI surfaces; audio design (no audio assets exist yet — see U3)."
+
+assumptions:
+  - id: A1
+    statement: "Server can estimate an attack without consuming RNG/state (read-only forecast)."
+    confidence: medium
+    validation: "W1 spike: run calculator estimation twice on a live session, compare snapshot hash."
+  - id: A2
+    statement: "Streamed .DEF art at native scale + bbox anchoring stays the primary unit look."
+    confidence: high
+    validation: "W0 screenshot audit of streamed-polish.png against silhouette checklist."
+  - id: A3
+    statement: "Placeholder archetypes can reach icon-grade silhouettes (tier palette + shape code)."
+    confidence: medium
+    validation: "W0 glyph/silhouette blind test on placeholders before W4 polish."
+
+unknowns:
+  - id: U1
+    question: "Gamepad in scope for 'usable'?"
+    impact: medium
+    decision: "Deferred to W6 gate; keyboard-first plan holds either way."
+  - id: U2
+    question: "Forecast exactness: expected value, min–max range, or band-only estimate?"
+    impact: high
+    decision: "W1 spike (A1) decides; default is engine min–max range + retaliation badge."
+  - id: U3
+    question: "Audio feedback in scope?"
+    impact: low
+    decision: "Visual feedback (RO4) is mandatory; audio is a separate later plan."
+```
+
+## 2. Player journey — the questions the screen must answer without reading
+
+| Stage | Player question (must be answered *graphically*) | Tier | Failure today |
+|---|---|---|---|
+| Briefing/deployment | "What do I have, what faces me, where may I stand?" | 2→3 on demand | No screen; hardcoded `PRESET` (`LegionStage.tsx:19-27`) |
+| Activation | "Whose turn is it, and where are they?" | 1 | Amber button text chips; no portrait/glyph (`LegionStage.tsx:369-399`) |
+| Planning | "Where can the active stack go? What does that enemy threaten if I move there?" | 1–2 | Legal cells drawn, but hover-threat shade and forecast absent |
+| Targeting | " whom will I hit, for how much, and will they hit back?" | 2 at cursor | Buttons execute immediately, server auto-picks nearest target (`LegionStage.tsx:492-503`; `LegionBattle.cs:286-301`) |
+| Execution | "Did it work? How much? Who died?" | 1 feedback | Tween/lunge exist; no hit-stop/shake/particles/audio vocabulary yet |
+| End condition | "How many rounds? Who won? What survived?" | 2 | Victory panel exists but text-only list (`LegionStage.tsx:461-487`) |
+| Recovery | "I misclicked / I can't see / buttons too small — help?" | 3 | Esc/undo concept absent; `Hex: (x, y)` debug readout shown instead (`LegionStage.tsx:545-547`) |
+
+## 3. Reference lessons (web evidence, not prior belief)
+
+**Baldur's Gate 3** ([Polygon HUD guide](https://polygon.com/baldurs-gate-3-guide-walkthrough/21504872/hud-screen-interface-buttons-layout-menus-turn-order-map-actions-bonus-attack-spells-items-reaction)):
+five fixed screen regions; turn-order portraits — active one *larger with gold outline*,
+simultaneous actors interlinked, conditions shown as *icons on portraits*; active-character
+medallion centre-bottom with HP meter, movement meter that *depletes as you move*, and
+action/bonus pips (green square / orange triangle) that grey out when spent; cursor changes
+to sword/bow over enemies; hovering hotbar shows the turn-cost of each action; party portraits
+click-to-switch, double-click to centre camera; log hideable.
+
+**VCMI / Heroes III** ([vcmi.eu Game Mechanics — Battles](https://vcmi.eu/players/Game_Mechanics/)):
+hovering a battle stack highlights *its movement range in a darker shade* ("helps you avoid
+attacks of melee units") — threat preview on hover, no toggle needed; attack cursor over a
+destination highlights *all affected stacks*; Stack Queue (toggle `Q`) shows stack order
+left-to-right; click destination and the engine pathfinds; creature info window carries
+abilities/stats behind a deliberate open, not permanent clutter.
+
+**Modern game-UI research** ([UI/UX & Information Design guide](https://raw.githubusercontent.com/rondorkerin/gamestack/main/plugins/gamestack/skills/ui-ux-and-feedback/GUIDE.md),
+citing Hodent, Sweller, Fagerholt–Lorentzon): *show only what the player needs to decide right
+now*; Tier-1 state permanent at the periphery, Tier-2 on context, Tier-3 in menus — never
+Tier-3 on the permanent HUD; progressive disclosure instead of tutorial text walls; an icon
+passes only if ≥80% of playtesters describe its function without a label (redesign, don't
+label); visual-weight hierarchy (primary dominates, secondary recedes); feedback must be
+immediate and proportional (hit-stop/shake/flash scaled to impact, multi-channel);
+primary actions ≤2 inputs from any state; every colour signal needs a redundant shape/icon
+channel; settings are infrastructure shipped mid-production, not end polish.
+
+## 4. Current-state audit (player-visible, verified in code 2026-12-30)
+
+| # | Defect from the player's seat | Evidence |
+|---|---|---|
+| D1 | Action buttons are text names that execute blind; server auto-targets nearest enemy | `LegionStage.tsx:492-503`; `LegionBattle.cs:286-301` |
+| D2 | Text walls in permanent HUD: pack unit dump line, inspector mono-stat line, abilities joined with commas | `LegionStage.tsx:334-336, 444-455` |
+| D3 | Debug readout `Hex: (x, y)` permanently bottom-right | `LegionStage.tsx:545-547` |
+| D4 | Raw server log with actor keys (`squad:0 -> wave:0 hp=…`) is the player's battle record | `LegionBattle.cs:271,312,328`; `LegionStage.tsx:560-564` |
+| D5 | No forecast, no threat overlay, no keyboard/gamepad, no settings (0 occurrences each) | grep over `stages/legion/` |
+| D6 | Turn strip/roster are text chips; state carried by amber fill + strikethrough only (colour-only channel) | `LegionStage.tsx:369-431` |
+| D7 | Help is 5 lines of text; doesn't teach by showing | `LegionStage.tsx:509-520` |
+| D8 | No deployment: one hardcoded preset battle for everyone | `LegionStage.tsx:19-27` |
+| D9 | Deployment sprites slide under side panels at first framing | `REVIEW.md:52-53` |
+
+## 5. Outcome map
+
+- **G-LEGION-GUI**
+  - **D1 Decision loop (RO1)** — server intent step (destination/target) → client targeting mode → confirm/cancel.
+  - **D2 On-map signifiers (RO3, RO5)** — hover threat shade, path preview, forecast card at cursor,
+    affordance cursor, affected-hex highlight, state glyphs on stacks.
+  - **D3 HUD information architecture (RO2, RO9)** — active medallion (HP/movement/shots/retaliation
+    pips), glyph turn strip, icon roster, icon-chip inspector, sanitised collapsed log, debug text removed.
+  - **D4 Actors & field presentation (RO4)** — layered field depth, full animation states incl. shoot/death,
+    pooled FX (hit flash, particles, floating amounts), proportional juice, camera framing on activation.
+  - **D5 Lifecycle screens (RO6)** — deployment, briefing, victory report, rematch.
+  - **D6 Input & settings (RO7, RO8)** — keyboard loop with visible focus, settings panel persisted.
+  - **D7 Verification (RO10)** — per-wave screenshot evidence, icon blind test, full playthrough.
+
+## 6. Waves
+
+Waves W0–W1 are decomposed to executable tasks now. W2+ are work packages with exit criteria;
+they are decomposed just-in-time at their entry gate (RTDGP §4) — deliberately not pre-sliced
+into fake atomic tasks.
+
+### W0 — Player-experience audit & visual-language spec
+
+- **Objective:** freeze what "readable without reading" means for this screen, from screenshots.
+- **Entry:** current evidence set exists under `tasks/evidence-legion-groupA/`.
+- **Tasks:**
+  - **T0.1 Screenshot audit.** Annotate start/plan/execute shots with D1–D9 markers; record baseline
+    pixels-per-stack at 1400×1000 and panel-occlusion area at deployment (D9). *Verify:* annotated set + numbers in REVIEW addendum.
+  - **T0.2 Glyph set spec.** One glyph per pack command kind (attack/wait/defend) and per state
+    (flying, ranged/shooter, retaliation-left, shots-left, waited, defended, double-wide, HP-low),
+    each with silhouette sketch rule, colour token **and** shape token. *Verify:* glyph sheet; every glyph has a non-colour redundant channel.
+  - **T0.3 Token table.** Colours for ally/enemy/active/selected/legal/threat/forecast-danger with
+    shape partners (ring styles, pattern, icon) per RO5; text-size steps for settings. *Verify:* table reviewed against deuteranopia simulation screenshot.
+- **Exit:** audit + glyph/token spec committed; W1 design questions (confirm gesture, forecast form) answered in spec.
+- **Risk:** glyphs that only the designer understands → mitigated by T0.2 blind test in W7 and tooltip fallback.
+
+### W1 — Intent execution spine (player chooses, server validates)
+
+- **Objective:** replace blind execute with choose-destination/target → preview → confirm/cancel (RO1).
+- **Entry:** W0 exit; A1 spike result recorded.
+- **Tasks:**
+  - **T1.1 Server intent step.** `Step` accepts optional destination head + target key; validates
+    against the same reachability `LegalForActive` computes; illegal intent refused by name.
+    *Verify:* unit tests — legal move executes, illegal (enemy-occupied/illegal target) refused, auto-battle byte-identical regression green.
+  - **T1.2 Forecast substrate (A1/U2 spike → decision).** Read-only estimate on the engine path:
+    expected/min–max damage, retaliation yes/no, shots cost. No RNG consumption. *Verify:* snapshot hash equal before/after forecast calls in test.
+  - **T1.3 Client targeting mode.** Action bar arms targeting instead of executing: legal cells +
+    target rings (exists), hover path preview + hovered-enemy threat shade (VCMI lesson), click sets
+    intent ring, confirm = click intent again / Enter, cancel = Esc/right-click. Pointer cursor
+    becomes sword (melee in reach) / bow (ranged). *Verify:* Playwright real-input run — choose non-nearest
+    target, cancel, re-choose, confirm; screenshot per state.
+  - **T1.4 Wait/defend stay one-click** (no target exists) but show state glyph on the stack + turn chip.
+- **Exit:** SC1 closable for mouse: a full battle played choosing every move/target; illegal clicks produce a "nope" shake/grey flash, never a silent execute.
+- **Recovery:** if intent step destabilises determinism goldens, ship behind the existing auto-policy path and keep blind buttons only in a dev-only panel.
+
+### W2 — Tier HUD rebuild (iconised, debug-free)
+
+- **Objective:** RO2 + RO9. BG3 medallion pattern: active stack centre-bottom with unit glyph,
+  HP bar, movement meter (depletes along hovered path), action pip, shots pips, retaliation pip.
+- **Work packages:** turn strip → glyph chips (active larger + gold ring + state icons, acted dimmed
+  with slash shape, not colour alone); rosters → icon + count badge + HP bar; inspector → icon-number
+  chips with hover tooltip (Tier-2), abilities as glyphs; remove D2/D3 text walls and hex readout;
+  log sanitised to display names + collapsed by default; title panel keeps only round/active.
+- **Exit:** SC2 — no Tier-1 text wall >2 lines; deuteranopia-sim screenshot still separates ally/enemy/active.
+
+### W3 — Forecast & threat completion
+
+- **Objective:** RO3 finished: forecast card floats at the hovered target (spatial UI), threat shade
+  follows hovered enemy (VCMI), all affected hexes highlighted for double-wide, forecast turns
+  danger-red **with** retaliation icon when the defender hits back.
+- **Exit:** playtest question "what happens if I attack X from here?" answerable without committing;
+  screenshot pair before/after hover.
+
+### W4 — Battlefield presentation depth
+
+- **Objective:** RO4 + M4. Layered field (backdrop → ground props → stacks → foreground);
+  persistent corpses; shoot projectile; death anim; pooled hit particles + floating amount glyphs;
+  proportional hit-stop/shake routed through one settings gate (once, not per-effect);
+  activation camera: gentle centre-on-active when active stack is off-screen (toggle in settings).
+- **Exit:** execution screenshot sequence reads as playback, not teleporting tokens; reduced-motion
+  setting collapses all of the above to instant state change.
+
+### W5 — Lifecycle screens
+
+- **Objective:** RO6. Deployment: unit tray (glyph + count stepper), two-column placement zones with
+  red-ghost invalid feedback, enemy preview from pack scenario; briefing strip; victory report with
+  casualty bars (survivors vs destroyed per stack) + rematch; `PRESET` demoted to a "default army" button.
+- **Exit:** a player fields a different army than the preset and fights with it end-to-end (SC1 full form);
+  D9 occlusion gone because deployment owns first framing.
+
+### W6 — Keyboard loop & settings
+
+- **Objective:** RO7 + RO8. Keys (bind via shell keymap, glyph-labelled): cycle queue (Tab / Q per VCMI
+  stack-queue convention), cursor arrows snap to nearest stack/cell, Enter confirm, Esc cancel,
+  wait/defend hotkeys by command kind. Settings panel: animation speed (0.5/1/2×), reduced motion,
+  default grid mode, text size — persisted, available pre-battle.
+- **Blocked branch:** gamepad navigation until U1 decided.
+- **Exit:** full battle completable keyboard-only in scripted real-input run; settings survive reload (SC4).
+
+### W7 — Acceptance & visual QA gate
+
+- **Objective:** RO10/SC1–SC4 proven on the delivered build.
+- **Work:** fresh-boot playthrough (mouse, then keyboard), fusion control boot, asset-cache check
+  (stream down → placeholders still pass silhouette), icon blind test (report n honestly; ≥80% rule
+  or glyph redesign loop), REVIEW.md verdict rewritten from evidence.
+- **Exit:** REVIEW verdict pass, or an explicit defect list with owners — never a silent pass.
+
+## 7. Immediate executable tasks (W0–W1 only)
+
+| Task | Depends | Deliverable | Verification | Readiness |
+|---|---|---|---|---|
+| T0.1 Screenshot audit | — | Annotated baseline + occlusion numbers | REVIEW addendum exists | READY |
+| T0.2 Glyph set spec | T0.1 | Glyph sheet w/ shape+colour tokens | Every state has non-colour channel | READY |
+| T0.3 Token table | T0.2 | Colour/shape/text tokens | Deuteranopia sim screenshot | READY |
+| T1.1 Server intent step | W0 exit | `Step(dest,target)` validated vs legal set | C# tests + goldens green | READY WITH A1 (spike inside T1.2 runs first) |
+| T1.2 Forecast spike | T1.1 contract | Estimate w/o RNG consumption, U2 decided | Snapshot-hash equality test | READY |
+| T1.3 Client targeting mode | T1.1, T1.2, T0.2 | Arm/preview/confirm/cancel + cursors | Playwright real-input + screenshots | BLOCKED until T1.1/T1.2 land (scheduled, not invented) |
+| T1.4 Wait/defend glyphs | T0.2 | State glyphs on stack+chip | Screenshot | READY |
+
+## 8. Risks, unknowns, decisions needed
+
+- **Forecast honesty (U2/A1):** if the calculator cannot estimate read-only, forecast falls back to
+  band damage × living count labelled "estimate" — decided by T1.2 evidence, not preference.
+- **Icon soup (RO5 failure):** mitigated by T0.2 shape-first sketches + W7 blind test; tooltips are
+  fallback, never the design.
+- **Scope creep into mechanics:** spells/morale/siege stay non-goals; forecast must not invent rules.
+- **Decisions for owner at gates:** U1 gamepad (W6), U3 audio (separate plan), deployment gesture
+  click-place vs drag (recommend click-place: keyboard parity, ≤2 inputs), confirm gesture
+  (recommend second-click/Enter on the intent ring).
+
+## 9. State protocol
+
+This file is the durable state. After each wave: update wave status, append a reconciliation note
+(§7 of RTDGP: progress vs Goal Contract, classification ALIGNED/AT RISK/MISALIGNED, discovered
+work), and link evidence. Do not rewrite history; scope changes go through a change record here.
