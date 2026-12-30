@@ -119,7 +119,7 @@ Non-negotiable prohibitions (each needs a 1400×1000 screenshot test):
 | F3 | Grid defaults to hidden, hiding Tier-1 legal info | Matrix: armed forces ≥ interactive; default grid mode becomes a settings choice, evaluated in W0 audit screenshot |
 | F4 | No COMMITTING input lock; legal fetch can race previous activation | S7 locks targeting input (inspect/camera allowed); legal/forecast payloads carry activation token, stale payloads dropped |
 | F5 | Hover never reaches HUD; no forecast/threat/cursor path | T1 defines the hover data path; forecast shipped as batch payload with `/legal` (Gate G3) |
-| F6 | Inspector (bottom-centre) collides with proposed medallion | Matrix moves inspector: hidden in S2/S4/S5, bottom-right in S3; medallion owns bottom-centre |
+| F6 | Inspector (bottom-centre) collides with proposed medallion | Matrix moves inspector: hidden in S2, bottom-right side panel from S3 on; medallion owns bottom-centre. **Decision (W2 gate B2, 2026-12-31): the matrix row governs — in S4/S5 the side panel shows the hovered target's basic stats while the forecast card carries consequence numbers only (disjoint content, §4.3); this line previously said "hidden in S4/S5", which contradicted the row and is corrected here.** |
 | F7 | Permanent side panels occlude field | Matrix: rosters FADE→DIM when not relevant; "permanent" redefined as reachable in ≤1 gesture, never as always-opaque (debate D2 accepted) |
 | F8 | Acted chips uninspectable; dead roster rows clickable | Turn strip: acted/dead chips remain inspectable, dead shows corpse glyph; roster dead rows disabled-for-arm but inspectable |
 | F9 | Client BFS path may lie vs server execution | Gate G3 option (a) recommended: client path is the intent, server validates legality only |
