@@ -472,6 +472,39 @@ into fake atomic tasks.
     final build with the W0 method; rewrite REVIEW.md verdict from accumulated evidence
     (RO1–RO10 / SC1–SC4 checklist with defect list + owners for anything open)."
 
+### W9 — Debt closure + computer-vision human-simulation playtest (change record, 2026-12-31)
+
+- **Why:** W8 closed RO5/SC3; the remaining recorded debt breaks down as below.
+  Owner-requested: after the fixes, a simulated player that acts from screenshots
+  (pixel/CV decisions, like a human looking at the screen) plays a full battle and
+  verifies outcomes from pixels, not from DOM/server state.
+- **T9.1 Breakdown (this section).** Every open debt item gets an ID, owner, and a
+  verification that can fail. TD-G1 (gamepad) stays owner-deferred — listed, not worked.
+- **T9.2 One-shot VFX reset tracking.** Projectile/floater effects are registered in a
+  scene set and destroyed by `resetBattleState`. *Verify:* kill shot → immediate
+  Back-to-deployment → screenshot shows no lingering floater/projectile frame.
+- **T9.3 Motion-gate leftovers.** CSS micro-durations (roster fade, meter drain, nope
+  shake) route through the motion gate (0ms / no animation under reduced motion);
+  hit-stop `share` divides by the DEFENDER's max HP. *Verify:* grep shows no raw
+  `duration-300/150` or 160ms keyframe outside the gate; shots unchanged at speed 1.
+- **T9.4 Double-wide real-pack placement test.** Real fantasy Gryphon custom placement:
+  head col 14 legal (tail 13), head col 13 refused (tail 12 outside zone) — pinned under
+  the real-pack test pattern. *Verify:* C# legion tests green with FANTASY_PACK_DIR set.
+- **T9.5 RO6 direct click-place deployment.** Select a tray stack → hover shows ghost
+  (valid amber / invalid red+slash) in the squad columns → click (or arrows+Enter) sets
+  its head; server contract (T5.1) stays the final validator; untouched stacks keep row
+  defaults. *Verify:* real-input run fields a non-default placement and the battle starts
+  with the stack on the chosen hex (screenshot +/server refusal path on occupied hex).
+- **T9.6 CV human-simulation playthrough.** A bot player acts from screenshots only for
+  battlefield decisions: finds the active gold ring, legal-move overlay clusters, enemy
+  sprite cluster and forecast card (dark box) by pixel analysis in-page; clicks move /
+  attack targets by centroid; verifies steps by pixel diff and enemy HP-bar shrink;
+  detects victory modal by pixel density. HUD buttons (steppers/start/medallion actions)
+  may use measured layout coordinates — disclosed in the run log.
+  *Verify:* full battle (deployment via T9.5 click-place → victory) completed by the bot
+  with per-step CV decision logs + before/after pixel-diff asserts; independent auditor
+  replays the evidence.
+
 ## 7. Immediate executable tasks (W0–W1 only)
 
 | Task | Depends | Deliverable | Verification | Readiness |
@@ -645,6 +678,7 @@ tuning data. No further owner questions are required to start W0.
 | W6 | Keyboard loop & settings | **completed** — auditor gate PASS on narrow re-audit 2026-12-31 (restore reads persisted default at disarm, flip math in pre-zoom CSS px, hexToScreen guard, consumed-Enter preventDefault; browser sequence evidence). Delivered: T6.1–T6.3 (`9e653b1`+`3dd9c08`, 8/8 legion GUI tests). Debt: MINOR-4 Tab hijack pre-battle → closed at W7 entry (Tab free when no session); MAJOR-1 test pin strengthened (seeded hidden before mount) |
 | W7 | Acceptance & visual QA gate | **completed (defect-list branch)** — final auditor PASS 2026-12-31 conditional on SC3/RO5 read as PARTIAL (labels corrected in REVIEW Addendum 5). Delivered: T7.1 mouse clean-boot victory, T7.2 keyboard clean-boot victory (Tab→Start), T7.3 control boot, T7.4 stream-down placeholders, T7.5 blind test 27/27 (n=3 LLM raters), T7.6 REVIEW + baseline re-measure (9.90% ≤11%). **Still open post-W7 (owned debt, not closed):** RO5 untested glyph forms + human playtest, SC3 full fusion battle replay, RO6 direct click-place (C-T5.2), one-shot VFX reset tracking, double-wide placement test, CSS micro-durations/hit-stop share, TD-G1 gamepad |
 | W8 | RO5 glyphs + SC3 fusion closure | **completed** — auditor PASS 2026-12-31 (retirement accepted as terminal redesign; RO5 PASS for shipped glyph set, SC3 PASS). Delivered: T8.1 blind rounds (threat/intent/boot/wings 3/3; rings 0/3 ×3 rounds → retired in code, penalty on forecast FAR SHOT chip — `w8e-farshot.png` proves it in play), T8.2 fusion corpus `9532caf` + `?pack=` GUI `a4ccdd1` + tray battle won. Auditor MINORs fixed same day: capture scripts archived (`w8-scripts/`), dead range tokens removed, spec stale rows corrected, pack-threading test added, wording byte-identical→behaviour-identical. Still open (owned debt): RO6 click-place (C-T5.2), human playtest, one-shot VFX reset, double-wide pack test, CSS micro-durations/hit-stop share, TD-G1 |
+| W9 | Debt closure + CV human-simulation playtest | in_progress — T9.1 breakdown (this wave); then T9.2 VFX reset tracking, T9.3 motion-gate leftovers, T9.4 double-wide real-pack test, T9.5 RO6 click-place, T9.6 CV bot playthrough. TD-G1 gamepad stays owner-deferred |
 | W7 | Acceptance & visual QA gate | planned |
 
 **Reconciliation log:**
