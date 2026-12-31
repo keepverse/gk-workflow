@@ -166,7 +166,9 @@ rings, intent ring) are **not** covered by this test — recorded as debt below,
 2. **Untested glyphs:** boot cursor, threat claw-ticks, paired wings, range rings, intent
    ring were not in the blind test. Owner: glyph QA pass (redesign any <80% then).
 3. **Human blind/play playtest:** raters were LLM sessions (n=3). Owner: post-delivery
-   human session; re-run items if a human misses any.
+   human session; re-run items if a human misses any. **CLOSED by owner decision
+   2026-12-31: the owner plays directly and reports feedback via improvement
+   tickets outside this plan; this item is no longer plan debt.**
 4. **SC3 scope:** fusion control *boot* verified; a full fusion-pack battle replay was not
    re-run under W7. Owner: fusion control suite (pack-generic GUI itself is fixture-proven).
 5. **One-shot VFX not reset-tracked** (projectile/floater self-end ≤900ms; may flash <1s on
@@ -243,5 +245,8 @@ rings, intent ring) are **not** covered by this test — recorded as debt below,
   Two earlier bot iterations failed honestly (HP-bar sampling missed the
   3px bar; a varying-clip comparison produced false forecasts) and were
   fixed by detector changes, not by weakening assertions.
-- Still open: human playtest (bot raters/players are software, disclosed),
-  TD-G1 gamepad (owner-deferred 2026-12-30).
+- Still open: TD-G1 gamepad (owner-deferred 2026-12-30). Human playtest is
+  **closed by owner decision 2026-12-31**: not plan debt — the owner plays
+  directly and reports feedback via improvement tickets outside this plan.
+  (Historical limitation statements above remain accurate descriptions of the
+  evidence as captured; this note governs their disposition.)
