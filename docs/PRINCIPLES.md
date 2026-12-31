@@ -1,18 +1,8 @@
 # Principles, standards and business rules
 
-**Status: digest, not a source of truth.** One page that gathers every rule a contributor — human or
-automated — must follow in this repo, each with a link to the document that owns it. When this page
-and its linked source disagree, **the source wins**; fix this page in the same change.
-
-Who this is for: anyone starting work here, with or without the assistant setup. `AGENTS.md` and
-`CLAUDE.md` at the repo root are tracked assistant config written for automated sessions; every rule
-they carry that is not written anywhere else is copied into this page, so the rules read in one place.
-
-Read order before you design anything: this page → [DESIGN-GATE.md](DESIGN-GATE.md) §1 row for your
-subsystem → the documents that row names.
-
-This page never states counts that grow with content (species, items, tests, channels). Those are
-readings — look them up in their source.
+The rules of the project by area, each with a link to the document that owns it. When this page and
+its source disagree, the source wins. Read the section you need, not the page. How to work in the
+repository is in [../AGENTS.md](../AGENTS.md).
 
 ---
 
@@ -29,8 +19,6 @@ readings — look them up in their source.
 9. [Frontend and player surfaces](#9-frontend-and-player-surfaces)
 10. [Live probes and debug APIs](#10-live-probes-and-debug-apis)
 11. [Business rules — the game](#11-business-rules--the-game)
-12. [Known drift](#12-known-drift-as-of-2026-09-16)
-13. [Keeping this page current](#13-keeping-this-page-current)
 
 ---
 
@@ -58,86 +46,13 @@ readings — look them up in their source.
 
 ## 2. How to work
 
-**Design gate.** Before any spec, plan, proposal, ADR, audit finding or "we should": read the
-[DESIGN-GATE.md](DESIGN-GATE.md) §1 row for your subsystem *in this session*, verify against code, then
-propose — never propose, get corrected, then read. Complete the §5 checklist; say which boxes you
-cannot tick.
-
-**Evidence rules** ([DESIGN-GATE.md](DESIGN-GATE.md) §3):
-- Cite `file:line`. A claim without a location is an opinion.
-- Code beats docs; docs beat comments. A comment is not evidence.
-- Read the section, not the line, before quoting a rule as a general law.
-- Test a constraint ("moves goldens", "needs sign-off") before declaring it.
-- Verify counts by counting.
-- When you correct something, propagate it to every sibling doc, map and task list.
-
-**The RPG-layer question.** An RPG feature is designed against the RPG's own stat/effect/combat stack,
-never against what PvZ's Unity fields can hold. Ask in order: does the RPG layer already have a
-channel/atom/runtime for it? Is it wired end-to-end, or inert (a default-off toggle, null delegate,
-debug-only entry)? An inert path is a **wiring gap**, not an architectural wall. Only then: is it a new
-capability? *(Previously local-only in `CLAUDE.md`; incident 2026-08-29.)*
-
-**SOLID is binding.** An ADR, decision or owner confirmation that locks a SOLID violation is still a
-defect — overturn and fix. Do not extend a feature along a violating seam until a remediation plan is
-named and sequenced. Grandfathered debt is never a template. [DESIGN-GATE.md](DESIGN-GATE.md) §2.15.
-
-**Session boundary.** Several sessions run at once, one problem each. Before the first edit, write
-`tasks/sessions/<session>.json` (`paths` fences both edits and commits) and run
-`scripts/session-boundary-check.py`. Never `git stash` / `checkout` / `reset` around another
-session's dirty files. [contributing/session-boundary.md](contributing/session-boundary.md).
-
-**Git.**
-- Automated assistants commit with plain `git` (the git gate was retired 2026-09-19), staging explicit
-  paths (never `-A`/`-a`), one logical change per commit, never amending. Push only when asked.
-- No vendor names, "AI-generated", `Co-authored-by:` or watermark phrasing in docs, comments or
-  history. Subjects are imperative and say why.
-- Never commit secrets, game binaries, `dist/`, or machine-local paths (`H:\Games\...`).
-  Assistant config (`AGENTS.md`, `CLAUDE.md`, `.claude/`, `.kilo/`, `.cursor/`, `.agents/`,
-  `.mcp.json`) **is** tracked, so every path committed in it stays portable (repo-relative or
-  `${workspaceFolder}`). `gk-core/data/tuning/`, `gk-data/packs/fusion/data/seed/` and `gk-data/packs/fusion/data/generated/` **are** tracked and belong
-  in commits.
-- [contributing/agent-git.md](contributing/agent-git.md) · [../CONTRIBUTING.md](../CONTRIBUTING.md).
-
-**Multi-agent runs start with the owner's charter** (2026-09-19). Work delegated to agent runtimes
-(Claude Code native subagents, cmdc, pi) starts only after the owner has named, in the current
-conversation, the runtimes, the exact models, the budget and the stop rule. Only owner-named models;
-no fallback model; a credit or quota error stops the lane and is reported to the owner. The runner
-enforces the charter for cmdc and pi; the manager enforces it for native subagents. Procedure:
-`.claude/skills/project-manager/SKILL.md`. Full rule: [../CLAUDE.md](../CLAUDE.md). A creative program
-collects the charter once at its intake; a session that resumes that program reads the stored charter
-instead of re-asking.
-
-**Where specs and plans live** *(previously local-only)*:
-
-| Artifact | Path |
-|---|---|
-| Idea capture | `docs/architecture/<program>-ideal.md` |
-| Capability map | `docs/architecture/<program>-map.md` |
-| Module spec | `docs/architecture/<program>/spec-<module-id>.md` |
-| Plan / task list | `tasks/<program>-plan.md` / `tasks/<program>-todo.md` |
-
-`tasks/plan.md` and `tasks/todo.md` belong to the perf stream's history — never a default, never a
-fallback. A plan drafted in a tool's scratch location is not delivered until it is in `tasks/`.
-
-**Plan gates.** Only gate a plan on a genuinely irreversible action, with a named resolver and a
-default if unanswered; everything else ships behind a reversible default as a non-blocking follow-up.
-
-**Creative mode** (2026-09-19). The owner is the customer and a creative project manager is hired:
-one intake collects the brief, the charter, the landing branch, the creative game install and the
-content-generation terms, and after it the program runs from idea to ship with no human. A written
-filter and rubric plus independent reviewer agents stand in for the owner's idea gate; screenshots
-judged by a fresh gate stand in for the owner's eyes. A program may ship several sub-programs, landed
-by the director on the intake's landing branch. It invents mechanisms inside the product vision, never
-the frame — no new loop, element, class, clock or fiction — and never touches the owner's own server,
-save or game install. [contributing/creative-mode.md](contributing/creative-mode.md).
-
-**Architecture locks** go in [architecture/decisions.md](architecture/decisions.md) first.
-
-**Docs language** is English. `docs/design/spec-*.md` files are normative for how a number reaches a
-player, even when a DESIGN-GATE row does not name them.
-
-**Durable knowledge lives in committed `docs/`.** A local skill or assistant file may *load* it; never
-let a fact exist only in a gitignored file.
+- **Design an RPG feature against the RPG's own stat, effect and combat stack**, never against what
+  PvZ's Unity fields can hold. Ask in order: does the RPG layer already have a channel, atom or runtime
+  for it? Is that wired end to end, or inert (default-off toggle, null delegate, debug-only entry)? An
+  inert path is a wiring gap, not a wall. Only then is it a new capability.
+- **SOLID.** One source of truth per responsibility. A decision that locks a violation is a defect to
+  fix, never a template.
+- `docs/design/spec-*.md` is normative for how a number reaches a player.
 
 ## 3. Architecture invariants
 
@@ -289,9 +204,8 @@ same commit as a refactor. [architecture/tunables-ssot.md](architecture/tunables
   [architecture/validation-ssot.md](architecture/validation-ssot.md).
 - **Store tests run in memory.** Disk only when disk is the subject; a failed temp delete is a failure,
   never `catch { }`. [contributing/testing-standard.md](contributing/testing-standard.md).
-- **Verify the change you made, at its boundary.**
-  `.\scripts\verify-change.ps1 -Paths <every changed path> -Session <id>` selects focused tests and
-  guards. An unmapped path is a boundary defect to fix, never a reason to run everything.
+- **Verify the change you made, at its boundary.** `python gk-core/scripts/test_changed.py` selects the
+  focused tests and guards. An unmapped path is a boundary defect to fix, never a reason to run everything.
 - **The full suite** runs only when finishing a large feature, for a change crossing modules, or right
   before a live probe *(previously local-only)*. CI, nightly and release gates run unfiltered.
   [architecture/test-verification-boundary-ideal.md](architecture/test-verification-boundary-ideal.md).
@@ -301,7 +215,7 @@ same commit as a refactor. [architecture/tunables-ssot.md](architecture/tunables
 
 ## 8. Guard scripts
 
-Seventeen `scripts/guard-*.ps1` scripts enforce the invariants above; each fails individually, and
+`gk-core/scripts/guard-*.py` enforce the invariants above; each fails individually, and
 `verify-change.py` selects the ones a change needs. The table of what each enforces lives in
 [architecture/software-architecture.md](architecture/software-architecture.md) §10.
 
@@ -435,30 +349,3 @@ Seventeen `scripts/guard-*.ps1` scripts enforce the invariants above; each fails
   deleting a folder.
 - **Injector enrichment is guardrailed** (capped exclusive capture, blessing booster, limited shared
   deploys, cosmetic trophies); web and lawn write one economy through the same ingest.
-
-## 12. Known drift
-
-**Reconciled 2026-09-16** — every contradiction found while assembling this page was ruled on by the
-owner and fixed in its source document: the BattleStatComposer fusion recorded as closed; the bundle
-check and the repo-root test marker repaired; `spirit` as an action cost; removed soul caps; the power
-axis table and status headers; six elements; extendable action slots; tuning published through the
-tool; tracked `data/` trees; the product-vision wording; the item-chapter exception; GG-39 "once
-unlocked"; element-typed absorb; the empire resource registry; guard table, game profile, Node 22 and
-the stale line citation.
-
-Still open, each with an owner:
-
-| Open item | Owner / next step |
-|---|---|
-| `TreeBinder --check` reports `gk-data/packs/fusion/data/generated/passive-tree/wither.json` stale | The passive-tree program: regenerate through TreeBinder, never hand-edit |
-| About fifteen older ideal and spec documents still say "no fourth stock" | Superseded by [DESIGN-GATE.md](DESIGN-GATE.md)'s Economy row note; fix each when its program next touches it |
-
-## 13. Keeping this page current
-
-- A change that adds, overturns or amends a rule updates its source document **and** this page in the
-  same commit.
-- When you find drift, fix it in the owning document if it is inside your session's `paths`; otherwise
-  add a row to §12.
-- Keep entries to one or two sentences plus a link. If a rule needs more, it belongs in its source
-  document.
-- Never add a count that grows with content.

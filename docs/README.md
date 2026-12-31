@@ -2,22 +2,15 @@
 
 Player-facing name: **Garden Keeper and his Multiverse**. Internal binaries and modules keep the **FusionRpg** prefix.
 
-## ⛔ Before you design anything
-
-**[DESIGN-GATE.md](DESIGN-GATE.md) is binding for every contributor, human or automated.** It carries
-the topic index (*"about to touch X → you must have read Y"*), the load-bearing invariants, the
-evidence rules, and the log of misconceptions that have cost real time. Read it before writing any
-spec, plan, proposal, or ADR — and read the documents its §1 row names for your subsystem.
-
 ## Start here
 
 | Audience | Start |
 |---|---|
 | **Every rule on one page** | **[PRINCIPLES.md](PRINCIPLES.md)** — engineering standards, invariants and game business rules, each linked to its source |
-| **Before any design work** | **[DESIGN-GATE.md](DESIGN-GATE.md)** — mandatory reading gate + topic index |
+| **Which document covers a subsystem** | **[DESIGN-GATE.md](DESIGN-GATE.md)** — topic index and invariants |
 | **Anyone new** | [architecture/software-architecture.md](architecture/software-architecture.md) (whole system, one page) · [architecture/data-architecture.md](architecture/data-architecture.md) (all data, one page) |
 | **Players** | **[guide/](guide/)** (**product vision SSOT** — [vision site](guide/site/), [brief feature list](guide/features.md), loops, catalog) · [runbook/players.md](runbook/players.md) (install) · [SUPPORT.md](../SUPPORT.md) · [Releases](https://github.com/letuhao/plant-vs-zombie-rise-of-summoner/releases) |
-| **Contributors** | [../CONTRIBUTING.md](../CONTRIBUTING.md) · [contributing/dev-setup.md](contributing/dev-setup.md) · [contributing/architecture-map.md](contributing/architecture-map.md) · [contributing/agent-git.md](contributing/agent-git.md) |
+| **Contributors** | [../CONTRIBUTING.md](../CONTRIBUTING.md) · [contributing/dev-setup.md](contributing/dev-setup.md) · [contributing/architecture-map.md](contributing/architecture-map.md)|
 
 Then architecture → protocol → module specs → [local-dev runbook](runbook/local-dev.md).
 
