@@ -436,6 +436,26 @@ into fake atomic tasks.
 - **Exit:** REVIEW verdict pass, or an explicit defect list with owners — never a silent pass.
   Visual comparison is measured against the W0 baseline in spec-legion-visual-language.md §1/§4
   retaken with the same method (panel footprints, occlusion, per-hex path, shape-coded rings).
+- **Tasks (decomposed JIT at wave entry):**
+  - **T7.1 Fresh-boot mouse playthrough.** Clean boot (no autostart, no presets touched):
+    deployment tray → custom army by mouse → full battle by mouse-only inputs (click arm,
+    click lock, click again to confirm) to victory. *Verify:* screenshots per phase + victory.
+  - **T7.2 Fresh-boot keyboard playthrough.** Clean boot reached by keyboard alone: Tab
+    traversal to Start (W6 MINOR-4 closed: no queue hijack pre-battle) → battle to victory
+    with arrows/Enter/hotkeys only. *Verify:* script asserts focus lands on the Start button
+    via Tab alone; victory screenshot; zero mouse calls in the segment.
+  - **T7.3 Fusion control boot.** The host app entry (non-legion surface) boots and renders
+    with no console errors on the same build/server — legion work broke nothing outside.
+  - **T7.4 Stream-down placeholders.** With the asset stream unreachable and cache empty,
+    stacks render as placeholder silhouettes with badges and the battle stays playable.
+    *Verify:* route-blocked capture + playable medallion/actions in frame.
+  - **T7.5 Icon blind test.** Fresh rater sessions see unlabelled crops and must identify:
+    active stack, armed action, wait/defend stances, ally/enemy side glyphs, intent lock.
+    Report n honestly (LLM rater sessions in this environment, not human players); ≥80% per
+    item or glyph redesign loop before REVIEW pass.
+  - **T7.6 REVIEW + baseline re-measurement.** Re-measure §1/§4 footprints/occlusion on the
+    final build with the W0 method; rewrite REVIEW.md verdict from accumulated evidence
+    (RO1–RO10 / SC1–SC4 checklist with defect list + owners for anything open)."
 
 ## 7. Immediate executable tasks (W0–W1 only)
 
@@ -607,7 +627,8 @@ tuning data. No further owner questions are required to start W0.
 | W3 | Forecast & threat completion | **completed** — auditor gate PASS at gate 3 (2026-12-31; keyboard pin reachable via explicit source + hexToScreen, melee/threat/S6 evidence single-build verified per-pixel). Delivered: T3.1 (`2146797`+`207a1a1`), T3.2 (`a54bdca`+`5ebc7aa`, 33/33 legion), T3.3 + gate repairs (`079f6ab`, `4e8f243`). INFO debt: silent {0,0} anchor fallback when hexToScreen returns null; hardcoded card flip thresholds 1120/800 — carry to W6 settings pass |
 | W4 | Battlefield presentation depth | **completed** — auditor gate PASS on narrow re-audit 2026-12-31 (pathOwned guard makes server path own movement, step defer, pan/floater/pulse gated, projectile + proportional hit-stop/shake + persistent corpses; single-build evidence incl. kill playback + reduced-motion persistence). Delivered: T4.1 (`897871a`), T4.2/T4.3 (`33b55bc`+`4c6de11`). Minors carried: CSS micro-durations ungated, hit-stop share keyed to attacker HP, corpse/scene state not reset between battles (→ T5.4), straight-tween pre-drift before legs, teleport comment drift |
 | W5 | Lifecycle screens (deployment → victory → rematch) | **completed** — auditor gate PASS at final narrow re-audit 2026-12-31 (full resetBattleState destroys containers + clears legal/marker graphics, start counts from request armies exact, quantity-tray scope recorded C-T5.2; single-build evidence incl. victory + clean back-to-deploy). Delivered: T5.1 (`b22830f`+`62c6d51`, 38/38), T5.2/T5.3 (`506a5c9`), T5.4 (`d6f3290`+`816a9c8`+`5fe2bd3`). INFO debt: one-shot projectile/floater effects not tracked for reset (<1s self-ending), double-wide custom-placement not pinned by a real-pack test |
-| W6 | Keyboard loop & settings | verification_pending — T6.1 Z queue toggle + editable/modified-key guard, T6.2 cursor snap (pure helper + 6 tests), T6.3 persisted default grid/text size/queue + container-derived forecast flip + keyboard-hover anchor (`9e653b1`); evidence `w6-*.png` single-build (Z both ways, reload persistence asserted, keyboard-only victory Round 3, narrow 900×650 card in-bounds). Auditor gate next |
+| W6 | Keyboard loop & settings | **completed** — auditor gate PASS on narrow re-audit 2026-12-31 (restore reads persisted default at disarm, flip math in pre-zoom CSS px, hexToScreen guard, consumed-Enter preventDefault; browser sequence evidence). Delivered: T6.1–T6.3 (`9e653b1`+`3dd9c08`, 8/8 legion GUI tests). Debt: MINOR-4 Tab hijack pre-battle → closed at W7 entry (Tab free when no session); MAJOR-1 test pin strengthened (seeded hidden before mount) |
+| W7 | Acceptance & visual QA gate | in_progress — T7.1 mouse playthrough, T7.2 keyboard clean-boot, T7.3 fusion control, T7.4 stream-down placeholders, T7.5 blind test, T7.6 REVIEW |
 | W7 | Acceptance & visual QA gate | planned |
 
 **Reconciliation log:**
