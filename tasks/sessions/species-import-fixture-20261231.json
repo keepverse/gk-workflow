@@ -1,0 +1,17 @@
+{
+  "session": "species-import-fixture-20261231",
+  "program": "keepverse-standalone",
+  "problem": "Owner ruling 2026-12-31: tests that judge the live gk-data corpus run at final release; the dev loop uses fixtures. Split CreatureSpeciesImportCliTests that way.",
+  "mode": "direct",
+  "branch": "main",
+  "worktree": null,
+  "paths": [
+    "tasks/sessions/species-import-fixture-20261231.json",
+    "gk-core/tests/FusionRpg.Data.Tests/CreatureSpeciesImportCliTests.cs"
+  ],
+  "started": "2026-12-31T09:45:40Z",
+  "status": "merged",
+  "notes": [
+    "Measured on Core.Tests' default profile (9754 tests): with no gk-data content all fail at module start-up; with a small copy of the registries plus three small files 9618 pass and 136 in 34 classes still read the real corpus."
+  ]
+}
