@@ -205,3 +205,36 @@ rings, intent ring) are **not** covered by this test — recorded as debt below,
   through the same GUI, not boot+fixture.
 - Still open (unchanged owners): RO6 direct click-place (C-T5.2), human
   playtest replacing LLM raters, minor presentation debts, TD-G1.
+
+## Addendum 7 — W9 debt closure + CV human-simulation playtest (2026-12-31)
+
+**Verdict: PASS pending auditor; TD-G1 remains owner-deferred.**
+
+- **T9.2** One-shot projectile/floater effects are tracked in-scene and
+  destroyed by `resetBattleState` (`gk-web b3f6650`); the CV run's
+  back-to-deployment frame is clean.
+- **T9.3** CSS micro-durations (roster fade, meter drain, nope shake) route
+  through the motion gate (0ms / no shake under reduced motion); hit-stop
+  share now divides by the defender's max HP.
+- **T9.4** Real-pack double-wide placement pinned (Gryphon head 14/tail 13
+  legal, head 13/tail 12 refused by zone); 39/39 legion tests with
+  `FANTASY_PACK_DIR` set (`gk-core 8b40c44`).
+- **T9.5 RO6 click-place:** select a tray stack → hover ghost (amber valid /
+  red-slash invalid, same footprint-in-zone rules the server enforces) →
+  click or arrows+Enter sets its head; untouched stacks keep row defaults
+  (`gk-web 23cd757`). C-T5.2 narrowing is superseded by this delivery for the
+  placement gesture; server contract remains final validator.
+- **T9.6 CV bot playthrough** (`w9-scripts/legion-w9-cvbot2.mjs`, final run):
+  a pixel-only player — gold active ring, teal/red enemy clusters, legal
+  overlay flood clusters, forecast-card darkness delta, victory-modal
+  pixel density — fielded Spearman ×10 + Seraph ×2 (Seraph click-placed to a
+  custom hex, gold ring at y≈396 vs default ≈250), attacked 3× (field-diff
+  verified per strike), defended 3×, and won in Round 4
+  (`w9cv-victory.png`, `w9cv-backdeploy.png`). Disclosed non-CV inputs:
+  tray steppers/Start via DOM and medallion buttons via measured layout
+  coordinates; one DOM fallback click for Defend when a layout click missed.
+  Two earlier bot iterations failed honestly (HP-bar sampling missed the
+  3px bar; a varying-clip comparison produced false forecasts) and were
+  fixed by detector changes, not by weakening assertions.
+- Still open: human playtest (bot raters/players are software, disclosed),
+  TD-G1 gamepad (owner-deferred 2026-12-30).
