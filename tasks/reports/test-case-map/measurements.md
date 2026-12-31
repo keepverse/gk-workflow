@@ -71,7 +71,29 @@ full remainder is red, so the full-only failures live in the excluded file/cold/
 | both git-template classes together | 22 | 3 s | 5.2 s | green |
 | `VocabRenameTests` | 35 | 3.0 s | 4.8 s | persistent Python harness deliberately skipped |
 | `DocCitationAuditTests` | 13 | 0.79 s | 2.0 s | same |
+| `VerificationBoundaryWorkflowTests` | 59 | 1 m 00 s (TRX sum 60.6 s) | **62.0 s** | measured-skip on spawn batching (V2.32) |
+| `VerificationBoundaryMappingRepairTests` | 4 | 0.41 s | 1.7 s | kept separate (distinct contract; avoid god-file merge) |
 | Full `FusionRpg.Guard.Tests` assembly | 742 | 1 m 19 s | **80.6 s** | 736 pass / 6 known cross-session failures |
+
+### VerificationBoundaryWorkflowTests cost breakdown (TRX `..._14_19_34_...trx`)
+
+Per-test median **0.15 s**; the class is not ~50 expensive Python spawns. Interpreter/import floor
+measured separately: bare `python -c pass` ~22–29 ms, `verify-change.py --help` ~99–134 ms,
+`guard-verification-boundaries.py --help` ~89–94 ms (~60 calls ≈ 6 s startup total). Three real-repo
+verdict cases are **37.4 s of the 60.6 s sum (62 %)**:
+
+| Test | Duration |
+|---|---:|
+| `P6_the_real_registry_resolves_seedsmith_and_tuning` | 14.46 s |
+| `Integrity_guard_passes_on_the_current_registry` | 11.51 s |
+| `Planner_selects_only_the_socket_group_for_source_and_its_test` (cold first planner) | 11.44 s |
+
+Later cached planner cases run ~0.98 s each. The remaining cost is the actual registry/integrity/git
+work and per-fixture temp roots, not process startup; a shared persistent worker would save only the
+~6 s startup while weakening the subprocess contract (exit codes, stderr, timeout, cwd, guard-copy
+resolution) the class exists to pin. The selector runs this class only when `scripts/verify-change.py`
+or its boundary lib/registry changes (`guard.verification-boundaries`); ordinary product edits select
+the 2-test allocation-reader seam instead.
 
 The six full-Guard failures are the pre-existing registry/guard-wiring debt
 (`EnforcementRegistry` R1/R5/R8, `Guard_exits_zero_on_current_tree`,
