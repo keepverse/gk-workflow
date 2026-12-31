@@ -23,6 +23,7 @@
     "gk-core/test.runsettings",
     "gk-core/.github/workflows/ci.yml",
     "gk-core/.github/workflows/pr-fast.yml",
+    "gk-core/tests/FusionRpg.Data.Tests/FusionRpg.Data.Tests.csproj",
     "docs/architecture/character-universal-architecture.md"
   ],
   "started": "2026-12-30T16:42:00Z",
