@@ -104,4 +104,3 @@ Use `-SkipSetup` on audit when board is already labbed:
 
 - [debug-pipeline.md](../../docs/runbook/debug-pipeline.md) — status apply two-path table
 - [live-test-ssot.md](../../docs/runbook/live-test-ssot.md) — Python harness
-- [tasks/vfx-identity-batch6-live-plan.md](../../tasks/vfx-identity-batch6-live-plan.md) — batch 6 LIVE gate

@@ -1,19 +1,15 @@
 ---
 name: seedsmith-design
-description: Design a seedsmith generation feature — a seed contract, an LLM pipeline, or a runtime concrete-generator. Loads the three domains a seedsmith design needs at once (this repo's generation principles, game-design prior art, and AI-native contract rules) and refuses the failure modes each one has already cost. Use for any seedsmith idea or spec work — species anchors, item seeds, action seeds, effect containers, roster metrics — before /idea or /spec.
+description: Design a seedsmith generation feature — a seed contract, an LLM pipeline, or a runtime concrete-generator. Loads the three domains a seedsmith design needs at once (this repo's generation principles, game-design prior art, and AI-native contract rules) and refuses the failure modes each one has already cost. Use for any seedsmith design work — species anchors, item seeds, action seeds, effect containers, roster metrics.
 ---
 
 # Seedsmith design
 
-The domain layer under `/idea` and `/spec`. Those skills own the *process*; this one owns the
-*knowledge* — what a generator is allowed to decide, what a good roster looks like, and what a language
-model can be trusted with.
+What a generator is allowed to decide, what a good roster looks like, and what a language model can be
+trusted with.
 
 **Use it for:** a new seed contract · an LLM pipeline · a runtime concrete-generator · an effect
 container · roster/coverage metrics · anything that turns lore into content.
-
-**Then run `/idea` or `/spec` for the deliverable.** This skill does not replace them; it is what you
-load first so the deliverable is not written against a system you misread.
 
 ---
 
@@ -86,10 +82,9 @@ defensible, it is tunable.
 
 ---
 
-## Step 1 — the reading gate
+## Step 1 — what to read
 
-`docs/DESIGN-GATE.md` is binding: **read → verify against code → propose.** Read these *in this
-session*, not from a summary. Pick the rows that apply.
+Pick the row that applies; skip the rest.
 
 | Designing… | Read |
 |---|---|
@@ -181,20 +176,7 @@ Full detail in `docs/research/ai-native-generation/README.md`. The load-bearing 
 
 ---
 
-## Step 4 — the deliverable
-
-| Phase | Path | Rule |
-|---|---|---|
-| idea | `docs/architecture/<program>-ideal.md` | findings sorted built/wiring-gap/real-gap with `file:line`; prior art with numbers; open questions only where the answer changes the work |
-| capability map | `docs/architecture/<program>-map.md` | module ids, dependency direction, build order — approved before any module spec |
-| spec | `docs/architecture/<program>/spec-<module-id>.md` | one per module |
-| plan | `tasks/<program>-plan.md` · `tasks/<program>-todo.md` | **always the prefixed pair** |
-
-**`SPEC.md`, `tasks/plan.md` and `tasks/todo.md` are not defaults and not fallbacks.** Do not read them
-to check whether they are free. State the paths you wrote.
-
-**Restate load-bearing principles inline in the doc** rather than linking — a downstream session reads
-the doc, not its links.
+## Step 4 — build order
 
 **Order the build so the model-free modules come first.** A parse, a table, a schema and a dump produce
 real value with **zero tokens spent**, and they make the expensive stage's inputs reviewable.
@@ -227,4 +209,4 @@ real value with **zero tokens spent**, and they make the expensive stage's input
 - `docs/research/game-design/` — the game-design half, seven files
 - `docs/architecture/demon-seed-ideal.md` · `-map.md` · `demon-seed/` — the worked example
 - `docs/architecture/item/seed-contract.md` — the seed law
-- `docs/DESIGN-GATE.md` — the binding reading gate
+- `docs/DESIGN-GATE.md` — which document covers which subsystem

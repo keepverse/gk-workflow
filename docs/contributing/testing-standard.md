@@ -1,6 +1,6 @@
 # Test substrate standard
 
-**Status: binding for every automated session.** A test must not write its data to the developer's
+A test must not write its data to the developer's
 SSD, and a cleanup that fails must never be silent. This is the policy the
 [`guard-test-substrate.py`](../.scripts/guard-test-substrate.py) gate enforces.
 
@@ -106,7 +106,6 @@ and were moved onto `FromJson` the same day. The gate refuses both shapes: `temp
 - `gk-core/scripts/guard-test-substrate.py` — the gate. Run by `deploy-play.py`, CI, and
   `gk-core/tests/FusionRpg.Guard.Tests`.
 - `gk-core/scripts/test-substrate-baseline.txt` — the ratchet. One line per `path : code`.
-- The local instruction files (`AGENTS.md`, `CLAUDE.md`) may restate this rule in full — on purpose, because a pointer does not survive a long session — but this document is the source: when they disagree, this document wins and the local file is corrected.
 
 Update the baseline only with `guard-test-substrate.py --update-baseline`, review the diff, and state
 why any line was **added**.
@@ -125,8 +124,7 @@ no new violation can be introduced while that migration proceeds.
 
 ### Verification boundaries select before profiles filter
 
-For local agent work, first run `python gk-core/scripts/verify-change.py --paths <changed files> --session
-<active-session-id>`. The
+For local work, first run `python gk-core/scripts/test_changed.py`. The
 verification registry selects the focused/module/seam checks for those explicit paths; profiles then
 decide whether broad selected checks exclude `DiskSemantics` or `Heavy`. CI/nightly/release remains
 the owner of ordinary unfiltered full evidence. A production path without a registry mapping fails

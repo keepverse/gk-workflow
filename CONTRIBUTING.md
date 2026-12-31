@@ -13,9 +13,7 @@ Write like a teammate, not a template engine.
 - Do **not** use extra commit trailers, bot attribution lines, or watermark phrasing (`agent assert`, `agent turn`, and similar) in docs or history.
 - Commit subjects: imperative, concise, focused on *why*. Example: `Add XP watermark repair path for trimmed ledgers`.
 
-**Automated assistants:** commit with plain `git` (the git gate was retired 2026-09-19; push only when asked). Commit **often** — one logical change per commit, at each verified increment and task boundary, passing explicit paths and leaving other streams' dirty files alone. Full policy: [docs/contributing/agent-git.md](docs/contributing/agent-git.md).
-
-Push remains **owner-only** unless asked. No watermark trailers (`Co-authored-by`, vendor names); this is now review-enforced, not hook-enforced.
+Agents follow [AGENTS.md](AGENTS.md).
 
 ## Quick start (developers)
 
@@ -43,16 +41,12 @@ Never hardcode machine-local paths like `H:\Games\...` in code or player docs.
 ## Pull requests
 
 - Match existing code style; keep diffs focused.
-- Architecture lock changes go through [docs/architecture/decisions.md](docs/architecture/decisions.md) **before** large code changes.
+- A lasting architecture decision is one row in `docs/architecture/decisions/<category>.md`.
 - Include a short test plan in the PR template.
 - Do not paste proprietary / third-party cheat plugin source (see [docs/research/sources.md](docs/research/sources.md)).
 
 ## Boundaries
 
-- **Read [docs/DESIGN-GATE.md](docs/DESIGN-GATE.md) before proposing any design change.** It names,
-  per subsystem, the documents you must read first. This repo runs several programs in parallel and
-  its subsystems are deliberately asynchronous — proposals written without reading the relevant
-  architecture are the most common source of wasted review time.
 - Do **not** commit game binaries, BepInEx/MelonLoader runtimes, or large interop dumps.
 - Do **not** add code that downloads or patches the PVZ Fusion game binary. “Update” means FusionRpg only.
 - Dual-loading BepInEx + MelonLoader remains forbidden.

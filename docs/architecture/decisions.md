@@ -1,6 +1,7 @@
 # Architecture decisions
 
-Locked for v1. Change here before changing code. **This table is an index**: one row per decision, in the original order, so a `decisions.md:<line>` citation still resolves to the same decision it always did. The rule text lives in the category file the row links to.
+The decisions live in `decisions/<category>.md`, one row each. This table is the index up to 2026-12-31;
+add a new decision to its category file only. To find one, search the folder.
 
 | Topic | Decision |
 |---|---|
@@ -169,6 +170,7 @@ Locked for v1. Change here before changing code. **This table is an index**: one
 | **Studio session↔actor binding (2026-12-30)** | [persistence](decisions/persistence.md) |
 | **Surface catalog fixture follows booted v3 (2026-12-30)** | [presentation](decisions/presentation.md) |
 | **Aura — data-driven actor toggle skill (2026-12-30)** | [combat](decisions/combat.md) · [stats](decisions/stats.md) |
+| **Keepverse vision (2026-12-31)** | [repo-tooling](decisions/repo-tooling.md) |
 
 ## Why REST and SignalR together
 
@@ -234,31 +236,3 @@ See [research/open-questions.md](../research/open-questions.md):
 - Whether `Plant.Start` HP is final
 - Whether `attackDamage` or `Bullet.Damage` is the real ATK
 - Whether SignalR.Client loads in BepInEx (HTTP fallback covers this)
-
-<!-- lock-file-authority:begin -->
-Appended at the END of this file deliberately, for the same reason as the appendix above it: both
-indexes are cited POSITIONALLY (`decisions.md:<line>`, `DESIGN-GATE.md:<line>`), so inserting a row
-anywhere above a citation silently repoints it while leaving it openable. Appending below the last
-cited line moves nothing.
-
-`lock-file-authority: gk-workflow`
-
-**This copy is authoritative.** `gk-workflow` is the single source of truth for architecture
-decisions, principles, plans, task records and development documentation — owner ruling 2026-09-30,
-recorded in [world.md](decisions/world.md) under "Repository topology — Keepverse split". The
-pre-split monorepo tracks a copy of this file and of all twelve category files; that copy is a
-**superseded snapshot**, and it is behind on purpose.
-
-Why this needs a marker rather than a reader knowing it. `keepverse_roots.workspace_root()` answers
-"the directory holding `docs/`" with whichever tree the calling script sits in, so the same accessor
-returns `docs/` from `gk-core` and a different `docs/` from a legacy clone. Every citation check
-therefore ran against one of two documents that both claimed to be the same one, and
-`guard-citation-stability` fingerprinted only this copy. Measured 2026-10-05, with this tree at 229
-lines and the superseded copy at 220: pointing the citation guard at the other copy yields 76 drift
-findings and 10 orphaned baseline entries, against 0 here. An ADR written to close a finding landed
-in one tree and did not exist in the other; four findings were closed on that assumption.
-
-The consequence for an edit: **write the rule here.** A row added to the superseded tree is a rule
-that exists nowhere a reader of the lock file will look, and `scripts/audit-doc-citations.py --parity`
-refuses on exactly that — absence, not being-behind.
-<!-- lock-file-authority:end -->

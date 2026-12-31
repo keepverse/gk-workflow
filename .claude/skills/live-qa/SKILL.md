@@ -67,7 +67,7 @@ lane is already running, wait or take the work as offline verification instead.
   resolve to a row real gameplay could have created.
 
 A pass in one scope is never proof of the other. The standard is
-`docs/contributing/live-probe-standard.md`, and the incident behind it is in `CLAUDE.md`: a probe once
+`docs/contributing/live-probe-standard.md`, and the incident behind it is: a probe once
 bound a fabricated loadout into the injector and read it back from the same injector's telemetry —
 `ok: true` end to end for a feature that was broken.
 

@@ -183,8 +183,6 @@ State explicitly, per probe:
 
 - [`DESIGN-GATE.md`](../DESIGN-GATE.md) §1 topic index points here for any debug-API or live-verification
   work.
-- `AGENTS.md`/`CLAUDE.md` may restate this rule in full; this document is the source and wins when they
-  disagree (same convention as [`testing-standard.md`](testing-standard.md) §4).
 - `gk-core/scripts/guard-debug-scope.py` (spec:
   [`live-probe/spec-debug-scope-guard.md`](../architecture/live-probe/spec-debug-scope-guard.md), wired
   into `deploy-play.py`) mechanically classifies every route handler in `DebugEndpoints.cs` as
