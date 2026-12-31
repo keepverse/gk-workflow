@@ -202,6 +202,17 @@ Atoms family-expand generated drift (V2.30) plus the species generated drift (V2
    (`%TEMP%/opencode/e2e-stats11.log`): Core.Tests 9754, Items 1470, Atoms 1366, Data 480,
    Server 889, E2E 281, Status 254, PassiveTree 411, Stats 291, Balance 224, Vfx 182, ClassSystem 238.
    Slow suites (DataSlow/ServerSlow/GuardSlow) run only in CI sharded + nightly, not the dev loop.
+11. **Slow suites live results (2026-12-31, tree `a1502b9`/`a000103`):** ServerSlow **31/31 (30 s)**
+    and GuardSlow **59/59 (51 s)**, both exit 0. DataSlow **1530 passed / 1 failed (103.8 s)**; the
+    sole failure is `CreatureSpeciesImportCliTests.A_real_import...` — the committed
+    `gk-data/.../generated/creatures` tree is 864 species stale, with the tool's own remediation
+    `dotnet run --project tools/CreatureSpeciesGen`. All recipe/encounter/corpus DataSlow cases pass.
+12. **DataSlow green after species regeneration (2026-12-31):** `CreatureSpeciesGen` refreshed the
+    864 stale canonical species files (gk-data `ef43960`; generator `--check` clean; 4 species
+    intentionally ungenerated on unresolved voted fields). The two CLI tests pass, and the full
+    DataSlow re-run is **1531 passed / 0 failed, exit 0, 99.9 s** (`%TEMP%/opencode/dataslow2.log`).
+    Combined with ServerSlow **31/31** and GuardSlow **59/59**, every CI/nightly Slow suite is green;
+    Guard.Tests is **679 passed / 4 documented quarantines / 0 failed** (`a1502b9`).
 10. **Full-plane guard triage (2026-12-31, `f32883b`):** post-split Guard.Tests reds 7 → 4 after
     mechanical split-drift fixes (substrate baseline path migration, non-empty cleanup catches,
     3 Studio `DiskSemantics` traits, `Keepverse.VcmiBridge` graph edge, publish_player subprocess/npm
