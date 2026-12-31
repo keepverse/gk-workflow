@@ -12,7 +12,7 @@
     "docs/PRINCIPLES.md"
   ],
   "started": "2026-12-31T08:01:31Z",
-  "status": "active",
+  "status": "merged",
   "notes": [
     "The index row in docs/architecture/decisions.md is not added here: that file belongs to active session studio-sheet-slice1-20261230."
   ]
