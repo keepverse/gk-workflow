@@ -213,6 +213,14 @@ Atoms family-expand generated drift (V2.30) plus the species generated drift (V2
     DataSlow re-run is **1531 passed / 0 failed, exit 0, 99.9 s** (`%TEMP%/opencode/dataslow2.log`).
     Combined with ServerSlow **31/31** and GuardSlow **59/59**, every CI/nightly Slow suite is green;
     Guard.Tests is **679 passed / 4 documented quarantines / 0 failed** (`a1502b9`).
+13. **Species regeneration reverted (same day):** the 864-file `CreatureSpeciesGen` refresh made the
+    DataSlow import CLI pass but broke 3 Core admission/plantability tests pinning the OLD
+    out-of-play/refusal marks (`enumvalue261`, rarity-band filter). gk-data was reset to `edcdc35`
+    (dropped unpushed `ef43960`); the 3 classes pass **15/15** again. Species corpus + admission
+    marks are one coordinated content-lane change, not a mechanical regen. A later full Stats e2e was
+    blocked before tests by the world-sim lane's untracked non-compiling
+    `src/FusionRpg.Core/GameFlow/*` WIP (`CS8936`/`CS8859` at `9774019`), unrelated to test-speed;
+    run 12 had already built Core green on the guard batch and failed only on those species cases.
 10. **Full-plane guard triage (2026-12-31, `f32883b`):** post-split Guard.Tests reds 7 → 4 after
     mechanical split-drift fixes (substrate baseline path migration, non-empty cleanup catches,
     3 Studio `DiskSemantics` traits, `Keepverse.VcmiBridge` graph edge, publish_player subprocess/npm
