@@ -178,3 +178,29 @@ Neither forks selection or ownership.
 - Burden audit: [`../../contributing/test-burden-audit.md`](../../contributing/test-burden-audit.md)
 - Architecture audit: [`../../contributing/test-architecture-audit.md`](../../contributing/test-architecture-audit.md)
 - Topology decision: [`../../gk-tests-topology-reconciliation.md`](../../gk-tests-topology-reconciliation.md)
+
+---
+
+## Implementation status addendum (2026-12-31)
+
+Landed without reversing the locked "full CI on PR" policy:
+
+- `scripts/test_changed.py` (+13 unit tests) is the agent-facing scoped entry point; the agent guides
+  and root/gk-core `AGENTS.md` point at it.
+- `scripts/verify-change.py` integrity verdict is content-cached (GREEN only, short TTL, temp roots
+  bypass) — measured `VerificationBoundaryWorkflowTests` **214 s → 61.5 s** and a repeated planner
+  call **11.9 s → 1.0 s**, same pass/fail set.
+- `scripts/test_sharded.py` filter-wiring bug fixed: the profile filter now reaches the dotnet shard
+  processes (it was validated but passed as `None` to `collect`); added explicit `--unfiltered`.
+  Measured Data plane: default profile **1862 tests / 4 shards green** vs `--unfiltered`
+  **1944 tests / remainder red on the known file/cold corpus cases**. `ci.yml` Data shard passes
+  `--unfiltered` to preserve the documented full CI intent.
+- `ci.yml` gained the NuGet package cache and an always-on TRX artifact upload (TRX logger enabled
+  once in `test.runsettings`); CI wiring + exit-check guards pass.
+- `.github/workflows/pr-fast.yml` is the additive path-selected fast gate, shipped **advisory with
+  `continue-on-error`**.
+
+**Owner decision still required for the actual topology split:** (1) make `PR fast (scoped)` a
+required check and remove its `continue-on-error`, and (2) change `ci.yml` triggers from
+`pull_request` to `push` on `main` plus the existing nightly/release schedule. Until then `ci.yml`
+remains the authoritative full PR gate and `pr-fast.yml` is early feedback only.

@@ -197,6 +197,24 @@ exclusion removes the test from the default profile.
 | **gate** | `release.yml` tags | `dotnet test <proj>` (no filter), required |
 | **nightly** | `.github/workflows/nightly.yml` | `dotnet test <proj>` (no filter) |
 
+### Fast PR gate (advisory, 2026-12-31)
+
+`.github/workflows/pr-fast.yml` runs the path-owned selector (`scripts/verify-change.py
+--allow-unscoped`) over the PR's `base...head` changed paths, so a small PR gets a scoped
+build/test plan instead of the ~76-project full gate. It checks out the public sibling guard repos
+but not the private `gk-data` pack (content paths resolve to the `full`/CI-only boundary).
+
+**It is advisory and non-blocking on purpose.** `ci.yml` remains the unfiltered full gate on pull
+requests, exactly as the "Test profiles" guard enforces. Moving PRs off the full gate is a policy
+change owned by the project owner (draft ADR
+[`test-verification-pipeline-draft.md`](../architecture/decisions/test-verification-pipeline-draft.md)):
+the owner (1) removes the step's `continue-on-error` and marks `PR fast (scoped)` a required check,
+and (2) changes `ci.yml` triggers from `pull_request` to `push` on main + the existing nightly/release
+schedule. Until then the fast workflow is an early signal, never a replacement for full CI.
+
+The Data shard step in `ci.yml` passes `--unfiltered` explicitly: the shard runner's bare default is
+the local `DiskSemantics`/`Heavy` profile filter, while CI is the full profile.
+
 **The default lives in exactly one place.** `gk-core/scripts/test_fast.py` owns the filter, so deliberate
 broad local validation cannot drift. Agents use `verify-change.py` first; `deploy-play.py` still
 calls the explicit default profile. CI keeps calling `dotnet test` directly with
