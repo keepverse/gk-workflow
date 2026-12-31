@@ -1,0 +1,22 @@
+{
+  "session": "optional-bridges-20261231",
+  "program": "keepverse-standalone",
+  "problem": "Owner ruling 2026-12-31: gk-vcmi is optional like gk-fusion. Remove gk-core's compile-time reference to it; the server loads whatever bridge is installed, and runs the same with none.",
+  "mode": "direct",
+  "branch": "main",
+  "worktree": null,
+  "paths": [
+    "tasks/sessions/optional-bridges-20261231.json",
+    "docs/architecture/decisions/repo-tooling.md",
+    "gk-core/src/FusionRpg.Server/Program.cs",
+    "gk-core/src/FusionRpg.Server/FusionRpg.Server.csproj",
+    "gk-core/src/FusionRpg.Server/Bridges/**",
+    "gk-core/tests/FusionRpg.Server.Tests/OptionalBridgesTests.cs",
+    "gk-core/tests/FusionRpg.Server.Tests/AssetStreamProxyTests.cs",
+    "gk-core/tests/FusionRpg.E2E.Tests/PackOnlyBootTests.cs",
+    "gk-fusion/.github/workflows/release.yml",
+    "gk-vcmi/**"
+  ],
+  "started": "2026-12-31T09:47:32Z",
+  "status": "merged"
+}
