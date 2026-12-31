@@ -50,7 +50,7 @@ npm run build
 
 ## Why `Start-Process`, not a plain Bash/PowerShell foreground or `&`-backgrounded call
 
-CLAUDE.md's own server-lifetime note (confirmed twice by real incidents): a server started via a
+A server started via a
 tool call's own process — foreground **or** backgrounded with `&`/`disown` — dies when that tool
 call's process tree is cleaned up. It looks like the server crashed mid-session; it didn't, the
 assistant's own tool call took it down. `Start-Process` in PowerShell detaches it from this session's

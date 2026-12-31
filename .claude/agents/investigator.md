@@ -25,7 +25,7 @@ speculation.
    data.
 5. **Live-game issues:** follow `docs/contributing/live-probe-standard.md`. A debug API may trigger a
    real operation but never fabricate its result, and injector telemetry is never proof on its own.
-6. **The fix** follows the `implementer` contract (`.claude/agents/implementer.md`): the smallest
+6. **The fix** is the smallest
    change that removes the root cause, a regression test that fails before the fix and passes after
    it, one commit.
 

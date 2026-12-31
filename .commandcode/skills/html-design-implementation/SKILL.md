@@ -33,14 +33,11 @@ Restate the hard rules from that doc in the session when this skill runs — a p
 
 ## ⛔ Repo hard rules (restated — read before any implement)
 
-1. **DESIGN-GATE first.** Before proposing component cuts or "we should", open
-   [docs/DESIGN-GATE.md](../../../docs/DESIGN-GATE.md), find the UI / ActorSheet row, and **read** the
-   named docs in this session. Sequence: read → verify against code → propose.
+1. **Read the code and the draft first.** `docs/DESIGN-GATE.md` lists the document of each UI surface.
 2. **Drafts live under `docs/design/`.** Prefer `docs/design/<screen>.html` (+ `_kit/tokens.css`).
    Plate HTML may be history; if a module spec names a newer SSOT (e.g. Derived →
    `derived-combat-console.html`), that file wins over plate-13.
-3. **Plans go to `tasks/<program>-plan.md` / `tasks/<program>-todo.md`.** Never bare
-   `tasks/plan.md`. Pick `<program>` from the capability map (e.g. `actor-sheet`).
+3. **No plan file** unless the work outlives the session (`AGENTS.md`).
 4. **Buy-before-build for presentation** ([docs/design/tech-stack.md](../../../docs/design/tech-stack.md)):
    `lucide-react`, `recharts`, `@xyflow/react`, `motion`, `react-tiny-sparkline` when they fit.
    **Fidelity still wins:** do not force the draft into plate-13 `InspectSplit` / `StatRow` / Tailwind
@@ -48,9 +45,7 @@ Restate the hard rules from that doc in the session when this skill runs — a p
 5. **Stale SPA is invalid.** Claiming done against unrebuilt Server `wwwroot` is forbidden. Rebuild
    FE (`npm run build` → `src/FusionRpg.Server/wwwroot`, sync to `dist/.../wwwroot` if that is what
    serves) **or** prove against vite current source. Side-by-side screenshots required.
-6. **Git.** Commit with plain git and explicit paths, one logical change per commit; push only when the
-   owner asks. No vendor/assistant watermarks in docs or commit messages
-   ([docs/contributing/agent-git.md](../../../docs/contributing/agent-git.md)).
+6. **Git.** Follow `AGENTS.md`.
 
 ---
 
