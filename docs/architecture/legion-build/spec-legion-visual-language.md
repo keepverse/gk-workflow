@@ -42,7 +42,7 @@ as a deliberate exception with its disambiguation rule.
 | Flame-boot | display | Move (trail effect, DEC-4) | Boot + flame chevrons | Path hexes tinted by fired trail effect |
 | Landing burst | display | Landing effect site (DEC-4) | 8-point star at landing footprint | Preview only when action declares `landingEffect` |
 | Crossed swords | display | Melee attack | Two diagonal blades | Directional cursor variants by approach side (VCMI) |
-| Bow + arrow (large, at pointer) | display | Ranged attack armed/available | Bow arc + horizontal arrow | **Cursor context only.** Penalty variant: bow + `»` double-chevron beneath = beyond normal range (DEC-7) |
+| Bow + arrow (large, at pointer) | display | Ranged attack armed/available | Bow arc + horizontal arrow | **Cursor context only.** (As shipped there is a single bow cursor; penalty-band semantics ride the forecast FAR SHOT chip — corrected W8 audit minor) |
 | Mini bow in badge row | display | Shooter trait (stack property) | Small bow beside arrow pips | **Badge context only** — scale+position disambiguate from cursor bow (audit F-A7) |
 | Hourglass | display | Wait command **and** waited state (one metaphor, deliberate exception) | Hourglass | Corner pip when waited |
 | Swirl | display | Committing / busy (S7) | Rotating swirl | Replaces hourglass here — hourglass is never the busy cursor (audit F-A8) |
@@ -90,7 +90,7 @@ RGB 98,124,67; panel interior 4,6,9; amber-100 text #FEF3C7):
 | `overlay.threat` | violet-red fill 20% | Border ticks (⚠ §2) | — |
 | `overlay.path` | parchment 3px line | **Dot at every path hex** + arrowhead at destination (fixes F9) | — |
 | `overlay.legalTarget` | red outline | Target corner brackets on footprint | Distinct from threat fill |
-| `range.normal` / `range.penalty` | solid / dashed ring | Ring style + penalty bow cursor (§2) | Beyond max: no ring — ⊘ cursor |
+| `range.normal` / `range.penalty` | — | **RETIRED W8/G3** (tokens removed from visualTokens.ts; rings failed blind test 3 rounds) | Penalty semantics: forecast FAR SHOT chip + hit chance |
 | `state.danger.retaliation` | red border | Return-arrow glyph | Separate from lethal |
 | `state.danger.lethal` | red border + skull | Skull glyph | Separate from retaliation |
 | `state.armed` | slot lit amber | Hotkey numeral glyph on slot | — |

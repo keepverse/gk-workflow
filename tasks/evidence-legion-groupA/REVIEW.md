@@ -191,10 +191,13 @@ rings, intent ring) are **not** covered by this test — recorded as debt below,
   the forecast card (FAR SHOT chip + penalised hit chance) and red
   legal-target outlines — recorded as a glyph retirement, not a glyph pass.
   Boot-cursor capture method disclosed: isolated native-size SVG render
-  because headless screenshots cannot composite the OS cursor.
+  because headless screenshots cannot composite the OS cursor (capture scripts
+  preserved under `w8-scripts/`). Post-retirement ranged forecast verified
+  in play: `w8e-farshot.png` (FAR SHOT chip + Hit 90% on the final build).
 - **SC3 (T8.2):** fusion legion corpus authored in gk-data
   (Pea Guard/Spiker/Batwing; `9532caf`) and GUI threaded by `?pack=`
-  (fantasy default byte-identical; `gk-web a4ccdd1`). Clean-boot replay on the
+  (fantasy default behaviour-identical — URL now carries explicit
+  `pack=fantasy`, server-side default unchanged; `gk-web a4ccdd1`). Clean-boot replay on the
   fusion pack: tray lists fusion units, Pea Guard ×10 + Spiker ×5 fielded,
   keyboard battle to victory Round 3 (`w8-fusion-deploy.png`,
   `w8-fusion-victory.png`; placeholder silhouettes where no streamed art
