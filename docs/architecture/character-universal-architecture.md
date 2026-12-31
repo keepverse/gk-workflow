@@ -62,7 +62,7 @@ the base 1s. No share percent is read.
   `critResist = 11×contestLevel + 250 + Composure` (same-level ~7.6%); save/status use the same slope 11.
 - **Magnitude/contest read absolute scores; Keepverse `P(Θ)` is not multiplied on top.** Aptitude share is
   not the character number model (the old share read is legacy trail; share may only display as build
-  identity, never be read — see decisions `progression.md` Class system row, amended).
+  identity, never be read — see `decisions/progression.md` Class system row, amended).
 - **Keepverse backend (`gk-core`) must change:** absolute scores, one sheet, slope 11, PC/NPC actors, and
   `BattleEngine` on that sheet (ADR-0048 consequences). The existing Studio absolute-rule implementation
   (`StudioSheetContest`, `StudioSheetTuning` `studio-sheet.v1.json`, `StudioNamedActorSubsystem`,
