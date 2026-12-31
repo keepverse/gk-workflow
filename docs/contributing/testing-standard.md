@@ -294,8 +294,7 @@ stale the moment a file is fixed or a test project changes, which is the anti-pa
 
 | File | Why it keeps real files |
 |---|---|
-| `RpgStoreDalSmokeTests` | asserts `PRAGMA journal_mode == 'wal'`; memory has no WAL |
-| `RpgStoreSmokeTests` | asserts `File.Exists(HotPath/MediaPath)` |
+| `RpgStoreDalSmokeTests` (merged with `RpgStoreSmokeTests` 2026-12-31) | asserts `PRAGMA journal_mode == 'wal'`, `File.Exists(HotPath/MediaPath)`, and hot-only media recovery |
 | `LegacyMonoMigratorTests` | migrates a real legacy `rpg.sqlite` and asserts a disk sidecar |
 | `ColdArchiveCompactionTests` | archive `*.sqlite` slices written/listed/verified on disk |
 | `StoragePurgeTests` | purge deletes real archive files |
@@ -344,10 +343,11 @@ After T18f (2026-09-12) the four store classes among them (`RpgStoreDalSmokeTest
 through the leak-proof **file** helper or `ClearAllPools` + a throwing delete, so their cleanup can no
 longer swallow. Three then dropped off the static baseline entirely (`RpgStoreDalSmokeTests`,
 `ColdArchiveCompactionTests`, `StoragePurgeTests`): their disposal is the helper's, so the scanner no
-longer finds `new RpgStore(` beside a temp path. `LegacyMonoMigratorTests` and `RpgStoreSmokeTests`
-keep a baseline line **only for the `temp-store` pattern** — both legitimately boot a store over a
-**hand-built on-disk file** (a legacy `rpg.sqlite`; a hot-only folder whose media is recreated), which
-is exactly the disk-is-the-subject case R2 permits. `CreatureSpeciesImportCliTests` remains baselined
+longer finds `new RpgStore(` beside a temp path. `LegacyMonoMigratorTests` and
+`RpgStoreDalSmokeTests` — which absorbed `RpgStoreSmokeTests` on 2026-12-31 — keep a baseline line
+**only for the `temp-store` pattern** — both legitimately boot a store over a
+**hand-built on-disk file** (a legacy `rpg.sqlite`; a hot-only folder whose media is recreated by the
+merged `Init_recreates_media...` case), which is exactly the disk-is-the-subject case R2 permits. `CreatureSpeciesImportCliTests` remains baselined
 end to end because it is another session's cold-process test, not migrated here.
 
 **Being on the static baseline is not a defect for a file-bound class** — the baseline is what stops a
