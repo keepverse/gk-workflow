@@ -221,6 +221,13 @@ Atoms family-expand generated drift (V2.30) plus the species generated drift (V2
     blocked before tests by the world-sim lane's untracked non-compiling
     `src/FusionRpg.Core/GameFlow/*` WIP (`CS8936`/`CS8859` at `9774019`), unrelated to test-speed;
     run 12 had already built Core green on the guard batch and failed only on those species cases.
+14. **AUTHORITATIVE FINAL GREEN broad e2e (run 14, 2026-12-31, tree `fe29862`):** after the lane
+    committed the GameFlow work (restoring the Core build), `test_changed.py` on the Stats path exited
+    **0 in 421.3 s** with **17,028 executions / 30 projects + 2 guard seam / zero failures**
+    (`%TEMP%/opencode/e2e-stats14.log`): Core 9783, Items 1470, Atoms 1366, Data 474, Server 888,
+    E2E 281, Status 254, PassiveTree 411, Stats 291, Balance 224, Vfx 182, ClassSystem 238, ActorHub
+    498. This is the final-tree proof that the category filter, structural Slow split, fixture reuse,
+    guard drift fixes and CI wiring together keep the broad Core loop green.
 10. **Full-plane guard triage (2026-12-31, `f32883b`):** post-split Guard.Tests reds 7 → 4 after
     mechanical split-drift fixes (substrate baseline path migration, non-empty cleanup catches,
     3 Studio `DiskSemantics` traits, `Keepverse.VcmiBridge` graph edge, publish_player subprocess/npm
