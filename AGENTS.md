@@ -15,6 +15,32 @@ This root holds docs and shared tooling. Each folder below is its own git reposi
 | `gk-assets` · `gk-tests` | Art pipeline · suites that span repositories |
 | `gk-fusion` · `gk-vcmi` | Optional bridges |
 
+## Tests and dev loop (binding — read first)
+
+**The edit loop is one focused test run, never the selector.** After a small edit, compile the
+touched project and run only the test project/class that covers it — seconds to tens of seconds:
+
+```
+dotnet test gk-core/tests/<Touched>.Tests/<Touched>.Tests.csproj --filter FullyQualifiedName~<TestClass>
+```
+
+- **Never in the edit loop:** `dotnet test FusionRpg.slnx`, loops over `*.Tests.csproj`, the `core`
+  project group (67 projects, ~10k cases, minutes), the full sharded `Data.Tests`, any Guard
+  project/script, or `gk-core/scripts/test_changed.py` / `verify-change.py` execution. Those are
+  gates, not the dev loop. On a `gk-core/src/FusionRpg.Core/**` or Core test path the selector
+  resolves to the whole `core` group plus guard seams; on a Data path it resolves to the full
+  sharded suite. If a plan resolves to a module/group fallback, stop and report the boundary gap —
+  do not run it for a small edit.
+- **Preview and task gate only:** `python gk-core/scripts/verify-change.py --plan-only --paths
+  <changed files>` shows the owning boundary. At task close, run only the focused test checks it
+  names; leave guard entries to the release/CI gate unless the owner asks. Run a module/group check
+  only for a large feature, a change crossing modules or shared contracts, or when the owner asks.
+  Full unfiltered evidence belongs to CI, nightly, release and live probes.
+- **Guards are gate-plane only.** Never run guard scripts, guard seams or the Guard suites in the
+  dev loop or local task close; they run at the release/CI gate or when the owner asks. They are not
+  a per-edit tax.
+- **Tests in the dev loop use fixtures.** Real-corpus checks run at product release.
+
 ## How we work
 
 1. **Just do the task:** read the code it touches, change it, verify, commit. No spec, plan, session
@@ -34,19 +60,15 @@ This root holds docs and shared tooling. Each folder below is its own git reposi
 - **Generated data is never hand-edited** (`_meta.model` / `promptVersion` / `batch`). Fix the
   generator, regenerate, commit the diff.
 - **Private content stays in `gk-data` / `gk-content`.** Never copy it into a public repository.
-- **Tests in the dev loop use fixtures.** Checks of the real corpus run at product release.
 - **Everything except the game side works on Linux and Windows.** Build paths with the path library.
 - **New scripts are Python.** They fail with a clear message and a non-zero exit, never silently.
 - **Never commit** secrets, game binaries or machine-local paths.
 
 ## Verify
 
-Run only what the change selects, not whole suites:
-
-```
-python gk-core/scripts/test_changed.py                       # everything changed in gk-core
-python gk-core/scripts/verify-change.py --paths <files>      # named files; --plan-only to preview
-```
+The binding dev-loop rule is **Tests and dev loop** at the top of this file. Preview with
+`python gk-core/scripts/verify-change.py --plan-only --paths <changed files>`; do not execute a
+module/group or guard selection in the edit loop.
 
 ## Git
 

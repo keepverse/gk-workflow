@@ -66,37 +66,32 @@ speculative test.
 - [ ] The test is run once and observed to pass for the right reason; a zero-test
       filtered run is a failure (`ZERO-TESTS`), not success.
 
-## 4. Choosing what to run (do not hand-roll a full loop)
+## 4. Dev loop and gates (binding rule: root AGENTS.md, Tests and dev loop)
 
-For a changed path, use the owned selector through the thin wrapper (it collects git
-changes and forwards to `verify-change.py`; it never runs a full suite on an empty diff):
+The per-edit dev loop is a focused single-project/class run — seconds to tens of seconds:
 
 ```powershell
-# after editing: verify everything you changed (session fence recommended)
-python gk-core/scripts/test_changed.py --session <session-id>
-
-# plan only (safe, no test execution); explicit paths when the shared tree is dirty
-python gk-core/scripts/test_changed.py --plan --paths <changed files>
-
-# equivalent direct selector
-python gk-core/scripts/verify-change.py --plan-only --allow-unscoped --format json `
-  --paths <changed files>
+dotnet test gk-core/tests/<Touched>.Tests/<Touched>.Tests.csproj --filter FullyQualifiedName~<TestClass>
 ```
 
-In a shared multi-session worktree, prefer explicit `--paths` or `--session`: a no-arg
-git diff collects every session's dirty files.
+Never in the edit loop: `test_changed.py` or `verify-change.py` execution, `dotnet test
+FusionRpg.slnx`, loops over `*.Tests.csproj`, the `core` project group (67 projects, ~10k cases,
+minutes), the full sharded `Data.Tests`, any Guard project or guard script. Those are gates, not
+the dev loop: on a `gk-core/src/FusionRpg.Core/**` or Core test path the selector resolves to the
+whole `core` group plus guard seams; on a Data path it resolves to the full sharded suite.
 
-- Leaf area edit: expect L0 + one area/filtered project (seconds).
-- Persistence/API edit: expect the module check; Data goes through the sharded runner.
-- Authority/boundary edit: run the full selected contract/integration set — unit-only
-  is insufficient.
-- **Never decide by prose intuition which tests are safe to skip.** Unknown owner,
-  changed shared fixture/contract, or ambiguous impact → expand scope (area group →
-  module → relevant full slice), never shrink.
-- The unfiltered suite is CI/nightly/release evidence, not the per-edit loop. Do not
-  run all 76 projects after a few-line change.
-- A red tree is not a reason to re-run everything: identify the owning session or
-  `knownRed` entry first.
+At task close, preview the owned boundary without executing anything:
+
+```powershell
+python gk-core/scripts/verify-change.py --plan-only --paths <changed files>
+```
+
+Run the focused test checks it names; guard entries/seam checks are release/CI gate-plane unless
+the owner asks. If the plan resolves to a module/group fallback, report the boundary gap instead of
+running it for a small edit. Run a module/group check only for a large feature, a change crossing
+modules or shared contracts, or when the owner asks. Full unfiltered evidence is
+CI/nightly/release. A red tree is diagnosed at its owning test or `knownRed` entry, never by
+re-running everything.
 
 ## 5. Freeze during Test Archaeology
 

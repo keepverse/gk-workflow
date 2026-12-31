@@ -204,11 +204,15 @@ same commit as a refactor. [architecture/tunables-ssot.md](architecture/tunables
   [architecture/validation-ssot.md](architecture/validation-ssot.md).
 - **Store tests run in memory.** Disk only when disk is the subject; a failed temp delete is a failure,
   never `catch { }`. [contributing/testing-standard.md](contributing/testing-standard.md).
-- **Verify the change you made, at its boundary.** `python gk-core/scripts/test_changed.py` selects the
-  focused tests and guards. An unmapped path is a boundary defect to fix, never a reason to run everything.
-- **The full suite** runs only when finishing a large feature, for a change crossing modules, or right
-  before a live probe *(previously local-only)*. CI, nightly and release gates run unfiltered.
-  [architecture/test-verification-boundary-ideal.md](architecture/test-verification-boundary-ideal.md).
+- **Dev loop = focused tests only.** After an edit run only the touched test project/class filter —
+  seconds to tens of seconds; never the selector, a module/group fallback, a guard or the full suite
+  in the edit loop. Binding rule: root [AGENTS.md](../AGENTS.md) **Tests and dev loop**.
+- **The selector and guards are gates.** `verify-change.py --plan-only --paths <files>` previews the
+  boundary; at task close run only the focused checks it names. A module/group fallback (the
+  67-project `core` group, sharded Data, seam guards) runs only for a large feature, a change
+  crossing modules/shared contracts, or when the owner asks — report the broad selection instead of
+  running it for a small edit. Full unfiltered evidence belongs to CI, nightly, release and live
+  probes. [architecture/test-verification-boundary-ideal.md](architecture/test-verification-boundary-ideal.md).
 - **Coverage says what tests touched; mutation says what they would notice.** `gk-core/scripts/coverage.py`,
   `gk-core/scripts/mutate.py`; every surviving mutant needs an explanation next to the code.
 - **Web:** `npm test`, `npm run build` (type errors fail it), `npm run test:e2e`.

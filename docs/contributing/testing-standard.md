@@ -122,14 +122,29 @@ no new violation can be introduced while that migration proceeds.
 
 ## 6. Test profiles
 
-### Verification boundaries select before profiles filter
+### The dev loop is focused tests; the selector is a gate
 
-For local work, first run `python gk-core/scripts/test_changed.py`. The
-verification registry selects the focused/module/seam checks for those explicit paths; profiles then
-decide whether broad selected checks exclude `DiskSemantics` or `Heavy`. CI/nightly/release remains
-the owner of ordinary unfiltered full evidence. A production path without a registry mapping fails
-fast as a boundary defect; it is never a reason to run every project. A failing selected check is
-diagnosed at its own boundary, never retried as a broad/full suite. Use `--deleted-paths <former path>`
+The binding dev-loop rule lives in the root [`AGENTS.md`](../../AGENTS.md) **Tests and dev loop**
+section at the top of the file. This document owns the test profiles and the boundary planner, not a
+per-edit command.
+
+**Per-edit dev loop.** After a small edit, compile the touched project and run only the touched test
+project/class filter (or `VerificationId` filter where a focused boundary exists) — seconds to tens
+of seconds:
+
+`dotnet test gk-core/tests/<Touched>.Tests/<Touched>.Tests.csproj --filter FullyQualifiedName~<TestClass>`
+
+Do **not** run the selector, `test_changed.py`, a module/group fallback, the sharded `Data.Tests`
+suite or any guard in the edit loop.
+
+**Task gate.** `verify-change.py --plan-only --paths <changed files>` previews the owned boundary;
+run the focused test checks it names and leave guard entries to the release/CI gate unless the owner
+asks. A module/group fallback (the 67-project `core` group, full sharded Data, seam guards) is a gate
+check, not an edit-loop check: run it only for a large feature, a change crossing modules or shared
+contracts, or when the owner asks; otherwise report the broad selection as a boundary gap. CI/nightly/release remain the owner of ordinary unfiltered full
+evidence. A production path without a registry mapping fails fast as a boundary defect; it is never
+a reason to run every project. A failing selected check is diagnosed at its own boundary, never
+retried as a broad/full suite. Use `--deleted-paths <former path>`
 for a deletion; the planner can resolve its recorded owner without requiring the file to still exist.
 Test sources are enforced the same way as production sources: every file under `tests/**` and
 `tools/*.Tests/**`, and every `*.Tests.csproj` under `tests/` or `tools/`, has an owner or a named
@@ -142,7 +157,9 @@ registered together as the `core` project **group** (`registry-contract` C7): th
 test assembly must compile, TVB-F17). A module-level check on a `gk-core/src/FusionRpg.Core/**` path runs every
 member, so a Core production change never verifies less now that the split has happened: the residual still
 holds 10,012 of its original 14,837 tests, and the rest run in their own projects (each listed in `ci.yml`,
-`release.yml` and this file's own broad profile, `scripts/test-fast.ps1 -AllDefault`).
+`release.yml` and this file's own broad profile, `scripts/test-fast.ps1 -AllDefault`). That 67-project
+`core` group is a **task-gate check, never an edit-loop check** — see the dev-loop rule at the top of
+the root `AGENTS.md`.
 
 **Data inputs select through the planner too.** A change under one of the four enforced roots —
 `gk-core/data/tuning/**`, `gk-core/tests/fixtures/**`, `gk-data/packs/fusion/data/generated/**`, `gk-data/packs/fusion/data/seed/**` — is planned by
@@ -191,11 +208,12 @@ unrelated engine edit while a content lane is regenerating the corpus. The first
 (2026-12-31) tagged the 11 `Core.Tests` Creatures/Delve real-corpus classes; extend the tag by the
 same criterion when adding a new live-corpus verdict.
 
-### The four profiles
+### The dev loop and the four profiles
 
 | Profile | Where | Command |
 |---|---|---|
-| **default** | explicit local broad validation, `deploy-play.py` | `.\scripts\test_fast.py -Project <project>` → `dotnet test <proj> --filter "Category!=DiskSemantics&Category!=Heavy&Category!=ContentVerdict"` |
+| **dev loop** | per-edit agent/developer loop | one touched test project/class: `dotnet test gk-core/tests/<Touched>.Tests/<Touched>.Tests.csproj --filter FullyQualifiedName~<TestClass>` (or `--filter VerificationId=...`), seconds; never the selector, a module/group fallback, the sharded suite or guards |
+| **default** | explicit local broad validation, `deploy-play.py` (not the edit loop) | `python gk-core/scripts/test_fast.py -Project <project>` → `dotnet test <proj> --filter "Category!=DiskSemantics&Category!=Heavy&Category!=ContentVerdict"` |
 | **full** | CI pull-request | `dotnet test <proj> -c Release` (no filter) |
 | **gate** | `release.yml` tags | `dotnet test <proj>` (no filter), required |
 | **nightly** | `.github/workflows/nightly.yml` | `dotnet test <proj>` (no filter) |
