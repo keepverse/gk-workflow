@@ -195,3 +195,10 @@ Atoms family-expand generated drift (V2.30) plus the species generated drift (V2
    Data 480 (fast split), Server 889, E2E 281, Status 254, PassiveTree 411, Stats 291, Balance 224,
    Vfx 182, ClassSystem 238. Run 8's 12 s boundary-guard refusal was a transient mid-split tree
    state (the lane's `878a0b6` repointed the data-slow boundaries/shards; standalone guard is OK).
+9. **Final-tree green re-run after Slow split round 2 (2026-12-31, run 11):** lane commit `44591fe`
+   added `FusionRpg.ServerSlow.Tests` + `FusionRpg.GuardSlow.Tests`; both build 0 errors, boundary
+   guard OK, CI/shard wiring guard classes 34/34. `test_changed.py` on the same Stats path exited
+   **0 in 342.0 s** with **17,006 executions / 30 projects + 2 guard seam / zero failures**
+   (`%TEMP%/opencode/e2e-stats11.log`): Core.Tests 9754, Items 1470, Atoms 1366, Data 480,
+   Server 889, E2E 281, Status 254, PassiveTree 411, Stats 291, Balance 224, Vfx 182, ClassSystem 238.
+   Slow suites (DataSlow/ServerSlow/GuardSlow) run only in CI sharded + nightly, not the dev loop.
