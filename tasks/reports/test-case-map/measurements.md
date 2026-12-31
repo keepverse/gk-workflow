@@ -178,3 +178,12 @@ Atoms family-expand generated drift (V2.30) plus the species generated drift (V2
    `gk-web` has its own active lane. Server.Tests (the T0.5 passive-tree red) was not reached because
    verify-change fail-fasts at E2E. The 1036.8 s is the worst-case ~30-project broad owner group +
    Data + E2E, not the inner loop: leaf edits remain 16.0 s and the Items area (1472 tests) 21.3 s.
+7. **Bare `dotnet test` Data dev-loop before/after the structural split (2026-12-31, owner-observed):**
+   the owner's unfiltered `dotnet test FusionRpg.Data.Tests` measured **2006 tests / 13 m 23 s / 1
+   failed** (`%TEMP%/w2-full.log`; the failure is the known `CreatureSpeciesImportCliTests` content
+   drift). After the lane's `FusionRpg.DataSlow.Tests` split (`a0c4788`/`d6c7bef`) plus the local
+   default category filter in `Directory.Build.props`, the SAME bare command on the committed split
+   tree gives **475 passed / 0 failed, 27 s duration / 31.5 s wall**. An intermediate 555-test / 190 s
+   reading was a race with the lane's in-progress split+build and is discarded. Slow/real-data classes
+   now execute from `FusionRpg.DataSlow.Tests` in CI sharded + nightly only. The props filter is
+   disabled on CI and scoped off the DataSlow project itself (`71c2f5f`).

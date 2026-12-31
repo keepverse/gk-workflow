@@ -26,6 +26,10 @@
     "gk-core/tests/FusionRpg.Data.Tests/FusionRpg.Data.Tests.csproj",
     "gk-core/tests/FusionRpg.Core.Balance.Tests/FusionRpg.Core.Balance.Tests.csproj",
     "gk-core/tests/FusionRpg.Core.Expeditions.Tests/Expeditions/ExpeditionResolverTests.cs",
+    "gk-web/web/fusion-rpg-web/e2e/fixtures/commander-list.json",
+    "gk-web/web/fusion-rpg-web/e2e/fixtures/unique-actor.json",
+    "gk-core/tests/FusionRpg.Server.Tests/AssetStreamProxyTests.cs",
+    "gk-core/tests/FusionRpg.Server.Tests/PassiveTreeEndpointsTests.cs",
     "docs/architecture/character-universal-architecture.md"
   ],
   "started": "2026-12-30T16:42:00Z",
