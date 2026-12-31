@@ -121,9 +121,9 @@ Evidence on this build: `w7-mouse-deploy.png`, `w7-mouse-victory.png`, `w7-stanc
 | Surface | W0 baseline | W7 final |
 |---|---|---|
 | Own army in initial framing | not visible (D9) | Spearman fully visible; Bowman visible behind/above; Gryphon fully visible |
-| Title panel | 333×110 = 36,630px² (2.6%) w/ Tier-3 dump | 198×67 = 13,229px² (0.94%), title+round only |
-| Permanent panels total | ≈11% | 9.86% measured (title 0.94 + strip 0.93 + rosters 2.56 + medallion 5.37 + controls ≈0.1) |
-| Deployment panels | — | 303×211 = 4.56% (tray nested inside title panel) |
+| Title panel | 333×110 = 36,630px² (2.6%) w/ Tier-3 dump | 198×67 = 13,266px² (0.95%), title+round only |
+| Permanent panels total | ≈11% | 9.90% measured (title 0.95 + strip 0.93 + rosters 2.56 + medallion 5.37 + controls ≈0.1) |
+| Deployment panels | — | 303×211 = 4.57% (tray nested inside title panel) |
 | Path preview | 2 sparse segments (F9) | per-hex legal overlay + server-path playback (W3/W4 gates) |
 | Rings | concentric gold/cyan (F1) | shape-coded: dashed active ring, corner-bracket inspect, intent hex, approach dashes |
 
@@ -148,7 +148,7 @@ rings, intent ring) are **not** covered by this test — recorded as debt below,
 | RO2 tier-1 at a glance | PASS | medallion meters/pips + turn strip in every W7 frame |
 | RO3 tier-2 hover context | PASS | forecast/threat/path evidence W3 + `w7-crop-forecast.png` |
 | RO4 playback proportional | PASS | W4 gate (path legs, projectile, hit-stop/shake, corpses, motion gate) |
-| RO5 icon language | PASS* | blind test 27/27 above; *untested forms listed as debt |
+| RO5 icon language | PARTIAL | blind test 27/27 above for tested items; 5 glyph forms untested (boot cursor, threat claw-ticks, paired wings, range rings, intent ring) — debt #2, RO5 not closed until tested ≥80% or redesigned (final-auditor condition on this verdict) |
 | RO6 lifecycle | PASS* | W5+W7 playthroughs; *click-place deferred per C-T5.2 |
 | RO7 keyboard loop | PASS | W6 gate + W7 clean-boot keyboard victory (Tab→Start→battle) |
 | RO8 settings persisted | PASS | W6 gate + SC4 reload assertions (motion/grid/text/queue) |
@@ -156,7 +156,7 @@ rings, intent ring) are **not** covered by this test — recorded as debt below,
 | RO10 visual QA | this addendum | measured re-take above vs W0 baseline |
 | SC1 clean-boot full battle | PASS | both W7 playthroughs to victory |
 | SC2 screenshot set clean | PASS | W7 set: no debug strings, no Tier-1 text walls at 1400×1000 |
-| SC3 fusion control | PASS (scoped) | control boot renders, zero page errors (`w7-fusion-control.png`); pack-genericity proven by fixture test (March!/Strike!/Hold/Guard labels) — full fusion battle replay not re-run in W7, see debt |
+| SC3 fusion control | PARTIAL | T7.3 boot task met (control renders, zero page errors reported by script — not in evidence folder; the "Rise of Summoner" title does not appear in the frame). SC3's "battles unchanged" is NOT proven: pack-genericity fixture (March!/Strike!/Hold/Guard) + boot only — full fusion battle replay owed, debt #4 (final-auditor condition on this verdict) |
 | SC4 settings immediate+persist | PASS | W6 reload assertions incl. JSON equality (reduced-motion from W4) |
 
 ### Open defects / debt (explicit owners)
