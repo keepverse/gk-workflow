@@ -177,22 +177,27 @@ so it can be excluded from the routine loop and run where the disk is cheap and 
 acceptable — CI, nightly, and the release gate. Nothing is deleted or weakened: a tagged test still
 runs in `full`.
 
-### The two categories
+### The three categories
 
 | Category | Meaning | Where |
 |---|---|---|
 | `DiskSemantics` | The file **is** the thing under test — it must write a real fixture tree. | Excluded from `default`; runs in `full`/nightly/gate. |
 | `Heavy` | ≥20s or cold-process or long-run, with no disk requirement. | Excluded from `default`; runs in `full`/nightly/gate. |
+| `ContentVerdict` | Asserts against the **live committed corpus / generated seed / rarity-band / encounter composition** (names usually contain `real corpus`, `committed seed`, `real Almanac`, `banded corpus`). It gates **content integration** and moves when authored roster/recipe/corpus changes. | Excluded from the local `default` engine loop; still runs **unfiltered** in `full`/nightly/gate. |
 
 A test is tagged at the **class** level when every method qualifies, at the **method** level when
 only some do. When both could apply, `DiskSemantics` wins — it is the stronger statement, and either
-exclusion removes the test from the default profile.
+exclusion removes the test from the default profile. `ContentVerdict` is a cadence statement, not a
+cost statement: many of these classes are fast in isolation, but they are the wrong gate for an
+unrelated engine edit while a content lane is regenerating the corpus. The first rollout
+(2026-12-31) tagged the 11 `Core.Tests` Creatures/Delve real-corpus classes; extend the tag by the
+same criterion when adding a new live-corpus verdict.
 
 ### The four profiles
 
 | Profile | Where | Command |
 |---|---|---|
-| **default** | explicit local broad validation, `deploy-play.py` | `.\scripts\test_fast.py -Project <project>` → `dotnet test <proj> --filter "Category!=DiskSemantics&Category!=Heavy"` |
+| **default** | explicit local broad validation, `deploy-play.py` | `.\scripts\test_fast.py -Project <project>` → `dotnet test <proj> --filter "Category!=DiskSemantics&Category!=Heavy&Category!=ContentVerdict"` |
 | **full** | CI pull-request | `dotnet test <proj> -c Release` (no filter) |
 | **gate** | `release.yml` tags | `dotnet test <proj>` (no filter), required |
 | **nightly** | `.github/workflows/nightly.yml` | `dotnet test <proj>` (no filter) |

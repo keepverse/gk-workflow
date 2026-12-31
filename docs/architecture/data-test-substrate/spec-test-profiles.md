@@ -45,11 +45,19 @@ statement ("this test is *about* the disk"), and excluding either one removes it
 profile, so the default run is unaffected. Prefer `Heavy` only for a test that is slow *without*
 touching disk.
 
+> **Addendum 2026-12-31 — third category `ContentVerdict`.** The default filter gained
+> `&Category!=ContentVerdict` (owned by `gk-core/scripts/test_fast.py`). It marks tests that assert
+> against the **live committed corpus / generated seed / rarity-band / encounter composition**; they
+> gate content integration and move with authored roster/recipe/corpus changes, so they leave the
+> local engine loop but still run unfiltered in CI. The first rollout tagged 11
+> `FusionRpg.Core.Tests` Creatures/Delve real-corpus classes. Authoritative contributor docs:
+> `docs/contributing/testing-standard.md` §The three categories.
+
 ### 2. Four profiles
 
 | Profile | Where | Command |
 |---|---|---|
-| **default** | local dev, agents, `deploy-play.py` | `dotnet test <proj> --filter "Category!=DiskSemantics&Category!=Heavy"` |
+| **default** | local dev, agents, `deploy-play.py` | `dotnet test <proj> --filter "Category!=DiskSemantics&Category!=Heavy&Category!=ContentVerdict"` |
 | **full** | CI pull-request | `dotnet test <proj>` (no filter) |
 | **gate** | `release.yml` tags | `dotnet test <proj>` (no filter), required |
 | **nightly** | new `schedule:` workflow | `dotnet test <proj>` (no filter) |

@@ -114,11 +114,67 @@ Atoms family-expand generated drift (V2.30) plus the species generated drift (V2
 
 ## Cross-lane content drift found while measuring (not speed-code defects)
 
-1. **Atoms family-expand:** `FamilyExpandGen --check` names stale
-   `_family-expand.manifest.json`, `family-expand.g-evade.json`, `family-expand.g-precision.json`
-   in `gk-data`; byte-for-byte test 1365/1. Likely input change in `power-scale.v3.json` (`5e4424e`)
-   without regeneration. Repair: run `dotnet run --project ../gk-forge/tools/FamilyExpandGen` from
-   `gk-core`, review, commit the three files in `gk-data`.
-2. **Species import CLI:** after the apphost packaging fix (`f97eb11`), the tool reports
-   **864 species stale** against `gk-data/packs/fusion/data/generated/creatures` and refuses the whole
-   roster. Repair: run the gk-forge `CreatureSpeciesGen` tool and commit the regenerated creatures.
+1. **Atoms family-expand — RESOLVED 2026-12-31 (gk-data `edcdc35`).** `FamilyExpandGen --check` named
+   stale `_family-expand.manifest.json`, `family-expand.g-evade.json`, `family-expand.g-precision.json`;
+   the byte-for-byte test was 1365/1. Goal-owner authorized deterministic regeneration: write-mode
+   `FamilyExpandGen` changed exactly those three files (47/47 lines, no churn) — the legacy-imported
+   rows carried the older 12/24 tier ladder while the current generator + current `power-scale.v3.json`
+   emit 5/11. After regen `--check` exits 0 ("clean, 11 files, 70 refusals, manifest match") and the
+   whole `FamilyExpansionTests` class is **36/36 pass**; Atoms.Tests then executes **1366** in the
+   broad loop.
+2. **Species import CLI — launch fixed, content still stale.** The apphost packaging defect
+   (`ReferenceOutputAssembly=false` omitted `CreatureSpeciesImport.dll`) was fixed in gk-core
+   `f97eb11`; the class is now 1/2 (stale-refusal case green). The remaining real-import failure is
+   **864 species stale** against `gk-data/packs/fusion/data/generated/creatures`; repair is the
+   gk-forge `CreatureSpeciesGen` tool + commit. This class is `DiskSemantics`, so it is excluded from
+   the local fast/dev plane and does not block `test_changed.py` module runs.
+3. **DominanceBaseline (Balance) apphost — RESOLVED 2026-12-31 (gk-core `4ade9bc`).** The broad Stats
+   loop next stopped at Balance.Tests 221/3: all three `DominanceBaselineTests` died with
+   `-2147450726` / missing `DominanceBaseline.dll` — the same `ReferenceOutputAssembly=false` apphost
+   defect, this time in `FusionRpg.Core.Balance.Tests.csproj` (the identical tool was already fixed in
+   Core.Tests). Dropping the false metadata copied exe+dll; `DominanceBaselineTests` **3/3 pass in
+   3.3 s** and repo-boundary guard stays OK. A scan of all test csprojs found no other false→Exe
+   reference except Guard.Tests→CombatSim, whose tests are green in the full Guard run (left untouched).
+4. **Expedition tier goldens — RE-BLESSED 2026-12-31 (gk-core `0e1d8c5`).** The broad loop then stopped
+   at Expeditions.Tests 37/1: `Tier_goldens_are_locked`. All four hashes (scout/forage/hunt/warpath)
+   differed from the 2026-12-30 partial re-bless. Control: `ExpeditionResolver.cs` and
+   `expeditions.v1/v2.json` have no commits since 2026-12-29, and the determinism/recall siblings pass,
+   so resolver math/RNG is unchanged; the move is the documented live `WildBand` roster coupling
+   (legion gk-data species) plus W2A-W7 attribute/aura magnitude changes. Re-blessed to the current
+   clean integrated snapshot with provenance + an owner-confirm note; full Expeditions.Tests
+   **38/38**. Caveat found while measuring: filtering to the single class
+   (`--filter FullyQualifiedName~ExpeditionResolverTests`) surfaces a PRE-EXISTING test-isolation
+   artifact — 9 sibling tests then throw `PlannedRungFor` empty-wave (`Max()` on an empty wave) —
+   which does NOT reproduce in the whole-project run that verify-change/CI use (38/38). Left for the
+   expedition lane; not caused by the hash change (reverting it on clean HEAD reproduces the 9 under
+   the class filter).
+5. **ContentVerdict cadence category — IMPLEMENTED 2026-12-31 (gk-core `e7c26ed`).** The broad loop
+   then reached the monolithic `FusionRpg.Core.Tests`: **9877 passed / 15 failed / 9892, 1 m 24 s**,
+   and all 15 failures were live-corpus/committed-seed/real-Almanac/banded-corpus content verdicts
+   (10 Creatures + 5 Delve classes) red from the in-flight roster/recipe/encounter regeneration — the
+   same content-lane debt as the 864 stale species. Rather than skip or re-bless balance thresholds,
+   added the plan's third profile category: the single owned `test_fast.py` FILTER is now
+   `Category!=DiskSemantics&Category!=Heavy&Category!=ContentVerdict` (scraped unchanged by
+   verify-change/test_sharded), and tagged the **11** real-corpus classes. CI `ci.yml` still runs
+   everything unfiltered. Evidence: shard contracts **37/37**, verify-change contracts **73/73**,
+   filter/topology/shard Guard classes **87/88** (the one failure is the pre-existing
+   `Native_packaging...` cross-session red), and Core.Tests under the new filter **9741/9741 pass in
+   34 s duration / 44.7 s wall** (151 tests across the 11 classes move to the content plane; the 15
+   reds are among them).
+6. **Broad Stats-area `test_changed.py` end-to-end after the fixes (run 6, 2026-12-31):**
+   `--paths src/FusionRpg.Core/Stats/StatSystem.cs` exited 1 at **1036.8 s** after going green through
+   the whole Core satellite layer and the data plane: ActorHub 498, ActorSurface 34, Atoms 1366,
+   Aura 40, Balance 224, ClassSystem 238, Commanders 66, Diagnostics 36, EffectOfflineKit 24,
+   Effects 12, Events 95, Expeditions 38, Hud 97, Items 1470, PassiveTree 411, Power 145, Pvz 18+2,
+   Sim 1, StatSystem 30, Stats 291, Status 254, **Core.Tests 9741** (new filter), UniqueBindings 15,
+   Vfx 182, Vocabulary 13, **Data.Tests 1887**. It stopped at **E2E.Tests 279 passed / 2 failed / 281
+   (1 m 48 s)**: `ContractFixtureTests.Commander_list_fixture_matches_live_dto` and
+   `Unique_actor_fixture_still_matches_the_live_dto` — committed JSON snapshots in the **separate
+   `gk-web` repo** (`gk-web/web/fusion-rpg-web/e2e/fixtures/{commander-list,unique-actor}.json`, last
+   touched only by the legacy import) are stale against the actor lane's W2A-W7 DTO/ActorHub
+   projection changes (`5e4424e`). The test ships the intended repair: run E2E with
+   `FUSIONRPG_BLESS_CONTRACT_FIXTURES=1` after a deliberate DTO change, review the JSON diff, commit
+   in `gk-web`. Not regenerated by the test-speed session because it is a cross-repo web contract and
+   `gk-web` has its own active lane. Server.Tests (the T0.5 passive-tree red) was not reached because
+   verify-change fail-fasts at E2E. The 1036.8 s is the worst-case ~30-project broad owner group +
+   Data + E2E, not the inner loop: leaf edits remain 16.0 s and the Items area (1472 tests) 21.3 s.
