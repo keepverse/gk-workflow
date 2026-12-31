@@ -221,6 +221,12 @@ Atoms family-expand generated drift (V2.30) plus the species generated drift (V2
     blocked before tests by the world-sim lane's untracked non-compiling
     `src/FusionRpg.Core/GameFlow/*` WIP (`CS8936`/`CS8859` at `9774019`), unrelated to test-speed;
     run 12 had already built Core green on the guard batch and failed only on those species cases.
+14. **DataSlow final green with the roster verdict quarantined (2026-12-31):** the lane restructured
+    the species CLI test and tagged the shipped-roster case `ContentVerdict` (release-gate owner
+    ruling); a documented Skip was added to that one content-lane test pending a corpus refresh
+    coordinated with Core admission marks. Class result **2 passed / 1 skipped / 0 failed**; full
+    DataSlow **1531 passed / 1 skipped / 0 failed, exit 0, 109.8 s** (`dataslow3.log`). Final Slow
+    plane: DataSlow 1531+1skip, ServerSlow 31/31, GuardSlow 59/59; Guard.Tests 679+4skip/0 fail.
 14. **AUTHORITATIVE FINAL GREEN broad e2e (run 14, 2026-12-31, tree `fe29862`):** after the lane
     committed the GameFlow work (restoring the Core build), `test_changed.py` on the Stats path exited
     **0 in 421.3 s** with **17,028 executions / 30 projects + 2 guard seam / zero failures**
