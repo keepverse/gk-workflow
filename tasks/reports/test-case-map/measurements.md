@@ -202,3 +202,10 @@ Atoms family-expand generated drift (V2.30) plus the species generated drift (V2
    (`%TEMP%/opencode/e2e-stats11.log`): Core.Tests 9754, Items 1470, Atoms 1366, Data 480,
    Server 889, E2E 281, Status 254, PassiveTree 411, Stats 291, Balance 224, Vfx 182, ClassSystem 238.
    Slow suites (DataSlow/ServerSlow/GuardSlow) run only in CI sharded + nightly, not the dev loop.
+10. **Full-plane guard triage (2026-12-31, `f32883b`):** post-split Guard.Tests reds 7 → 4 after
+    mechanical split-drift fixes (substrate baseline path migration, non-empty cleanup catches,
+    3 Studio `DiskSemantics` traits, `Keepverse.VcmiBridge` graph edge, publish_player subprocess/npm
+    contract). `guard-test-substrate.py` and `guard-repo-boundary.py` exit 0; Native-packaging guard
+    passes; Data+Server Release builds clean. The residual 4 Guard failures (R1/R5/R8 registry-wiring
+    + SR-25 seedsmith register row) are the active registry/seedsmith lane's un-finished semantic
+    work, not test-speed drift; left un-skipped to avoid masking it.
