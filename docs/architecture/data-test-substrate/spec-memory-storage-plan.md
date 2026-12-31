@@ -209,6 +209,7 @@ gk-core/src/FusionRpg.Data/Sqlite/
   LegacyMonoMigrator.cs        →  unchanged (skipped, never edited)
 gk-core/tests/FusionRpg.Data.Tests/
   MemoryStoragePlanTests.cs    →  new: memory round-trip + production-path parity
+                                 (merged into RpgStoreStoragePlanTests.cs on 2026-12-31, one class per module)
 docs/architecture/data-test-substrate/spec-memory-storage-plan.md   → this file
 ```
 
@@ -255,7 +256,7 @@ substrate other modules build on, so its tests are the proof).
 
 | Concern | Test |
 |---|---|
-| Memory store round-trips SQL with no file | `MemoryStoragePlanTests` |
+| Memory store round-trips SQL with no file | `RpgStoreStoragePlanTests` (the T2 `MemoryStoragePlanTests` factory cases were merged into this class) |
 | Memory store is schema-identical to file store | same table set from `sqlite_master` |
 | No file is created (`HotPath`/`MediaPath` are not files) | `File.Exists` false after `Init()` |
 | All three doors work (`InMemory()`, `(dir, true)`, `RpgStoreOptions{InMemory}`) | one test per door, same assertions |
