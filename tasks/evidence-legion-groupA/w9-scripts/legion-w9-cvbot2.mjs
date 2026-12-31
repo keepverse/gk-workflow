@@ -250,6 +250,7 @@ for (let step = 0; step < 16 && !victory; step++) {
     await sleep(3200);
     const diff = await analyze(page, await shot(fieldClip), "diff", { otherB64: preClip.toString("base64") }).catch(() => ({ diffFrac: -1 }));
     log(`step ${step}: ATTACK (${hit.x},${hit.y}) fieldDiff=${diff.diffFrac.toFixed(3)}`);
+    if (!(diff.diffFrac > 0.002)) throw new Error(`attack at step ${step} produced no field change (diff=${diff.diffFrac})`);
     continue;
   }
   // Move: trial-click legal-cluster points until intent hexagon pixels appear.

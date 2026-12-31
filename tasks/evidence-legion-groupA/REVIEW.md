@@ -229,10 +229,17 @@ rings, intent ring) are **not** covered by this test — recorded as debt below,
   overlay flood clusters, forecast-card darkness delta, victory-modal
   pixel density — fielded Spearman ×10 + Seraph ×2 (Seraph click-placed to a
   custom hex, gold ring at y≈396 vs default ≈250), attacked 3× (field-diff
-  verified per strike), defended 3×, and won in Round 4
-  (`w9cv-victory.png`, `w9cv-backdeploy.png`). Disclosed non-CV inputs:
-  tray steppers/Start via DOM and medallion buttons via measured layout
-  coordinates; one DOM fallback click for Defend when a layout click missed.
+  logged per strike; script now asserts diff>0.002 — W9 auditor MINOR-2),
+  defended 3×, and won in Round 4
+  (`w9cv-victory.png`, `w9cv-backdeploy.png`, run log `w9-cvbot-run.log`).
+  Disclosed non-CV inputs (W9 auditor MINOR-3, enumerated): tray steppers,
+  pick-chip click and Start/Back via DOM; placement acceptance read from the
+  DOM placing hint; medallion buttons via measured layout coordinates;
+  `waitIdle` polls button-disabled purely for click timing and `domState`
+  is log-only except the Defend fallback's before/after active-name read;
+  one DOM fallback click for Defend when a layout click missed. Battlefield
+  target/action *decisions* (which hex, which enemy, attack vs move vs
+  defend) are pixel-derived.
   Two earlier bot iterations failed honestly (HP-bar sampling missed the
   3px bar; a varying-clip comparison produced false forecasts) and were
   fixed by detector changes, not by weakening assertions.
