@@ -12,6 +12,7 @@ seedsmith validating it. Anything else is seedsmith-only planning data.
 | `data/seed/legion/units.v1.json` (7) | `legion-unit` — seedsmith `fantasy` adapter `KindSpec`; C# predicate `LegionUnitCatalog` | `BattleEngine.LegionBattle` via `POST /api/legion/battle` | **Yes** — pool HP + tier band; played end-to-end (boot e2e) |
 | `data/seed/legion/actions.v1.json` (1) | `legion-action` — same adapter | `LegionUnitCatalog` (basicAttack reference must resolve) | **Yes** — delivery semantics only; damage stays the engine calculator |
 | `data/seed/legion/_registry/ability-vocab.v1.json` | registry doc (append-only) | `LegionUnitCatalog` (ability ids must exist) | Partial — flying/shooter/extra-retaliation act in the legion driver; jousting/charge-immunity are data-only until a situational seam exists |
+| `data/seed/narrative/_registry`, `data/seed/saves`, `data/seed/commanders` | the registries every save needs | server boot (`ContentPackSelection.RequiredCorpora`) | **Yes** — a pack without them is refused; the lead names in it are placeholders |
 | `data/seed/legion/_tuning/tier-bands.v1.json` | tuning doc | `LegionUnitCatalog` band resolution | **Yes** — HP pool/defense baseline from band; atk magnitudes flow through derived channels as in every battle |
 
 ## Fusion pack (`gk-data/packs/fusion`, manifest `pack.json` — control)
@@ -54,6 +55,13 @@ shell, mount guard and game factory.
 Hex obstacles/LOS beyond occupancy, siege and war machines, upgraded unit variants,
 morale/luck/spells, jousting situational bonus, world-side `Count` round-trip
 (`member-stack` member field), interactive move-by-move sessions (live battle roadmap
-in `battle-engine-ssot.md`), server csproj pack-parameterised includes (runtime pack
-resolution works via manifest + `FUSIONRPG_PACK`; build-time copy still defaults to
-fusion corpora, with the atom-import fallback covering slice packs).
+in `battle-engine-ssot.md`).
+
+## Running on one pack (2026-12-31)
+
+`FUSIONRPG_PACK=<id>` (or `KEEPVERSE_PACK`) runs the server on that pack only, and
+`dotnet publish -p:KeepversePack=<id>` ships that pack with no fusion data. A feature whose
+corpus the manifest does not declare is off: the boot log says so and its routes answer 404
+`feature-not-in-pack` (`PackFeatureGate`). A declared corpus that is missing stops the boot.
+Nothing is borrowed from another pack, and each non-default pack keeps its own save directory.
+With no choice, or `fusion`, everything is as before. Proof: `PackOnlyBootTests`.

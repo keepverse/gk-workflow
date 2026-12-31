@@ -1,0 +1,24 @@
+{
+  "session": "pack-only-boot-20261231",
+  "program": "keepverse-standalone",
+  "problem": "Boot FusionRpg.Server from one selected content pack (fantasy) with packs/fusion absent: read only that pack, switch undeclared features off by name, refuse a declared corpus that is missing. The default fusion boot stays unchanged.",
+  "mode": "direct",
+  "branch": "main",
+  "worktree": null,
+  "paths": [
+    "tasks/sessions/pack-only-boot-20261231.json",
+    "docs/architecture/legion-build/consumer-map.md",
+    "docs/architecture/decisions/repo-tooling.md",
+    "gk-core/src/FusionRpg.Server/Program.cs",
+    "gk-core/src/FusionRpg.Server/FusionRpg.Server.csproj",
+    "gk-core/src/FusionRpg.Server/ContentPacks/**",
+    "gk-core/src/FusionRpg.Data/Seed/SeedImportRunner.cs",
+    "gk-core/src/FusionRpg.Data/Seed/ContentPackSelection.cs",
+    "gk-core/tests/FusionRpg.Server.Tests/BootContentCopyRuleTests.cs",
+    "gk-core/tests/FusionRpg.Data.Tests/Seed/**",
+    "gk-core/tests/FusionRpg.E2E.Tests/PackOnlyBootTests.cs",
+    "gk-data/packs/fantasy/**"
+  ],
+  "started": "2026-12-31T08:07:21Z",
+  "status": "merged"
+}
