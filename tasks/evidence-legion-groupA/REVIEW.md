@@ -93,3 +93,86 @@ Tailwind numbers are not used).
 - Independent W0 gate audit returned FAIL on the first spec draft (wrong baseline numbers,
   missing range-band/teleport glyphs, absent deuteranopia evidence, broken traceability);
   repairs landed in the same spec revision before re-audit.
+
+## Addendum 5 — W7 acceptance (2026-12-31, final build, measured)
+
+**Verdict: PASS with recorded defects/debt** (list below — nothing silently dropped).
+Evidence on this build: `w7-mouse-deploy.png`, `w7-mouse-victory.png`, `w7-stances.png`,
+`w7-crop-strip-stances.png`, `w7-crop-medallion-armed.png`, `w7-crop-forecast.png`,
+`w7-kb-deploy-focus.png`, `w7-kb-victory.png`, `w7-fusion-control.png`, `w7-streamdown.png`,
+`w7-measure-battle.png`; settings/keyboard evidence from W6 (`w6-*.png`, `w6r-*.png`).
+
+### Playthroughs (SC1, RO6/RO7)
+
+- **Mouse, clean boot:** deployment tray (no autostart) → custom army fielded by clicks
+  (Seraph ×2 in, Bowman out) → full battle to victory using mouse-only inputs (click to arm,
+  hover forecast, click to lock, click again to confirm; first Seraph defends and first
+  Spearman waits by mouse for the stance capture). Script-asserted victory visible.
+- **Keyboard, clean boot:** Tab traversal focuses the Start button (10 Tabs, script-asserted
+  `data-testid === legion-deploy-start`; W6 MINOR-4 closed — no queue hijack pre-battle),
+  Enter starts the battle, then arrows-snap + Enter + hotkeys fight to victory (Round 3)
+  with zero mouse calls in that page. In-place ≤2 inputs, move+strike ≤3 with preview.
+- **Lifecycle:** deployment → battle → victory casualty bars → Back to deployment keeps tray
+  choices and a clean field (W5 gates). Scope record C-T5.2 stands: quantity selection with
+  server-validated placements, not direct field click-place (debt below).
+
+### Baseline re-measurement (spec §4 method, 1400×1000 DOM bounding boxes)
+
+| Surface | W0 baseline | W7 final |
+|---|---|---|
+| Own army in initial framing | not visible (D9) | Spearman fully visible; Bowman visible behind/above; Gryphon fully visible |
+| Title panel | 333×110 = 36,630px² (2.6%) w/ Tier-3 dump | 198×67 = 13,229px² (0.94%), title+round only |
+| Permanent panels total | ≈11% | 9.86% measured (title 0.94 + strip 0.93 + rosters 2.56 + medallion 5.37 + controls ≈0.1) |
+| Deployment panels | — | 303×211 = 4.56% (tray nested inside title panel) |
+| Path preview | 2 sparse segments (F9) | per-hex legal overlay + server-path playback (W3/W4 gates) |
+| Rings | concentric gold/cyan (F1) | shape-coded: dashed active ring, corner-bracket inspect, intent hex, approach dashes |
+
+### Blind icon test (T7.5, honest n)
+
+Three fresh rater sessions (LLM sessions in this environment — **not human players**;
+a human playtest remains post-delivery debt). Each saw unlabelled crops only and answered
+9 items: active stack, waited stack, defended stack, armed action, forecast damage range,
+forecast kills, forecast retaliation, hit chance, ally/enemy side glyphs+units.
+**Result: 27/27 correct (100%)** — every item ≥80% (3/3 raters each), including the pure
+shape items (hourglass ⌛ = waited, shield ⛨ = defended, ▲/▽ = side). Limitations, stated:
+forecast items (Q3) test rendered text layout rather than iconography, and Q2 had the
+"Attack armed" hint text available; the glyph-shape items (Q1b/Q1c/Q4) carried no text
+answer. Untested glyph forms (boot/move cursor, threat claw-ticks, paired wings, range
+rings, intent ring) are **not** covered by this test — recorded as debt below, not passed.
+
+### RO1–RO10 / SC1–SC4 checklist
+
+| ID | Verdict | Evidence pointer |
+|---|---|---|
+| RO1 player-chosen play | PASS | W1–W3 gates; mouse+keyboard confirm chains in W7 captures |
+| RO2 tier-1 at a glance | PASS | medallion meters/pips + turn strip in every W7 frame |
+| RO3 tier-2 hover context | PASS | forecast/threat/path evidence W3 + `w7-crop-forecast.png` |
+| RO4 playback proportional | PASS | W4 gate (path legs, projectile, hit-stop/shake, corpses, motion gate) |
+| RO5 icon language | PASS* | blind test 27/27 above; *untested forms listed as debt |
+| RO6 lifecycle | PASS* | W5+W7 playthroughs; *click-place deferred per C-T5.2 |
+| RO7 keyboard loop | PASS | W6 gate + W7 clean-boot keyboard victory (Tab→Start→battle) |
+| RO8 settings persisted | PASS | W6 gate + SC4 reload assertions (motion/grid/text/queue) |
+| RO9 no debug text | PASS | display names only; sanitised log; `fantasy.*` asserted absent in tests |
+| RO10 visual QA | this addendum | measured re-take above vs W0 baseline |
+| SC1 clean-boot full battle | PASS | both W7 playthroughs to victory |
+| SC2 screenshot set clean | PASS | W7 set: no debug strings, no Tier-1 text walls at 1400×1000 |
+| SC3 fusion control | PASS (scoped) | control boot renders, zero page errors (`w7-fusion-control.png`); pack-genericity proven by fixture test (March!/Strike!/Hold/Guard labels) — full fusion battle replay not re-run in W7, see debt |
+| SC4 settings immediate+persist | PASS | W6 reload assertions incl. JSON equality (reduced-motion from W4) |
+
+### Open defects / debt (explicit owners)
+
+1. **Direct field click-to-place + red-ghost preview** — deferred by C-T5.2 (quantity tray
+   ships). Owner: deployment-depth pass after W7.
+2. **Untested glyphs:** boot cursor, threat claw-ticks, paired wings, range rings, intent
+   ring were not in the blind test. Owner: glyph QA pass (redesign any <80% then).
+3. **Human blind/play playtest:** raters were LLM sessions (n=3). Owner: post-delivery
+   human session; re-run items if a human misses any.
+4. **SC3 scope:** fusion control *boot* verified; a full fusion-pack battle replay was not
+   re-run under W7. Owner: fusion control suite (pack-generic GUI itself is fixture-proven).
+5. **One-shot VFX not reset-tracked** (projectile/floater self-end ≤900ms; may flash <1s on
+   deployment if Back pressed instantly). Owner: presentation polish.
+6. **Engine test debt:** double-wide custom placement not pinned by a real-pack test
+   (fixture is single-wide). Owner: core tests.
+7. **CSS micro-durations ungated** (roster fade, meter drain, nope shake) and **hit-stop
+   share keyed to attacker HP** (display only). Owner: presentation polish.
+8. **TD-G1 gamepad** — owner decision 2026-12-30, deferred by charter, not a W7 defect.
