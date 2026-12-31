@@ -59,7 +59,7 @@ as a deliberate exception with its disambiguation rule.
 | Dashed hexagon | stroke | Approach-landing hex (melee preview) | Dashed hexagon at landing footprint | vs destination dot for Move (solid small dot) |
 | ⊘ over hex | display | Illegal (budget/range) | Hex + diagonal slash | Click → grey shake only |
 | Border claw-ticks | stroke ⚠ | Threat shade edge | 3 ticks per border hex | ⚠ highest blind-test risk; fallback = VCMI plain darker shade if <80% in W7 |
-| Range rings | stroke | Ranged bands (DEC-7) | Solid ring at normal range + dashed ring at max, around firing hex | Beyond-normal target gets penalty cursor + band glyph on forecast |
+| Range rings | stroke | Ranged bands (DEC-7) | Solid ring at normal range + dashed ring at max, around firing hex | Beyond-normal target gets penalty cursor + band glyph on forecast. **RETIRED 2026-12-31 (W8/G3):** failed blind test 3 rounds (0/3 strict each; arc reads as impassable boundary, chevron as movement, territory sides invert). Penalty semantics now carried by forecast FAR SHOT chip + hit chance. See REVIEW Addendum 6 |
 | Broken HP bar + `!` pip | display | HP < 25% | Bar with crack notch + pip | Shape survives simulation (§3) |
 | Fallen ghost | display | Destroyed | Desaturated tilted sprite + ghost echo | Roster inspectable, not armable |
 | Clock-corner | — | *removed* | Was "waited"; unified under hourglass above | — |

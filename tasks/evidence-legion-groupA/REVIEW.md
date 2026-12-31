@@ -176,3 +176,29 @@ rings, intent ring) are **not** covered by this test — recorded as debt below,
 7. **CSS micro-durations ungated** (roster fade, meter drain, nope shake) and **hit-stop
    share keyed to attacker HP** (display only). Owner: presentation polish.
 8. **TD-G1 gamepad** — owner decision 2026-12-30, deferred by charter, not a W7 defect.
+
+## Addendum 6 — W8 closure: RO5 glyphs + SC3 fusion battle (2026-12-31)
+
+**Verdict: PASS for closure of the two PARTIAL items, with rings retired.**
+
+- **RO5 (T8.1):** five previously untested forms blind-tested (n=3 fresh LLM
+  rater sessions per round, transcripts in `w8-blind-transcripts.md`).
+  Threat claw-ticks 3/3, intent hex 3/3, boot cursor 3/3, paired wings 3/3 —
+  all ≥80% (unanimous). Range rings FAILED three rounds in a row (bare ring,
+  ring+» chevron, amber penalty territory: 0/3 strict each round, ≤67% even
+  lenient) and are **retired in code** (`rangeG`/method/exffect removed;
+  BattlefieldScene carries the retirement note). Penalty semantics now ride
+  the forecast card (FAR SHOT chip + penalised hit chance) and red
+  legal-target outlines — recorded as a glyph retirement, not a glyph pass.
+  Boot-cursor capture method disclosed: isolated native-size SVG render
+  because headless screenshots cannot composite the OS cursor.
+- **SC3 (T8.2):** fusion legion corpus authored in gk-data
+  (Pea Guard/Spiker/Batwing; `9532caf`) and GUI threaded by `?pack=`
+  (fantasy default byte-identical; `gk-web a4ccdd1`). Clean-boot replay on the
+  fusion pack: tray lists fusion units, Pea Guard ×10 + Spiker ×5 fielded,
+  keyboard battle to victory Round 3 (`w8-fusion-deploy.png`,
+  `w8-fusion-victory.png`; placeholder silhouettes where no streamed art
+  exists). "Battles unchanged" is now proven by a real second-pack battle
+  through the same GUI, not boot+fixture.
+- Still open (unchanged owners): RO6 direct click-place (C-T5.2), human
+  playtest replacing LLM raters, minor presentation debts, TD-G1.
