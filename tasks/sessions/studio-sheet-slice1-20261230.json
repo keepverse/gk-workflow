@@ -44,7 +44,7 @@
     "gk-web/web/fusion-rpg-web/src/ui/studio-sheet/**"
   ],
   "started": "2026-12-29T19:10:00Z",
-  "status": "active",
+  "status": "merged",
   "scopeNote": "Studio default RPG sheet, world fill, and bag. Garden Keeper share/P(Theta) path stays. Do not load packs/fusion. Do not edit UniqueActor specimen sheet routes. Do not start Keepverse sector world-map play for Game Mode. Character management UI is owned by Keepverse ActorSheet chrome. Bag chrome stays Game Mode Inventory for slice 2.",
   "notes": [
     "Active sibling session retire-stale-knownred owns only scripts/verification-boundaries.v1.json and its own session file; no path overlap.",

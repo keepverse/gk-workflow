@@ -169,6 +169,7 @@ Locked for v1. Change here before changing code. **This table is an index**: one
 | **Studio session↔actor binding (2026-12-30)** | [persistence](decisions/persistence.md) |
 | **Surface catalog fixture follows booted v3 (2026-12-30)** | [presentation](decisions/presentation.md) |
 | **Aura — data-driven actor toggle skill (2026-12-30)** | [combat](decisions/combat.md) · [stats](decisions/stats.md) |
+| **Keepverse vision (2026-12-31)** | [repo-tooling](decisions/repo-tooling.md) |
 
 ## Why REST and SignalR together
 
