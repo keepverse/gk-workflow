@@ -19,7 +19,9 @@
     ".agents/skills/testing-governance/**",
     "gk-core/scripts/test_changed.py",
     "gk-core/scripts/test_changed_wrapper.py",
-    "gk-core/scripts/test_fast.py"
+    "gk-core/scripts/test_fast.py",
+    "gk-core/test.runsettings",
+    "gk-core/.github/workflows/ci.yml"
   ],
   "started": "2026-12-30T16:42:00Z",
   "status": "active",
