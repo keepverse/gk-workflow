@@ -42,14 +42,14 @@ readings — look them up in their source.
   Hourbloom, against the Rotwright, read from `gk-data/packs/fusion/data/seed/narrative/_registry/names.en.v1.json`
   (owner rulings R8–R12, 2026-09-19; IC-1b for the host game's name). It never replaces or patches the
   Fusion game.
-  Owner ruling 2026-09-16 on tone; product vision: [guide/the-game.md](guide/the-game.md),
+  It is the game of the `gk-fusion` profile. Product vision: [guide/the-game.md](guide/the-game.md),
   [guide/the-loops.md](guide/the-loops.md).
 - **The lawn is the first core loop, not the whole war, and not optional flavor.** Fusion matches feed
   souls, levels, almanac and deploy. [decisions.md](architecture/decisions.md) *Product vision* row.
-- **Standalone-first is a capability rule, not the pitch.** After a feature unlocks, it keeps working
-  with the Fusion game closed; the injector *enriches* a feature and never permanently *gates* it.
-  Quoting this as "Fusion is optional DLC" is a misread. [decisions.md](architecture/decisions.md)
-  *Standalone-first* row.
+- **Keepverse is a standalone RPG system.** It runs complete on its own data packs; any game can integrate it
+  through a bridge, and a host integration (`gk-fusion` is the first) is a profile, never a dependency of the core.
+  For Garden Keeper, standalone-first is a capability rule: features work with Fusion closed and the injector never
+  *gates* them. [repo-tooling](architecture/decisions/repo-tooling.md) *Keepverse vision* and *Standalone-first* rows.
 - **Two names, one project.** *Garden Keeper and his Multiverse* is player-facing; `FusionRpg` is the internal prefix
   for assemblies, env vars and the release zip. Do not rename `FusionRpg.*` unless asked.
 - **Modules:** Launcher (WPF), Injector (Harmony, BepInEx or MelonLoader host), Server (ASP.NET +
