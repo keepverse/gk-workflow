@@ -100,9 +100,9 @@ git diff collects every session's dirty files.
 
 ## 5. Freeze during Test Archaeology
 
-While `tasks/test-archaeology-charter.md` is active, **no new test files/projects or
+While the test archaeology is running, **no new test files/projects or
 broad new test cases** are added unless the change cannot be verified otherwise and the
-session record/owner approves the exception. An approved exception still follows §2–§3
+owner approves the exception. An approved exception still follows §2–§3
 and is recorded in the archaeology input. Fixing an existing test to match a corrected
 contract is allowed; adding parallel coverage "for safety" is not.
 

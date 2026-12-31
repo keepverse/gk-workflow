@@ -20,12 +20,12 @@ This root holds docs and shared tooling. Each folder below is its own git reposi
 1. **Just do the task:** read the code it touches, change it, verify, commit. No spec, plan, session
    record, evidence file or report.
 2. **Large or unclear task:** agree on the approach in chat first. If it outlives one session, keep one
-   short `tasks/<name>.md` (goal, open steps, decisions) and delete it when the work is done.
+   short `docs/wip/<name>.md` (goal, open steps, decisions) and delete it when the work is done.
 3. **Results go in the chat and the commit message.** Create a document only when the owner asks for it.
 4. **Lasting architecture decision:** one row in `docs/architecture/decisions/<category>.md`.
 5. **Read on demand.** No document is mandatory. Code beats docs, docs beat comments. To find the doc
    for a subsystem use `docs/DESIGN-GATE.md`; for the rules of an area, that section of
-   `docs/PRINCIPLES.md`. Older files in `tasks/` are backlog: open only the one you are working on.
+   `docs/PRINCIPLES.md`.
 6. **Check a claim before reporting it.** Say what you ran, and what you did not.
 7. **Hand work to other agent runtimes or models** only after the owner named the runtime, model and budget.
 

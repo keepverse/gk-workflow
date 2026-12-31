@@ -117,8 +117,7 @@ Baseline: 42/42 trees `Fail`, 266/1,680 nodes bound, 1,414 refused, 108 bound-bu
 | **R5** mechanism atoms never carried → 108 inert bound nodes, deep tiers dead | **B** | `TreeBinderRun.cs` + `mechanism-wiring` seam |
 | **R6** committed `gk-data/packs/fusion/data/generated/passive-tree` stale, not reproducible | **D** | regenerate only after R1–R5 |
 
-Full plan and task list: `tasks/passive-tree-repair-plan.md`, `tasks/passive-tree-repair-todo.md`.
-**Regeneration is Phase 5 there, never Phase 1** — and `gk-data/packs/fusion/data/generated/passive-tree/**` is generated
+**Regenerate last, after R1–R5** — and `gk-data/packs/fusion/data/generated/passive-tree/**` is generated
 evidence, so the same "never hand-edit" rule applies to it as to `gk-data/packs/fusion/data/seed/**`.
 
 ---

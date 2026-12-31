@@ -104,7 +104,7 @@ Design Specification
     ↓
 Component Contract           ← draft region → production file map
     ↓
-Implementation Plan          ← tasks/<program>-plan.md
+Implementation Plan          ← in chat
     ↓
 Production Implementation    ← layers 1–5
     ↓
@@ -150,7 +150,7 @@ Deliverable artifact (write under the program's analysis path or into the plan):
 
 ```text
 docs/design/analysis/<screen>-structure.md   # preferred when non-trivial
-# or embed in tasks/<program>-plan.md § Structure
+# or in chat
 ```
 
 Include:
@@ -231,7 +231,7 @@ Reject: vaguely similar kit → distort draft to fit.
 
 ## 8. Phase 5 — Implementation plan
 
-Before editing production files, write `tasks/<program>-plan.md` (+ todo) answering:
+Before editing production files, answer in chat:
 
 1. Files that change / create
 2. Component contract table
@@ -348,7 +348,7 @@ If you cannot answer with evidence, you are not finished.
 1. Read complete draft HTML.
 2. Decompose hierarchy (structure breakdown).
 3. Write component map.
-4. Plan under `tasks/<program>-*`.
+4. Short plan in chat.
 5. Implement major geometry first (correct DOM for CSS).
 6. Density → styling → graphics → interaction.
 7. Rebuild/prove current SPA.
