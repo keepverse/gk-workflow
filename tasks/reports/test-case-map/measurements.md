@@ -187,3 +187,11 @@ Atoms family-expand generated drift (V2.30) plus the species generated drift (V2
    reading was a race with the lane's in-progress split+build and is discarded. Slow/real-data classes
    now execute from `FusionRpg.DataSlow.Tests` in CI sharded + nightly only. The props filter is
    disabled on CI and scoped off the DataSlow project itself (`71c2f5f`).
+8. **FINAL broad Core-area e2e green (2026-12-31, run 10):** after the last split-fallout fix
+   (`f1712f4`, repoint four external `DataTestStore.cs` links to `FusionRpg.Data.Tests.Shared`),
+   `test_changed.py --paths src/FusionRpg.Core/Stats/StatSystem.cs` exited **0 in 370.3 s** with
+   **17,006 test executions across 30 module projects + a 2-test guard seam, zero failures**
+   (`%TEMP%/opencode/e2e-stats10.log`). Largest projects: Core.Tests 9754, Items 1470, Atoms 1366,
+   Data 480 (fast split), Server 889, E2E 281, Status 254, PassiveTree 411, Stats 291, Balance 224,
+   Vfx 182, ClassSystem 238. Run 8's 12 s boundary-guard refusal was a transient mid-split tree
+   state (the lane's `878a0b6` repointed the data-slow boundaries/shards; standalone guard is OK).
