@@ -165,7 +165,7 @@ band, who leads whom, and how they grow. What several need is built once, by who
 |---|---|---|
 | Legions and stacks | `Keepverse.Legion` gives a stack a lasting id; packs and pools are kept here by that id. Split: the new part takes its share by bodies. Joined: packs add up, and food of two ages stays two lots, the older eaten first. Legion tells when either happens | legion.md, L1 |
 | The clock | One turn is one day, and in it the player plays all their legions, in any order, until they end the day (map plan 4.1). On the road the same | First to arrive |
-| Commands, pages, channels, contributors and tags that register themselves | The map plan's W0, task 4 | Map plan |
+| Commands, pages, channels, contributors and tags that register themselves | `IActorPart` and `IGamePart`, on `main` since W0; what a part keeps in a save is in `RunState.Kept` | Map plan, done |
 | A tab on the Legion screen | The seam comes with L1; the tab Burden is here | Split |
 | A good | `id`, `name`, `text`, `only`, and for a part `from`, its species: whoever needs the good writes these. `weight`, `perSlot`, `worth`, `tags`, `keeps`, `feeds`: here. One unit is what one fallen body gives | Split, agreed |
 | What a land gives | `Keepverse.World` declares a port, "this legion is given these", and gets back what it took; the host joins it to the packing here. What is left lies on the hex | Port there, answer here |
@@ -210,12 +210,12 @@ stronghold record, and B3 keeps its code.
 | 1. Goods as records, with the tags and the checks: an `only` line, a weight, someone who carries or gives it, a worth inside the spread of section 5. **Spare gear weighs too**; what is worn does not | A good without a source fails to load. An old save with a full bag opens Overloaded and says so |
 | 2. `load`, `slots`, `heft`, `fits` as channels; a base in every species; one node, one piece of gear and one item that reaches the whole side change them | The sheet shows each with its sources |
 | 3. Packs by stack id: packing, what was moved by hand, split, join, a stack that falls or leaves. In the save, and old saves open | Over 1,000 random bands nothing is lost or doubled, nobody is loaded past 100% by choice, and packing twice changes nothing |
-| 4. Levels of burden as records, and the contributor `burden`. The actor is resolved once without it, for its capacity; that gives the level; then once more with it | A level that touches `load` does not load. The sheet names the burden as the source |
-| 5. Foes carry. A contract's stacks get packs from the seed and the land's list, seen on the board and counted in its strength; the spoils are what they carried. The pick of one item in three stays | No good appears that was on no back and is no part of a body that fell; a part is never in the pack of another species |
+| 4. Levels of burden as records, and the contributor `burden`. The actor is resolved once without it, for its capacity; the level goes into its `Build`, as what this part knows of it (seam asked of L1); the contributor reads only that | A level that touches `load` does not load. The sheet names the burden as the source |
+| 5. Foes carry. A contract's stacks get packs from the seed and the land's list, seen on the board and counted in its strength; the spoils are what they carried. It needs an open field on a `Foe`, and to hear of every settled fight, not only its own. The pick of one item in three stays | No good appears that was on no back and is no part of a body that fell; a part is never in the pack of another species |
 | 6. The peddler: wants, worth, tiring, a barter with its preview, for supplies and gear; spare gear is taken too. People only once the dead stay dead (W1), a few each time | 1,000 seeds of random barters, over days: none ends with as much of everything and more of one |
 | 7. The tab, the page after a fight, the scale; packs on the figures in the fight; the text client's words for all of it (`scripts/play.py`) | Each mounts alone |
 | *From here on `Battle`: after the map plan's W1, and after asking both sessions* | |
-| 8. Heavy grounds a flier and stops a run-up; the level as the fight began is part of what a fighter is remembered by | The table of section 4, seen in one fight |
+| 8. Heavy grounds a flier and stops a run-up. The level is in the `Build`, so it is fixed as the fight begins and replays from a save | The table of section 4, seen in one fight |
 | 9. Packs on the ground: before the fight and for a turn; spoiling; minds that want them; picking up. Both sides | An enemy leaves its line for a pack, and the preview said it would |
 | 10. Measured again on the real game, with several stacks, then the auditor | The fight light and heavy. Of packs down and packs on, each is the better wager in at least a quarter of the contracts of a run. Clicks between two fights, 12 at most; on a market day 25 |
 
