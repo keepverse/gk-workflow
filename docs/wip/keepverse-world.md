@@ -18,7 +18,7 @@ the owner only to change the vision.
 | Adventure map, hunting, crafting from parts, destructible land, quests read from the world | The story engine and god mode (LLM). Only its door is kept |
 | World-forge: every map is generated from a recipe and a seed | Hand-made maps, a map editor |
 | GM machine and sim engine: **shallow, driven by data**, deepened later by content packs | Deep simulation, economy, diplomacy |
-| A modern, readable screen in the look the game already has | The strategy layer (holding land; see section 13), multiplayer, running real VCMI |
+| A modern, readable screen in the look the game already has | Holding land, empire building, loam (owner's decision, section 13), multiplayer, running real VCMI |
 
 **Done when** every line of section 10 has its evidence. The hard rules are in section 6.
 
@@ -322,11 +322,15 @@ touches no file of the loop, so its forge, door and clock may begin earlier, on 
 | This grows a second combat system | A wave edits damage rules | It may not. Combat depth is its own debt, in `combat-depth-debt.md` |
 | Two agents in one repository | Dirty tree, moved branch | Start after the loop is merged; one worktree each |
 
-## 13. Waiting for the owner
+## 13. Decided by the owner, and still waiting
 
-**The strategy layer.** The owner asked for it, with a modern screen of its own, before this plan was written. Leaving it
-for the next goal is the lead's proposal, not the owner's decision: land must be worth hunting before it is worth
-holding. If the owner wants it here, it becomes a wave between W5 and W6, plugged in through the same door.
+**Settled by the owner on 2027-01-01: this release is the nomad age.** The player leads a band (a party or a legion)
+with no nation and no land. They hunt, grow rich in materials, and trade with strongholds that belong to others, in the
+spirit of the Monster Hunter series. Holding land, empire building and its map are not in this release; the nomad age
+is what leads to them. Loam, if it comes, is an optional mode of play, and is not in this release either. The reason:
+without this the game has little depth and its layers pile on top of each other.
+
+Trade with strongholds is therefore in the vision of this release, and no wave above plans it yet.
 
 **The PvZ edition.** The old strategy map, expeditions and delves are used only by the PvZ edition. Until the owner says whether that
 edition may lose them, they stay frozen: nobody builds on them and nobody deletes them. This blocks no wave.
