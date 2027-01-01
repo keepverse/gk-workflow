@@ -197,7 +197,7 @@ B0 is gone: several stacks, registering and the clock come with W0 and L1. If so
 **Cut in this order if a wave grows:** requests; the fourth stronghold; foraging by kind of ground. Never cut: the price of
 carrying in the fight, packs on the ground, saving, the rule that empty never stops play.
 
-**Content budget:** 14 goods besides the parts of creatures, 4 levels of burden, 3 pools, 5 kinds of road ground, 4 strongholds, 3 steps of standing.
+**Content budget:** 12 goods besides the parts of creatures, 4 levels of burden, 3 pools, 5 kinds of road ground, 4 strongholds, 3 steps of standing.
 
 ## 10. B1 in detail
 
