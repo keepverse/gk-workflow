@@ -564,6 +564,7 @@ The bullets below are the runtime's view of it.
 ### 6.12 Counter-doctrine — the Rotwright studies your war
 
 **Owner ruling R13 (2026-09-19): no recurring-antagonist system; design our own mechanism.** This section is that mechanism.
+**Newer rulings of 2027-01-01 replace rules 1 to 3 below** for the new game: see `docs/wip/keepverse-world.md` 3.4.
 
 **Design rules that keep the antagonist side clear** (binding on this program and on
 `world-graph-ideal.md`'s warlords):
