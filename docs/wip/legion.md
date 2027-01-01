@@ -174,7 +174,7 @@ fixture, as every screen of the client can.
 | **L2 Altar** | call members and bodies with souls | Souls, rites, rates and the sure call, the reveal, refilling |
 | **L3 Bond** | know a member by name and raise a stack | Pact, character, bond; levels, gear and small tree of stacks |
 | **L4 Fusion** | make the member they want | Preview, inheritance, found recipes, changing a stack's species |
-| **L5 Join** | take the whole legion into a real fight, and be disobeyed | The host opens once; twelve records; large field; stacks that fight by themselves; `unruly`; enemies by the same formula; souls from wins |
+| **L5 Join** | take the whole legion into a real fight, and be disobeyed | The legion registers with the hub; twelve records; large field; stacks that fight by themselves; `unruly`; enemies by the same formula; souls from wins |
 | **L6 One more** | not want to stop | First ten minutes, balance, sound, the dullest point of every wave fixed |
 
 **L5 comes next as soon as the hunt's W0 and W1 are on `main`, whatever wave is running here.** If W1 grows long or stops the hunt, L5
@@ -194,8 +194,8 @@ warning before disobedience, the fixed requirement, saving, shown rates.
    "Mighty Dragon: 3 of 2, it will act alone every third turn".
 
 **L5 in detail**
-1. `RpgRules` names its contributors, channels and per-point rules in one fixed list. It takes them from modules instead, once, and the hub
-   still refuses to start when one is missing. The legion, the altar's bond and later the combat debt register the same way.
+1. The legion registers its contributor, `mastery.*`, `unruly` and its per-point rule with the hub. The hunt's W0, task 4, opens `RpgRules` for
+   that; the hub still refuses to start when a named system is missing.
 2. Twelve records replace five. This is moving data, not new rules: 9 skills, 15 nodes, 6 affixes, 3 presets. Old saves open with their points
    given back. Three postures of four on the creation, hero and tree screens.
 3. The balance test of the real pack runs again: Even won 85-99%, Bold 45-75%.
