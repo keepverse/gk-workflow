@@ -128,7 +128,7 @@ small change.
 
 | Shared thing | One meaning | Owner |
 |---|---|---|
-| A band of several stacks (`Run/Offer.cs` allows one hero and one troop) | A commander, up to 4 members and 8 stacks, and at most 10 legions split off, as [legion.md](legion.md) defines them, in fights and on the road | First to arrive |
+| A band of several stacks (`Run/Offer.cs` allows one hero and one troop) | A hero, up to 4 commanders and 8 stacks, and at most 10 legions split off, as [legion.md](legion.md) defines them, in fights and on the road | First to arrive |
 | The clock | One turn is one day, and in it the player plays all their legions, each with its own effort, in any order, until they end the day, as the map plan defines it (4.1). On the road the same | First to arrive |
 | Commands and pages that register themselves | The map plan's W0, task 4 | First to arrive |
 | The screen's `board` folder (field, figures, labels, picking) | The map plan's W0, task 5 | First to arrive |

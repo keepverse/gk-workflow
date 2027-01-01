@@ -21,6 +21,7 @@ waits for the other:** their effects, the six pairs and the damage steps stay ow
 | Aptitudes | 12, in 3 postures; 524 edges into 93 channels | 5 attributes |
 | Statuses | 24, in 3 categories, with power, resist, duration, intensity, immunity and spread | 6 |
 | Triggers, effect kinds | 13, 18 | 9, 8 |
+| Gear | Sets, sockets, rolled affixes in tiers and ten rarities (`docs/architecture/item`): a built unique is worth many times a bare one | 7 bases, 10 affixes, 4 fabled; about 5 times by level 10 |
 | Shields | Layers with priority, toughness, penetration, regeneration | One Ward |
 | Dodge, crit, parry, block, reflect | Yes | No |
 | What an action costs | Any of 6 pools: hp, stamina, hunger, spirit, qi, poise. Each can be raised and regained through the hub; an empty one weakens the actor (hp kills) | Cooldowns, one Main and one Quick; no resource |
