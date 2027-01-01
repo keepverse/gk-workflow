@@ -129,12 +129,12 @@ small change.
 | Shared thing | One meaning | Owner |
 |---|---|---|
 | A band of several stacks (`Run/Offer.cs` allows one hero and one troop) | A commander, up to 4 members and 8 stacks, and at most 10 legions split off, as [legion.md](legion.md) defines them, in fights and on the road | First to arrive |
-| The clock | A day is four watches, as the hunt defines it. A day on the road is four of them | First to arrive |
+| The clock | A day is four watches, and a watch is a turn: each legion spends its own effort, in any order, until the player ends the watch, as the hunt defines it (4.1). On the road the same | First to arrive |
 | Commands and pages that register themselves | The hunt's W0, task 4 | First to arrive |
 | The screen's `board` folder (field, figures, labels, picking) | The hunt's W0, task 5 | First to arrive |
 | A hunting place on the road | It opens one forged page of the hunt, chosen by the land of the place | The road here, the page there |
 | Camp | It travels with the band. On a page it stands where the band stopped | The hunt draws it, this plan moves it |
-| Effort | The one cost of moving and working. It moves the clock, and is paid from stamina once that pool exists. There is no second count of steps | The hunt counts it; burden, which raises it, is here |
+| Effort | The one cost of moving and working. Each legion has its own for the watch, and it is paid from stamina once that pool exists. There is no second count of steps | The hunt counts it; burden, which lowers it, is here |
 | Stamina | How long the band can go on | Here |
 | Wounds that last | Health kept between fights. The hunt needs it first (its W1); it becomes the `hp` pool here | First to arrive |
 | Goods | One kind of record with weight and size. Parts of beasts, fire pots and other keys are goods and take room | The record here; the hunt adds its own |

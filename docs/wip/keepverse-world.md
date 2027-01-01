@@ -104,12 +104,20 @@ this legion is heard, before it sets out and while it walks. Who wants to bring 
 Hexes, pointed side up as in battle, in offset rows so that they map one to one onto a square grid. **Start at 32 x 20**:
 it fits the camera whole, and a smaller land is denser. The size is a number in the recipe.
 
-**One cost for doing things: effort.** Each hex and each work has an effort. Effort moves the clock, twelve to a watch, four
-watches to a day; once the stamina pool of nomad-band.md exists, effort is also paid from it. Burden raises it. There is no
-second count of steps.
+**Time is a turn, and the turn is a watch.** Legions are run as a strategy game runs its fleets (owner; the model is Endless Space):
+- **Each legion has its own effort for the watch**, twelve to start with, less under a heavy burden. Every hex and every work has a price in
+  effort, and that is the one cost of doing things. Once the stamina pool of nomad-band.md exists, effort is also paid from it.
+- **Orders in any order.** Move one legion, look at another, come back to the first. Nothing else moves meanwhile, except a beast that has just
+  noticed you, which answers at once.
+- **A far path keeps its order**: it goes on by itself at the end of each watch until it arrives, or something new is seen.
+- **Standing orders**, so that many legions are no chore: rest, guard this place, creep, work until done. A legion does nothing it was not
+  told; there is no mind behind it.
+- **The player ends the watch.** Waiting orders run, then the land takes its turn: beasts, laws, at dawn the GM. Then effort is full again. The
+  button says how many legions still have something to do, and goes to the next one.
+- A fight takes the rest of that legion's effort. Four watches are a day.
+- Splitting and joining happen in the same list, where legions stand in one place; [legion.md](legion.md) owns the rules.
 
-**Several legions, one clock** (proposed, waiting for the owner). The player plays one legion at a time. Its effort moves the clock for all; the others rest where they stand,
-and eat there. None acts or fights by itself in this release.
+A land with a legion in it lives watch by watch; a land without one catches up when somebody comes.
 
 **Sight.** A number from the hub, less at night. Brush, stone and heights block it. **Creep**: twice the effort, twice the
 sight, and beasts notice later. Ground crossed is ground seen.
@@ -257,7 +265,8 @@ ink. Fire scorches the paper. The fight takes the hour, sky and land of the plac
 map; a click there flies and does not walk. Far may simplify, but never hides a fact that near shows.
 
 **Behaviour**
-- Point: path, effort, where the watch ends. Press: go; on touch, tap twice. A drag over 6 pixels is not a click.
+- **Your legions** in a list at the left, each with its effort, food and order. **End the watch** at the lower right, with the number still idle.
+- Point: path, effort, where each watch ends. Press: go; on touch, tap twice. A drag over 6 pixels is not a click.
 - **A refusal says why, where you clicked.** Today the battle only makes a sound, and a refused command shows nothing.
 - **Verbs are never hidden.** Each shows cost, result and risk; a missing one shows what would give it, in words on the page.
 - **A list of what you know**: signs, gates, homes, quests. Each row goes there. It is also the way in for the keyboard.
@@ -313,7 +322,7 @@ One wave is one branch per repository, one pull request, one CI run, one playtes
 |---|---|---|---|
 | **W0 Clear ground** | play the loop from `main` | Section 11 | - |
 | **W1 One beast worth hunting** | hunt the Boar in three clashes, with a choice between them. No map | The first four rules of 3.2; lasting wounds; one crafted item; the chronicle | - |
-| **W2 A page to walk** | leave camp, ink a land, creep, rest, leave, return | Forge with open links; clock and law runner; sight and memory; `map` screen, near and far; save 2 | The unreached forge code in `Core/Content`; `location-map` in `gk-web` and `gk-data` |
+| **W2 A page to walk** | leave camp, ink a land, creep, rest, leave, return | Forge with open links; watches as turns, orders that carry on, law runner; sight and memory; `map` screen, near and far; save 2 | The unreached forge code in `Core/Content`; `location-map` in `gk-web` and `gk-data` |
 | **W3 Touch and break** | use, burn, freeze, smash and work the land; pass one gate three ways | Things; verbs; ash and map lifetimes; `spread`; gates and things in the forge | - |
 | **W4 The hunt on the land** | read habits, cut off a beast, clash on that ground, craft, improve | Homes, `roam`, `fade`, signs, moods; Gryphon and Lurker; parts, recipes, the book | The hunting ideas once built: `species-craft-ideal.md`, `species-selection-ideal.md` |
 | **W5 It lives** | empty a valley, read a forecast, stop a fire, come back to news; take quests from the land | `weather`, `breed`; fortunes; GM rules; news; quests; the Ash Hart | The unreached parts of `WorldSim`, `EventPolicy`, `Time`, `Location` (about 16,900 lines), as its own change; the two unread packs |
@@ -386,6 +395,7 @@ the five attributes, because legion.md replaces them with twelve.
 | The hunt is not fun | W1 finds out first |
 | Walking is dull | A smaller, denser page; going where it will be; dead ends that pay; no walk without a choice |
 | Fire answers everything | It costs cover, the hide, and wakes the land; beasts burn less |
+| Ending watches becomes a chore | Paths and standing orders carry on by themselves; the button leads to whoever is idle; with one legion it is one press |
 | Too many meters | One cost (effort), one clock, mood as a pose, weather in one word. Food and water belong to the road |
 | The page is too heavy | The trial in W0; standing things only near the camera |
 | Rules feed each other without end | Stated depth, budgets, 100 days over 1,000 seeds |
@@ -398,7 +408,6 @@ the five attributes, because legion.md replaces them with twelve.
 ## 13. Decided elsewhere, and waiting
 
 - **Who goes on a hunt**: any legion the player splits off ([legion.md](legion.md) section 1). What its size costs is ours, in 3.6.
-- **Waiting for the owner, asked by the legion's session:** whether one legion is played at a time on one clock, and whether troops lost on a
-  hunt stay dead. Needed before W4.
+- **Waiting for the owner, asked by the legion's session:** whether troops lost on a hunt stay dead. Needed before W4.
 - **One land here, many lands later.** The adventure map is one region. The node world map that joins regions is buried for the future
   ([buried-maps.md](buried-maps.md)), together with the delve.
