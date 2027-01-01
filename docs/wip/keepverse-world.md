@@ -1,339 +1,349 @@
-# Keepverse World: master plan
+# Keepverse World: the hunt on a living land
 
-Written 2027-01-01, before any of it was built. Delete this file when the goal is met; by then the code and
-the pack say it. Only the next wave is planned in detail. After each wave, play it, then rewrite the rest.
+Master plan, written 2027-01-01 and rewritten the same day after five independent audits (four of the old work, one by
+a hunt designer). Nothing of it is built. Delete this file when the goal is met. Only the next wave is planned in
+detail: after each wave, play it, then rewrite the rest.
 
 ## 1. Goal contract
 
-**Outcome.** A player opens the game in a browser, steps out of camp onto a map that was forged from a seed,
-chooses a beast, follows its signs, changes the land to get at it, fights it on that same land, makes gear from
-its parts, and goes after a harder one. They leave, time passes, they return, and the land has moved on.
+**Outcome.** A player steps out of camp onto a map forged from a seed, chooses a beast, reads where it will be, changes
+the land to get at it, and fights it on that land in two or three short clashes until it falls. Its parts make gear that
+opens the next hunt. They leave, time passes, they return, and the land has moved on.
 
-**How we work: creative mode.** The lead has full say over mechanics, names, look and order, and delivers a
-finished game, not a system. For a large choice, sketch two or three truly different directions, then pick. Ask
-the owner only to change the vision.
+**Where it sits.** This plan is what happens **inside one land**. [nomad-band.md](nomad-band.md) is what happens between
+lands, and what the band carries and burns. Its section 8 says who owns what the two share.
+
+**How we work: creative mode.** The lead has full say over mechanics, names, look and order, and delivers a finished game.
+For a large choice, sketch two or three truly different directions, then pick. Ask the owner only to change the vision.
 
 | In | Out |
 |---|---|
-| Adventure map, hunting, crafting from parts, destructible land, quests read from the world | The story engine and god mode (LLM). Only its door is kept |
-| World-forge: every map is generated from a recipe and a seed | Hand-made maps, a map editor |
-| GM machine and sim engine: **shallow, driven by data**, deepened later by content packs | Deep simulation, economy, diplomacy |
-| A modern, readable screen in the look the game already has | Holding land, empire building, loam (owner's decision, section 13), multiplayer, running real VCMI |
+| Hunting, tracking, parts and crafting, land that can be used and destroyed, quests read from the land | The story engine and god mode (only its door is kept) |
+| World-forge: every map from a recipe and a seed | Hand-made maps, a map editor |
+| GM machine and sim engine: shallow, driven by data | Deep simulation |
+| A modern, readable screen in the look the game has | Holding land, empire, loam (the owner's decision: this release is the nomad age), multiplayer, real VCMI |
 
-**Done when** every line of section 10 has its evidence. The hard rules are in section 6.
+## 2. The promise
 
-## 2. The game in one evening
+**Your build opens the land, and the land changes your fight.** And from the audit: **the hunt must be fun before there
+is a map.** If one beast on the battle screen is not worth a fourth fight, no map will save it. So that is built first.
 
-1. **Minute 0.** The signpost at camp points outside. The book turns to a wide page: a strip of inked land around
-   camp, and blank paper beyond it. Walking inks the page.
-2. **Minute 2.** The hunter's book shows five beasts: what it is known to like, the part it gives, what that part
-   makes. You pin the Bramble Boar because its tusk makes your axe push harder.
-3. **Minute 4.** Torn bark, one day old, pointing east. A thicket closes the way: cut it slowly, burn it and lose
-   the cover, or walk around and lose the morning.
-4. **Minute 7.** You see it before it sees you. Boars charge. There is a boulder behind you.
-5. **Minute 8.** The fight is on the ground you stood on: the boulder is there, and so is the brush you left.
-6. **Minute 12.** Tusk, hide. The hide is singed because you used fire. Home, craft, wear: the axe now shoves two.
-7. **Later.** The burnt slope is ash. Something new grazes there that only comes to burnt land.
+One evening: you know the Boar drinks at dusk. You could follow its trail, but you go to the ford instead. It sees you
+late. It marks a line and you step aside; it hits the boulder and a tusk breaks. Wounded, it runs for the thicket. You may
+chase it now, both of you tired; or burn the thicket first and lose its hide; or rest, and it rests too.
 
-The promise: **your build opens the land, and the land changes your fight.** Nothing else here matters as much.
+## 3. The hunt
 
-## 3. Who changes the world: four hands, one door
+### 3.1 A hunt is a chase, not one fight
+Two or three clashes of a few rounds each. A beast that has had enough leaves over the rim of the board, with its wounds,
+for a place it likes. Between clashes the player chooses: **chase** (it is tired, and so are you), **prepare** the ground
+where it is going, or **rest** (it heals as well). The land between clashes is what you prepare; that is what the map is for.
 
-| Hand | Changes the map by | Now |
+### 3.2 What the battle must learn
+The fight stays the one battle engine. These rules are new, and W1 builds the first four. Damage steps are not touched
+(dodge, crit, parry and elements are `combat-depth-debt.md`).
+
+| Rule | Why | Today |
 |---|---|---|
-| 1. Story | A player asks the story engine to change the world | **Not built.** Later it uses the same door |
-| 2. GM machine | Rules in the pack answer what happened with a prepared event | Shallow: one rule reader, about 8 rules |
-| 3. Sim engine | Laws in the pack say what time does: grow, burn, breed, melt | Shallow: about 7 laws |
-| 4. Player | Walks, takes, breaks, burns, freezes, fights, finishes quests | **Built fully** |
+| **Marked attacks that do not re-aim.** A line, an area or a charge is shown at the end of the beast's turn and lands there on its next, on everyone in it | Today enemies choose again after you move, so stepping aside rarely helps | The Seraph's mark (`DelayedHit`) works this way; it needs more shapes |
+| **A charge that meets stone** stops, staggers and breaks the stone | The land as a weapon | Stagger comes only from being pushed |
+| **Breaks.** At two thirds and one third of its health a part breaks: the beast loses an attack or a trait, and the tags of that blow choose which of its two parts you get. A break counts as a fallen body for every gift | Progress you can see, and builds made for groups also work on one beast | Not built |
+| **Leaving.** A beast may go over the rim; the fight ends as `escaped` and wounds last on both sides | The chase | A fight is only won or lost, and everyone starts whole |
+| **Unseen in water** shows as ripples on two hexes, so a preview stays honest | The Mire Lurker | Not built |
 
-All four go through **one door** with the same short list of changes. What differs is what each hand may write:
+### 3.3 Reading, not following
+Even the series gave up on following arrows. A beast walks a real path with habits by watch: where it feeds, drinks and
+sleeps. A sign on the ground is true and has an age and a direction. The book records each habit once learned, for good.
+The choice is to go **where it will be**. Trails are for when you know nothing yet.
 
-| | Hero, bag, what was seen | Ground, things, beasts | Clock | News, quests |
-|---|---|---|---|---|
-| Player | yes | yes | by acting | take, finish |
-| Sim | no | yes | no | no |
-| GM | no | add, remove, change | no | yes |
+### 3.4 Beasts
+Five, each worth three hunts: learn its marks; break the part you want; then a higher rank on ground you prepared.
 
-They never write at the same moment. A **watch** (a quarter of a day) is the beat:
+| Beast | Comes in | In the fight | On the land |
+|---|---|---|---|
+| Bramble Boar | W1 | Marks a charge line | Lives in brush, drinks at dusk |
+| Gryphon (drawn) | W4 | Flies over ground until a wing breaks | Home at dusk, over every gate |
+| Mire Lurker | W4 | Ripples; freezing the pool or shocking the water answers it | Pools and fords |
+| Ash Hart | W5 | Runs for the rim: a puzzle of cornering | Comes only to burnt land, so you make its home |
+| Quarry Wyrm | W6 | Its marks hit everything, also a second beast lured in | Eats the others; they grow scarce while it lives |
 
-```mermaid
-stateDiagram-v2
-    [*] --> Acting
-    Acting --> Walking: path chosen
-    Walking --> Acting: arrived, or something new was seen
-    Acting --> Working: verb used on a thing or a hex
-    Working --> Acting
-    Acting --> Fighting: met a beast
-    Fighting --> Acting: won, or woke up at camp
-    Acting --> TimePasses: steps spent, rested, or a fight took the watch
-    TimePasses --> Acting: sim laws, beasts move, GM at dawn
-```
+**What makes a beast harder** is its rank: level, one more marked attack, and better ground. Never a smarter mind. **No
+beast and no rival remembers you or grows from meeting you.** Both are rulings of the owner (`combat-ai-ideal.md` D2;
+`npc-story-events-ideal.md` 6.12). A whole land may grow warier; one enemy may not.
 
-A page has a life of its own: `Blank -> Forged -> Open -> Left(at watch n) -> CatchingUp -> Open`. Catching up is
-the same watch step, repeated, so ten days at once equals one day ten times by construction.
+### 3.5 Parts and gear
+- **A part comes only from its beast** (owner). Two per beast. Strongholds may not barter a part you have never hunted.
+- **Gear from parts gives a rule, not a number.** "Your dash breaks stone." More push and more movement exist already.
+- **Gear climbs.** A part from a higher rank improves the item you wear; no dice, and the result is shown first.
+- Crafted items are marked and never drop from contracts, where luck lives. Craft wherever the band camps.
+- **No beast's rewards are best for everyone, and no beast can run out for good.** Two tests, in the same wave as crafting.
+- Hunts give experience: some for each break, more for the kill.
 
-## 4. What the player can do: chosen and ordered
+## 4. The land
 
-Each candidate was judged by four questions: does it change the map, does it feed the build, does it reuse what
-exists, does it make a choice every minute?
+### 4.1 The page
+Hexes, pointed side up as in battle, in offset rows so that they map one to one onto a square grid. **Start at 32 x 20**:
+it fits the camera whole, and a smaller land is denser. The size is a number in the recipe.
 
-| Order | Feature | Why here |
-|---|---|---|
-| 1 | Walk, see, spend the day | Nothing else can be felt without it |
-| 2 | **Touch and break**: take, open, cut, burn, freeze, smash, pull, leap | The base the owner asked for, and what makes this map unlike others |
-| 3 | Hunt a chosen beast by its signs | The reason to walk |
-| 4 | Parts become gear you chose | Closes the loop, and is the only gear with no luck in it |
-| 5 | Leave and return; land empties and heals | Makes choices last |
-| 6 | Quests read from the state of the world | Gives the old contract board a place on the map instead of a second loop beside it |
-| 7 | Bait, traps, ambush, a wounded beast that limps home | Depth once the loop is already good |
+**One cost for doing things: effort.** Each hex and each work has an effort. Effort moves the clock, twelve to a watch, four
+watches to a day; once the stamina pool of nomad-band.md exists, effort is also paid from it. Burden raises it. There is no
+second count of steps.
 
-**Not now, and why.** Taming and capture (needs a stable and its own loop). Fishing, farming, building (new loops;
-section 6 lets them plug in). Holding land (the strategy layer, next goal). Several heroes (the rules know one).
+**Sight.** A number from the hub, less at night. Brush, stone and heights block it. **Creep**: twice the effort, twice the
+sight, and beasts notice later. Ground crossed is ground seen.
 
-## 5. Design
+**Memory.** The player sees what they believe: land stays drawn, beasts do not. A faded hex says "seen two days ago", never
+an empty gap that reads as safe. A glance does not erase what a closer look taught. A new land starts with a few rumours
+and three landmarks in pencil, never fully dark.
 
-### 5.1 Page and clock
-A page is 48 x 28 hexes, pointed side up like the battlefield, in offset rows so that it maps one to one onto a
-square grid such as VCMI's. A day has four watches: dawn, day, dusk, night; the client already paints all four. A
-watch is a number of steps, read from the hub, so a build can walk further. Roads are cheap, water and brush dear.
-Walking stops when something new is seen. A fight or a night's rest spends a watch. Steps say how far the band goes in a
-watch; stamina, from [nomad-band.md](nomad-band.md), says how long it can go on.
+### 4.2 Ground and things
+**Ground** is what covers a hex; **a thing** is what gives, opens, holds or remembers. They do not double each other: brush
+burns as ground, and a thing on it only reacts.
 
-### 5.2 Things: one small state machine for every object
-Every object on the map is a record with states, never a class. A tree, a boulder, a chest, a shrine, a bridge, a
-nest and a dam are all this:
+Ground uses the same records and the same element table as the battle (`grounds.json`, `elements.json`). The map adds to each
+record how long it lasts there, in watches, and one new ground, **ash**. Ice melts; ember dies within a watch; ash grows
+back to brush in days.
+
+A thing is a record with states, never a class:
 
 ```json
-{ "id": "thing.thicket", "name": "Thicket", "start": "grown",
+{ "id": "thing.nest", "name": "Nest", "start": "whole",
   "states": {
-    "grown":   { "blocks": ["move", "sight"],
-                 "on": [ { "with": ["Fire"], "to": "burning" },
-                         { "with": ["Iron", "Melee"], "to": "cut", "steps": 3, "gives": ["part.withy"] } ] },
-    "burning": { "catches": "Fire", "after": { "watches": 1, "to": "ash" } },
-    "ash":     { "after": { "days": 9, "to": "grown" } },
-    "cut":     { "after": { "days": 5, "to": "grown" } } } }
+    "whole":  { "on": [ { "with": ["pull"], "to": "robbed", "gives": ["good.egg"] },
+                        { "with": ["Fire"], "to": "burnt" } ],
+                "beside": { "thing": "thing.carcass", "after": { "days": 2, "to": "brood" } } },
+    "robbed": { "after": { "days": 6, "to": "whole" } } } }
 ```
 
-`on` is the player, `after` is time, `gives` is the reward, `needs` is a condition, and the state itself says whether
-it was used. This covers what VCMI does with limiters, rewards, visit modes and reset periods, in one idea.
+`on` is the player, `after` is time, `beside` is another thing, `gives` is the reward. A thing with no verb fails when content
+loads. Two or three uses of `beside` are enough to make a land worth trying things in.
 
-**Verbs come from the hub.** `with` names the tags of an action the hero really has. Nothing else grants a verb:
+### 4.3 Verbs come from what the band can do
+`with` names tags of an action the hero or the troops really have, and also its `push`, `pull` and shape, because tags alone
+would let a bow pull like a hook.
 
-| On the map | Comes from, today |
-|---|---|
-| Burn | Cinder Sweep, or a Strike with the ember staff |
-| Freeze | Rime Lance |
-| Shock | Forked Spark |
-| Smash | Shoulder Charge |
-| Pull | Hookline |
-| Leap a gap | Slipstep |
-| Cut | Any Iron melee weapon, slowly |
+| Verb | From | What it costs besides effort |
+|---|---|---|
+| Burn | Cinder Sweep, an ember staff's Strike | Your cover, the hide, and smoke that every beast in the land sees |
+| Freeze | Rime Lance | It melts: the way may close behind you |
+| Shock | Forked Spark | Strikes everyone in that water |
+| Smash | Shoulder Charge | The stone you could have used in the fight |
+| Pull, Leap | Hookline, Slipstep | For rewards and short cuts, never the only key |
+| **Work**: cut, dig, haul | The troops; Command makes it quick | Time, and it is heard |
 
-So species, attributes, tree and gear all open land, through the one hub. A verb the hero lacks is shown with what
-would give it. **Every gate has at least two keys, and one of them anyone can craft** (fire pot, frost flask, pick).
+**Every starting build has two verbs.** Today the Kiln has three and the Captain only Pull, which is why Work belongs to the
+troops. A verb you lack is shown with what would give it. Each gate has two keys that **leave different land behind**, one of
+them anyone's. Ember burns a beast by its share of health, which would make fire the answer to everything: beasts take less.
 
-### 5.3 Ground: one element table for map and battle
-The pack already says that Fire turns brush to ember and ice to water, and Frost turns water to ice. The map reads the
-**same records**. Burn a slope and the fight there has ember; freeze a ford and you can cross, until it melts. Adding
-an element later (see `combat-depth-debt.md`) adds its map effects with no code.
+## 5. The world that lives
 
-### 5.4 Beasts
-A beast is an actor with a stack, standing on a hex, with a home, habits by watch, and a mood:
-`calm -> wary -> flees or charges`. It really walks, so **signs are true**: where it passed it leaves a mark with an age
-and a direction, and marks fade. Tracking is reading a real path, not filling a bar.
+### 5.1 Four hands, one door
+| Hand | Changes the land by | Now |
+|---|---|---|
+| Story | A player asks the story engine | Not built. Later the same door: a proposal in, a receipt or a refusal out |
+| GM machine | Rules in the pack answer what happened | Shallow, about 8 rules |
+| Sim engine | Laws in the pack say what time does | Shallow, 5 laws |
+| Player | Walks, works, hunts | Built fully |
 
-Five beasts. Each teaches one thing about the land. Names are a starting point for the designer.
+A hand may write only what it owns: the player alone moves the hero, the bag and what was seen; sim changes ground, things and
+beasts; GM adds and removes things and beasts, sets the weather's turn, and posts quests. They write in turn, never at once.
 
-| Beast | Lives | Habit | What the player learns | Its part makes |
-|---|---|---|---|---|
-| Bramble Boar | brush | charges on sight; staggers if it hits stone | the land is a weapon | more push |
-| Gryphon (drawn) | heights | flies over gates, home at dusk | time is a tool | more movement |
-| Mire Lurker | water | unseen while in water | freeze the pool and it is caught | stronger statuses |
-| Ash Hart | burnt land only | flees at sight; cover matters | you can **make** a habitat | first action in a fight |
-| Quarry Wyrm | a den behind a gate | eats the others, so they grow scarce while it lives | read the whole page | a fabled item |
+### 5.2 Laws
+`weather`, `spread`, `breed`, `roam`, `fade`. Growing back and melting are not laws: they are `after`. Each law reads its page
+only and draws from `(seed, page, law, watch, place)`.
+- **Weather is two words, dry or wet,** pure from seed and day, so a forecast is honest.
+- **Spread** collects its sources before it changes anything.
+- **Breed**: taking is faster than healing. An emptied home counts up, then a newcomer walks in from the edge of the page, one
+  that suits the land. A beast some recipe needs always returns within a stated number of days.
+- What moves on hexes is stepped watch by watch; plain amounts are stored with their day and computed on reading.
 
-**How you kill matters.** Each beast has two parts, and the tags of the blows decide which: fire ruins a pelt and
-hardens a horn.
+### 5.3 GM rules
+Take the format the old data already solved and nothing reads: `when` in a closed set of words checked at load, `priority`,
+`weight`, `chance`, a cooldown **with a key** (per thing, not only per rule), and `do`, a list of changes through the door. A
+preset holds a budget over several days and a least gap between events, and may switch rules off.
+- **Consequences come before chance, and two harms never follow each other.**
+- **Harm announces itself and can be stopped.** "Dry for four days; fire within two." The player cuts a firebreak.
+- Each rule can say why it did not fire. That is the cheapest tool for tuning.
+- Its memory is per page. While the player is away only laws run, and rules marked safe without them; otherwise the order in
+  which pages are opened would change the world.
+- A rival is a faceless band that takes a quarry; it does not know you.
 
-### 5.5 Map to battle and back
-The board is cut from the page: the hex you met on and its surroundings give ground and stone. Meeting a calm beast
-opens with it Staggered; being charged opens with it beside you. What happens to the ground in the fight is written
-back to the page. Losing costs the watch, not the run: you wake at camp at the next dawn.
+### 5.4 World-forge
+`Forge(recipe, seed) -> page`, in passes, one random stream per pass and place, so that changing one pass never moves another.
+Recipes use words (`gates: dense`); tuning holds the numbers. From VCMI only the shape is learned; no code is copied.
 
-### 5.6 Parts and craft
-A recipe names its parts and gives one exact item, seen in full before you hunt. Items are ordinary gear, so they
-reach the fight through the gear contributor; nothing new is wired. Contracts stay the place for lucky drops. Parts are
-goods with weight and size, the one kind of record in [nomad-band.md](nomad-band.md), so they take room on the way home.
+Graph of zones, camp first; layout; land and water; free ways and roads; gates; homes; things by value; scenery last; check.
 
-### 5.7 Sim engine: laws are data
-A law is one of a few kinds with numbers from the pack: `grow`, `spread`, `melt`, `breed`, `roam`, `fade`, `weather`. Each
-reads only its own page and draws from `(seed, page, law, watch, place)`, never from a shared stream. Hunted
-land empties; left alone, it fills again; a beast that is gone stays gone until a neighbour moves in.
-
-### 5.8 GM machine: rules are data
-A rule is `when` something happened or is true, `chance`, `cooldown`, and `do` a list of changes through the door. A
-preset holds the pace: a few qualities that rise and fade (tension, plenty) and a budget per day, so events cannot
-pile up. At dawn only. First rules: a storm front, a fire in a dry spell, a merchant's cart, a herd passing through, a
-rival who takes your quarry if you dawdle, the Wyrm waking after many kills, mercy after two defeats.
-
-### 5.9 World-forge
-`Forge(recipe, seed) -> page`, as small passes that each do one thing. What is learned from VCMI is the shape: a graph
-of zones, guarded links, value against guard, free paths first and scenery last. No VCMI code is copied.
-
-1. **Graph**: zones and links from the recipe, camp first, harder land further out.
-2. **Layout**: a seat for each zone by pull and push, then every hex to a zone, with rough edges.
-3. **Land**: water, heights, ground by zone.
-4. **Ways**: free paths inside zones, roads, and **gates** on links: thicket, ford, rockfall, den.
-5. **Homes**: a territory for each beast, with food, water and a lair.
-6. **Things**: by value and density; better things deeper in and better guarded; one landmark per zone.
-7. **Scenery**: fills what is left and never closes a way.
-8. **Check**: everything reachable, every beast has a home, every gate has its two keys, no long empty walk. A page that
-   fails is forged again from the next sub-seed, and the number of tries is part of the result.
-
-A recipe is plain data, so a pack can add one today, and the story engine can write one later.
+**The check:** everything reachable; nothing one-way strands you; no gate needs what lies behind it; each beast has food, water
+and a lair in different places; **no spot sees the whole land**; **every dead end pays**; no long walk without a choice. A page
+that fails is forged again, at most five times, and **the share that passes the first time is reported**: endless retries would
+hide a weak forge.
 
 ## 6. Architecture
 
 ```
-Keepverse.Kernel   Hex, RandomStream, content reader. Moved out of Rpg, not written again
-Keepverse.World    page, clock, things, laws, rules, forge, the door. No battle, no hero words
+Keepverse.Kernel   Hex, paths and lines of sight over any grid, RandomStream, content reader. Moved, not written again
+Keepverse.World    page, clock, sight and memory, things, laws, rules, forge, the door. No battle, no hero words
 Keepverse.Actor    unchanged
-Keepverse.Rpg      joins them: verbs from the hub, meeting to battle, parts to gear, quests
-Keepverse.Server   unchanged, thin
-keepverse-game     one new screen, `map`, and a page of the hunter's book
+Keepverse.Rpg      joins them: verbs from the hub, clash from the page and back, parts to gear, quests
+keepverse-game     a shared `board` folder taken out of the battle screen; the `map` screen; the hunter's book
 ```
 
-**The door is a hub, like the ActorHub.** A system (walking, things, hunting, laws, GM, quests) registers itself with its
-own slice of state, the commands it knows, its answer to what happened, and what time does to it. The host names the
-systems it needs and the hub refuses to start when one is missing or given twice. A system sees the world and the
-happenings, never another system.
+The door is a hub like the ActorHub: a system registers its state, commands, answers to happenings, and its law. The host names
+the systems it needs; one missing or given twice refuses to start. A system sees the world, never another system.
 
 **Hard rules**
 1. The world is the origin: forged base, changes on top, and the watch it stands at. A running map is a projection.
-2. Every change goes through the door, names its hand and its cause, and is refused loudly if that hand may not.
-3. Happenings are answered in order, to a stated depth. No chain without an end.
-4. The same base, commands and watches give the same world. Advancing a then b equals advancing a + b.
-5. A command carries an id. Sent twice, it is answered twice and done once.
-6. Each screen shows; it never decides. Every preview is the real call on a copy. Hidden things are never sent.
-7. Creatures are actors with a stack; every fight is the one battle engine; every number comes from the ActorHub.
-8. Content lives in the pack `fantasy`. A new thing, beast, law, rule or recipe is a record, not code.
-9. A wave deletes the old code and documents it replaces. What was deleted can be read at `gk-core` `edded08`.
+2. Every change goes through the door with its hand and cause. A refusal has a reason in words.
+3. Happenings are answered in a fixed order, to a stated depth.
+4. Same base, commands and watches, same world. Advancing a then b equals advancing a + b.
+5. A command carries an id: sent twice, done once; the same id with another command is refused.
+6. **Screens, previews and beasts read only what is believed or sensed,** never the truth behind the fog. A preview is the real
+   call on a copy of that.
+7. Creatures are actors with a stack; one battle engine; every number from the ActorHub.
+8. Content is records in the pack `fantasy`. Few, each doing what no other does.
+9. A wave deletes the old code and documents it replaces. Code can be read at `gk-core` `edded08`, documents at `gk-workflow`
+   `6dc425a`.
 
-**Save.** Version 2 holds the base page next to its changes, so a later change to the forge cannot break an old world;
-tests check that the seed still gives the same base. Version 1 saves open and are given a world.
+**Save.** Version 2 holds the forged base, the changes, and the forge's version. Until release, a page from an older forge is
+forged again and says so. Version 1 saves open.
 
 ## 7. The screen
 
-**Look.** The pop-up book the game already is. Land not yet seen is blank paper with a pencil sketch; seen land is inked
-and its things stand up; land seen before and now out of sight is faded ink. Fire scorches the paper. The hour
-lights the page. No new style, no stock art; everything is drawn by code as now.
+**Look.** The pop-up book. Unseen land is paper with a pencil sketch; seen land is inked and stands up; remembered land is faded
+ink. Fire scorches the paper. The fight takes the hour, sky and land of the place, which today it guesses from a title.
 
-**Layout.** Hero at top left. Day, watch and weather at top centre. The pinned quarry on the right: what is known, the last
-sign, what its part makes. At the bottom, the verbs for the chosen hex, each with its cost, result and risk.
+**Two views, one camera.** Near: things stand, for the 200 to 450 hexes around the camera. Far: the same land as a printed ink
+map; a click there flies and does not walk. Far may simplify, but never hides a fact that near shows.
 
-**Behaviour.**
-- Point: the path, its cost, where the watch ends, and who would notice. Click: go. Hold or right-click: what is this?
-- Drag, wheel, arrow keys, numbers for verbs, Escape. Works with touch. Calm mode and large text as elsewhere.
-- Far zoom is an inked map of homes, gates and roads. Near zoom is the diorama. One camera, no second screen.
-- On return, a slip of news says what changed and why, and each line flies to the place.
+**Behaviour**
+- Point: path, effort, where the watch ends. Press: go; on touch, tap twice. A drag over 6 pixels is not a click.
+- **A refusal says why, where you clicked.** Today the battle only makes a sound, and a refused command shows nothing.
+- **Verbs are never hidden.** Each shows cost, result and risk; a missing one shows what would give it, in words on the page.
+- **A list of what you know**: signs, gates, homes, quests. Each row goes there. It is also the way in for the keyboard.
+- **Tracks** is one view, on by itself when a quarry is pinned; age is shown by shape, not only by colour.
+- **News is at most three lines**, each with its cause, only about what you could know, and never on top of something else.
+- Mood is a pose, not a meter.
 
-**Ten-second test.** Someone who has never seen it says where they are, where the quarry may be, what they can do here,
-and when the watch ends.
+**Ten-second test.** Where am I, where may it be, what can I do here, when does the watch end.
 
-**Budget.** 60 frames a second on an ordinary laptop with the whole page in view; the map opens within 3 seconds.
+**Budget.** 60 frames a second near on an ordinary laptop; the map opens in 3 seconds; any screen can be photographed in 5.
 
-## 8. Large choices
+## 8. What is taken from the old work
 
-| Question | Considered | Chosen, because |
-|---|---|---|
-| The map's shape | Graph of places; free movement; hexes | Hexes: land can only be burnt or frozen if it is made of pieces, and the battle already speaks hex |
-| Objects | A class each; VCMI-style reward tables; small state machines | State machines: use, destruction and regrowth are one idea |
-| Time | Real time; a turn per step; watches | Watches: a day has a shape, beasts have habits, catching up is a loop |
-| Finding a beast | Stacks in plain view; a contract that loads an arena; true signs | True signs: the walk becomes the hunt |
-| Saving the world | Replay every command; whole snapshot; base and changes | Base and changes: small, survives updates, and is what another engine needs |
-| Gates | Keys found in chests; level limits; verbs | Verbs: builds differ by where they can go |
+State: **W** works, **U** built and never wired, **D** only designed. Paths are under `gk-core/src/FusionRpg.Core` unless said.
+
+| From | State | We take | Wave |
+|---|---|---|---|
+| `Keepverse.Rpg` `elements.json`, `Resolver.Ground`, `Minds`, `EliteFoe`, the Seraph's mark | W | As they are, then extended | W1-W3 |
+| `keepverse-game` battle: field, figures, labels, slips, picking, preview and press, speed and skip, effects | W | Moved to `board`, used by both | W0 |
+| `Guard.Tests/WorldDeterminismGuardTests` | W | Pointed at the new projects | W0 |
+| `World/Intel` Visibility, IntelRecorder, IWorldView, IntelSeed | W | Creep, memory with age, one believed view, opening rumours | W2 |
+| `World/Turn` TurnEngine, WorldCommandAdmission | W | Fixed order of phases, refusals with a code | W2 |
+| `Delve/Roll` streams and graph validation; dungeon layouts | U | A stream per pass, the checks, recipes in words | W2-W3 |
+| `World/Loam` spread and WildSpawnRoller; `economy-principles.md` P9 | W, D | Collect then change; home-ground weight; taking faster than healing | W3-W5 |
+| `WorldSim/LazyWorldCore.CulledAt`, `WeatherCore` | U | Amount and day computed on reading; weather by seed and four watches | W5 |
+| `WorldSim/NaturalLaw` | U | Harm that builds up, is foretold, and can be stopped | W5 |
+| `EventPolicy`, `gm-machine` and `event-generator` packs, `Delve/Events` | U | The rule format of 5.3; chance that grows with each miss | W5 |
+| `npc-story-events/` selection and failure-branch specs | D | Consequence before chance; a defeat leaves a thread to follow | W5-W6 |
+| `Delve/Quests` QuestOffer, QuestProgress | U | Offer only what the land can satisfy; progress read from facts | W5 |
+| `TurnCalendar` special weeks | W | "The week of the Boar", known in advance | W6 |
+| `species-craft-ideal.md`, `species-selection-ideal.md`, ruling R9; `ItemUpgradePolicy` | D, W | Two parts per beast, from it alone; no dominant reward; gear that climbs | W4 |
+| `Delve/Wild/Disposition`, `CompendiumReveal` | U, W | Ordered moods with a cause; a book that never forgets | W4 |
+| `world-graph-ideal.md` "object x object" | D | `beside` | W3 |
+| `gk-web` old map: camera rules, verb bar, tracks lens, outliner, news queue, fog wording | mostly U | The rules in section 7, redrawn | W2-W5 |
+
+**Built new, because there was nothing to take:** the hex layout (the old map was a web of sectors and two hand-made worlds), things
+as records, signs and trails, breaks and leaving, marked charges, a command id.
+
+**Left dead on purpose:** trophy ids (8,296 of them) and their pipeline, the encounter selector, capture by dice, talking to wild
+creatures, elite affix rolls, loot pity, the 55 dungeon events, sectors, supply and topology, seasons, `location-map`, the Phaser
+map, `FieldCore`'s catching up. **For the owner:** in September 2026 you ruled that a set made from a beast is enhanced with that
+beast's material. The new game has no sets. Two worn pieces of one beast waking a small gift (W6) would carry the idea.
 
 ## 9. Waves
 
-One wave is one feature branch per repository, one pull request, one CI run, one playtest. Designer, implementer and
-an independent auditor who uses only the screen.
+One wave is one branch per repository, one pull request, one CI run, one playtest by an auditor who uses only the screen.
 
 | Wave | The player can | Built | Deleted |
 |---|---|---|---|
-| **W0 Clear ground** | play the loop from `main` | Section 11 | nothing yet |
-| **W1 A page to walk** | leave camp, ink a forged page, spend days, leave, reload, return | Forge passes 1-4 and 7-8; door; clock; sight; map screen | Unreached forge code in `Core/Content` (about 2,900 lines); the orphan `location-map` in `gk-web` |
-| **W2 Touch and break** | take, open, cut, burn, freeze, smash, pull, leap; three builds pass one gate three ways | Things; verbs from the hub; element table on the map; fire; pass 6; craftable keys | - |
-| **W3 The hunt** | choose a beast, track it, fight on that ground, craft, wear, hunt harder | Beasts, signs, moods, pass 5; meeting to battle and back; parts, recipes, hunter's book | Hunting parts of `tier-system-ideal.md` and `world-graph-ideal.md` |
-| **W4 It lives** | empty a valley, leave ten days, read the news, find it healed; meet events; take quests on the map | Laws; catching up; GM rules; quests; contracts placed on the page; a second recipe | `WorldSim`, `EventPolicy`, `Time` except `ServerClock`, `Location` (about 16,900 lines and their tests); the unread `gm-machine` and `event-generator` packs; `world-continuity/` |
-| **W5 Worth another evening** | bait, trap, ambush, chase a wounded beast home, face the Wyrm | Wounds that last, on the `hp` pool of nomad-band.md; first ten minutes; sound; balance; the dullest point of every wave fixed | - |
-| **W6 Seams** | nothing new | One small system plugged in without touching the others; the page shown through `gk-vcmi` with a fake server. The fork answers only after a handshake written for Windows alone (`client/StoryTellerGateway.cpp`), so a real one cannot run here | `gk-vcmi`'s need for the old engine; the old map bridge if nothing uses it |
+| **W0 Clear ground** | play the loop from `main` | Section 11 | - |
+| **W1 One beast worth hunting** | hunt the Boar in three clashes, with a choice between them. No map | The first four rules of 3.2; lasting wounds; one crafted item | - |
+| **W2 A page to walk** | leave camp, ink a land, creep, rest, leave, return | Forge with open links; clock and law runner; sight and memory; `map` screen, near and far; save 2 | The unreached forge code in `Core/Content`; `location-map` in `gk-web` and `gk-data` |
+| **W3 Touch and break** | use, burn, freeze, smash and work the land; pass one gate three ways | Things; verbs; ash and map lifetimes; `spread`; gates and things in the forge | - |
+| **W4 The hunt on the land** | read habits, cut off a beast, clash on that ground, craft, improve | Homes, `roam`, `fade`, signs, moods; Gryphon and Lurker; parts, recipes, the book | The hunting ideas once built: `species-craft-ideal.md`, `species-selection-ideal.md` |
+| **W5 It lives** | empty a valley, read a forecast, stop a fire, come back to news; take quests from the land | `weather`, `breed`; GM rules; news; quests; the Ash Hart | The unreached parts of `WorldSim`, `EventPolicy`, `Time`, `Location` (about 16,900 lines), as its own change; the two unread packs |
+| **W6 Worth another evening** | raise ranks, bait, ambush, face the Wyrm, play a second kind of land | Ranks; second recipe; first ten minutes; sound; the dullest point of each wave fixed | - |
+| **W7 Seams** | - | One small system plugged in without touching the others; the page shown through `gk-vcmi` with a fake server | `gk-vcmi`'s need for the old engine |
 
-**If a wave grows too big, cut in this order:** W1 heights; W2 pull and leap; W3 the fifth beast; W4 the second recipe; W5
-traps. Never cut: saving, the news slip, the two keys per gate.
+**If W1 is not fun, stop and change the hunt** before any map is built. **Cut in this order if a wave grows:** the pair gift, leap and
+pull, `beside`, the second recipe. Never cut: marks, leaving, saving, the reason for a refusal.
 
-**Content budget.** 2 recipes, 6 lands (drawn), 5 beasts, about 18 things, 10 parts, 10 recipes, 7 laws, 8 rules, 3 kinds of
-quest. Each record does something no other does. Art is the largest cost; a missing drawing must fail, not fall
-back to the Spearman as it does now.
+**Content budget:** 5 beasts, 10 parts, 10 recipes, 14 things, 7 grounds, 5 laws, 8 rules, 3 kinds of quest, 2 recipes of land. A missing
+drawing must fail, not fall back to the Spearman as it does now.
 
 ## 10. Evidence that closes the goal
 
-1. **Played.** A fresh auditor, from the title page and with only the screen, reaches the first crafted item, then hunts a
-   harder beast. Pictures of each step. The dullest point of each wave was named, fixed and played again.
-2. **The land answers.** At least four element reactions and three kinds of broken thing change a path, a view or a
-   home, and are still there after a reload.
-3. **The build opens the land.** One gate, three builds, three ways, in pictures.
-4. **The fight is on the land.** The same beast is fought before and after burning its ground, and the boards differ.
-5. **The part changes the fight.** The same battle with and without the crafted item, numbers side by side.
-6. **Forged, not drawn.** 1,000 seeds per recipe pass every check in under 60 seconds, and a sheet of 12 pages looks
-   varied. No map file exists in the pack.
-7. **Time is honest.** Over 1,000 seeds, ten days at once equals ten times one day; a command sent twice is done once.
-   Under 60 seconds.
-8. **Data, not code.** One new law, GM rule, thing and recipe are added as records only, and the world changes.
-9. **Open.** The W6 system's `git diff --stat` touches no older system.
-10. **Same through VCMI.** Kill a beast, open a chest, clear a rockfall, leave, ten days, return: the same world from our engine and through
-    `gk-vcmi` with a fake server, and a list of what VCMI cannot show.
-11. **Clean.** Everything merged and pushed, branches deleted, `git status` clean, the deletions above done or dropped with a
-    reason.
+1. **The hunt is fun without a map.** Three fresh auditors hunt the Boar three times each. Each one's third plan differs from the
+   first and they say why; each dodged a marked charge and made it hit stone. Printed before W2 starts.
+2. **Played.** A fresh auditor, from the title page with only the screen, hunts, crafts, and hunts something harder. Pictures of each
+   step. The dullest point of each wave was named, fixed and played again.
+3. **Reading, not following.** One hunt won by waiting where the beast would be.
+4. **The land answers.** Four element reactions and three kinds of broken thing change a path, a view or a home, and remain after a
+   reload. One gate, three builds, three ways, and three different lands left behind.
+5. **The fight is on the land.** The same beast before and after burning its ground; the same fight with and without the crafted item.
+6. **Forged.** 1,000 seeds per recipe in under 60 seconds, with the share that passes the first time; a sheet of 12 lands.
+7. **Honest.** Over 1,000 seeds, ten days at once equals ten times one day, in any order of pages; a command sent twice is done once; no
+   preview tells what the player could not know.
+8. **Harm can be stopped.** A forecast fire that burns when ignored and stops at a firebreak.
+9. **Data, not code.** One law, one GM rule, one thing and one recipe added as records.
+10. **Open.** W7's system changes no older one (`git diff --stat`). The same hunt, leave and return gives the same world through
+    `gk-vcmi` with a fake server, with a list of what VCMI cannot show. The fork answers only after a handshake written for Windows,
+    so a real one cannot run here.
+11. **Clean.** Everything merged and pushed, branches deleted, `git status` clean, each row of section 8 taken or dropped with a reason.
 
-## 11. W0 in detail
+## 11. W0 and W1 in detail
 
-Ready to start once the loop's own agent has finished. Order matters only where stated. `Keepverse.World` itself
-touches no file of the loop, so its forge, door and clock may begin earlier, on a branch from `keepverse-loop`, where
-`Hex` and `RandomStream` live.
+Ready once the loop's agent has finished. `Keepverse.World` itself touches no file of the loop.
 
-| Task | Done when |
+| W0 | Done when |
 |---|---|
-| 1. `keepverse-loop` is pushed and merged in four repositories, in dependency order. **First** | `main` plays; branches gone |
-| 2. A battle starts from a `Fight` (foes, ground, twists, where spoils come from), and a contract is one maker of it | The save, resume and drop tests pass; `BattleLog` no longer names `Offer` |
-| 3. `Hex`, `RandomStream` and the content reader move to `Keepverse.Kernel`; a stream is keyed by text, not by contract number | Same seeds give the same battles as before the move |
-| 4. Commands and pages register themselves, in C# and in the client; the screen list exists once | A toy page is added without editing a `switch` |
-| 5. The hex ground drawer moves from the battle screen to `stage` and takes any size | The battle looks the same |
-| 6. **Trial:** a page of 1,344 hexes and 400 standing things, near and far | Frame time and draw calls are written down; the look is approved or the page shrinks |
-| 7. A still mode that draws one frame, for pictures | Any screen is photographed within 5 seconds without a graphics card. Today one battle picture takes 18, and six at once do not finish |
-| 8. CI checks `keepverse-game`; it checks only the old client today | The wave's pull request shows it |
+| 1. `keepverse-loop` pushed and merged in four repositories, in dependency order. **First** | `main` plays; branches gone |
+| 2. A battle starts from a `Fight` (stacks on both sides, their health, ground, land, hour, sky, where spoils come from); a contract is one maker of it | Save, resume and drop tests pass; `BattleLog` no longer names `Offer` |
+| 3. Hex, paths, lines of sight, random streams and the content reader move to `Keepverse.Kernel`, over any grid, streams keyed by text | Same seeds, same battles as before |
+| 4. Commands and pages register themselves, in C# and in the client; one list of screens | A toy page is added without editing a `switch` |
+| 5. The client's `board` folder: field, figures, labels, slips, picking, path marks, with the caps (420 pieces, 61 hexes of reach, 60 dashes) as arguments | The battle looks the same |
+| 6. Still mode: one frame on request | A picture within 5 seconds; one battle picture takes 18 today |
+| 7. Trial: 640 and 1,344 hexes near and far; shadows that follow the camera | Frame time, triangles, pieces and scene objects written down. Draw calls alone say nothing |
+| 8. CI checks `keepverse-game`; the determinism guard covers the new projects | Seen on the pull request |
+
+| W1 | Done when |
+|---|---|
+| 1. Marks with shapes that hold their aim, and a charge that meets stone | The Boar misses a player who stepped aside, and the screen showed the line |
+| 2. Breaks, leaving, lasting wounds | A hunt of three clashes can be saved and resumed anywhere |
+| 3. The Boar: one record, two marked attacks, two parts, its drawing | It loses an attack when a tusk breaks |
+| 4. Between clashes: chase, prepare one thing of the next board, or rest | Each is the best choice in some hunt |
+| 5. One item from each part, giving a rule; never dropped by contracts | The fight with it is different |
+| 6. A hunt is offered on the contract board | Three auditors, as in evidence 1 |
+
+The choice between clashes is a small page that W4 replaces with the land. Everything else of W1 stays.
 
 ## 12. Risks
 
-| Risk | Sign | Answer |
-|---|---|---|
-| Walking is dull | More than 8 steps without a choice | The forge check counts it; density is a number in the recipe |
-| The page is too heavy or too busy to read | W0 trial, ten-second test | Far zoom is flat ink; fewer, larger things; a smaller page |
-| A player is stuck behind a gate | Forge check, auditor | Two keys, one craftable |
-| Fire, breeding or GM rules feed each other without end | 1,000 seeds run for 100 days | Budgets, stated depth, limits in each law |
-| Hexes leak on a square grid: two blocked hexes can be slipped between diagonally | W6 check | The adapter closes the gap or reports it. Any step on our page is legal on a square grid |
-| This grows a second combat system | A wave edits damage rules | It may not. Combat depth is its own debt, in `combat-depth-debt.md` |
-| Two agents in one repository | Dirty tree, moved branch | Start after the loop is merged; one worktree each |
+| Risk | Answer |
+|---|---|
+| The hunt is not fun | W1 finds out first |
+| Walking is dull | A smaller, denser page; going where it will be; dead ends that pay; no walk without a choice |
+| Fire answers everything | It costs cover, the hide, and wakes the land; beasts burn less |
+| Too many meters | One cost (effort), one clock, mood as a pose, weather in one word. Food and water belong to the road |
+| The page is too heavy | The trial in W0; standing things only near the camera |
+| Rules feed each other without end | Stated depth, budgets, 100 days over 1,000 seeds |
+| A beast dies out and its recipe with it | Newcomers from the edge, within a stated number of days |
+| Hexes leak on a square grid, diagonally between two blocked hexes | The adapter closes the gap or reports it |
+| Two agents in one repository | One worktree each; what is shared is in `nomad-band.md` section 8 |
 
-## 13. Decided by the owner, and still waiting
+## 13. Still waiting for the owner
 
-**Settled by the owner on 2027-01-01: this release is the nomad age.** The player leads a band (a party or a legion)
-with no nation and no land. They hunt, grow rich in materials, and trade with strongholds that belong to others, in the
-spirit of the Monster Hunter series. Holding land, empire building and its map are not in this release; the nomad age
-is what leads to them. Loam, if it comes, is an optional mode of play, and is not in this release either. The reason:
-without this the game has little depth and its layers pile on top of each other.
-
-**This plan is the hunt:** what happens inside one land. Logistics, what a band burns, the road between lands and trade
-with strongholds are planned in [nomad-band.md](nomad-band.md). Its section 8 lists what the two share and who owns it.
-
-**The PvZ edition.** The old strategy map, expeditions and delves are used only by the PvZ edition. Until the owner says whether that
-edition may lose them, they stay frozen: nobody builds on them and nobody deletes them. This blocks no wave.
+- Sets from a beast, in section 8.
+- The old strategy map, expeditions and delves are used only by the PvZ edition. Until the owner says whether it may lose them, nobody
+  builds on them and nobody deletes them. This blocks no wave.

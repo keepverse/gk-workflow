@@ -88,6 +88,7 @@ slow its own return or the finding of food. Otherwise heavy makes weak and weak 
 - **Distance makes value.** A stronghold craves what its land lacks. **A market tires like a hunted land**: each unit of the
   same good is worth less, and it recovers with the days. One law for both.
 - Giving something and taking it back at one place always loses.
+- **A part of a beast you have never hunted cannot be bartered for** (the owner's rule: the right beast must be hunted).
 - **Standing** opens, step by step: more goods, requests for a hunt, rare makings. The last step, being given land, is
   where the next age starts. It is not built and not shown.
 
@@ -127,11 +128,12 @@ small change.
 | A band of several stacks (`Run/Offer.cs` allows one hero and one troop) | A list of stacks, in fights and on the road | First to arrive |
 | The clock | A day is four watches, as the hunt defines it. A day on the road is four of them | First to arrive |
 | Commands and pages that register themselves | The hunt's W0, task 4 | First to arrive |
+| The screen's `board` folder (field, figures, labels, picking) | The hunt's W0, task 5 | First to arrive |
 | A hunting place on the road | It opens one forged page of the hunt, chosen by the land of the place | The road here, the page there |
 | Camp | It travels with the band. On a page it stands where the band stopped | The hunt draws it, this plan moves it |
-| Steps in a watch | How far the band goes in that time. Burden lowers it | The hunt reads it from the hub, burden is here |
-| Stamina | How long the band can go on. Steps and work on the map spend it | Here |
-| Wounds that last | The `hp` pool | Here. The hunt's wounded beast uses the same pool |
+| Effort | The one cost of moving and working. It moves the clock, and is paid from stamina once that pool exists. There is no second count of steps | The hunt counts it; burden, which raises it, is here |
+| Stamina | How long the band can go on | Here |
+| Wounds that last | Health kept between fights. The hunt needs it first (its W1); it becomes the `hp` pool here | First to arrive |
 | Goods | One kind of record with weight and size. Parts of beasts, fire pots and other keys are goods and take room | The record here; the hunt adds its own |
 | A merchant met on a page | The same barter as a stronghold | Here |
 | Species | Who joins is summoning's; `load`, `slots` and what they eat are here | Split |
@@ -185,5 +187,5 @@ carrying in the fight, dropping packs, saving, the rule that empty never stops p
 | Logistics becomes bookkeeping | Packing by itself, three numbers, prices in words. The auditor counts the clicks between two fights |
 | Too poor to recover | Foraging, and a stronghold that feeds you on your standing |
 | One best trade route for ever | Markets tire, lands thin out, each seed makes another web |
-| Stamina upsets a balanced fight | Strike stays cheap; costs are data; the balance test of the real pack is run again |
+| Stamina upsets a balanced fight, or only repeats the cooldowns | Strike stays cheap; if both say the same, try stamina as the price of using a skill before it is ready; costs are data; the balance test of the real pack is run again |
 | Two agents change the battle at once | Section 8, and rule 6 |
