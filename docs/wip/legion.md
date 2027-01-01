@@ -19,7 +19,8 @@ separate goal any more.
   could lead yesterday you can lead tomorrow.
 - **Too little mastery never removes a stack.** It is punished as in Heroes of Might and Magic 3: morale falls, it disobeys,
   it acts alone, it turns on you.
-- **13 places, fixed:** 1 hero, 4 members, 8 stacks, like the 7 of VCMI. Twenty units never stand in twenty places. War machines, tents, ammo
+- **13 places, fixed:** 1 hero, 4 members, 8 stacks, like the 7 of VCMI. **The 1 and the 4 are for unique actors only:** a legion with no
+  hero and no member has its 8 stack places and nothing more, however few its bodies are. War machines, tents, ammo
   carts and summoned stacks are outside the 13. Commander and members deploy behind, stacks in front.
 - From the owner's older rulings, kept: **dead troops stay dead; a unique member is wounded, not lost.**
 
@@ -147,7 +148,7 @@ its own, and eats there. A hunting party is a small legion, by the same rules, w
 | Left alone | A promoted commander stays one. Its legion is simply another legion |
 | Join | Where both stand in the same place. It goes back into a stack of its species as a **veteran**: it counts as a body, keeps its name, and can be called out again without paying twice |
 | Death | A promoted unit that dies is gone, in command or as a veteran. Veterans stand at the back of their stack and fall last, and the screen says how many bodies stand before them |
-| Small | Under 20 bodies in all stacks of the legion together, no commander is needed and control is 100%, led or not. 10 and 9 are small; 10 and 10 are not |
+| Small | Under 20 bodies in all stacks of the legion together, no commander is needed and control is 100%, led or not. 10 and 9 are small; 10 and 10 are not. Without a leader it has the 8 stack places only |
 | Orders | The player plays each legion in turn on one clock. None acts or fights by itself |
 
 **Open, for the owner: does the small rule cover every species?** If it does, ten Mighty Dragons are fewer than 20 and need no Might at all,
