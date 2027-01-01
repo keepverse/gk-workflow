@@ -288,8 +288,8 @@ forged again and says so. Version 1 saves open.
 **Look.** The pop-up book. Unseen land is paper with a pencil sketch; seen land is inked and stands up; remembered land is faded
 ink. Fire scorches the paper. The fight takes the hour, sky and land of the place, which today it guesses from a title.
 
-**Two views, one camera.** Near: things stand, for the 200 to 450 hexes around the camera. Far: the same land as a printed ink
-map; a click there flies and does not walk. Far may simplify, but never hides a fact that near shows.
+**One land, one camera that rises and sinks.** The trial of W0 drew a whole land of 640 hexes with everything standing in 14 draw calls and 0.6
+million triangles, so nothing has to be drawn twice. From high up a click flies, from near it walks. Labels thin out with height, but no fact is hidden.
 
 **Behaviour**
 - **Your legions** in a list at the left, each with its effort, food and order. **End the day** at the lower right, with the number still idle.
@@ -357,9 +357,9 @@ One wave is one branch per repository, one pull request, one CI run, one playtes
 
 | Wave | The player can | Built | Deleted |
 |---|---|---|---|
-| **W0 Clear ground** | play the loop from `main` | Section 11 | - |
+| **W0 Clear ground** | play the loop from `main` | **Done 2027-01-01.** Section 11 | - |
 | **W1 Wild creatures worth fighting** | fight the Boars from the contract board, step aside, let some go and meet them again. No map | The W1 rows of 3.2; the Boar; one item from each part; the chronicle | - |
-| **W2 A page to walk** | leave camp, ink a land, creep, rest, leave, return | Forge with open links; days as turns, orders that carry on, law runner; sight and memory; `map` screen, near and far; save 2 | The old forge code this wave replaced |
+| **W2 A page to walk** | leave camp, ink a land, creep, rest, leave, return. It ends with **one thin round that is whole**: leave camp, walk, see one wild legion standing on the land, fight it there, pick up one thing, come back | Forge with open links; days as turns, orders that carry on, law runner; sight and memory; `map` screen, near and far; save 2 | The old forge code this wave replaced |
 | **W3 Touch and break** | use, burn, freeze, smash and work the land; pass one gate three ways | Things; verbs; ash and map lifetimes; `spread`; gates and things in the forge | - |
 | **W4 They live here** | read habits, cut a wild legion off, talk to one, fight on that ground, craft, improve | Homes, `roam`, `fade`, signs, moods and what follows from them; concealment; Gryphon and Lurker; parts, recipes, the compendium | - |
 | **W5 It lives** | empty a valley, read a forecast, stop a fire, come back to news; take quests from the land | `weather`, `breed`; fortunes; GM rules; news; quests; the Ash Hart | The code of `WorldSim`, `EventPolicy`, `Time` and `Location` that this wave replaced, as its own change |
@@ -406,17 +406,13 @@ drawing must fail, not fall back to the Spearman as it does now.
 
 Ready: the loop is on `main`. `Keepverse.World` itself touches no file of the loop.
 
-| W0 | Done when |
-|---|---|
-| 1. `keepverse-loop` merged in four repositories. **Done 2027-01-01**; a second playtest may still bring small fixes to `main` | `main` plays; branches gone |
-| **One actor** (the legion's session, [legion.md](legion.md) 12): one record for a species, no branch on hero or unit. It changes `Build`, `Minds`, `Offer` and `Save`, so it goes **before tasks 2 to 4**; tasks 5 to 8 run beside it | On `main` |
-| 2. A battle starts from a `Fight` (on each side at most 1 hero, 4 commanders and 8 stacks, their health, ground, land, hour, sky, where spoils come from); a contract is one maker of it | Save, resume and drop tests pass; `BattleLog` no longer names `Offer` |
-| 3. Hex, paths, lines of sight, random streams and the content reader move to `Keepverse.Kernel`, over any grid, streams keyed by text. **One random generator for both engines**: the algorithm of the old `SeededRng`, which 74 files of the old code and 39 of its tests use, with the handy calls of `RandomStream`. `Field.Radius` and `Field.Count` stop being constants | The old engine's sequences are the same to the last number. In the new game a save opens and an unfinished fight goes on, since a save holds its contracts whole; contracts drawn later differ from before, once; a field of radius 6 with 5 leaders and 8 stacks a side starts, as legion.md needs |
-| 4. Commands and pages register themselves, in C# and in the client; one list of screens. **Modules also bring the hub their contributors, channels and per-point rules** (`RpgRules`, `Words.Channels` are closed lists today); the hub still refuses to start when one is missing | A toy page and a toy channel are added without editing a `switch` or a list |
-| 5. The client's `board` folder: field, figures, labels, slips, picking, path marks, with the caps (420 pieces, 61 hexes of reach, 60 dashes) as arguments | The battle looks the same |
-| 6. Still mode: one frame on request | A picture within 5 seconds; one battle picture takes 18 today |
-| 7. Trial: 640 and 1,344 hexes near and far; shadows that follow the camera | Frame time, triangles, pieces and scene objects written down. Draw calls alone say nothing |
-| 8. CI checks `keepverse-game`; the determinism guard covers the new projects | Seen on the pull request |
+**W0 is done** (2027-01-01). What later waves stand on, and where it differs from what was planned:
+- `Keepverse.Kernel`: `Grid` (a hexagon of any radius, or a page of rows that maps onto squares), `Ways`, `RandomStream` (one for both engines), `Node` and `Book`.
+- `Fight` starts every battle; whoever made it settles it (`Fight.From`). 13 a side fight to the end on radius 6.
+- `IActorPart` brings channels, tags, per-point rules and a contributor; `IGamePart` brings pages, commands, fights and what a save keeps (`RunState.Kept`). No list names
+  them. `PartTests` has a toy of each. A pack names a system it cannot do without (`needs`).
+- Client: `src/board`, screens found by their folder, marks and pieces that make room by themselves instead of caps, shadows that follow the camera.
+- `?still` with `tools/play.py` (pictures) and `gk-core/scripts/play.py` (text). Auditors play in text first and use pictures for looks (owner).
 
 | W1 | Done when |
 |---|---|
@@ -426,9 +422,10 @@ Ready: the loop is on `main`. `Keepverse.World` itself touches no file of the lo
 | 4. Losses carried out of the fight | The Boars that got away are offered again on the board, exactly as many as they were. The player's dead are gone, and nothing falls from the sky (owner): **those who left the field may join**, by the old table of 3.3, from any enemy stack with no leader. The hub's number of bodies is only what a new hero starts with. Nothing caps a stack but souls, food and leadership. Healing mends the wounded body and never raises the dead (the old `StackBody.BoundHeal`, here with L1). Someone who has lost all troops can still win a Safe contract alone |
 | 5. One item from each part, giving a rule; never dropped by contracts | The fight with it is different |
 | 6. The chronicle in the save | A fight reads back right from its facts alone, as in evidence 11 |
-| 7. Wild legions offered on the contract board | Three auditors, as in evidence 1 |
+| 7. Wild legions in **the compendium**, the book about them, which also leads to them and keeps what was won: one for each of Safe, Even and Bold | Three auditors, as in evidence 1, on a tree with the legion's new growth |
 
-Nothing of W1 is thrown away later: W4 puts the same wild legions on the land. New records of W1 name none of
+Nothing of W1 is thrown away later: W4 puts the same wild legions on the land, and the compendium stays. Done of it: 1, 2, 3, 5, 6, and of 4 the wild side; the player's own
+losses and who may join come with legion L1. Parts tell how a body fell: fire spoils the hide, stone breaks the tusk. New records of W1 name none of
 the five attributes, because legion.md replaces them with twelve.
 
 ## 12. Risks
