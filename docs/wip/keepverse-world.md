@@ -330,7 +330,13 @@ spirit of the Monster Hunter series. Holding land, empire building and its map a
 is what leads to them. Loam, if it comes, is an optional mode of play, and is not in this release either. The reason:
 without this the game has little depth and its layers pile on top of each other.
 
-Trade with strongholds is therefore in the vision of this release, and no wave above plans it yet.
+**Logistics is the heart of the nomad age (owner, same day).** It was hidden inside loam and empire building before; with
+no empire it stands in the open. A band must bring units whose job is to carry. The same rule holds for a band of any
+size: a small one, under about 20 bodies, is simply a legion where each unit is one member. There is no party mode.
+The old rule worth keeping is in `architecture/empire-economy-ideal.md` section 10.4: carrying comes from porters and
+eating from everyone, so reach depends on the mix and not on the size.
+
+Trade with strongholds and logistics are therefore in the vision of this release, and no wave above plans them yet.
 
 **The PvZ edition.** The old strategy map, expeditions and delves are used only by the PvZ edition. Until the owner says whether that
 edition may lose them, they stay frozen: nobody builds on them and nobody deletes them. This blocks no wave.
