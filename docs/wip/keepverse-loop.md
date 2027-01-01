@@ -34,7 +34,14 @@ gk-web src/rpg    screens. Each mounts alone from one contract (props + client).
 - Branch `actor-on-board` proved a hero and stacks can share a board and measured the old attributes: six of
   twelve did nothing. We keep that lesson, not the code.
 
+Rules and content: [keepverse-rules.md](keepverse-rules.md). Delete it too; by then the data and code say it.
+
 ## Decisions
+- One `Build` describes every actor: body, level, scores, nodes, gear, captain. Hero, troops and enemies go
+  through the same contributors; a body without nodes says so.
+- A hit has no dice. Setups (pincer, charged, staggered) replace criticals, and the preview runs the real rules.
+- The client is a new package, `gk-web/web/keepverse-game`: a pop-up book. It plays alone on a fixture, and the
+  server is one adapter of its `GameClient` port.
 - A host declares its contributors; the hub refuses to start when one is missing or registered twice.
 - A contribution is a number, an action, a trigger or a tag, with an explicit scope and need.
 - Effects name tags, never skills. Attributes are the gate; every point must be felt.
