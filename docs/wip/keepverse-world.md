@@ -107,7 +107,8 @@ altar too. The old score places it on the old ladder of ten threats.
 - **A part comes only from its species** (owner). Two for each. Strongholds may not barter a part you have never won.
 - **Bodies that fell give the parts, and how they fell decides which**: a part's record names what spoils it. Fire spoils the hide.
 - **Gear from parts gives a rule, not a number.** "Your dash breaks stone." More push and more movement exist already.
-- **Gear climbs.** A finer part improves the item you wear; no dice, and the result is shown first.
+- **Gear climbs.** A finer part improves the item you wear; no dice, and the result is shown first. Each thing made is the tool that wins the finer part:
+  the Tusk Ram runs bodies down, and only those leave split tusks, which make it the Split Ram; the Coat makes them bleed, and only those leave bled hides.
 - **A set made from a species is enhanced with that species' material** (owner, 2026-09-13). W6 begins it with two worn pieces.
 - Crafted items are marked and never drop from contracts, where luck lives. Craft wherever the band camps.
 - **No species' rewards are best for everyone, and none can run out for good.** Two tests, in the same wave as crafting.
@@ -372,7 +373,7 @@ tests the fight as it will be, with several stacks and someone who may not obey.
 **If W1 is not fun, stop and change the fight** before any map is built. **If a wave grows too big, move a part to the next one, in this
 order, and drop none:** the sets, leap and pull, `beside`, the second recipe. Never late: prepared blows, leaving, saving, the reason for a refusal.
 
-**Content budget:** 5 species, 10 parts, 10 recipes, 14 things, 5 fortunes, 7 grounds, 5 laws, 8 rules, 3 kinds of quest, 2 recipes of land. A missing
+**Content budget:** 5 species, 10 parts, 10 recipes, a finer step (one part, one recipe) for at most 4 of them, 14 things, 5 fortunes, 7 grounds, 5 laws, 8 rules, 3 kinds of quest, 2 recipes of land. A missing
 drawing must fail, not fall back to the Spearman as it does now.
 
 ## 10. Evidence that closes the goal
@@ -427,7 +428,8 @@ Ready: the loop is on `main`. `Keepverse.World` itself touches no file of the lo
 Nothing of W1 is thrown away later: W4 puts the same wild legions on the land, and the compendium stays. Done of it: 1, 2, 3, 5, 6, and of 4 the wild side; the player's own
 losses and who may join come with legion L1, and the numbers are set once more after it. Parts tell how a body fell: fire spoils the hide, stone breaks
 the tusk. From the first playtest, where stepping aside cost nothing: a charge strikes friends in its way too, whoever holds a spear strikes it first, and one
-that meets nobody leaves its owner a strike; a wild legion left alone breeds, and a made thing is made anew at a higher level. New records of W1 name none of
+that meets nobody leaves its owner a strike; a wild legion left alone breeds. From the second, where nothing was left to earn after two fights and the Boars
+only ever hit each other: the finer step of 3.5; nobody walks into a friend's charge, a charge takes a run-up, and they come in more stacks. New records of W1 name none of
 the five attributes, because legion.md replaces them with twelve.
 
 ## 12. Risks
