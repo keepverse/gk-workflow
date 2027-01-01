@@ -5,20 +5,23 @@ Players do not follow this page. See [players.md](players.md).
 ## 1. RPG server
 
 ```powershell
-cd src\FusionRpg.Server
+cd gk-core\src\FusionRpg.Server
 dotnet run
 ```
 
 `http://127.0.0.1:5088/health` should return JSON.  
 If `wwwroot/index.html` exists, the UI is also at `http://127.0.0.1:5088`.
 
-SQLite: `bin/.../data/rpg-hot.sqlite` + `rpg-media.sqlite` (next to the running server).
+It loads the `fantasy` pack. For others, set `KEEPVERSE_PACKS` first, for example `fantasy,sunpetal`.
+
+SQLite: `rpg-hot.sqlite` + `rpg-media.sqlite` in `bin/.../data/packs/<first pack>/`, or `bin/.../data/` when the
+first pack is `sunpetal`. `FUSIONRPG_DATA` names another directory.
 
 ## 2. Web UI while editing
 
 ```powershell
-cd web\fusion-rpg-web
-npm install
+cd gk-web\web\fusion-rpg-web
+npm ci
 npm run dev
 ```
 
@@ -30,23 +33,23 @@ Build static files into the server (what players get):
 npm run build
 ```
 
-`vite.config.ts` writes to `src/FusionRpg.Server/wwwroot`.
+`vite.config.ts` writes to `gk-core/src/FusionRpg.Server/wwwroot`. Build with the same `KEEPVERSE_PACKS` the server runs on.
 
 ## 3. Injector
 
 ```powershell
 $env:FUSIONRPG_GAME_DIR = "<your game folder with BepInEx\core and BepInEx\interop>"
-dotnet build src\FusionRpg.Injector.BepInEx\FusionRpg.Injector.BepInEx.csproj -c Release
-# or: python scripts\deploy-play.py
+dotnet build gk-fusion\src\FusionRpg.Injector.BepInEx\FusionRpg.Injector.BepInEx.csproj -c Release
+# or: python gk-fusion\scripts\deploy-play.py
 ```
 
 MelonLoader twin (optional):
 
 ```powershell
 $env:FUSIONRPG_ML_GAMEDIR = "<Blooms-style MelonLoader pack>"  # e.g. Blooms 3.8.1 Game Files
-python scripts\deploy-play.py --loader-host MelonLoader
+python gk-fusion\scripts\deploy-play.py --loader-host MelonLoader
 # After a level lawn is open:
-.\scripts\smoke-melon-live.ps1
+python gk-core\scripts\smoke_melon_live.py
 ```
 
 LIVE Pass/Fail: [`melon-live-checklist.md`](melon-live-checklist.md). Leave `FUSIONRPG_SIM` and `FUSIONRPG_MELON_SKIP_HARMONY` unset.
@@ -56,11 +59,11 @@ Launch `PlantsVsZombiesRH.exe`. Config: `BepInEx/config/com.fusionrpg.injector.c
 
 ## 4. Player zip (self-contained launcher + server)
 
-From the repo root (needs .NET SDK + Node on the **dev** PC only):
+From the workspace root (needs .NET SDK + Node on the **dev** PC only):
 
 ```powershell
 $env:FUSIONRPG_GAME_DIR = "<your game folder>"
-.\scripts\publish-player.ps1
+python gk-core\scripts\publish_player.py
 ```
 Output: `dist/FusionRpg/FusionRpg.Launcher.exe` + `dist/FusionRpg/Server/` + `DropIntoGame/`.  
 Players unzip and double-click the launcher — no SDK, no Desktop Runtime, no Node.

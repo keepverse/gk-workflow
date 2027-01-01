@@ -2,7 +2,7 @@
 
 Thanks for helping. English is the docs language for architecture and runbooks. **FusionRpg** remains the internal module prefix and binary name; **Garden Keeper and his Multiverse** is the player-facing product name.
 
-Repo: https://github.com/letuhao/plant-vs-zombie-rise-of-summoner
+Workspace: https://github.com/keepverse/gk-workflow (code lives in the `gk-*` repositories inside it)
 
 ## Writing and commits
 
@@ -17,8 +17,8 @@ Agents follow [AGENTS.md](AGENTS.md).
 
 ## Quick start (developers)
 
-1. Clone this repo.
-2. Install [.NET 8 SDK](https://dotnet.microsoft.com/download) (and .NET 6 targeting pack for the Injector) and [Node 22](https://nodejs.org/) for the web UI.
+1. Clone this repo, then the `gk-*` repositories into it ([commands](docs/contributing/dev-setup.md#clone-and-build)).
+2. Install [.NET 8 SDK](https://dotnet.microsoft.com/download), Python 3.11+ and [Node 22](https://nodejs.org/) for the web UI.
 3. Read [docs/contributing/dev-setup.md](docs/contributing/dev-setup.md) and [docs/contributing/architecture-map.md](docs/contributing/architecture-map.md).
 4. Build / test:
 

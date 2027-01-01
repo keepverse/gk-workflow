@@ -4,20 +4,38 @@
 
 | Tool | Why |
 |---|---|
-| .NET 8 SDK | Server, Launcher, most tests |
-| .NET 6 targeting pack | Injector (`net6.0`) |
-| Node.js 22 / npm (matches CI) | Build `gk-web/web/fusion-rpg-web` into server `wwwroot` |
+| .NET 8 SDK | Server, Launcher, most tests. `net6.0` targets restore their targeting pack from NuGet |
+| Node.js 22 / npm (matches CI; 24 works too) | Build `gk-web/web/fusion-rpg-web` into server `wwwroot` |
+| Python 3.11+, callable as `python` | Scripts, and the guard tests that start them |
+| Windows | Launcher and Injector only |
 | Legal PVZ Fusion install with BepInEx | Injector compile refs (`BepInEx\core` + `BepInEx\interop`) |
 
 Players do **not** need any of these — they use the release zip.
 
 ## Clone and build
 
+This root has no solution file: each repository inside it builds on its own. Clone the root first, then
+the repositories into it.
+
 ```powershell
-git clone https://github.com/letuhao/plant-vs-zombie-rise-of-summoner.git
-cd plant-vs-zombie-rise-of-summoner
-dotnet build
+git clone https://github.com/keepverse/gk-workflow.git
+cd gk-workflow
+foreach ($r in 'core','web','forge','fusion','data','content','assets','tests','vcmi') { git clone "https://github.com/keepverse/gk-$r.git" }
+
+dotnet build gk-core/FusionRpg.slnx
 ```
+
+In bash: `for r in core web forge fusion data content assets tests vcmi; do git clone https://github.com/keepverse/gk-$r.git; done`
+
+Run the server and the web client: [local-dev.md](../runbook/local-dev.md).
+
+## Content packs
+
+The server and the web build read the packs named in `KEEPVERSE_PACKS`, in order, from `gk-data/packs`.
+Unset means `fantasy`. How packs combine: [gk-data README](../../gk-data/README.md).
+
+Generators, guards and engine tests are different: they work on one corpus, `sunpetal`, and
+`KEEPVERSE_PACK` (singular) points them at another.
 
 ## Line endings
 
@@ -61,7 +79,7 @@ $env:FUSIONRPG_GAME_DIR = "<your game folder>"
 Or run:
 
 ```powershell
-.\scripts\prepare-injector-refs.ps1
+python gk-core/scripts/prepare_injector_refs.py
 ```
 
 That downloads official BepInEx core into `artifacts\bepinex-refs` and copies interop from `FUSIONRPG_GAME_DIR` (or from `FUSIONRPG_INTEROP_ZIP_URL` in CI). Do **not** commit interop DLLs.
@@ -71,7 +89,7 @@ That downloads official BepInEx core into `artifacts\bepinex-refs` and copies in
 ```powershell
 $env:FUSIONRPG_GAME_DIR = "<your game folder>"
 $env:FUSIONRPG_VERSION = "1.0.0"   # optional
-.\scripts\publish-player.ps1
+python gk-core/scripts/publish_player.py
 ```
 
 Output: `dist/FusionRpg/` (zip this folder as `FusionRpg-win-x64.zip` for releases).
@@ -79,7 +97,7 @@ Output: `dist/FusionRpg/` (zip this folder as `FusionRpg-win-x64.zip` for releas
 Smoke before tagging:
 
 ```powershell
-.\scripts\smoke-player-pack.ps1
+python gk-core/scripts/smoke_player_pack.py
 ```
 
 See [player-pack-smoke.md](../testing/player-pack-smoke.md) and [release-prove.md](../runbook/release-prove.md).

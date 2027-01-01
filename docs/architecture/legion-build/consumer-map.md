@@ -57,11 +57,13 @@ morale/luck/spells, jousting situational bonus, world-side `Count` round-trip
 (`member-stack` member field), interactive move-by-move sessions (live battle roadmap
 in `battle-engine-ssot.md`).
 
-## Running on one pack (2026-12-31)
+## Which packs the server runs on (2027-01-01)
 
-`FUSIONRPG_PACK=<id>` (or `KEEPVERSE_PACK`) runs the server on that pack only, and
-`dotnet publish -p:KeepversePack=<id>` ships that pack with no fusion data. A feature whose
-corpus the manifest does not declare is off: the boot log says so and its routes answer 404
-`feature-not-in-pack` (`PackFeatureGate`). A declared corpus that is missing stops the boot.
-Nothing is borrowed from another pack, and each non-default pack keeps its own save directory.
-With no choice, or `fusion`, everything is as before. Proof: `PackOnlyBootTests`.
+`KEEPVERSE_PACKS=<id>,<id>` lists the packs, in order; unset means `fantasy`.
+`dotnet publish -p:KeepversePacks=<id>+<id>` ships those packs and makes them that build's default.
+Every pack is read through its manifest. A feature whose corpus no loaded pack declares is off: the
+boot log says so and its routes answer 404 `feature-not-in-pack` (`PackFeatureGate`). A declared corpus
+that is missing stops the boot. The legion routes serve the units of every loaded pack.
+
+How packs combine, and who owns the save: `gk-data/README.md`. Proof: `PackOnlyBootTests`,
+`ContentPackSelectionTests`.

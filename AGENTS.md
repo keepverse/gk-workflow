@@ -11,7 +11,7 @@ This root holds docs and shared tooling. Each folder below is its own git reposi
 | `gk-core` | Engine, data layer, server, balance numbers (public) |
 | `gk-web` | Browser client (public) |
 | `gk-forge` | Content generators, seedsmith (public) |
-| `gk-data` · `gk-content` | Content packs · original names and text (**private**) |
+| `gk-data` · `gk-content` | Content packs (public) · original names and text (**private**) |
 | `gk-assets` · `gk-tests` | Art pipeline · suites that span repositories |
 | `gk-fusion` · `gk-vcmi` | Optional bridges |
 
@@ -59,7 +59,7 @@ dotnet test gk-core/tests/<Touched>.Tests/<Touched>.Tests.csproj --filter FullyQ
 
 - **Generated data is never hand-edited** (`_meta.model` / `promptVersion` / `batch`). Fix the
   generator, regenerate, commit the diff.
-- **Private content stays in `gk-data` / `gk-content`.** Never copy it into a public repository.
+- **Content stays in `gk-data` / `gk-content`.** Never copy it into another repository.
 - **Everything except the game side works on Linux and Windows.** Build paths with the path library.
 - **New scripts are Python.** They fail with a clear message and a non-zero exit, never silently.
 - **Never commit** secrets, game binaries or machine-local paths.
