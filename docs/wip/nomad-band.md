@@ -22,12 +22,12 @@ Everything below is the lead's design, and may change if playing shows something
 
 ## 2. What the player does
 
-**Where next, what do we take, and what will it be worth there?** Hunting asks another question (which beast, and how), and
+**Where next, what do we take, and what will it be worth there?** The map asks another question (which creatures, and how to get at them), and
 empire building will ask a third (which land to hold). Keep them apart.
 
 1. Load the band: food, water, bait, room left for spoils. Someone has to carry it, and will fight worse for it.
 2. Take the road. Days pass, food and water shrink, the pack gets lighter.
-3. Fight or hunt. The Lancers are loaded, so they cannot run up. Drop the packs and fight free, or keep them safe.
+3. Fight, other bands or wild creatures alike. The Lancers are loaded, so they cannot run up. Drop the packs and fight free, or keep them safe.
 4. More spoils than room. Ore is heavy, hides are bulky, meat is both, a gem is neither. Choose.
 5. Reach a stronghold that craves what your last land was full of. Barter, rest, hear what the next one wants.
 6. Go on, because this land is hunted thin and this market has had enough of your tusks.
@@ -80,9 +80,9 @@ slow its own return or the finding of food. Otherwise heavy makes weak and weak 
 
 ## 5. The road and the strongholds
 
-- A seed makes a small web of places: hunting lands and strongholds, joined by roads with a length, a kind of ground and
-  water or none. It is a web, not a hex map. The land inside a hunting place belongs to the hunt's own work; until it is
-  there, a hunting place opens the contracts the game already has.
+- A seed makes a small web of places: wild lands and strongholds, joined by roads with a length, a kind of ground and
+  water or none. It is a web, not a hex map. What happens inside a wild land is the map plan's work; until it is
+  there, a wild land opens the contracts the game already has.
 - The web is the first small piece of the node world map the owner keeps for later. Build it so that map can take its place, and read
   [buried-maps.md](buried-maps.md) before writing movement or sight again.
 - **Barter only.** No gold, no sell price, no currency to hold. Goods have a worth the game knows and the player sees as a
@@ -90,8 +90,8 @@ slow its own return or the finding of food. Otherwise heavy makes weak and weak 
 - **Distance makes value.** A stronghold craves what its land lacks. **A market tires like a hunted land**: each unit of the
   same good is worth less, and it recovers with the days. One law for both.
 - Giving something and taking it back at one place always loses.
-- **A part of a beast you have never hunted cannot be bartered for** (the owner's rule: the right beast must be hunted).
-- **Standing** opens, step by step: more goods, requests for a hunt, rare makings. The last step, being given land, is
+- **A part of a creature you have never beaten cannot be bartered for** (the owner's rule: a part comes from the right creature only).
+- **Standing** opens, step by step: more goods, requests for a creature's parts, rare makings. The last step, being given land, is
   where the next age starts. It is not built and not shown.
 
 ## 6. Hard rules
@@ -120,7 +120,7 @@ water, strength.
 
 ## 8. Who else works here
 
-The hunt is [keepverse-world.md](keepverse-world.md): what happens **inside** one land. This plan is what happens
+The map plan is [keepverse-world.md](keepverse-world.md): what happens **inside** one land, with its wild creatures. This plan is what happens
 **between** lands, and what the band carries and spends everywhere. [legion.md](legion.md) is who joins the
 band, who leads whom, and how they grow.
 None waits for another. What several need is built once, by whoever arrives first after the loop is on `main`, as its own
@@ -129,15 +129,15 @@ small change.
 | Shared thing | One meaning | Owner |
 |---|---|---|
 | A band of several stacks (`Run/Offer.cs` allows one hero and one troop) | A commander, up to 4 members and 8 stacks, and at most 10 legions split off, as [legion.md](legion.md) defines them, in fights and on the road | First to arrive |
-| The clock | One turn is one day, and in it the player plays all their legions, each with its own effort, in any order, until they end the day, as the hunt defines it (4.1). On the road the same | First to arrive |
-| Commands and pages that register themselves | The hunt's W0, task 4 | First to arrive |
-| The screen's `board` folder (field, figures, labels, picking) | The hunt's W0, task 5 | First to arrive |
-| A hunting place on the road | It opens one forged page of the hunt, chosen by the land of the place | The road here, the page there |
-| Camp | It travels with the band. On a page it stands where the band stopped | The hunt draws it, this plan moves it |
-| Effort | The one cost of moving and working. Each legion has its own for the day, and it is paid from stamina once that pool exists. There is no second count of steps | The hunt counts it; burden, which lowers it, is here |
+| The clock | One turn is one day, and in it the player plays all their legions, each with its own effort, in any order, until they end the day, as the map plan defines it (4.1). On the road the same | First to arrive |
+| Commands and pages that register themselves | The map plan's W0, task 4 | First to arrive |
+| The screen's `board` folder (field, figures, labels, picking) | The map plan's W0, task 5 | First to arrive |
+| A wild land on the road | It opens one forged page of the map plan, chosen by the land of the place | The road here, the page there |
+| Camp | It travels with the band. On a page it stands where the band stopped | The map plan draws it, this plan moves it |
+| Effort | The one cost of moving and working. Each legion has its own for the day, and it is paid from stamina once that pool exists. There is no second count of steps | The map plan counts it; burden, which lowers it, is here |
 | Stamina | How long the band can go on | Here |
-| Wounds that last | Health kept between fights. The hunt needs it first (its W1); it becomes the `hp` pool here | First to arrive |
-| Goods | One kind of record with weight and size. Parts of beasts, fire pots and other keys are goods and take room | The record here; the hunt adds its own |
+| Losses and wounds that last | The fallen stay fallen, and health is kept between fights. The map plan needs it first (its W1); it becomes the `hp` pool here | First to arrive |
+| Goods | One kind of record with weight and size. Parts of creatures, fire pots and other keys are goods and take room | The record here; the map plan adds its own |
 | A merchant met on a page | The same barter as a stronghold | Here |
 | Species | Who joins is legion.md's; `load`, `slots` and what they eat are here | Split |
 | Folders | `gk-core/src/Keepverse.Band` and its tests; the screens `band`, `road`, `stronghold` in `gk-web/web/keepverse-game`; new files in the pack. An own worktree, never the shared checkout | Here |
