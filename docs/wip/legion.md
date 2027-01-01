@@ -23,14 +23,16 @@ separate goal any more.
 - **13 places, fixed:** 1 hero, 4 members, 8 stacks, like the 7 of VCMI. **The 1 and the 4 are for unique actors only:** a legion with no
   hero and no member has its 8 stack places and nothing more, however few its bodies are. War machines, tents, ammo
   carts and summoned stacks are outside the 13. Commander and members deploy behind, stacks in front.
-- **The dead stay dead, and a hunt is a legion fight like any other:** one combat, one set of rules. That a unique member called at the altar is
+- **There is one fight: legion against legion.** At most 1 hero, 4 commanders and 8 stacks on **each** side. Going after beasts is not a mode, a
+  concept or a set of rules. Wild creatures are a legion too: stacks of one body or more, mostly with nobody to lead them.
+- **The dead stay dead.** That a unique member called at the altar is
   only wounded is an older ruling of the owner's, kept here as a proposal.
 
 The numbers and formulas below are the lead's, and change when playing shows something better.
 
 ## 2. What the player asks here
 
-**Who comes with us, who leads whom, and who gets what we won?** The hunt asks which beast and how; the road asks where next and
+**Who comes with us, who leads whom, and who gets what we won?** The map asks where to go and whom to fight; the road asks where next and
 what to carry ([nomad-band.md](nomad-band.md)). Keep the three apart.
 
 1. A fight is won. Souls come in. Six Spearmen did not come back.
@@ -87,7 +89,7 @@ need[a]         = bodies x requirement[a]                                      f
   3 marauder, 4 raider, **5 warden**, 6 scourge, 7 tyrant, 8 harbinger, 9 cataclysm, 10 calamity. VCMI runs to 7 with a few at 8 and 10; ten
   leaves room to grow, because a rung added later means balancing everything again. A species is placed by the old score (toughness 600,
   damage 400, price 400 per mille); only its edges are fitted again to this pack's numbers, when there are species enough to fit them.
-- **The other two ladders of ten stay as well**: rarity (chaff to almanac) is how hard a species is to call; rank is what it is to a hunter,
+- **The other two ladders of ten stay as well**: rarity (chaff to almanac) is how hard a species is to call; rank is its name and standing,
   read from the old grid of threat and rarity, a name and a gate, never a strength.
 - **Share** is the species' base aptitudes above 1. The ones are left out: if they counted, a dragon would also ask 100 of each of the
   other eleven, and a pure Might hero could lead a single one.
@@ -133,7 +135,7 @@ With nobody to lead it a legion has 25%, unless it is small enough to need no on
   for machines. If all three kinds are wanted later, radius 7 has 9 and 8.
 - **A unique actor weighs as much as a stack.** Stacks will hold dozens, and a hero is one body: today its blows and its health are
   one body's, and it dies at once among them (section 13). `stature` is a hub number that grows with level: health is multiplied by it and
-  blows land as if that many struck. Hero, members, the enemy's leaders and beasts all have it. It is a curve in the pack, not a second
+  blows land as if that many struck. The hero and the commanders of either side have it. A wild creature needs none: it comes as a stack, and its count does that work. It is a curve in the pack, not a second
   rule for heroes.
 - **Stacks fight by themselves.** Each leader gives one order to its stacks (advance, hold, guard, focus on this one) and they follow
   it with the mind their unit already has. The player may take any stack over at any time. Without this a full fight is far too long.
@@ -151,7 +153,7 @@ With nobody to lead it a legion has 25%, unless it is small enough to need no on
 What the owner decided of this is in section 1. So is the row on orders. The rest of this section is the lead's proposal until the owner has said yes.
 
 **Everything the player owns stands in some legion.** There is no reserve and no store: what does not march stays in camp as a legion of
-its own, and eats there. A hunting party is a small legion, by the same rules, with no mode of its own.
+its own, and eats there. A small party sent out is a small legion, by the same rules.
 
 | | Rule |
 |---|---|
@@ -162,7 +164,7 @@ its own, and eats there. A hunting party is a small legion, by the same rules, w
 | Join | Where both stand in the same place. It goes back into a stack of its species as a **veteran**: it counts as a body, keeps its name, and can be called out again without paying twice. Stacks that join average their experience; if they chose different paths, one is chosen for both |
 | Death | A promoted unit that dies is gone, in command or as a veteran. Veterans stand at the back of their stack and fall last, and the screen says how many bodies stand before them |
 | Small | Under 80 bodies in all stacks of the legion together, units of tier 1 to 4 need no commander and obey fully, led or not. Tier 5 and up always ask for their mastery, and without a leader have 25%. 40 and 39 are small; 40 and 40 are not. Without a leader it has the 8 stack places only |
-| Orders | As fleets are led in Endless Space (the owner's answer to the hunt): one turn is one day, and in it the player plays all their legions, in any sequence, and may take one up again. A long path and standing orders go on by themselves; then the player ends the day. No legion thinks for itself. The day and the movement are the hunt's ([keepverse-world.md](keepverse-world.md) 4.1) |
+| Orders | As fleets are led in Endless Space (owner): one turn is one day, and in it the player plays all their legions, in any sequence, and may take one up again. A long path and standing orders go on by themselves; then the player ends the day. No legion thinks for itself. The day and the movement are the map plan's ([keepverse-world.md](keepverse-world.md) 4.1) |
 | The list | All legions in one list: where each stands, its size, who leads it, what it is doing. Splitting and joining are done there, between legions that stand in one place |
 
 ## 8. Who joins, and how they grow
@@ -195,7 +197,7 @@ is much. What changes is only what needs land, which a band of nomads has not.
 | Traditions | Earned from what this legion has done, in ranks without a top | L7 |
 | Doctrine | One for a legion: a gift in the fight, a price on the road (march, hunger, sight or load) | L7 |
 | Cohesion | One element gains, three or more lose | L7 |
-| Stances, standing orders | March, scout, hold, escort; an order that repeats itself | L7, on the hunt's map |
+| Stances, standing orders | March, scout, hold, escort; an order that repeats itself | L7, on the map |
 | War machines, tents, ammo carts | One of each kind, outside the 13 places (the owner's list) | L7 |
 | A price for each further legion | On a curve, not a wall | in food, with nomad-band.md |
 | Titles | A lasting one for a survivor | with the titles program |
@@ -213,10 +215,10 @@ stay with the legion that keeps its commander, a new legion starts with none, an
 
 - **Souls** come from fights. Rivals for them: call, refill, promote, fuse, a place for one more member, a ritual.
 - Loading a save changes no call. No real money, no real time.
-- **Few species, about 10**, each deep: the mechanisms are many, the records are not. The 8 drawn units are the spirits of soldiers; beasts are
-  shared with the hunt, which draws them.
+- **Few species, about 10**, each deep: the mechanisms are many, the records are not. The 8 drawn units are the spirits of soldiers; wild
+  creatures of the map plan are units like any other and can be called too.
 - **Nobody is ever stuck.** Camp always has a few plain bodies for free, and a lone hero can win a Safe contract.
-- Where souls and recruits come from is a port, so that the hunt and the road can add sources. Each member and stack says where it is.
+- Where souls and recruits come from is a port, so that the map and the road can add sources. Each member and stack says where it is.
 - **Levels have no hard end**, as the old design ruled. The loop stops at 10 for its first release; L5 opens it, and then 100 Might is a real number.
 
 ## 9. Hard rules
@@ -232,19 +234,20 @@ stay with the legion that keeps its commander, a new legion starts with none, an
 ## 10. Who else works here
 
 Own worktree, never the shared checkout. Waves L1 to L4 add new folders only: `Keepverse.Legion` and its tests, its screens with their
-fixtures, its files in the pack. They wait for nobody. L5 joins them to the game after the hunt's W0 and W1,
+fixtures, its files in the pack. They wait for nobody. L5 joins them to the game after W0 and W1 of the map plan
+([keepverse-world.md](keepverse-world.md)),
 because L5 and W1 both change the battle and go one after the other.
 
 | Shared thing | Owner |
 |---|---|
 | What an aptitude does in a fight; the six pairs of defence and break | `combat-depth-debt.md`. Neither goal waits for the other |
-| A fight with stacks on both sides | The hunt's W0, task 2. It must take 5 leaders and 8 stacks a side |
-| The `board` folder and a field of any size | The hunt's W0, tasks 3 and 5. Radius 6 is asked for here |
+| A fight with stacks on both sides | The map plan's W0, task 2. It must take 5 leaders and 8 stacks a side |
+| The `board` folder and a field of any size | The map plan's W0, tasks 3 and 5. Radius 6 is asked for here |
 | `load`, `slots`, food, wounds that last | nomad-band.md. Every member and stack eats and carries, so a large legion has its price there, not as a tribute here |
-| Who goes on a hunt | Any legion the player splits off. It opens an ordinary legion fight; the hunt owns only what size costs on the map |
-| Marks that keep their aim, breaks, leaving over the rim | Rules of the one combat, built in the hunt's W1. Any enemy may use them, and L5 finds them there |
-| Several legions in one world, one day for all | Each has a place. The hunt's world and nomad-band's road keep them; splitting and joining are here |
-| Beasts and their drawings | The hunt |
+| Wild legions: where they stand, what they want, how far a party is heard | The map plan. The fight itself is the one of this plan |
+| Marks that keep their aim, breaks, leaving over the rim | Rules of the one combat, built in the map plan's W1. Anyone may use them, and L5 finds them there |
+| Several legions in one world, one day for all | Each has a place. The map and nomad-band's road keep them; splitting and joining are here |
+| Wild units and their drawings | The map plan. They are records like any unit: price, tier, share, mind |
 
 ## 11. Waves
 
@@ -262,7 +265,7 @@ fixture, as every screen of the client can.
 | **L7 Colours** | tell one legion from another | Standard, traditions, doctrine, cohesion, stances, standing orders, machines |
 | **L8 One more** | not want to stop | First ten minutes, balance, sound, the dullest point of every wave fixed |
 
-**L5 comes next as soon as the hunt's W0 and W1 are on `main`, whatever wave is running here.** If W1 grows long or stops the hunt, L5
+**L5 comes next as soon as the map plan's W0 and W1 are on `main`, whatever wave is running here.** If W1 grows long or stops, L5
 does not wait for it. Systems that are deep and joined to nothing are what
 this project suffered from before.
 
@@ -280,7 +283,7 @@ does not fit). Never late: a warning before disobedience, the fixed requirement,
    "Mighty Dragon: 3 of 2, it will act alone every third turn".
 
 **L5 in detail**
-1. The legion registers its contributor, `mastery.*`, `unruly` and its per-point rule with the hub. The hunt's W0, task 4, opens `RpgRules` for
+1. The legion registers its contributor, `mastery.*`, `unruly` and its per-point rule with the hub. The map plan's W0, task 4, opens `RpgRules` for
    that; the hub still refuses to start when a named system is missing.
 2. Twelve records replace five. This is moving data, not new rules: 9 skills, 15 nodes, 6 affixes, 3 presets. Old saves open with their points
    given back. Three postures of four on the creation, hero and tree screens.
@@ -321,7 +324,7 @@ Greedy player on a throwaway copy of the real rules, heroes of level 5. A hint, 
 
 | Risk | Answer |
 |---|---|
-| Built apart, never joined | L5 jumps the queue the day the hunt's W1 is on `main`, or sooner if W1 drags |
+| Built apart, never joined | L5 jumps the queue the day the map plan's W1 is on `main`, or sooner if W1 drags |
 | An aptitude that only leads feels empty | The sheet says so plainly; species that ask for it make it worth points from the first day |
 | Ten legions are ten times the work | None must be split; camp holds what is not wanted; small ones need no commander and no care |
 | Small parties dodge mastery | Tier 5 and up ask for it at any number |
