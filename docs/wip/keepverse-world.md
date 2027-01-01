@@ -39,8 +39,12 @@ Two or three clashes of a few rounds each. A beast that has had enough leaves ov
 for a place it likes. Between clashes the player chooses: **chase** (it is tired, and so are you), **prepare** the ground
 where it is going, or **rest** (it heals as well). The land between clashes is what you prepare; that is what the map is for.
 
+**A clash is a legion fight, nothing else** (owner): hunting opens the same combat as war, on the same board, with the same rules for
+everyone in it. **The dead stay dead**, on a hunt as in any fight; unique members are wounded, as [legion.md](legion.md) has it. So a chase
+costs bodies, and turning back with what you have is a real choice.
+
 ### 3.2 What the battle must learn
-The fight stays the one battle engine. These rules are new, and W1 builds the first four. Damage steps are not touched
+These rules are new, and they belong to the combat itself: any enemy may mark, break or leave, not only a beast, and W1 builds the first four. Damage steps are not touched
 (dodge, crit, parry and elements are `combat-depth-debt.md`).
 
 | Rule | Why | Today |
@@ -408,9 +412,9 @@ the five attributes, because legion.md replaces them with twelve.
 | A whole legion buries one beast | Noise: it hears them and is gone (3.6). W1 is played with today's small band, so it does not wait |
 | Two agents in one repository | One worktree each; what is shared is in `nomad-band.md` section 8 |
 
-## 13. Decided elsewhere, and waiting
+## 13. Decided by the owner
 
 - **Who goes on a hunt**: any legion the player splits off ([legion.md](legion.md) section 1). What its size costs is ours, in 3.6.
-- **Waiting for the owner, asked by the legion's session:** whether troops lost on a hunt stay dead. Needed before W4.
+- **The dead stay dead, and a hunt is a legion fight** (owner): 3.1.
 - **One land here, many lands later.** The adventure map is one region. The node world map that joins regions is buried for the future
   ([buried-maps.md](buried-maps.md)), together with the delve.
