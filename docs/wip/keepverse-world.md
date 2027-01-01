@@ -404,11 +404,11 @@ drawing must fail, not fall back to the Spearman as it does now.
 
 ## 11. W0 and W1 in detail
 
-Ready once the loop's agent has finished. `Keepverse.World` itself touches no file of the loop.
+Ready: the loop is on `main`. `Keepverse.World` itself touches no file of the loop.
 
 | W0 | Done when |
 |---|---|
-| 1. `keepverse-loop` pushed and merged in four repositories, in dependency order. **First** | `main` plays; branches gone |
+| 1. `keepverse-loop` merged in four repositories. **Done 2027-01-01**; a second playtest may still bring small fixes to `main` | `main` plays; branches gone |
 | **One actor** (the legion's session, [legion.md](legion.md) 12): one record for a species, no branch on hero or unit. It changes `Build`, `Minds`, `Offer` and `Save`, so it goes **before tasks 2 to 4**; tasks 5 to 8 run beside it | On `main` |
 | 2. A battle starts from a `Fight` (on each side at most 1 hero, 4 commanders and 8 stacks, their health, ground, land, hour, sky, where spoils come from); a contract is one maker of it | Save, resume and drop tests pass; `BattleLog` no longer names `Offer` |
 | 3. Hex, paths, lines of sight, random streams and the content reader move to `Keepverse.Kernel`, over any grid, streams keyed by text. **One random generator for both engines**: the algorithm of the old `SeededRng`, which 74 files of the old code and 39 of its tests use, with the handy calls of `RandomStream`. `Field.Radius` and `Field.Count` stop being constants | The old engine's sequences are the same to the last number. In the new game a save opens and an unfinished fight goes on, since a save holds its contracts whole; contracts drawn later differ from before, once; a field of radius 6 with 5 leaders and 8 stacks a side starts, as legion.md needs |
