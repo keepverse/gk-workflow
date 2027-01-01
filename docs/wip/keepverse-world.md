@@ -44,6 +44,11 @@ creatures has no mode, no rules and no name of its own.
   Wyrm is a stack of one. Count does the scaling, so no creature gets a health of its own to suit the party.
 - **The dead stay dead, on both sides.** What is left of a wild legion may ask to join, or still stands on the land, as many as it was, and breeds
   again with time. Going after it is simply another fight, with what each side has left.
+- **One wild count is split into stacks when the fight starts**, as in VCMI (`CGCreature::getNumberOfStacks`): it has more bodies than you, it
+  comes from many sides; it has fewer, it huddles. Starting values by the strength of the one who comes over its own: under half 8 stacks, under 1 6, under 1.5
+  4, under 2 3, more 2; never more stacks than bodies. The count itself does not change, and the screen says the number before the fight.
+- **Rout is not leaving.** A beaten legion that still has someone alive falls back the way it came and loses a day (the old `FallBack`); one that
+  was ordered off the field keeps its day and its orders. Wild ones fall back towards home.
 - **A stack that walks away from its legion** ([legion.md](legion.md) 5) stands on the land from then on, with its gear, like any wild legion: neutral or
   hostile, to be talked back or fought. It has no home, so it roams.
 - The fight's form with full legions, its field and its commands belong to [legion.md](legion.md).
@@ -125,7 +130,8 @@ it fits the camera whole, and a smaller land is denser. The size is a number in 
   noticed you, which answer at once.
 - **A far path keeps its order**: it goes on by itself at the end of each day until it arrives, or something new is seen.
 - **Standing orders**, so that many legions are no chore: rest, guard this place, creep, work until done. A legion does nothing it was not
-  told; there is no mind behind it.
+  told; there is no mind behind it. The old specs decide the rest (`legion-build/spec-standing-orders.md`, `spec-escort-stance.md`): orders are of a closed set of
+  kinds and go in as ordinary commands; an order given today wins over a standing one; a blocked order waits; an escort never outruns its charge.
 - **The player ends the day.** Waiting orders run, then the land takes its turn: creatures, laws, then the GM for the new day, and effort is
   full again. The button says how many legions still have something to do, and goes to the next one.
 - **A fight costs effort like any other deed**, a third of a day, so those who left the field can be caught the same day, if they did not run far.
@@ -200,7 +206,7 @@ creatures; GM adds and removes things and creatures, sets the weather's turn, an
 only and draws from `(seed, page, law, day, place)`.
 - **Weather is two words, dry or wet,** pure from seed and day, so a forecast is honest.
 - **Spread** collects its sources before it changes anything.
-- **Breed**: a wild stack grows by a tenth each week, as far as its zone feeds it; taking is faster than healing. An emptied home counts up, then a newcomer walks in from the edge of the page, one
+- **Breed**: a wild stack grows by a tenth each week, as far as its zone feeds it, and the fraction is kept, or small ones would never grow; taking is faster than healing. An emptied home counts up, then a newcomer walks in from the edge of the page, one
   that suits the land. A species some recipe needs always returns within a stated number of days.
 - What moves on hexes is stepped day by day; plain amounts are stored with their day and computed on reading.
 
@@ -312,6 +318,8 @@ State: **W** works, **U** built and never wired, **D** only designed. Paths are 
 | `Guard.Tests/WorldDeterminismGuardTests` | W | Pointed at the new projects | W0 |
 | `World/Intel` Visibility, IntelRecorder, IWorldView, IntelSeed | W | Creep, memory with age, one believed view, opening rumours | W2 |
 | `World/Turn` TurnEngine, WorldCommandAdmission | W | Fixed order of phases, refusals with a code | W2 |
+| `World/Turn/BattleApplication` FallBack | W | Rout: back the way it came, a day lost | W2 |
+| `legion-build/` standing orders, escort and stances; `World/Movement/LaneCost` stances | D, W | March, scout, hold, escort; orders that repeat themselves | W2, escort W4 |
 | `Delve/Roll` streams and graph validation; dungeon layouts | U | A stream per pass, the checks, recipes in words | W2-W3 |
 | `World/Loam` spread and WildSpawnRoller; `economy-principles.md` P9 | W, D | Collect then change; home-ground weight; taking faster than healing | W3-W5 |
 | `WorldSim/LazyWorldCore.CulledAt`, `WeatherCore` | U | Amount and day computed on reading; weather by seed and day | W5 |
@@ -358,6 +366,9 @@ One wave is one branch per repository, one pull request, one CI run, one playtes
 | **W6 Worth another evening** | go deeper, bait, ambush, face the Wyrm, play a second kind of land | Higher threats; sets enhanced with their material; second recipe; first ten minutes; sound; the dullest point of each wave fixed | - |
 | **W7 Seams** | - | One small system plugged in without touching the others; the page shown through `gk-vcmi` with a fake server | `gk-vcmi`'s need for the old engine |
 
+**Order with [legion.md](legion.md) 13** (proposed to the owner): the loop on `main`; One actor; W0 tasks 2 to 4; legion L1, thin and in the real game; W1. So W1
+tests the fight as it will be, with several stacks and someone who may not obey. If L1 grows long, W1 goes first: it needs nothing of L1 but the rule of healing.
+
 **If W1 is not fun, stop and change the fight** before any map is built. **If a wave grows too big, move a part to the next one, in this
 order, and drop none:** the sets, leap and pull, `beside`, the second recipe. Never late: prepared blows, leaving, saving, the reason for a refusal.
 
@@ -400,7 +411,7 @@ Ready once the loop's agent has finished. `Keepverse.World` itself touches no fi
 | 1. `keepverse-loop` pushed and merged in four repositories, in dependency order. **First** | `main` plays; branches gone |
 | **One actor** (the legion's session, [legion.md](legion.md) 12): one record for a species, no branch on hero or unit. It changes `Build`, `Minds`, `Offer` and `Save`, so it goes **before tasks 2 to 4**; tasks 5 to 8 run beside it | On `main` |
 | 2. A battle starts from a `Fight` (on each side at most 1 hero, 4 commanders and 8 stacks, their health, ground, land, hour, sky, where spoils come from); a contract is one maker of it | Save, resume and drop tests pass; `BattleLog` no longer names `Offer` |
-| 3. Hex, paths, lines of sight, random streams and the content reader move to `Keepverse.Kernel`, over any grid, streams keyed by text. `Field.Radius` and `Field.Count` stop being constants | Same seeds, same battles as before; a field of radius 6 with 5 leaders and 8 stacks a side starts, as legion.md needs |
+| 3. Hex, paths, lines of sight, random streams and the content reader move to `Keepverse.Kernel`, over any grid, streams keyed by text. **One random generator for both engines**: the algorithm of the old `SeededRng`, whose 39 test files pin it, with the handy calls of `RandomStream`. `Field.Radius` and `Field.Count` stop being constants | The old engine's sequences are the same to the last number. In the new game a save opens and an unfinished fight goes on, since a save holds its contracts whole; contracts drawn later differ from before, once; a field of radius 6 with 5 leaders and 8 stacks a side starts, as legion.md needs |
 | 4. Commands and pages register themselves, in C# and in the client; one list of screens. **Modules also bring the hub their contributors, channels and per-point rules** (`RpgRules`, `Words.Channels` are closed lists today); the hub still refuses to start when one is missing | A toy page and a toy channel are added without editing a `switch` or a list |
 | 5. The client's `board` folder: field, figures, labels, slips, picking, path marks, with the caps (420 pieces, 61 hexes of reach, 60 dashes) as arguments | The battle looks the same |
 | 6. Still mode: one frame on request | A picture within 5 seconds; one battle picture takes 18 today |
@@ -412,7 +423,7 @@ Ready once the loop's agent has finished. `Keepverse.World` itself touches no fi
 | 1. Prepared blows with shapes that keep their aim, as a field of the skill's record; a charge that meets stone | The Boars miss a player who stepped aside, and the screen showed the line |
 | 2. Leaving the field: by a creature's trait, and by the player's order | A side with nobody left on the field has lost it; those who left are alive, and parts come only from the fallen; the preview says who will leave |
 | 3. The Boar: one species record, one prepared charge, two parts, its drawing. Until there are zones, the contract's Safe, Even or Bold is the strength that sets the count | 4 against a few and 40 against many are both fair, with nothing changed but the counts. A Boar can be made a hero |
-| 4. Losses carried out of the fight | The Boars that got away are offered again on the board, exactly as many as they were. The player's dead are gone, and nothing falls from the sky (owner): **those who left the field may join**, by the old table of 3.3, from any enemy stack with no leader. The hub's number of bodies is the most a stack can hold, no longer what it starts with. Someone who has lost all troops can still win a Safe contract alone |
+| 4. Losses carried out of the fight | The Boars that got away are offered again on the board, exactly as many as they were. The player's dead are gone, and nothing falls from the sky (owner): **those who left the field may join**, by the old table of 3.3, from any enemy stack with no leader. The hub's number of bodies is only what a new hero starts with. Nothing caps a stack but souls, food and mastery. Healing mends the wounded body and never raises the dead (the old `StackBody.BoundHeal`, here with L1). Someone who has lost all troops can still win a Safe contract alone |
 | 5. One item from each part, giving a rule; never dropped by contracts | The fight with it is different |
 | 6. The chronicle in the save | A fight reads back right from its facts alone, as in evidence 11 |
 | 7. Wild legions offered on the contract board | Three auditors, as in evidence 1 |
@@ -433,8 +444,8 @@ the five attributes, because legion.md replaces them with twelve.
 | Rules feed each other without end | Stated depth, budgets, 100 days over 1,000 seeds |
 | A species dies out and its recipe with it | Newcomers from the edge, within a stated number of days |
 | Hexes leak on a square grid, diagonally between two blocked hexes | The adapter closes the gap or reports it |
-| Two agents change the battle at once: W1 here, L5 in legion.md | One after the other, agreed: W0, then W1, then L5. If W1 grows long or stops this plan, L5 goes next and does not wait for W2. L1 to L4 wait for nobody |
-| A full legion walks over everything near camp | It is noticed and they flee (3.6); deeper lands hold full wild legions. W1 is played with today's small band, so it does not wait |
+| Two agents change the battle at once: W1 here, L1 and L5 in legion.md | One after the other, in the order of section 9. Whichever grows long lets the other go first |
+| A full legion walks over everything near camp | It is noticed and they flee (3.6); deeper lands hold full wild legions. W1 is played with what L1 can lead |
 | A rule for creatures only creeps in | Evidence 13: one `Fight`, every gain used by both sides |
 | Two agents in one repository | One worktree each; what is shared is in `nomad-band.md` section 8 |
 
