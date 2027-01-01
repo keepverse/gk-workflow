@@ -142,10 +142,10 @@ would let a bow pull like a hook.
 | Shock | Forked Spark | Strikes everyone in that water |
 | Smash | Shoulder Charge | The stone you could have used in the fight |
 | Pull, Leap | Hookline, Slipstep | For rewards and short cuts, never the only key |
-| **Work**: cut, dig, haul | The troops; Command makes it quick | Time, and it is heard |
+| **Work**: cut, dig, haul | The stacks; a hub number, `work`, makes it quick | Time, and it is heard |
 
 **Every starting build has two verbs.** Today the Kiln has three and the Captain only Pull, which is why Work belongs to the
-troops. A verb you lack is shown with what would give it. Each gate has two keys that **leave different land behind**, one of
+stacks. [legion.md](legion.md) replaces the five attributes with twelve and deals the presets again; this rule holds for those too. A verb you lack is shown with what would give it. Each gate has two keys that **leave different land behind**, one of
 them anyone's. Ember burns a beast by its share of health, which would make fire the answer to everything: beasts take less.
 
 ## 5. The world that lives
@@ -376,9 +376,14 @@ The choice between clashes is a small page that W4 replaces with the land. Every
 | Rules feed each other without end | Stated depth, budgets, 100 days over 1,000 seeds |
 | A beast dies out and its recipe with it | Newcomers from the edge, within a stated number of days |
 | Hexes leak on a square grid, diagonally between two blocked hexes | The adapter closes the gap or reports it |
+| Two agents change the battle at once: W1 here, L5 in legion.md | One after the other. Proposed: W0, then W1, which is short and may stop the plan, then L5. L1 to L4 wait for nobody meanwhile |
+| A band of 4 members and 8 stacks buries one beast | Section 13. W1 is played with today's small band, so it does not wait |
 | Two agents in one repository | One worktree each; what is shared is in `nomad-band.md` section 8 |
 
 ## 13. Still waiting for the owner
 
+- **Who goes on a hunt.** legion.md lets a band field 4 unique members and 8 stacks. Twelve against one Boar is not a hunt. Proposed: **the
+  members fight the beast; the stacks work the land** around it, blocking its ways out, digging, cutting, carrying and keeping the camp.
+  It is no second mode: the ground of a hunt has four places, and a war has more. Needed before W4, not before W1.
 - The old strategy map, expeditions and delves are used only by the PvZ edition. Until the owner says whether it may lose them, nobody
   builds on them and nobody deletes them. This blocks no wave.
