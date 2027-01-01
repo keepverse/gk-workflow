@@ -345,8 +345,8 @@ Ready once the loop's agent has finished. `Keepverse.World` itself touches no fi
 |---|---|
 | 1. `keepverse-loop` pushed and merged in four repositories, in dependency order. **First** | `main` plays; branches gone |
 | 2. A battle starts from a `Fight` (stacks on both sides, their health, ground, land, hour, sky, where spoils come from); a contract is one maker of it | Save, resume and drop tests pass; `BattleLog` no longer names `Offer` |
-| 3. Hex, paths, lines of sight, random streams and the content reader move to `Keepverse.Kernel`, over any grid, streams keyed by text | Same seeds, same battles as before |
-| 4. Commands and pages register themselves, in C# and in the client; one list of screens | A toy page is added without editing a `switch` |
+| 3. Hex, paths, lines of sight, random streams and the content reader move to `Keepverse.Kernel`, over any grid, streams keyed by text. `Field.Radius` and `Field.Count` stop being constants | Same seeds, same battles as before; a field of radius 6 with 4 members and 8 stacks a side starts, as legion.md needs |
+| 4. Commands and pages register themselves, in C# and in the client; one list of screens. **Modules also bring the hub their contributors, channels and per-point rules** (`RpgRules`, `Words.Channels` are closed lists today); the hub still refuses to start when one is missing | A toy page and a toy channel are added without editing a `switch` or a list |
 | 5. The client's `board` folder: field, figures, labels, slips, picking, path marks, with the caps (420 pieces, 61 hexes of reach, 60 dashes) as arguments | The battle looks the same |
 | 6. Still mode: one frame on request | A picture within 5 seconds; one battle picture takes 18 today |
 | 7. Trial: 640 and 1,344 hexes near and far; shadows that follow the camera | Frame time, triangles, pieces and scene objects written down. Draw calls alone say nothing |
@@ -362,7 +362,8 @@ Ready once the loop's agent has finished. `Keepverse.World` itself touches no fi
 | 6. The chronicle in the save | A hunt reads back right from its facts alone, as in evidence 11 |
 | 7. A hunt is offered on the contract board | Three auditors, as in evidence 1 |
 
-The choice between clashes is a small page that W4 replaces with the land. Everything else of W1 stays.
+The choice between clashes is a small page that W4 replaces with the land. Everything else of W1 stays. New records of W1 name none of
+the five attributes, because legion.md replaces them with twelve.
 
 ## 12. Risks
 
@@ -376,7 +377,7 @@ The choice between clashes is a small page that W4 replaces with the land. Every
 | Rules feed each other without end | Stated depth, budgets, 100 days over 1,000 seeds |
 | A beast dies out and its recipe with it | Newcomers from the edge, within a stated number of days |
 | Hexes leak on a square grid, diagonally between two blocked hexes | The adapter closes the gap or reports it |
-| Two agents change the battle at once: W1 here, L5 in legion.md | One after the other. Proposed: W0, then W1, which is short and may stop the plan, then L5. L1 to L4 wait for nobody meanwhile |
+| Two agents change the battle at once: W1 here, L5 in legion.md | One after the other, agreed: W0, then W1, then L5. If W1 grows long or stops this plan, L5 goes next and does not wait for W2. L1 to L4 wait for nobody |
 | A band of 4 members and 8 stacks buries one beast | Section 13. W1 is played with today's small band, so it does not wait |
 | Two agents in one repository | One worktree each; what is shared is in `nomad-band.md` section 8 |
 
