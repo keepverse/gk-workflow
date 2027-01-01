@@ -20,8 +20,8 @@ stacks of one body. To **manage** a stack is to carry it: they bring the mastery
 - **The 1 and the 4 are for unique actors only.** A legion without them has its 8 stack places and nothing more.
 - **A hero or commander is a stack of one, and no rule makes it heavier.** What it is worth comes from its build through the ActorHub (section 6).
 - **The player controls the units; units do not control units.** A hero or commander gives gifts and bonuses to troops, never orders.
-- **The hero fights on the board**, and the hero's arts are the only ones that reach the whole board (section 6). When the hero falls the legion is
-  shaken and fights on.
+- **The hero fights on the board.** When the hero falls the legion is shaken and fights on.
+- **Buffs are the old design's auras** (section 6). Nothing new is made for them.
 - **A commander manages 2 stacks; the hero may manage all 8.**
 - **Mastery.** Each of the 12 aptitudes, by its absolute value, gives management points of that aptitude; skills and items change it. What a stack
   asks is fixed by its species and never grows with its level, gear or tree.
@@ -128,8 +128,7 @@ control = (bodies covered by the 80 + bodies paid for) / bodies,     by the apti
 
 Control is the **player's** control: how surely a stack does what the player orders.
 
-- It is set when the fight starts. A fallen commander halves it for their two stacks; a fallen hero takes a quarter of it from all, and the arts
-  stop. With nobody to manage it, nothing is paid for. The other side is under the same law, so the back row is worth reaching.
+- It is set when the fight starts. A fallen commander halves it for their two stacks; a fallen hero takes a quarter of it from all. With nobody to manage it, nothing is paid for. The other side is under the same law, so the back row is worth reaching.
 - **Wild creatures serve no player:** they fight by their own mind at full strength, whatever their tier. Once
   called or joined they are somebody's.
 - Blows are multiplied by control. `unruly` is `1 - control`: each of its turns adds it to a meter, and a full meter takes that turn.
@@ -144,8 +143,9 @@ Control is the **player's** control: how surely a stack does what the player ord
   are left for machines. For more of them, radius 7 has 9 and 8.
 - **A unique actor is one body of its species.** At level 1 with nothing worn it is worth what one of its kind in a stack is worth. The rest is
   its build, in the layers the old actor design settled (`actor-layer-compose-ideal.md`): it shares the species' base with the troops, and adds its own
-  progression, gear, tree, titles, auras and statuses. Troops have their species' progression and legion gear instead. A full build may be worth a
-  hundred bodies, and none of that is a rule of this plan.
+  progression, gear, tree, titles, auras and statuses. Troops have their species' progression and legion gear instead. In the old words: a unique with
+  no equipment is literally a general unit of the same level (`creature-system-map.md`). A full build may be worth a hundred bodies, and none of that is
+  a rule of this plan.
 - **The game of today breaks this rule in its records.** `species.json` holds three peoples that can only be heroes, `units.json` eight kinds that can
   only be stacks; the hero's body is a third record (`tuning.json`, `hero`); only units have a mind; only heroes earn skills; a troop takes its
   captain's level. One record for a species replaces them, and every branch on "hero or unit" in `Build`, the contributors, `Minds` and the pages
@@ -156,17 +156,23 @@ Control is the **player's** control: how surely a stack does what the player ord
 - **The player orders all 13 in turn**, move, skill, wait, as the game already does for the hero and the troop: the engine stops at every actor of the
   player's side (`Resolver.Turns.cs`). **Auto play** is a switch that lets each actor's own mind play it, for one fight or for the rest of it, and
   can be turned off at any turn. The minds exist, for the enemy. What is missing is the switch.
-- **The hero's arts.** Like the spells of a hero in Heroes of Might and Magic: the player uses one each round, in the turn of any of their actors,
-  anywhere on the board, and it does not cost the hero's own turn. They are gifts to troops, not orders: **Charge** (two stacks strike once more, now,
-  at what the player points to), **On that one** (until the round ends every blow on one target counts as a pincer), **Change places** (two friends
-  swap), **Steady** (empties one stack's `unruly` meter). Rally moves here from the skills. How many a round is a hub number. A legion without a
-  hero has none.
+- **Buffs: the aura, as it was decided** (`decisions/combat.md`, 2026-12-30; `aura-skill-ideal.md`; `aura-content.v1`). Twelve, one for each aptitude:
+  your side hits harder, takes less, is shielded, blocks, is hard to hit, and so on; Focus alone is for the actor's own pace. An aura is a skill an
+  actor owns, a switch in one of its five skill places. It reaches the actor's whole side, never the enemy: two equal sides cancel out. It grows with
+  the absolute aptitude and its own rung, and costs qi while it is on. One is on at a time for each actor; switching on another ends the oldest.
+  Two of the same aura do not add up, different ones do. It ends when its owner falls.
+- **So five unique actors can carry five auras**, and a hero alone carries one. That is the old rule at work, and it rewards taking people along without
+  any gift or punishment written for it. *(One for each of the five is my reading; the old design had one commander.)*
+- **Next to the aura**, also old: the patron's element, the standard, and gifts for the troops one manages (`troop:` today). Reach is said the way
+  the old scope says it: self, one target, a species, own side (`buff-debuff-scope-ideal.md`), with the stacks one manages as one more. `troop:`
+  becomes the last of these; today a drum adds a body to **every** stack, and it must add one in all.
+- **The new game has no aura and no qi yet.** An aura is a record and a contributor, so it comes with L5; those whose aptitude has no effect in a fight
+  yet come with that effect. Its price is a field of the record: until pools exist it costs its place and the Quick action that switches it on.
 - **How many stand on the other side** comes from the place, as VCMI does it (`ObjectManager::chooseGuard`): what is guarded has a value; the zone's
   strength, one of five, turns it into the strength of the guard; that, divided by the price of one body, is the count, give or take a quarter.
   Wild stacks grow a tenth each week, and enemies grow with the story (the map plan, 3.4). The count is not fitted to the legion that comes: the
   player goes where the gain pays for the loss. An enemy legion with a hero or commanders is
   under the same mastery. Zones and values are the map plan's; price is the shared number.
-- `troop:` gifts reach only the stacks their giver manages. Today a drum adds a body to **every** stack; it must add one in all.
 
 ## 7. Splitting and joining
 
@@ -270,7 +276,7 @@ fixture, as every screen of the client can.
 | **L2 Altar** | call commanders and bodies with souls | Souls, rites, rates and the sure call, the reveal, refilling |
 | **L3 Bond** | know a commander by name, and fear for them | Pact, characters, loyalty, patron, wounds in tiers |
 | **L4 Fusion** | make the commander they want | Preview, stars, recipes, inheritance, raising rarity; changing a stack's species |
-| **L5 Join** | take the whole legion into a real fight, and be disobeyed | The legion registers with the hub; twelve records; large field; the hero's arts; auto play; `unruly`; stacks that leave; experience of stacks; souls of the fallen; levels past 10 |
+| **L5 Join** | take the whole legion into a real fight, and be disobeyed | The legion registers with the hub; twelve records; large field; auras and the reach of a gift; auto play; `unruly`; stacks that leave; experience of stacks; souls of the fallen; levels past 10 |
 | **L6 Veterans** | raise a stack they would hate to lose | Trees of species, two paths, survivors, legion gear |
 | **L7 Colours** | tell one legion from another | Standard, traditions, doctrine, cohesion, stances, standing orders, machines |
 | **L8 One more** | not want to stop | First ten minutes, balance, sound, the dullest point of every wave fixed |
