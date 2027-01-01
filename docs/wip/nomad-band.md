@@ -83,6 +83,8 @@ slow its own return or the finding of food. Otherwise heavy makes weak and weak 
 - A seed makes a small web of places: hunting lands and strongholds, joined by roads with a length, a kind of ground and
   water or none. It is a web, not a hex map. The land inside a hunting place belongs to the hunt's own work; until it is
   there, a hunting place opens the contracts the game already has.
+- The web is the first small piece of the node world map the owner keeps for later. Build it so that map can take its place, and read
+  [buried-maps.md](buried-maps.md) before writing movement or sight again.
 - **Barter only.** No gold, no sell price, no currency to hold. Goods have a worth the game knows and the player sees as a
   scale that tips. What you give too much becomes standing, never change.
 - **Distance makes value.** A stronghold craves what its land lacks. **A market tires like a hunted land**: each unit of the

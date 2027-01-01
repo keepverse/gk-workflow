@@ -11,6 +11,7 @@ how-to. When a design is built, delete its document.
 | Design ideas by system | `architecture/*-ideal.md` |
 | What the play loop left behind, to pay after it | [combat-depth-debt](wip/combat-depth-debt.md) |
 | What is owed to the story engine | [story-debt](wip/story-debt.md) |
+| The node world map and the delve, kept for later | [buried-maps](wip/buried-maps.md) |
 | The PvZ Fusion game's player guide | [guide](guide/) |
 
 Work logs, evidence, finished plans, and specs of built features were removed on 2027-01-01. To read

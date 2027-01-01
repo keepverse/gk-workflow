@@ -232,7 +232,7 @@ the systems it needs; one missing or given twice refuses to start. A system sees
    call on a copy of that.
 7. Creatures are actors with a stack; one battle engine; every number from the ActorHub.
 8. Content is records in the pack `fantasy`. Few, each doing what no other does.
-9. A wave deletes the old code and documents it replaces. Code can be read at `gk-core` `edded08`, documents at `gk-workflow`
+9. A wave deletes the old code and documents it replaces, never the buried maps or what they need. Code can be read at `gk-core` `edded08`, documents at `gk-workflow`
    `6dc425a`.
 
 **Save.** Version 2 holds the forged base, the changes, and the forge's version. Until release, a page from an older forge is
@@ -287,9 +287,12 @@ State: **W** works, **U** built and never wired, **D** only designed. Paths are 
 **Built new, because there was nothing to take:** the hex layout (the old map was a web of sectors and two hand-made worlds), things
 as records, signs and trails, breaks and leaving, marked charges, a command id.
 
-**Left dead on purpose:** trophy ids (8,296 of them) and their pipeline, the encounter selector, capture by dice, talking to wild
-creatures, elite affix rolls, loot pity, the 55 dungeon events, sectors, supply and topology, seasons, `location-map`, the Phaser
-map, `FieldCore`'s catching up. **Kept small, with the owner's yes:** the ruling of September 2026 that a set
+**Buried, not dropped** (owner): the node world map with its sectors, supply and topology, and the delve with its encounter selector,
+events, talking to wild creatures and elite rolls. The hunt takes ideas from them and deletes nothing of them;
+[buried-maps.md](buried-maps.md) says how to dig them up.
+
+**Left dead on purpose:** trophy ids (8,296 of them) and their pipeline, capture by dice, loot pity, seasons, `location-map`, the Phaser
+drawing of the old map, `FieldCore`'s catching up. **Kept small, with the owner's yes:** the ruling of September 2026 that a set
 made from a beast is enhanced with that beast's material lives on as two worn pieces of one beast waking a small gift (W6).
 
 ## 9. Waves
@@ -378,13 +381,12 @@ the five attributes, because legion.md replaces them with twelve.
 | A beast dies out and its recipe with it | Newcomers from the edge, within a stated number of days |
 | Hexes leak on a square grid, diagonally between two blocked hexes | The adapter closes the gap or reports it |
 | Two agents change the battle at once: W1 here, L5 in legion.md | One after the other, agreed: W0, then W1, then L5. If W1 grows long or stops this plan, L5 goes next and does not wait for W2. L1 to L4 wait for nobody |
-| A band of 4 members and 8 stacks buries one beast | Section 13. W1 is played with today's small band, so it does not wait |
+| A band of 4 members and 8 stacks buries one beast | Who hunts is settled with legion.md (section 13). W1 is played with today's small band, so it does not wait |
 | Two agents in one repository | One worktree each; what is shared is in `nomad-band.md` section 8 |
 
-## 13. Still waiting for the owner
+## 13. Decided elsewhere
 
-- **Who goes on a hunt.** legion.md lets a band field 4 unique members and 8 stacks. Twelve against one Boar is not a hunt. Proposed: **the
-  members fight the beast; the stacks work the land** around it, blocking its ways out, digging, cutting, carrying and keeping the camp.
-  It is no second mode: the ground of a hunt has four places, and a war has more. Needed before W4, not before W1.
-- The old strategy map, expeditions and delves are used only by the PvZ edition. Until the owner says whether it may lose them, nobody
-  builds on them and nobody deletes them. This blocks no wave.
+- **Who goes on a hunt** is decided by the owner with [legion.md](legion.md). This plan takes the answer as it comes: a beast, its marks and its
+  ground are built for any number on the other side, and the ground of a hunt says how many it has room for. Needed before W4.
+- **One land here, many lands later.** The adventure map is one region. The node world map that joins regions is buried for the future
+  ([buried-maps.md](buried-maps.md)), together with the delve.
