@@ -18,7 +18,8 @@ This root holds docs and shared tooling. Each folder below is its own git reposi
 ## Tests and dev loop (binding — read first)
 
 **The edit loop is one focused test run, never the selector.** After a small edit, compile the
-touched project and run only the test project/class that covers it — seconds to tens of seconds:
+touched project and run only the test project/class that covers it. One run takes 0.1 to 60 seconds;
+if it would take longer, narrow the filter:
 
 ```
 dotnet test gk-core/tests/<Touched>.Tests/<Touched>.Tests.csproj --filter FullyQualifiedName~<TestClass>
@@ -73,7 +74,8 @@ module/group or guard selection in the edit loop.
 ## Git
 
 - `git add <explicit paths>`, never `git add -A`. One logical change per commit, never amend.
-- Work on `main`. A branch is the exception: merge it and delete it, local and remote, in the same task.
+- A feature gets one branch from `main` and one pull request, where CI runs. Delete the branch after the
+  merge, local and remote. A small fix goes straight to `main`, without CI.
 - Push or open a pull request only when the owner asks.
 - Leave other people's uncommitted files alone: no `stash`, `checkout` or `reset` around them. Agents
   working at the same time use separate worktrees.
