@@ -197,7 +197,7 @@ B0 is gone: several stacks, registering and the clock come with W0 and L1. If so
 **Cut in this order if a wave grows:** requests; the fourth stronghold; foraging by kind of ground. Never cut: the price of
 carrying in the fight, packs on the ground, saving, the rule that empty never stops play.
 
-**Content budget:** 14 goods, 4 levels of burden, 3 pools, 5 kinds of road ground, 4 strongholds, 3 steps of standing.
+**Content budget:** 14 goods besides the parts of creatures, 4 levels of burden, 3 pools, 5 kinds of road ground, 4 strongholds, 3 steps of standing.
 
 ## 10. B1 in detail
 
@@ -211,7 +211,7 @@ stronghold record, and B3 keeps its code.
 | 2. `load`, `slots`, `heft`, `fits` as channels; a base in every species; one node, one piece of gear and one item that reaches the whole side change them | The sheet shows each with its sources |
 | 3. Packs by stack id: packing, what was moved by hand, split, join, a stack that falls or leaves. In the save, and old saves open | Over 1,000 random bands nothing is lost or doubled, nobody is loaded past 100% by choice, and packing twice changes nothing |
 | 4. Levels of burden as records, and the contributor `burden`. The actor is resolved once without it, for its capacity; the level goes into its `Build`, as what this part knows of it (seam asked of L1); the contributor reads only that | A level that touches `load` does not load. The sheet names the burden as the source |
-| 5. Foes carry. A contract's stacks get packs from the seed and the land's list, seen on the board and counted in its strength; the spoils are what they carried. Both seams it needs, an open field on a `Foe` and hearing of every settled fight, come with the map plan's W1. The pick of one item in three stays | No good appears that was on no back and is no part of a body that fell; a part is never in the pack of another species |
+| 5. Foes carry. A contract's stacks get packs from the seed and the land's list, seen on the board and counted in its strength; the spoils are what they carried. The seams are on `main`: `Foe.Kept`, and `IGamePart.Ended`, told of every settled fight with its `FightStory`. The pick of one item in three stays | No good appears that was on no back and is no part of a body that fell; a part is never in the pack of another species |
 | 6. The peddler: wants, worth, tiring, a barter with its preview, for supplies and gear; spare gear is taken too. People only once the dead stay dead (W1), a few each time | 1,000 seeds of random barters, over days: none ends with as much of everything and more of one |
 | 7. The tab, the page after a fight, the scale; packs on the figures in the fight; the text client's words for all of it (`scripts/play.py`) | Each mounts alone |
 | *From here on `Battle`: after the map plan's W1, and after asking both sessions* | |
@@ -219,8 +219,9 @@ stronghold record, and B3 keeps its code.
 | 9. Packs on the ground: before the fight and for a turn; spoiling; minds that want them; picking up. Both sides | An enemy leaves its line for a pack, and the preview said it would |
 | 10. Measured again on the real game, with several stacks, then the auditor | The fight light and heavy. Of packs down and packs on, each is the better wager in at least a quarter of the contracts of a run. Clicks between two fights, 12 at most; on a market day 25 |
 
-Tasks 1 to 7 touch no file of `Battle`. Tasks 1 to 4 need only L1; 5 needs W1 as well, and without it nobody has goods to carry. So nothing of B1 is merged before 1 to 7 stand together; if W1 is
-very late, its two seams are added here first, by agreement.
+Tasks 1 to 7 touch no file of `Battle`. All seven need only L1. Nothing of B1 is merged
+before they stand together, for a pack without goods or goods without a use are a system nobody plays. `RunState.Goods`, where the map plan keeps parts until then, gives way to packs in task 3,
+and its recipes take from them.
 
 **Numbers to start with.** One body holds this much of a good before it is Heavy; the best is bold.
 
@@ -234,7 +235,7 @@ very late, its two seams are added here first, by agreement.
 
 Long goods go three to a slot with Spearmen; liquids weigh 40% and go twice as many to a slot with Reed Witches. Korrin 14, 3; Ashling 9, 5; Fenner 11, 4; Seraph 10, 2. The other goods, as weight,
 in a slot, worth: grain 1, 4, 2 (four days for a body); meat 2, 2, 2 (the same, keeps 4 days); salt 3, 4, 7; timber 4, 1, 9; herbs 1, 2, 4 (keep 8 days); amber 1, 4, 4; tools 4, 2, 10;
-tusk 3, 2, 9. Tusk and plume are parts of the Boar and the Gryphon and come with them. Made by strongholds: cloth, tools, oil.
+Boar Tusk 3, 2, 9; Bramble Hide as hides. Tusk, hide and plume are parts of the Boar and the Gryphon and come with them. Made by strongholds: cloth, tools, oil.
 
 ## 11. Evidence that closes the goal
 
