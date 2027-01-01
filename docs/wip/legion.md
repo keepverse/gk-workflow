@@ -83,15 +83,12 @@ need[a]         = bodies x requirement[a]                                      f
 - **Price** is the `cost` the enemy's budget already uses, x 20: Spearmen 20, Lancers 40, Seraph 60. It says what a body is worth in a
   fight. One number for both sides; the loader refuses a unit without it. A hero who puts all in Might leads 20 Spearmen at level 1, 80 at
   level 5 and 155 at level 10, so mastery begins to matter just when a legion outgrows the 80 that need nobody.
-- **Tier** is how strong a species is, 1 to 10, and is read from the price, so the two can never disagree. The edges keep the shape of the old
-  engine's threat ladder (`creature-threat.v2.json`), the only one of its three ladders of ten that measures strength. VCMI runs 1 to 7, then
-  8 for the Faerie Dragon and 10 for the Azure, Crystal and Rust Dragons, so a familiar scale fits. Rarity stays another thing: how hard a
-  species is to call.
-
-  | Tier | 1 | 2 | 3 | 4 | **5** | 6 | 7 | 8 | 9 | 10 |
-  |---|---|---|---|---|---|---|---|---|---|---|
-  | Price, up to | 20 | 25 | 32 | 45 | **66** | 103 | 194 | 378 | 762 | more |
-  | Now | Spearmen, Bowmen | | Swordsmen, Gryphons, Reed Witches, Clerics | Lancers | Seraph | | | | | Mighty Dragon |
+- **Tier** is how strong a species is, and it is the old engine's threat ladder as it stands (owner: keep the ten): 1 nuisance, 2 pest,
+  3 marauder, 4 raider, **5 warden**, 6 scourge, 7 tyrant, 8 harbinger, 9 cataclysm, 10 calamity. VCMI runs to 7 with a few at 8 and 10; ten
+  leaves room to grow, because a rung added later means balancing everything again. A species is placed by the old score (toughness 600,
+  damage 400, price 400 per mille); only its edges are fitted again to this pack's numbers, when there are species enough to fit them.
+- **The other two ladders of ten stay as well**: rarity (chaff to almanac) is how hard a species is to call; rank is what it is to a hunter,
+  read from the old grid of threat and rarity, a name and a gate, never a strength.
 - **Share** is the species' base aptitudes above 1. The ones are left out: if they counted, a dragon would also ask 100 of each of the
   other eleven, and a pure Might hero could lead a single one.
 
@@ -160,9 +157,9 @@ its own, and eats there. A hunting party is a small legion, by the same rules, w
 |---|---|
 | Split | Anywhere outside a fight, free. Any members, stacks or part of a stack. At most 10 besides the hero's legion |
 | Commander | A member, or a unit **promoted** out of one of the stacks |
-| Promotion | Costs souls, by the unit's price and level. It gets a name, and aptitudes from its species and its stack's level. No free points and no tree: a member called at the altar stays something more |
+| Promotion | Costs souls, by the unit's price and level. It becomes a full unique actor with a name, at its stack's level, with gear, tree and aptitudes of its own, and of the lowest rarity: what the altar calls is rarer, with more traits and a higher cap of stars |
 | Left alone | A promoted commander stays one. Its legion is simply another legion |
-| Join | Where both stand in the same place. It goes back into a stack of its species as a **veteran**: it counts as a body, keeps its name, and can be called out again without paying twice |
+| Join | Where both stand in the same place. It goes back into a stack of its species as a **veteran**: it counts as a body, keeps its name, and can be called out again without paying twice. Stacks that join average their experience; if they chose different paths, one is chosen for both |
 | Death | A promoted unit that dies is gone, in command or as a veteran. Veterans stand at the back of their stack and fall last, and the screen says how many bodies stand before them |
 | Small | Under 80 bodies in all stacks of the legion together, units of tier 1 to 4 need no commander and obey fully, led or not. Tier 5 and up always ask for their mastery, and without a leader have 25%. 40 and 39 are small; 40 and 40 are not. Without a leader it has the 8 stack places only |
 | Orders | As fleets are led in Endless Space (the owner's answer to the hunt): one turn is one day, and in it the player plays all their legions, in any sequence, and may take one up again. A long path and standing orders go on by themselves; then the player ends the day. No legion thinks for itself. The day and the movement are the hunt's ([keepverse-world.md](keepverse-world.md) 4.1) |
@@ -170,22 +167,57 @@ its own, and eats there. A hunting party is a small legion, by the same rules, w
 
 ## 8. Who joins, and how they grow
 
+The old design decided most of this in detail. **It is taken as it stands** and its numbers are the starting values; nothing is cut because it
+is much. What changes is only what needs land, which a band of nomads has not.
+
 | | Members | Stacks |
 |---|---|---|
-| Come from | the altar; rare | the altar; often, as bodies of one species |
-| The same again | wakes a trait it did not have, or is given to a fusion | more bodies |
-| Grow by | level, gear, tree, bond | level, one piece of gear, a small tree |
-| Lost by | the player's own choice; a promoted one also by dying | dying |
-| Wounds | stay, and heal with rest | the front body's wound heals with rest |
+| Come from | the altar, promotion, a survivor | the altar, as bodies of one species; the road |
+| The same again | stars, by fusion | more bodies |
+| Grow by | level, gear, tree, bond, stars | experience, the tree of their species, one of two paths, legion gear |
+| Lost by | a wound left to grow worse; the player's choice; a promoted one simply by dying | dying |
 
-- **Souls** come from fights and have three rivals for them: refill a stack, call a member, fuse. A few fights pay for one call.
-- **The altar** shows every rate and how far the sure call is. Loading a save changes nothing. No real money.
-- **A pact** gives a member a character (how its mind weighs things) and a bond that grows with fights together. Never a cost for not
-  playing, never real time.
-- **Fusion** shows the result first, as the real rule on a copy; the player picks what is inherited. Some recipes are found, not listed.
-- **Few species, about 10.** The 8 drawn units are the spirits of soldiers; beasts are shared with the hunt, which draws them.
+**Taken from the old design** (documents under `docs/architecture`, tuning under `gk-core/data/tuning`)
+
+| Mechanism | As it was decided | Wave |
+|---|---|---|
+| Altar | Ten rarities with shown rates; a sure Heirloom by call 25 and a sure Sunwoven by call 55, likelier from 41; ten at once with a floor; a rite that leans to one element; a rare shining kind (`summoning.v1`) | L2 |
+| Pact | Loyalty from 0 to 1000 in five ranks, each stronger than the last; below the floor it will not march; wins raise it, losses lower it, a ritual mends it; five characters: loyal, stoic, proud, calculating, feral; places for members at a rising price (`contracts.v1`) | L3 |
+| Patron | One member whose element colours the legion; changing it costs souls (`patron.v1`) | L3 |
+| Wounds of a member | In tiers, each weaker; healed by rest and care; a grave one left alone grows worse and can kill. Then its gear lies where it fell and can be fetched (`deployment-hierarchy-ideal.md`) | L3; fetching with the map |
+| Fusion | Stars to 10 with the reward tied to the cost; recipes found by trying; one trait chosen and the rest from the parents; rarity raised once; shards and six essences (`fusion.v2`) | L4 |
+| Experience of stacks | Won only in fights with a leader; joining averages it, and losses thin it (`creature-scope-ideal.md` 7) | L6 |
+| Passive tree of a species | Shared by every stack of that species (`creature-scope-ideal.md` 5.2) | L6 |
+| Two paths for a stack | One of two upgrades; changing later costs more each time | L6 |
+| Survivors | A stack that came near death, lived and levelled may, rarely, send one body up to unique, for nothing. Drawn from the seed after the fight (`creature-scope-ideal.md` 8) | L6 |
+| Legion gear | Fixed pieces in tiers, no rolls, sets or sockets, weaker than a hero's; a stack of 30 wears 30, and the fallen take theirs with them. Made in camp and bartered for, where it was made in buildings (`legion-build/spec-legion-equipment.md`) | L6 |
+| Standard | One for a legion, carried by a member, lost with its bearer | L7 |
+| Traditions | Earned from what this legion has done, in ranks without a top | L7 |
+| Doctrine | One for a legion: a gift in the fight, a price on the road (march, hunger, sight or load) | L7 |
+| Cohesion | One element gains, three or more lose | L7 |
+| Stances, standing orders | March, scout, hold, escort; an order that repeats itself | L7, on the hunt's map |
+| War machines, tents, ammo carts | One of each kind, outside the 13 places (the owner's list) | L7 |
+| A price for each further legion | On a curve, not a wall | in food, with nomad-band.md |
+| Titles | A lasting one for a survivor | with the titles program |
+
+Splitting and the old rule that a standard and traditions end with their legion fit together: the standard goes where its bearer goes, traditions
+stay with the legion that keeps its commander, a new legion starts with none, and a legion joined into another ends. Joining is a real choice.
+
+**Not taken, and why**
+
+| | Why |
+|---|---|
+| Daily tribute and loyalty that decays by the day | The owner's own law for summoning: no chore, no punishment for being away. Food on the road does that work |
+| Bearers as a role | The owner ruled since that anyone can carry |
+| Raising from sectors, loam supply, buildings | They need land. They wait for the age after this one |
+
+- **Souls** come from fights. Rivals for them: call, refill, promote, fuse, a place for one more member, a ritual.
+- Loading a save changes no call. No real money, no real time.
+- **Few species, about 10**, each deep: the mechanisms are many, the records are not. The 8 drawn units are the spirits of soldiers; beasts are
+  shared with the hunt, which draws them.
 - **Nobody is ever stuck.** Camp always has a few plain bodies for free, and a lone hero can win a Safe contract.
 - Where souls and recruits come from is a port, so that the hunt and the road can add sources. Each member and stack says where it is.
+- **Levels have no hard end**, as the old design ruled. The loop stops at 10 for its first release; L5 opens it, and then 100 Might is a real number.
 
 ## 9. Hard rules
 
@@ -223,17 +255,19 @@ fixture, as every screen of the client can.
 |---|---|---|
 | **L1 Lead** | fill 1, 4 and 8 slots, give stacks to leaders, overreach, split a party off, promote its commander, join again | Mastery, requirement, control, order of payment, splitting, promotion, veterans, the legion screen |
 | **L2 Altar** | call members and bodies with souls | Souls, rites, rates and the sure call, the reveal, refilling |
-| **L3 Bond** | know a member by name and raise a stack | Pact, character, bond; levels, gear and small tree of stacks |
-| **L4 Fusion** | make the member they want | Preview, inheritance, found recipes, changing a stack's species |
+| **L3 Bond** | know a member by name, and fear for it | Pact, characters, loyalty, patron, wounds in tiers |
+| **L4 Fusion** | make the member they want | Preview, stars, recipes, inheritance, raising rarity, essences; changing a stack's species |
 | **L5 Join** | take the whole legion into a real fight, and be disobeyed | The legion registers with the hub; twelve records; large field; commands; stacks that fight by themselves; `unruly`; enemies by the same formula; souls from wins |
-| **L6 One more** | not want to stop | First ten minutes, balance, sound, the dullest point of every wave fixed |
+| **L6 Veterans** | raise a stack they would hate to lose | Experience, trees of species, two paths, survivors, legion gear |
+| **L7 Colours** | tell one legion from another | Standard, traditions, doctrine, cohesion, stances, standing orders, machines |
+| **L8 One more** | not want to stop | First ten minutes, balance, sound, the dullest point of every wave fixed |
 
 **L5 comes next as soon as the hunt's W0 and W1 are on `main`, whatever wave is running here.** If W1 grows long or stops the hunt, L5
 does not wait for it. Systems that are deep and joined to nothing are what
 this project suffered from before.
 
-**Cut in this order if a wave grows:** the small tree of stacks; found recipes; orders other than advance and hold. Never cut: a
-warning before disobedience, the fixed requirement, saving, shown rates.
+**If a wave grows too big, move a part to the next wave; do not drop it** (owner: the old mechanisms stay, unless one is too tangled and truly
+does not fit). Never late: a warning before disobedience, the fixed requirement, saving, shown rates.
 
 **L1 in detail**
 1. `Keepverse.Legion` references `Keepverse.Actor` and nothing else. It is given the scores a host declares and answers with its channel, its
