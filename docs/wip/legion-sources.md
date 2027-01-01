@@ -24,12 +24,11 @@ this file together with legion.md.
 | Wounds in tiers | `A/deployment-hierarchy/spec-injury-tiers.md` | flat recovery and a soul ritual built | Tier by the share of health lost; a wound may not block its own healing; worsens by counted days; a ritual skips the wait | L3 |
 | Gear of the dead | `A/deployment-hierarchy-ideal.md` 265-286 | **built, tested:** `D/RpgStore.CorpseCache.cs`, `CacheDecay`, `CacheRetrieval` | What may fall is fixed when the legion sets out; it decays by days; another legion can fetch it; out of reach it can still be sent for | L3, map |
 | Fusion | ✝ `creatures/spec-creature-fusion.md`; `A/creature-mechanism-gaps-ideal.md` 3.4 | built, tested | **Picks: as many as the result has places for traits (1, 2 or 3), each priced by the rarity it comes from, 150 to 1000 souls** (owner, 2026-09-07; the older "choose one" is outdated). Stars to 6, 8 or 10 by rarity; star n burns n+1. Recipe book: inputs show once both are known. Lock; lineage | L4 |
-| Species' share of aptitudes, auto-assign | `A/species-progression-ideal.md` 539-574 | built, tested | One vector: it is the share for mastery **and** the default way points are spent | One actor |
+| Species' share of aptitudes, auto-assign | `A/species-progression-ideal.md` 539-574 | built, tested | One vector: it is the share for leadership **and** the default way points are spent | One actor |
 | Presets and draft of points | `gk-web/web/fusion-rpg-web/src/features/aptitudes`, `hooks/useAllocationDraft.ts` | shipped, tested | Own presets, six ways to auto-assign, a draft that can be taken back | L5 |
-| Points and respec | `T/character-attributes.v1.json`; `A/class-system-ideal.md` 1935-1946 | built, tested | 12 at creation and 3 a level. Respec is always possible and **always priced**, dearer each time: with mastery a free one would refit the build before every fight | L5 |
+| Points and respec | `T/character-attributes.v1.json`; `A/class-system-ideal.md` 1935-1946 | built, tested | 12 at creation and 3 a level. Respec is always possible and **always priced**, dearer each time: with leadership a free one would refit the build before every fight | L5 |
 | Five skill places | `A/action-ideal.md` 40 | `C/Actions/Loadout/LoadoutSet.cs`, tested | Chosen in camp, fixed for the run. The new game has none: a hero carries all ten skills | L5 |
 | Aura | `A/aura-skill-ideal.md`, `A/decisions/combat.md` | built, tested | Grows with the owner's own scores and the aura's rung; never feeds a score; costs a pool while on. Its limits were lifted on 2027-01-01 | L5 |
-| A leader's points reach the troops | `A/aura-skill-ideal.md` 4.5; ruling R4 | built on the lawn side; `Command` in the new game | The Heroes III half, apart from the aura. `A/legion-build/spec-general-member-hub.md` denies it to general stacks: **the owner decides** (legion.md 15) | L5 |
 | Stack experience | `A/creature-scope-ideal.md` 7; `A/gameplay-tiers-ideal.md` 159 | never built | Starts at level 1; joining averages it | L5 |
 | Species tree, two paths, survivors | `A/creature-scope-ideal.md` 5 to 8 | species points built; the rest never | Path change priced like a respec; survivors by bands of health, like capture | L6 |
 | Legion gear | `A/legion-build/spec-legion-equipment.md` | never built | Three places; fixed pieces in tiers; **counts only when the whole stack has it** ("28 of 30, not working yet"); the fallen take theirs with them | L6 |
@@ -78,6 +77,7 @@ job; keep one, in `Keepverse.Kernel`.
 |---|---|---|
 | One aura at a time, equal ones do not add | Owner, 2027-01-01: nothing is forbidden, it is a sum | outdated |
 | One commander for a legion; no limit on legions | 1 + 4, and at most 10 split off | outdated |
+| A leader's points that reach the troops by themselves (`A/aura-skill-ideal.md` 4.5, ruling R4; `Command` in the new game) | Owner, 2027-01-01: no buff out of nothing, the aura does that work | outdated |
 | Bearers as a role | Anyone can carry | outdated |
 | Loyalty that cools by real days | Owner's goal for summoning, rule 5: no punishment for not playing, no real time. The cooling stays, by days without food | outdated clock |
 | Daily tribute in souls | Food on the road is the same burden; two would be a duplicate | duplicate |

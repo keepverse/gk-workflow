@@ -48,7 +48,7 @@ None of these is dropped. Each has its document, and where it says so its code.
 
 | Owed | Where | Note |
 |---|---|---|
-| Expeditions: send some away and wait for what they bring | `docs/guide/the-loops.md` ("core forever"); `FusionRpg.Core/Expeditions`, shipped and tested | Ran on real hours. Here a legion split off for days of the map; the owner confirms |
+| Expeditions: send some away and wait for what they bring | `docs/guide/the-loops.md` ("core forever"); `FusionRpg.Core/Expeditions`, shipped and tested | Ran on real hours. Here a legion split off for days of the map, its result drawn from who went, where, and the seed (owner, 2027-01-01) |
 | Titles of one actor, and the survivor's title that gives numbers | `architecture/achievement-title*`, `gameplay-tiers-ideal.md` 161; three places for titles are built | With the titles program |
 | Variants beside the shining one: ancient, mutated, corrupted, blessed, cursed | `gk-core/data/tuning/variant-shifts.v1.json`; `Effects/Atoms/VariantShift.cs`, tested | Nothing rolls them yet |
 | Where a stack was trained stays with it | `architecture/creature-scope-ideal.md` 6 | For people hired at a stronghold |

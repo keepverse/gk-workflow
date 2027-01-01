@@ -6,7 +6,8 @@ piece of old code goes (**read it before building**), and [legion-debt.md](legio
 
 **Words.** The **player** gives every order, to every actor on their side; no actor orders another. An **actor** is anything on the board; a **unique**
 actor is a stack of one body with a growth and gear of its own; a **stack** is nameless troops of one species. **Hero**, **commander** and **stack** are
-**places** in a legion, not kinds of actor. To **manage** a stack is to bring the mastery it asks for and the gifts one has for troops.
+**places** in a legion, not kinds of actor. To **manage** a stack is to bring the **leadership** it asks for, and nothing else; what strengthens troops is an aura or an item. Leadership is the word of King's Bounty for how many
+troops a hero can hold, and of the old design (`aura-skill-ideal.md` 3.4). The owner first called it mastery, which already means how long one has used an element.
 
 ## 1. What the owner decided
 
@@ -15,13 +16,13 @@ actor is a stack of one body with a growth and gear of its own; a **stack** is n
 - **The actor is universal.** Any species may stand in any place. Only what is unique sets a unique actor apart: its growth and its gear, through the
   ActorHub. No rule makes it heavier; bare at level 1 it equals one body of its species. Everyone starts at level 1, stacks by stack experience.
 - **Orders are given by hand**; auto play is a switch. Units never control units.
-- **Mastery** comes from each of the 12 aptitudes by its absolute value. What a stack asks is fixed by its species. The first 80 bodies of a legion ask
-  nothing; counting starts with the 81st. **From tier 5 up a unit always asks.** Too little mastery never forbids a stack; it punishes.
+- **Leadership** comes from each of the 12 aptitudes by its absolute value. What a stack asks is fixed by its species. The first 80 bodies of a legion ask
+  nothing; counting starts with the 81st. **From tier 5 up a unit always asks.** Too little leadership never forbids a stack; it punishes.
 - Under 50% control a stack **may leave**, the likelier the lower. Wild creatures are never punished for having nobody.
 - **Legions split and join**, at most 10 split off. Splitting is free, promotion is not. A body is promoted to commander, never to hero, and starts at
   level 1. Joined again it goes into a stack; when it dies there, what made it unique is gone.
 - **Nothing forbidden among auras:** anyone may run one, they stack, clashing ones may weaken; a sum of plus and minus.
-- **No buff out of nothing for being alone.** An item may say what it likes; items are not meant here. People are a burden: food, mastery, gear.
+- **No buff out of nothing:** none for being alone, and none for a stack because of who manages it; auras do that. An item may say what it likes. People are a burden: food, leadership, gear.
 - **Wounds in tiers for every unique actor, the hero too.** The dead stay dead. When the hero dies the game enters defeat, judged by the story
   engine; that is a debt.
 - **How many enemies there are** is the land's business, as in VCMI: a question of resources. **Nothing falls from the sky.**
@@ -38,7 +39,7 @@ what to carry. Keep the three apart.
 
 1. A fight is won. The souls of the fallen are ours. Six Spearmen did not come back.
 2. At the altar: refill the Spearmen, try for a new commander, or save for a fusion.
-3. A Mighty Dragon answers. It asks 1000 Might each. You can manage two; a belt with Might mastery would make it three.
+3. A Mighty Dragon answers. It asks 1000 Might each. You can manage two; a belt with Might leadership would make it three.
 4. Or take the third anyway, and watch the strip: every few turns it will do as it likes.
 
 ## 3. The twelve aptitudes
@@ -56,10 +57,10 @@ An aptitude is a declared score: an id, a name, a sentence. The legion knows not
 "Later" means it manages and nothing more, and the sheet says so. **Points** as decided: 12 at creation, 3 a level. Respec is always possible and always
 priced. Levels have no hard end.
 
-## 4. Mastery
+## 4. Leadership
 
 ```
-mastery[a]      = (aptitude[a] x 100 + flat) x (1 + increases%)        the hub's own order, channel mastery.<a>
+leadership[a]   = (aptitude[a] x 100 + flat) x (1 + increases%)        the hub's own order, channel leadership.<a>
 requirement[a]  = price of the species x share[a]                      for each body, fixed
 ```
 
@@ -85,7 +86,7 @@ Example: a commander with Might 31 and Focus 1 has 3100 and 100. Ten two-sided b
 ## 5. Control
 
 **One number, the channel `control`: 100 at most, 25 at least.** It is how surely a stack does what the player orders. The battle reads only that and knows
-neither mastery nor places. Whatever touches morale later (nerve, a curse, quarrels between species) gives to the same channel.
+neither leadership nor places. Whatever touches morale later (nerve, a curse, quarrels between species) gives to the same channel.
 
 ```
 control = (bodies covered + bodies paid) / bodies        in whole thousandths, rounded up
@@ -121,12 +122,12 @@ control = (bodies covered + bodies paid) / bodies        in whole thousandths, r
 - **Radius 6, 127 hexes**, stacks in the front column of 8, the 1 and the 4 in the column of 7 behind, which leaves 2 places for machines. Radius 7 when all
   three machines come. Large creatures stand on two hexes as in the original (owner, 2026-09), so nothing may assume one hex for an actor.
 - **Auto play** lets each actor's own mind play it; off again at any turn. Today only the enemy's units have a mind.
-- **A stack holds any number.** Nothing caps it but souls, food, mastery and gear.
+- **A stack holds any number.** Nothing caps it but souls, food, leadership and gear.
 - **Healing mends the living and never raises the dead** (old rule, `StackBody`). The new game's `Heal` raises them today; it changes with lasting losses.
 - **Auras.** Twelve, one for each aptitude; a skill an actor owns, in one of five skill places, switched on with a Quick action and paid from a pool while it is on
   (stamina until qi exists). It reaches its owner's side, and a record may reach the enemy. It grows with the owner's own scores and the aura's rung.
   Every running aura is a row of plus and minus; a channel gets the sum, never a product, and has a least and a most, so that thirteen cannot turn a burn
-  into healing. **An aura never feeds an aptitude or mastery**, or managers and stacks would raise each other without end. It ends when its owner falls.
+  into healing. **An aura never feeds an aptitude or leadership**, or managers and stacks would raise each other without end. It ends when its owner falls.
 - **How auras travel:** as in the old host on this same hub (`AurasGiver`): an actor is told which auras reach it, by owner, record and strength; nobody resolves
   anybody else. The set is part of what the battle remembers an actor by, so switching one on is felt at once.
 - **How many stand on the other side** comes from the land (`chooseGuard` in VCMI): the value guarded and the zone's strength give the strength of the guard; divided by
@@ -180,7 +181,7 @@ shows first what it gives and what it takes.
 
 | Rule | Held by |
 |---|---|
-| Every number of an actor comes from the hub | Mastery and control are channels; no function beside the hub works them out |
+| Every number of an actor comes from the hub | Leadership and control are channels; no function beside the hub works them out |
 | No code or record asks hero, commander or stack | The tags `Hero` and `Troop` leave the word list, so content with them does not load; a test resolves every species in all three places |
 | What a body asks never grows | `Requirement.Of(species)` takes no build, level or gear |
 | No system names another | The pinned project graph in `gk-core/scripts/guard-repo-boundary.py` |
@@ -195,7 +196,7 @@ shows first what it gives and what it takes.
 
 Two projects, by their reason to change. Neither names the other or `Keepverse.Rpg`; the game joins them.
 
-- **`Keepverse.Legion`**: places, who manages whom, mastery, paying, control, splitting, joining.
+- **`Keepverse.Legion`**: places, who manages whom, leadership, paying, control, splitting, joining.
 - **`Keepverse.Roster`**: who we have, how they come, grow and are lost: altar, pact, patron, wounds, fusion, souls. Mostly old code moved here, with one copy for
   both engines.
 
@@ -258,7 +259,7 @@ Each wave is now joined when it ends. One branch per repository, one pull reques
 | **L8 One more** | not want to stop | First ten minutes, balance, sound, the dullest point of each wave | all |
 
 If a wave grows too big, move a part to the next; do not drop it. L5 may go before L2 if the fights want it more. If L1 grows
-long, W1 goes first and brings the healing rule with it, for it needs nothing else of L1. The order is agreed with the map plan and waits for the owner.
+long, W1 goes first and brings the healing rule with it, for it needs nothing else of L1. The order is the lead's (owner) and agreed with the map plan.
 
 **One actor in detail.** About 26 of 47 C# files, 800 to 900 lines, and the drawings; estimated by reading.
 1. **Records first, fights unchanged.** One file of species: body, gifts, skills born with, mind, price, threat, share, rarity, elements, traits, how it is won. The hero and troop blocks
@@ -270,7 +271,7 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
 
 **L1 in detail**
 1. State: roster, stacks and legions in the save, with a step from version 1.
-2. `Keepverse.Legion`: places as records; mastery by per-point rules; paying; the contributor that gives `control`, handed two functions by the game: the stack's place, and the numbers of its manager, as
+2. `Keepverse.Legion`: places as records; leadership by per-point rules; paying; the contributor that gives `control`, handed two functions by the game: the stack's place, and the numbers of its manager, as
    `CaptainContributor` is today.
 3. The battle reads `control`: harm, healing, order, the meter, the lost turn. Friend and foe go through the one function `Hostile`.
 4. Splitting and joining as functions over legions; nothing lost or doubled over random splits. `StackArithmetic` moves in.
@@ -280,7 +281,7 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
 
 1. **Played.** A fresh auditor, from a new save with only the screen: fights, calls, manages, overreaches, sees the disobedience coming and says why, heals, fuses, fights harder. Pictures.
 2. **Independent.** An aptitude gets an effect in a fight, and `git diff --stat` shows no file of the two projects.
-3. **Mastery.** The owner's examples give ten and none. A stack raised far in the best gear asks what it asked at first. 80 bodies ask nothing, the 81st does.
+3. **Leadership.** The owner's examples give ten and none. A stack raised far in the best gear asks what it asked at first. 80 bodies ask nothing, the 81st does.
 4. **Overreach never pays**, at 2, 4, 8 and 16 times, by hand and by auto play.
 5. **One actor.** Every species in all three places, wounded, healed and levelled alike. One commander bare and fully built: the same fight, the difference in numbers.
 6. **Auras.** Five different, five equal and two that clash: three sheets that add up, and one that weakens.
@@ -292,10 +293,3 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
 Measured on a throwaway copy of the rules, greedy player, a hint and not proof: 13 against 13 takes 5.9 rounds, about 200 commands and 1 ms each (today about 28 commands), hence auto play.
 At four times the bodies nothing punished gave 83-93% wins instead of 13-23%; blows by control brought it back to 13-18%. At level 10 with bodies five times as many the hero of today
 falls in 96% of fights: stacks can grow no faster than builds do, so lands must differ in strength.
-
-## 15. For the owner
-
-1. **Should a manager's own points strengthen the stacks they manage?** The old design had it beside the aura, like a hero's attack and defence in Heroes III; a later spec denied it to general
-   stacks. Proposed: yes, a small part, only for the stacks they manage.
-2. **Idle expeditions**, "core forever" in the old guide, ran on real hours. Proposed: a legion split off goes away for days of the map. Recorded in legion-debt.md.
-3. **The word "mastery"** already names something else in the old tree (how long one has used an element). Proposed: it is management from now on, and the old one is renamed when it is moved.
