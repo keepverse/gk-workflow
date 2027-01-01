@@ -257,7 +257,8 @@ Each wave is now joined when it ends. One branch per repository, one pull reques
 | **L7 Colours** | tell one legion from another | Standard, traditions, doctrine, cohesion, machines, creatures on two hexes | L6 |
 | **L8 One more** | not want to stop | First ten minutes, balance, sound, the dullest point of each wave | all |
 
-If a wave grows too big, move a part to the next; do not drop it. L5 may go before L2 if the fights want it more.
+If a wave grows too big, move a part to the next; do not drop it. L5 may go before L2 if the fights want it more. If L1 grows
+long, W1 goes first and brings the healing rule with it, for it needs nothing else of L1. The order is agreed with the map plan and waits for the owner.
 
 **One actor in detail.** About 26 of 47 C# files, 800 to 900 lines, and the drawings; estimated by reading.
 1. **Records first, fights unchanged.** One file of species: body, gifts, skills born with, mind, price, threat, share, rarity, elements, traits, how it is won. The hero and troop blocks
