@@ -211,7 +211,7 @@ stronghold record, and B3 keeps its code.
 | 2. `load`, `slots`, `heft`, `fits` as channels; a base in every species; one node, one piece of gear and one item that reaches the whole side change them | The sheet shows each with its sources |
 | 3. Packs by stack id: packing, what was moved by hand, split, join, a stack that falls or leaves. In the save, and old saves open | Over 1,000 random bands nothing is lost or doubled, nobody is loaded past 100% by choice, and packing twice changes nothing |
 | 4. Levels of burden as records, and the contributor `burden`. The actor is resolved once without it, for its capacity; the level goes into its `Build`, as what this part knows of it (seam asked of L1); the contributor reads only that | A level that touches `load` does not load. The sheet names the burden as the source |
-| 5. Foes carry. A contract's stacks get packs from the seed and the land's list, seen on the board and counted in its strength; the spoils are what they carried. It needs an open field on a `Foe`, and to hear of every settled fight, not only its own. The pick of one item in three stays | No good appears that was on no back and is no part of a body that fell; a part is never in the pack of another species |
+| 5. Foes carry. A contract's stacks get packs from the seed and the land's list, seen on the board and counted in its strength; the spoils are what they carried. Both seams it needs, an open field on a `Foe` and hearing of every settled fight, come with the map plan's W1. The pick of one item in three stays | No good appears that was on no back and is no part of a body that fell; a part is never in the pack of another species |
 | 6. The peddler: wants, worth, tiring, a barter with its preview, for supplies and gear; spare gear is taken too. People only once the dead stay dead (W1), a few each time | 1,000 seeds of random barters, over days: none ends with as much of everything and more of one |
 | 7. The tab, the page after a fight, the scale; packs on the figures in the fight; the text client's words for all of it (`scripts/play.py`) | Each mounts alone |
 | *From here on `Battle`: after the map plan's W1, and after asking both sessions* | |
@@ -219,7 +219,8 @@ stronghold record, and B3 keeps its code.
 | 9. Packs on the ground: before the fight and for a turn; spoiling; minds that want them; picking up. Both sides | An enemy leaves its line for a pack, and the preview said it would |
 | 10. Measured again on the real game, with several stacks, then the auditor | The fight light and heavy. Of packs down and packs on, each is the better wager in at least a quarter of the contracts of a run. Clicks between two fights, 12 at most; on a market day 25 |
 
-Tasks 1 to 7 touch no file of `Battle` and can be merged by themselves if W1 is late.
+Tasks 1 to 7 touch no file of `Battle`. Tasks 1 to 4 need only L1; 5 needs W1 as well, and without it nobody has goods to carry. So nothing of B1 is merged before 1 to 7 stand together; if W1 is
+very late, its two seams are added here first, by agreement.
 
 **Numbers to start with.** One body holds this much of a good before it is Heavy; the best is bold.
 
