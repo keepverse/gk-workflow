@@ -288,7 +288,9 @@ rates.
 1. One file of species with body, gifts, skills, mind, price, tier and share. The three peoples get what units have; the eight units get what peoples have.
 2. A starting legion is a choice of the creation page, not a field of a people (`troop` today).
 3. A test: a bare level 1 hero and one body of its kind in a stack have the same numbers. Another fields every species as hero, commander and stack.
-4. The same seeds give the same fights for what already exists, apart from the hero's own body, which the balance test then settles again.
+4. The same seeds give the same fights for what already exists, apart from the hero's own body. Putting an actor together is
+   already one path (`Build` and the contributors); the split is in the records. Merging them moves the balance, so `BalanceTests` runs with
+   `KEEPVERSE_BATTLES=150` and is compared with the table on `main`.
 
 **L5 in detail**
 1. The legion registers its contributor, `mastery.*`, `unruly` and its per-point rule with the hub. The map plan's W0, task 4, opens `RpgRules` for
