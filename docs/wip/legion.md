@@ -1,6 +1,6 @@
 # The legion: who marches, who manages them, and how they are won
 
-Written 2027-01-01, rewritten the same day after six independent audits. Nothing of it is built. Delete this file when the goal is met. Only the
+Written 2027-01-01, rewritten after six audits and again after each wave. **One actor is on `main`; L1 is built and waits for its screen and its playtest.** Delete this file when the goal is met. Only the
 next wave is planned in detail. It takes in the summoning goal. Beside it: [legion-sources.md](legion-sources.md), where each old mechanism and each
 piece of old code goes (**read it before building**), and [legion-debt.md](legion-debt.md), what is owed or frozen.
 
@@ -85,29 +85,32 @@ Example: a commander with Might 31 and Focus 1 has 3100 and 100. Ten two-sided b
 
 ## 5. Control
 
-**One number, the channel `control`: 100 at most, 25 at least.** It is how surely a stack does what the player orders. The battle reads only that and knows
+**One number, the channel `control`: 100 when a stack obeys, 10 at least.** It is how surely a stack does what the player orders. The battle reads only that and knows
 neither leadership nor places. Whatever touches morale later (nerve, a curse, quarrels between species) gives to the same channel.
 
 ```
-control = (bodies covered + bodies paid) / bodies        in whole thousandths, rounded up
+led     = (bodies covered + bodies paid) / bodies
+unrest  = 75% of what is missing in the whole legion, weighed by what the unled ask
+control = led x (1 - unrest)
 ```
 
-| Control | What it harms: blows, burns, healing it gives | On its own |
+**Unrest is new, found by measuring.** With the stack's own share alone, leading twice as many as one can won 92% instead of 58% against the same enemy: the surplus stood in
+the way of blows. Now everybody feels it when some have nobody to lead them, a dragon more than a spearman, and a stack that does not obey also takes more harm by the same share.
+
+| Control | What it gives and takes | On its own |
 |---|---|---|
 | 100% | whole | never |
-| 75 to 99% | by its share | 1 turn in 4 at 75%. Under 75% it also acts last |
-| 50 to 74% | by its share | 1 turn in 2 at 50%: goes for the nearest enemy with a plain Strike |
-| 25 to 49% | by its share | 3 turns in 4 at 25%: strikes **the nearest body, yours too** |
+| 75 to 99% | harm, burns and healing less by its share, harm taken more by the same | 1 turn in 4 at 75% |
+| 50 to 74% | the same | 1 turn in 2 at 50%: goes for the nearest enemy with a plain Strike, and acts last |
+| under 50% | the same | 9 turns in 10 at 10%: strikes **the nearest body, yours too** |
 
 - Each of its turns adds `100 - control` to a meter; a full one takes that turn. No dice; the strip shows it **before** it comes. A lost turn is the same for
   any side and under auto play, so auto play is no way round it.
-- **When a manager falls** the bodies they paid for count half until the fight ends. Covered ones lose nothing. When the hero falls the whole legion is also
-  shaken: a quarter less. Both are a status put on the stacks, with a gift to `control`.
-- **Leaving.** A living stack that began the fight under 50% may walk away when it is over. The chance is twice what it lacked of 50%: 20% at 40, 50% at
-  25. Drawn from the seed once, like spoils, and shown before the fight. Neutral, or hostile if it struck its own side. It takes its gear and is then a
+- **When a leader falls**, on either side, those they led obey 15% less until the fight ends, by the status `leaderless`. So killing a captain matters.
+- **Leaving.** A living stack that began the fight under 50% may walk away when it is over. The chance is twice what it lacked of 50%: 20% at 40, 80% at
+  10. Drawn from the seed once, like spoils, and shown before the fight. Neutral, or hostile if it struck its own side. It takes its gear and is then a
   wild legion; until the map exists it comes back on the contract board.
 - **Wild creatures** serve no player: always 100%, also beside a wild commander. Once called or joined the table holds.
-- The floor of 25 keeps a stack worth looking at. If overreach ever pays at 8 or 16 times (section 14), the floor goes.
 
 **Places are three records**, so that no code names them:
 
@@ -153,7 +156,7 @@ Each gain names its source, and one without fails to load.
 | | Comes from | Goes to |
 |---|---|---|
 | **Souls** | enemies who fall, by their price, also in a fight that is lost | calling, refilling, promoting, fusing, picks, a place for one more, a ritual, a change of patron, offers to the wild |
-| **Bodies** | the altar; the wild who join; capture in a fight; hiring at a stronghold | the fight |
+| **Bodies** | the altar; the beaten who lay down their arms; the wild who join; capture in a fight; hiring at a stronghold | the fight |
 | **Essences**, one kind for each element the pack declares (four now, six when the debt is paid) | the fallen of that element; gear broken down | fusion |
 | **Shards**, ten | one of the fallen's own rarity for each fight; gear broken down, a rung below its own | fusion, raising rarity |
 | **Gear** | parts and ore made in camp, barter, spoils | actors; stacks by number |
@@ -194,7 +197,7 @@ shows first what it gives and what it takes.
 
 ## 11. Projects, and who owns what state
 
-Two projects, by their reason to change. Neither names the other or `Keepverse.Rpg`; the game joins them.
+Two projects, by their reason to change. Neither names the other; both plug into the game as parts (`IActorPart`, `IGamePart`).
 
 - **`Keepverse.Legion`**: places, who manages whom, leadership, paying, control, splitting, joining.
 - **`Keepverse.Roster`**: who we have, how they come, grow and are lost: altar, pact, patron, wounds, fusion, souls. Mostly old code moved here, with one copy for
@@ -246,9 +249,9 @@ Each wave is now joined when it ends. One branch per repository, one pull reques
 
 | | The player can | Built | Needs |
 |---|---|---|---|
-| **One actor** | make a Gryphon their hero | One record for a species, in two steps (below) | the loop on `main` |
+| **One actor** | make a Gryphon their hero | On `main` | the loop on `main` |
 | *W0, tasks 2 to 4* | - | Map plan | One actor |
-| **L1 Manage** | manage several stacks in a real fight, overreach, see and suffer disobedience, split and join | `Keepverse.Legion`; state of roster, stacks, legions; places; control in the battle; legion screens. With today's five scores, which proves it knows no list | W0 tasks 2 to 4 |
+| **L1 Manage** | manage several stacks in a real fight, overreach, see and suffer disobedience, split and join | Built; screen and playtest left | W0 tasks 2 to 4 |
 | *W1* | - | Map plan: lasting losses, leaving the field, wild stacks who join | L1 |
 | **L2 Altar** | call commanders and bodies with the souls of the fallen | `Keepverse.Roster`; altar, traits, capture, prices, species over the rungs | W1 |
 | **L3 Bond** | know a commander by name, and fear for them | Pact, characters, loyalty, patron, wounds, the gear of the dead | L2 |
@@ -261,21 +264,31 @@ Each wave is now joined when it ends. One branch per repository, one pull reques
 If a wave grows too big, move a part to the next; do not drop it. L5 may go before L2 if the fights want it more. If L1 grows
 long, W1 goes first and brings the healing rule with it, for it needs nothing else of L1. The order is the lead's (owner) and agreed with the map plan.
 
-**One actor in detail.** About 26 of 47 C# files, 800 to 900 lines, and the drawings; estimated by reading.
-1. **Records first, fights unchanged.** One file of species: body, gifts, skills born with, mind, price, threat, share, rarity, elements, traits, how it is won. The hero and troop blocks
-   in `tuning.json` go, and so do the tags `Hero` and `Troop`, the branches in `Body`, `Species` and `SkillContributor`, `Minds`, `Aim`, `Resolver`, `Fighter.Name` and the pages. A mark says who may be
-   drawn as an enemy, so adding three peoples moves no board. The starting stack becomes a choice at creation. Old saves open.
-2. **Then the body.** A weapon **replaces** the strike one is born with (today they add: a Bowman with a bow reaches 8). One curve of growth for a species on either side (today a level 10
-   Spearman is 146 health as a foe and 121 as yours). The elite's free 100% health and 30% power become gear or a trait, since no rule may make an actor stronger.
-   `BalanceTests` with `KEEPVERSE_BATTLES=150`, compared with `main`: Even 85-90%, Bold 50-65%.
+**Built so far, and what it taught.**
 
-**L1 in detail**
-1. State: roster, stacks and legions in the save, with a step from version 1.
-2. `Keepverse.Legion`: places as records; leadership by per-point rules; paying; the contributor that gives `control`, handed two functions by the game: the stack's place, and the numbers of its manager, as
-   `CaptainContributor` is today.
-3. The battle reads `control`: harm, healing, order, the meter, the lost turn. Friend and foe go through the one function `Hostile`.
-4. Splitting and joining as functions over legions; nothing lost or doubled over random splits. `StackArithmetic` moves in.
-5. Screens: legions, legion, before a fight, after a fight.
+- **One actor** (on `main`). A species is one record for everybody. One growth for all bodies and all gear; numbers, not levels, make an enemy strong. A captain is a built person: level, points by its
+  species' share, nodes, skills, one item it chose, a trait, and its men. Nobody strikes before the other side has had an order. The announced blow counts what it throws you against.
+- **L1** (built, not merged). `Keepverse.Legion` plugs in as a part and names no attribute and no species. Ids for stacks, `Build.Known` for what a system knows of an actor, `IGamePart.Heard` for
+  whoever keeps something by stack. Losses last. Of the beaten, 40% lay down their arms and ask to come along. **A contract is written for a warband of the worth that marches**, so small and large
+  legions find an even fight by one formula; what lives on the land is never fitted to who comes (map plan). Splitting and joining keep every body over 2,400 random orders.
+- Measured: leading two to sixteen times too many wins no more often against the same enemy (56% falls to 31-50%) and loses 2.5 to 20 times as much (`GreedBalanceTests`).
+- A level 9 hero with Might 1 was offered 10 Lancers, could lead one, and seven walked off after the fight. Overreach comes by itself at about the 15th contract.
+
+**L2 in detail**
+1. **People.** A person is one record: id, name, species, experience, scores, nodes, gear, rarity, traits, shining, lock, where they came from. The hero is the first of them. Every command about gear, points
+   and nodes says whom it is for; one sheet serves everybody. A step for old saves.
+2. **Commanders stand.** Four hexes behind the front; `Fight.Setup` takes anyone with a place. Who leads which stack is the legion's state. A commander leads two and pays for them first; its gifts for
+   troops reach only those. Whoever falls is back after two fights, until L3 brings wounds.
+3. **Souls.** The price of every enemy who fell, also in a lost fight. Every gain names its source.
+4. **The altar**, in `Keepverse.Roster`, with the old roller moved there once for both engines, pool and tuning handed in. **Call a person:** ten rarities, both sure calls and their counters, ten at
+   once with a floor, a rite that leans to one element and turns with the boards, one to three traits, one in 64 shining. **Call bodies:** of any kind whose souls you have taken, at a shown price,
+   without dice; they refill a stack or found one.
+5. **Promotion:** one body becomes a person at level 1, for souls.
+6. **Species over the rungs:** four Chaff, several Cultivated, two Heirloom, one Sunwoven. The Mighty Dragon comes here: 1000 Might each, and the first thing worth overreaching for.
+7. Prices fitted by whole campaigns: over 50 fights souls neither pile up nor run out.
+8. Screens: altar, people, anyone's sheet, commanders on the legion screen. Then the auditor.
+
+Capture in a fight moves to L3, with wounds and bonds, where taking somebody alive means something.
 
 ## 14. Evidence that closes the goal
 
@@ -286,7 +299,7 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
 5. **One actor.** Every species in all three places, wounded, healed and levelled alike. One commander bare and fully built: the same fight, the difference in numbers.
 6. **Auras.** Five different, five equal and two that clash: three sheets that add up, and one that weakens.
 7. **Altar.** 100,000 calls match the shown rates, nobody passes a sure call. Over 50 fights souls neither pile up nor run out.
-8. **Leaving.** 10,000 fights at 40% and 25% control match the chance shown.
+8. **Leaving.** 10,000 fights at 40% and 10% control match the chance shown.
 9. **Kept.** Every row of legion-sources.md is built, moved to another plan by name, or in its last table with a reason.
 10. **Clean.** Old files that were moved exist once. Merged, pushed, branches deleted, `git status` clean.
 
