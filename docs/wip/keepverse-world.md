@@ -92,7 +92,8 @@ Five, each worth three hunts: learn its marks; break the part you want; then a h
 - Hunts give experience: some for each break, more for the kill.
 
 ### 3.6 Who comes along
-The player splits off any legion they like and sends it hunting; no limit is set for a hunt (owner, in [legion.md](legion.md) section 7).
+The player splits off any legion they like and sends it hunting; the owner decided that legions split and
+join ([legion.md](legion.md) section 1) and set no limit for a hunt.
 **So size pays its own price here, and no rule forbids anything.** Each body makes noise, and heavy packs more. Noise travels: a beast
 hears a large legion from far off and leaves before it is seen, and its signs say so. A few who creep come close. The screen shows how far
 this legion is heard, before it sets out and while it walks. Who wants to bring an army may, and will mostly find tracks.
@@ -107,7 +108,7 @@ it fits the camera whole, and a smaller land is denser. The size is a number in 
 watches to a day; once the stamina pool of nomad-band.md exists, effort is also paid from it. Burden raises it. There is no
 second count of steps.
 
-**Several legions, one clock.** The player plays one legion at a time. Its effort moves the clock for all; the others rest where they stand,
+**Several legions, one clock** (proposed, waiting for the owner). The player plays one legion at a time. Its effort moves the clock for all; the others rest where they stand,
 and eat there. None acts or fights by itself in this release.
 
 **Sight.** A number from the hub, less at night. Brush, stone and heights block it. **Creep**: twice the effort, twice the
@@ -394,8 +395,10 @@ the five attributes, because legion.md replaces them with twelve.
 | A whole legion buries one beast | Noise: it hears them and is gone (3.6). W1 is played with today's small band, so it does not wait |
 | Two agents in one repository | One worktree each; what is shared is in `nomad-band.md` section 8 |
 
-## 13. Decided elsewhere
+## 13. Decided elsewhere, and waiting
 
-- **Who goes on a hunt**: any legion the player splits off ([legion.md](legion.md) section 7). What its size costs is ours, in 3.6.
+- **Who goes on a hunt**: any legion the player splits off ([legion.md](legion.md) section 1). What its size costs is ours, in 3.6.
+- **Waiting for the owner, asked by the legion's session:** whether one legion is played at a time on one clock, and whether troops lost on a
+  hunt stay dead. Needed before W4.
 - **One land here, many lands later.** The adventure map is one region. The node world map that joins regions is buried for the future
   ([buried-maps.md](buried-maps.md)), together with the delve.
