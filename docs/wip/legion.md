@@ -152,13 +152,14 @@ It is set when the fight starts. If its leader falls, it is halved until the fig
 ## 9. Who else works here
 
 Own worktree, never the shared checkout. Waves L1 to L4 add new folders only: `Keepverse.Legion` and its tests, its screens with their
-fixtures, its files in the pack. They wait for nobody. L5 joins them to the game once `keepverse-loop` is on `main`.
+fixtures, its files in the pack. They wait for nobody. L5 joins them to the game after the hunt's W0 and W1,
+because L5 and W1 both change the battle and go one after the other.
 
 | Shared thing | Owner |
 |---|---|
 | What an aptitude does in a fight; the six pairs of defence and break | `combat-depth-debt.md`. Neither goal waits for the other |
-| A fight with stacks on both sides | The hunt's W0, task 2, or L5 if that comes first. It must take 4 members and 8 stacks a side |
-| The `board` folder and a field of any size | The hunt's W0, task 5, or L5. Radius 6 is asked for here |
+| A fight with stacks on both sides | The hunt's W0, task 2. It must take 4 members and 8 stacks a side |
+| The `board` folder and a field of any size | The hunt's W0, tasks 3 and 5. Radius 6 is asked for here |
 | `load`, `slots`, food, wounds that last | nomad-band.md. Every member and stack eats and carries, so a large legion has its price there, not as a tribute here |
 | Beasts and their drawings | The hunt |
 
@@ -176,7 +177,8 @@ fixture, as every screen of the client can.
 | **L5 Join** | take the whole legion into a real fight, and be disobeyed | The host opens once; twelve records; large field; stacks that fight by themselves; `unruly`; enemies by the same formula; souls from wins |
 | **L6 One more** | not want to stop | First ten minutes, balance, sound, the dullest point of every wave fixed |
 
-**L5 comes next as soon as the loop is on `main`, whatever wave is running.** Systems that are deep and joined to nothing are what
+**L5 comes next as soon as the hunt's W0 and W1 are on `main`, whatever wave is running here.** If W1 grows long or stops the hunt, L5
+does not wait for it. Systems that are deep and joined to nothing are what
 this project suffered from before.
 
 **Cut in this order if a wave grows:** the small tree of stacks; found recipes; orders other than advance and hold. Never cut: a
@@ -230,7 +232,7 @@ Greedy player on a throwaway copy of the real rules, heroes of level 5. A hint, 
 
 | Risk | Answer |
 |---|---|
-| Built apart, never joined | L5 jumps the queue the day the loop is on `main` |
+| Built apart, never joined | L5 jumps the queue the day the hunt's W1 is on `main`, or sooner if W1 drags |
 | An aptitude that only leads feels empty | The sheet says so plainly; species that ask for it make it worth points from the first day |
 | Twelve numbers frighten a new player | Presets; three postures; one sentence each; the sheet shows only what has points |
 | Losing troops spirals | Free plain bodies, a Safe contract a lone hero can win, 50 fights simulated |
