@@ -96,7 +96,8 @@ section 6 lets them plug in). Holding land (the strategy layer, next goal). Seve
 A page is 48 x 28 hexes, pointed side up like the battlefield, in offset rows so that it maps one to one onto a
 square grid such as VCMI's. A day has four watches: dawn, day, dusk, night; the client already paints all four. A
 watch is a number of steps, read from the hub, so a build can walk further. Roads are cheap, water and brush dear.
-Walking stops when something new is seen. A fight or a night's rest spends a watch.
+Walking stops when something new is seen. A fight or a night's rest spends a watch. Steps say how far the band goes in a
+watch; stamina, from [nomad-band.md](nomad-band.md), says how long it can go on.
 
 ### 5.2 Things: one small state machine for every object
 Every object on the map is a record with states, never a class. A tree, a boulder, a chest, a shrine, a bridge, a
@@ -161,7 +162,8 @@ back to the page. Losing costs the watch, not the run: you wake at camp at the n
 
 ### 5.6 Parts and craft
 A recipe names its parts and gives one exact item, seen in full before you hunt. Items are ordinary gear, so they
-reach the fight through the gear contributor; nothing new is wired. Contracts stay the place for lucky drops.
+reach the fight through the gear contributor; nothing new is wired. Contracts stay the place for lucky drops. Parts are
+goods with weight and size, the one kind of record in [nomad-band.md](nomad-band.md), so they take room on the way home.
 
 ### 5.7 Sim engine: laws are data
 A law is one of a few kinds with numbers from the pack: `grow`, `spread`, `melt`, `breed`, `roam`, `fade`, `weather`. Each
@@ -263,7 +265,7 @@ an independent auditor who uses only the screen.
 | **W2 Touch and break** | take, open, cut, burn, freeze, smash, pull, leap; three builds pass one gate three ways | Things; verbs from the hub; element table on the map; fire; pass 6; craftable keys | - |
 | **W3 The hunt** | choose a beast, track it, fight on that ground, craft, wear, hunt harder | Beasts, signs, moods, pass 5; meeting to battle and back; parts, recipes, hunter's book | Hunting parts of `tier-system-ideal.md` and `world-graph-ideal.md` |
 | **W4 It lives** | empty a valley, leave ten days, read the news, find it healed; meet events; take quests on the map | Laws; catching up; GM rules; quests; contracts placed on the page; a second recipe | `WorldSim`, `EventPolicy`, `Time` except `ServerClock`, `Location` (about 16,900 lines and their tests); the unread `gm-machine` and `event-generator` packs; `world-continuity/` |
-| **W5 Worth another evening** | bait, trap, ambush, chase a wounded beast home, face the Wyrm | Wounds that last; first ten minutes; sound; balance; the dullest point of every wave fixed | - |
+| **W5 Worth another evening** | bait, trap, ambush, chase a wounded beast home, face the Wyrm | Wounds that last, on the `hp` pool of nomad-band.md; first ten minutes; sound; balance; the dullest point of every wave fixed | - |
 | **W6 Seams** | nothing new | One small system plugged in without touching the others; the page shown through `gk-vcmi` with a fake server. The fork answers only after a handshake written for Windows alone (`client/StoryTellerGateway.cpp`), so a real one cannot run here | `gk-vcmi`'s need for the old engine; the old map bridge if nothing uses it |
 
 **If a wave grows too big, cut in this order:** W1 heights; W2 pull and leap; W3 the fifth beast; W4 the second recipe; W5
@@ -330,7 +332,8 @@ spirit of the Monster Hunter series. Holding land, empire building and its map a
 is what leads to them. Loam, if it comes, is an optional mode of play, and is not in this release either. The reason:
 without this the game has little depth and its layers pile on top of each other.
 
-Logistics, what a band burns, and trade with strongholds are planned in [nomad-band.md](nomad-band.md), not here.
+**This plan is the hunt:** what happens inside one land. Logistics, what a band burns, the road between lands and trade
+with strongholds are planned in [nomad-band.md](nomad-band.md). Its section 8 lists what the two share and who owns it.
 
 **The PvZ edition.** The old strategy map, expeditions and delves are used only by the PvZ edition. Until the owner says whether that
 edition may lose them, they stay frozen: nobody builds on them and nobody deletes them. This blocks no wave.

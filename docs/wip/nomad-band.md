@@ -117,13 +117,25 @@ water, strength.
 
 ## 8. Who else works here
 
-| Shared thing | Rule |
-|---|---|
-| A band of several stacks (`Run/Offer.cs` allows one hero and one troop) | Whoever arrives first after the loop is on `main` does it as its own small change; the others use it |
-| The clock (day and watch) | One clock. Same rule |
-| Goods | One kind of record. Parts from beasts are goods; the hunt adds its own |
-| Species | Summoning owns who joins. This goal owns `load`, `slots` and what they eat |
-| Folders | `gk-core/src/Keepverse.Band` and its tests, three screens in `gk-web/web/keepverse-game`, new files in the pack. An own worktree, never the shared checkout |
+The hunt is [keepverse-world.md](keepverse-world.md): what happens **inside** one land. This plan is what happens
+**between** lands, and what the band carries and spends everywhere. Summoning is its own goal: who joins the band.
+None waits for another. What several need is built once, by whoever arrives first after the loop is on `main`, as its own
+small change.
+
+| Shared thing | One meaning | Owner |
+|---|---|---|
+| A band of several stacks (`Run/Offer.cs` allows one hero and one troop) | A list of stacks, in fights and on the road | First to arrive |
+| The clock | A day is four watches, as the hunt defines it. A day on the road is four of them | First to arrive |
+| Commands and pages that register themselves | The hunt's W0, task 4 | First to arrive |
+| A hunting place on the road | It opens one forged page of the hunt, chosen by the land of the place | The road here, the page there |
+| Camp | It travels with the band. On a page it stands where the band stopped | The hunt draws it, this plan moves it |
+| Steps in a watch | How far the band goes in that time. Burden lowers it | The hunt reads it from the hub, burden is here |
+| Stamina | How long the band can go on. Steps and work on the map spend it | Here |
+| Wounds that last | The `hp` pool | Here. The hunt's wounded beast uses the same pool |
+| Goods | One kind of record with weight and size. Parts of beasts, fire pots and other keys are goods and take room | The record here; the hunt adds its own |
+| A merchant met on a page | The same barter as a stronghold | Here |
+| Species | Who joins is summoning's; `load`, `slots` and what they eat are here | Split |
+| Folders | `gk-core/src/Keepverse.Band` and its tests; the screens `band`, `road`, `stronghold` in `gk-web/web/keepverse-game`; new files in the pack. An own worktree, never the shared checkout | Here |
 
 ## 9. Waves
 
