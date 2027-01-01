@@ -10,8 +10,8 @@ separate goal any more.
   stacks; the commander may lead all 8. A member is an actor with a stack of 1. A stack is nameless troops. No named leader of a pack.
 - **The hero fights on the board and is the only one who gives commands.** When the hero falls the whole legion is shaken and fights on.
 - **Legions split and join** (section 7). A legion needs a commander, so a unit may be promoted to unique for it. Joined again, the unit goes
-  back into a stack; when it dies, what made it unique is gone for good. Fewer than 20 units need no commander and pay no penalty for having
-  none; they are counted as bodies in the stacks, not by worth. At most 10 split off. Splitting is free; only promotion has a cost.
+  back into a stack; when it dies, what made it unique is gone for good. Fewer than 80 units need no commander and pay no penalty for having
+  none (first 20, raised because 20 are useless against strong stacks in dangerous lands); they are counted as bodies in the stacks, not by worth. At most 10 split off. Splitting is free; only promotion has a cost.
 - **All 12 aptitudes, from the start,** not the 5 attributes the loop has now. **And nothing here waits for what they do in a
   fight:** making one system wait for another was ruled out as a break of SOLID.
 - **Mastery.** Each aptitude, by its absolute value, gives management points of that aptitude. Skills and items change it.
@@ -78,8 +78,9 @@ need[a]         = bodies x requirement[a]                                      f
   the sum of a 50/50 build, and everyone would have to put all in one.
 - **Mastery is a hub channel**, the family `mastery.*`, fed by the per-point rule the platform already has. Skills, nodes and gear raise it
   like any number, and the sheet explains it like any number.
-- **Price** is the `cost` the enemy's budget already uses, x 100: Spearmen 100, Lancers 200, Seraph 300. It says what a body is worth
-  in a fight. One number for both sides; the loader refuses a unit without it.
+- **Price** is the `cost` the enemy's budget already uses, x 20: Spearmen 20, Lancers 40, Seraph 60. It says what a body is worth in a
+  fight. One number for both sides; the loader refuses a unit without it. A hero who puts all in Might leads 20 Spearmen at level 1, 80 at
+  level 5 and 155 at level 10, so mastery begins to matter just when a legion outgrows the 80 that need nobody.
 - **Share** is the species' base aptitudes above 1. The ones are left out: if they counted, a dragon would also ask 100 of each of the
   other eleven, and a pure Might hero could lead a single one.
 
@@ -122,6 +123,10 @@ With nobody to lead it a legion has 25%, unless it is small enough to need no on
 
 - **Radius 6, 127 hexes** (now 4 and 61). The front column holds exactly 8 stacks. The column behind holds 7: 5 leaders and 2 places
   for machines. If all three kinds are wanted later, radius 7 has 9 and 8.
+- **A unique actor weighs as much as a stack.** Stacks will hold dozens, and a hero is one body: today its blows and its health are
+  one body's, and it dies at once among them (section 13). `stature` is a hub number that grows with level: health is multiplied by it and
+  blows land as if that many struck. Hero, members, the enemy's leaders and beasts all have it. It is a curve in the pack, not a second
+  rule for heroes.
 - **Stacks fight by themselves.** Each leader gives one order to its stacks (advance, hold, guard, focus on this one) and they follow
   it with the mind their unit already has. The player may take any stack over at any time. Without this a full fight is far too long.
 - **Commands are the hero's alone,** as the hero of Heroes of Might and Magic 3 acts from beside the board. Once a round, in the turn of anyone on
@@ -148,11 +153,11 @@ its own, and eats there. A hunting party is a small legion, by the same rules, w
 | Left alone | A promoted commander stays one. Its legion is simply another legion |
 | Join | Where both stand in the same place. It goes back into a stack of its species as a **veteran**: it counts as a body, keeps its name, and can be called out again without paying twice |
 | Death | A promoted unit that dies is gone, in command or as a veteran. Veterans stand at the back of their stack and fall last, and the screen says how many bodies stand before them |
-| Small | Under 20 bodies in all stacks of the legion together, no commander is needed and control is 100%, led or not. 10 and 9 are small; 10 and 10 are not. Without a leader it has the 8 stack places only |
+| Small | Under 80 bodies in all stacks of the legion together, no commander is needed and control is 100%, led or not. 40 and 39 are small; 40 and 40 are not. Without a leader it has the 8 stack places only |
 | Orders | The player plays each legion in turn on one clock. None acts or fights by itself |
 
-**Open, for the owner: does the small rule cover every species?** If it does, ten Mighty Dragons are fewer than 20 and need no Might at all,
-which undoes the owner's own example, and 19 obey fully while 20 do not. Proposed: a species may be **proud**, a mark in its record. A proud
+**Open, for the owner: does the small rule cover every species?** If it does, ten Mighty Dragons are fewer than 80 and need no Might at all,
+which undoes the owner's own example, and 79 obey fully while 80 do not. Proposed: a species may be **proud**, a mark in its record. A proud
 one always asks for its mastery, even alone. Dragons are proud, Spearmen are not. The count stays by bodies.
 
 ## 8. Who joins, and how they grow
@@ -265,7 +270,9 @@ Greedy player on a throwaway copy of the real rules, heroes of level 5. A hint, 
 | How hard? | Blows x control: 13% and 18%. Its square gave nothing more | Linear, and disobedience comes on top |
 | What does one more stack do? | Three stacks of 3 instead of one: Bold won 94-100% instead of 68-78% (50 fights each) | The enemy must grow by the same formula |
 | Can one lead while no aptitude does anything in a fight? | On the real hub: Might 100 leads ten dragons, twelve with a belt of 20%. Adding dodge afterwards changed no legion code | Nothing waits for the combat debt |
-| Does the scale fit? | A level 1 hero with 4 Might has 400; the enemy's budget at level 1 is 4, so 400 | `cost` x 100 |
+| Does a hero live among dozens? Level 10, Even, 30 fights each | Bodies x5: the hero fell in 96% of fights and 6% were won. Letting only 6 bodies strike one helped too little: it fell in 73-86% | One body is not enough |
+| And with the weight of a stack? | Bodies x5 and x20: the hero fell in none, won 96-100%, dealt 77-88% of the damage; today 3-6%, 93-100%, 70-81% | `stature` keeps today's balance at any size |
+| Does the scale fit? | One aptitude raised alone gives 400 at level 1, 1600 at level 5, 3100 at level 10 | `cost` x 20 |
 
 ## 14. Risks
 
