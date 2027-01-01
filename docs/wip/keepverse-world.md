@@ -67,9 +67,16 @@ Five, each worth three hunts: learn its marks; break the part you want; then a h
 | Ash Hart | W5 | Runs for the rim: a puzzle of cornering | Comes only to burnt land, so you make its home |
 | Quarry Wyrm | W6 | Its marks hit everything, also a second beast lured in | Eats the others; they grow scarce while it lives |
 
-**What makes a beast harder** is its rank: level, one more marked attack, and better ground. Never a smarter mind. **No
-beast and no rival remembers you or grows from meeting you.** Both are rulings of the owner (`combat-ai-ideal.md` D2;
-`npc-story-events-ideal.md` 6.12). A whole land may grow warier; one enemy may not.
+**What makes a beast harder** is its rank: level, one more marked attack, and better ground. Never a smarter mind
+(the owner's ruling, `combat-ai-ideal.md` D2).
+
+**How enemies grow** (owner, 2027-01-01): with the story and with the player, not from having met them.
+- A beast's rank is set when it is born, from the chapter reached, the depth of the land and the player's level. It never
+  changes afterwards.
+- No enemy gains or loses anything because it beat you, got away, or saw another fall. Enemies hold no ladder among themselves.
+- Beasts react to what is in the land now: noise, smoke, scent, a missing neighbour. Not to who won.
+- **Words may remember; numbers may not.** Enemies that mock a defeat are owed to the story engine, in
+  [story-debt.md](story-debt.md). What we build now is the record it will read (5.5).
 
 ### 3.5 Parts and gear
 - **A part comes only from its beast** (owner). Two per beast. Strongholds may not barter a part you have never hunted.
@@ -179,6 +186,22 @@ and a lair in different places; **no spot sees the whole land**; **every dead en
 that fails is forged again, at most five times, and **the share that passes the first time is reported**: endless retries would
 hide a weak forge.
 
+### 5.5 The chronicle: what happened, once and for good
+Today the save keeps only the last result, and a fight's events are gone when it ends. What is not written down now can never be
+told later, so the chronicle starts in W1.
+- **A list of facts, only added to.** Each has a number in order, the day and watch, the place, a kind from a closed set, who and what by
+  id, a few numbers, what caused it, and **who could know it**. No sentences: any engine, in any language, can tell it its own way.
+- **Everything through the door can leave a fact**, whichever hand did it. A key made from its cause means a command sent twice
+  leaves one.
+- **A fight leaves its story, not its blows** (those replay from its commands): how long, what broke and by what, marks stepped
+  aside, who fell, how close it was, how it ended.
+- **What makes it worth telling is computed when written**: the first time, the narrowest, the longest chase, the third loss in a row,
+  a gate opened in a new way.
+- **One way to read it**: since when, about whom, where, which kinds, and as known by whom. Small daily facts are folded into counts
+  after some days; the notable ones stay.
+- **It has readers now**, or it would be dead weight: the news slip, the habits in the hunter's book, and quests, which read their
+  progress from it. The story engine is a later reader of the same thing, and writes nothing into it directly.
+
 ## 6. Architecture
 
 ```
@@ -197,7 +220,8 @@ the systems it needs; one missing or given twice refuses to start. A system sees
 2. Every change goes through the door with its hand and cause. A refusal has a reason in words.
 3. Happenings are answered in a fixed order, to a stated depth.
 4. Same base, commands and watches, same world. Advancing a then b equals advancing a + b.
-5. A command carries an id: sent twice, done once; the same id with another command is refused.
+5. A command carries an id: sent twice, done once; the same id with another command is refused. What it did is a fact in the
+   chronicle, once.
 6. **Screens, previews and beasts read only what is believed or sensed,** never the truth behind the fog. A preview is the real
    call on a copy of that.
 7. Creatures are actors with a stack; one battle engine; every number from the ActorHub.
@@ -245,6 +269,7 @@ State: **W** works, **U** built and never wired, **D** only designed. Paths are 
 | `WorldSim/LazyWorldCore.CulledAt`, `WeatherCore` | U | Amount and day computed on reading; weather by seed and four watches | W5 |
 | `WorldSim/NaturalLaw` | U | Harm that builds up, is foretold, and can be stopped | W5 |
 | `EventPolicy`, `gm-machine` and `event-generator` packs, `Delve/Events` | U | The rule format of 5.3; chance that grows with each miss | W5 |
+| `npc-story-events/spec-story-ledger.md` | D, no line of code | Facts only added, a key from the cause, order by number and never by clock, closed fields per kind | W1 |
 | `npc-story-events/` selection and failure-branch specs | D | Consequence before chance; a defeat leaves a thread to follow | W5-W6 |
 | `Delve/Quests` QuestOffer, QuestProgress | U | Offer only what the land can satisfy; progress read from facts | W5 |
 | `TurnCalendar` special weeks | W | "The week of the Boar", known in advance | W6 |
@@ -268,7 +293,7 @@ One wave is one branch per repository, one pull request, one CI run, one playtes
 | Wave | The player can | Built | Deleted |
 |---|---|---|---|
 | **W0 Clear ground** | play the loop from `main` | Section 11 | - |
-| **W1 One beast worth hunting** | hunt the Boar in three clashes, with a choice between them. No map | The first four rules of 3.2; lasting wounds; one crafted item | - |
+| **W1 One beast worth hunting** | hunt the Boar in three clashes, with a choice between them. No map | The first four rules of 3.2; lasting wounds; one crafted item; the chronicle | - |
 | **W2 A page to walk** | leave camp, ink a land, creep, rest, leave, return | Forge with open links; clock and law runner; sight and memory; `map` screen, near and far; save 2 | The unreached forge code in `Core/Content`; `location-map` in `gk-web` and `gk-data` |
 | **W3 Touch and break** | use, burn, freeze, smash and work the land; pass one gate three ways | Things; verbs; ash and map lifetimes; `spread`; gates and things in the forge | - |
 | **W4 The hunt on the land** | read habits, cut off a beast, clash on that ground, craft, improve | Homes, `roam`, `fade`, signs, moods; Gryphon and Lurker; parts, recipes, the book | The hunting ideas once built: `species-craft-ideal.md`, `species-selection-ideal.md` |
@@ -300,7 +325,9 @@ drawing must fail, not fall back to the Spearman as it does now.
 10. **Open.** W7's system changes no older one (`git diff --stat`). The same hunt, leave and return gives the same world through
     `gk-vcmi` with a fake server, with a list of what VCMI cannot show. The fork answers only after a handshake written for Windows,
     so a real one cannot run here.
-11. **Clean.** Everything merged and pushed, branches deleted, `git status` clean, each row of section 8 taken or dropped with a reason.
+11. **Worth telling.** Someone given only the chronicle, and no game, retells three hunts; every claim is checked against what
+    happened. Nobody in it knows what they could not have seen.
+12. **Clean.** Everything merged and pushed, branches deleted, `git status` clean, each row of section 8 taken or dropped with a reason.
 
 ## 11. W0 and W1 in detail
 
@@ -324,7 +351,8 @@ Ready once the loop's agent has finished. `Keepverse.World` itself touches no fi
 | 3. The Boar: one record, two marked attacks, two parts, its drawing | It loses an attack when a tusk breaks |
 | 4. Between clashes: chase, prepare one thing of the next board, or rest | Each is the best choice in some hunt |
 | 5. One item from each part, giving a rule; never dropped by contracts | The fight with it is different |
-| 6. A hunt is offered on the contract board | Three auditors, as in evidence 1 |
+| 6. The chronicle in the save | A hunt reads back right from its facts alone, as in evidence 11 |
+| 7. A hunt is offered on the contract board | Three auditors, as in evidence 1 |
 
 The choice between clashes is a small page that W4 replaces with the land. Everything else of W1 stays.
 
