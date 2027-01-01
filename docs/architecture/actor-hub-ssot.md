@@ -1,94 +1,35 @@
-# Actor Hub — derived stats SSOT
+# Actor Hub
 
-**Status:** Design locked (docs). **Shipped:** status-derived channels and `ActorHub` compose (S0–S1, S2–S7), **and all 84 `combat.*` channels** — runtime registration and Element Hub integration landed with C0–C4 on 2026-08-19, and the four `combat.shield.*` families with the shield program.
+Every actor in every game here is put together by one platform, `Keepverse.Actor` in gk-core. It has no game
+words and no dependency. Systems contribute to it; everything else only reads what it resolved.
 
-> **Refreshed 2026-08-22.** This header previously read *"Overlay combat channels are catalog-reserved — runtime registration and Element Hub integration deferred"*, which had been untrue since C0 shipped. §3.E also understated the catalog as 40 channels over 4 elements when it is 84 over 6. Both corrected. The trigger for the sweep was a new combat feature set — [battle-timeline](battle-timeline-map.md), [action](action-map.md), [effect-atom](effect-atom-map.md), [resource-hub](resource-hub-ideal.md) — every one of which reads or writes this catalog, so a stale SSOT here becomes a wrong assumption in four programs at once. New consumers are named in §2.1, unregistered producers in §6.1, and proposed `resource.*` channels in §3.G.
+Parent: [decisions.md](decisions.md). Status apply: [status-ssot.md](status-ssot.md) §6.
 
-**Parent:** [decisions.md](decisions.md) (ADR rows **Actor Hub SSOT**, **Element Hub SSOT**). Status apply: [status-ssot.md](status-ssot.md) §6. Primary compose: [stat-system.md](stat-system.md). Progression grain: [rpg-progression.md](rpg-progression.md).
+## 1. The rule
 
----
+- Hero, troops, enemies and lawn entities are the same kind of thing. They differ by what contributes to them
+  and by their count.
+- A system that shapes actors is an `IContributor<TSubject>`. It reads its own data and knows no reader.
+- A reader (sheet, fight, enemy mind, world) takes numbers, actions, triggers and tags from the
+  `ResolvedActor`. It never adds its own.
+- Nothing is dropped in silence. A contributor returns gifts or says why there are none; a gift that means
+  nothing in a host is `Gift.Refused` with its reason.
 
-## 1. Problem
+## 2. Hosts
 
-1. [status-ssot.md](status-ssot.md) **L2b ResistanceEvaluator** needs attacker **power** and defender **resist** at Apply — not primary `hp`/`atk`.
-2. Progression will add flat combat bonuses — must not mutate vanilla **Y0** or confuse game capture with RPG growth.
-3. **StatSystem** today composes only **primary** channels (`hp`, `maxHp`, `atk`, `defense`, armor…). There is no derived layer, no `status.power.*`, no `progression.power`.
-4. **Overlay combat channels** (`combat.*`) need catalog registration here; **Element Hub** owns element semantics and matchup matrix — see [element-hub-ssot.md](element-hub-ssot.md) §8.6.
+A host declares its contributors, channels and scores in `ActorRules`. The hub refuses to start when a
+contributor is missing, unknown or registered twice, and refuses a gift to an undeclared channel.
 
----
+| Host | Actors |
+|---|---|
+| `Keepverse.Rpg/Build/RpgRules.cs` | The Keepverse game: hero, troops, enemies |
+| `FusionRpg.Core/Actors/ActorHost.cs` | The older engine: sheet, squads, waves, encounters, sieges, simulators |
+| `FusionRpg.Core/Stats/LawnActorHost.cs` | Entities on a PvZ board, starting from what that game measured |
+| `samples/Starport` | Trading ships: proof that the platform knows no game |
 
-## 2. Layer model (locked)
-
-> ⚠️ **Two different things are called "layer" in this architecture — do not conflate them.**
-> **This section's layers are the COMPOSE MECHANISM**: the registered `IActorStatSubsystem`s and the
-> order their contributions fold in. **The other layer model is the CONTENT STACK** — base species,
-> player-modified species, specimen progression, empire species progression, equipment, passive tree,
-> titles, aura, buff — the *sources* that produce contributions in the first place
-> ([actor-layer-compose-ideal.md](actor-layer-compose-ideal.md), `decisions.md` **Actor layer stack**).
-> A content layer is a **source**, never a stacking tier: it emits `DerivedModifier`s into the fold this
-> section defines, and the per-channel `DerivedStatDef.Compose` decides how they combine. A content
-> layer that carries its own stacking rule would be a second composer wearing a new word.
-
-```mermaid
-flowchart TB
-  subgraph identity [Actor identity]
-    key["ActorKey: entity ptr, type, player"]
-  end
-
-  subgraph subsystems [IActorStatSubsystem registry]
-    baseline["Baseline Y0"]
-    prog["RpgProgressionSubsystem"]
-    pvz["PvzStatsSubsystem"]
-    effect["EffectSessionSubsystem"]
-    cheat["CheatSubsystem"]
-  end
-
-  subgraph compose [Compose passes]
-    primary["StatSystem → RuntimePrimary"]
-    derived["DerivedComposer → ActorDerivedSnapshot"]
-    merge["AppliedCombat merge"]
-  end
-
-  subgraph consumers [Consumers]
-    writer["EntityStatWriter"]
-    status["ResistanceEvaluator L2b"]
-  end
-
-  key --> subsystems
-  subsystems --> primary
-  subsystems --> derived
-  primary --> merge
-  derived --> merge
-  merge --> writer
-  derived --> status
-```
-
-| Layer | Code name | Meaning |
-|---|---|---|
-| **1 Game base** | `Y0` / `Baseline` | Vanilla Unity capture — **never** progression |
-| **2 Runtime primary** | `RuntimePrimary` | `StatSystem` compose: Y0 + cheats + session primary mods |
-| **3 Derived** | `ActorDerivedSnapshot` | Progression power tier + status power/resist + future flats |
-| **Applied** | `AppliedCombat` | Writer input: `RuntimePrimary + progression.bonus.*` |
-
-**Ban:** progression must never write bare `hp`/`maxHp`/`atk` or mutate Y0. Combat flats use **`progression.bonus.*`** only. Status tier uses **`progression.power`** and **`status.power.*` / `status.resist.*`**.
-
-### 2.1 Consumers — corrected 2026-08-22
-
-The diagram above shows two consumers, which was true when it was drawn. It has been overtaken twice: once by overlay combat and shields shipping, and again by the combat feature set designed in 2026-08 (timeline kernel, action layer, atoms, resources). The catalog is the contract those all read, so it has to name them.
-
-| Consumer | Reads | State |
-|---|---|---|
-| `EntityStatWriter` | `AppliedCombat` | Shipped |
-| `ResistanceEvaluator` (L2b) | `status.power.*` / `status.resist.*` | Shipped |
-| **Overlay combat** (`CombatDerivedReader`) | the 8 non-shield `combat.*` families | **Shipped — was missing from this doc** |
-| **`ShieldRuntime`** | `combat.shield.capacity/toughness/pen/regen` | **Shipped — was missing from this doc** |
-| Readiness / turn kernel | `turn.speed`, `turn.haste`, `turn.moveSpeed` | Designed; **channels not registered** — §11.4. Corrected 2026-08-24 (element-families, T3.1) — this row named only two; there are three, all declared on `DerivedTurnChannels` |
-| Action costs | `resource.max.*`, `resource.regen.*` | Designed; **channels not registered** — §3.G |
-| Exhaustion debuffs | writes derived mods, reads nothing | Designed — §3.G |
-
-Owning docs for the designed rows: [battle-timeline-map.md](battle-timeline-map.md), [action-map.md](action-map.md), [resource-hub-ideal.md](resource-hub-ideal.md), [effect-atom-map.md](effect-atom-map.md).
-
----
+**To add a system:** write the contributor, add its id to the host's list and register it. No reader changes.
+`EveryContributorShapesTheFightTests` finds it by reflection and fails until the sheet and a fight both feel it.
+`gk-core/scripts/guard-actor-hub.py` rejects a hub built anywhere but in a host.
 
 ## 3. DerivedStatCatalog SSOT
 
@@ -719,86 +660,7 @@ Chaos level/realm curves are **reference for future `UpdatePower`** — not the 
 
 ---
 
-## 6. Subsystem registry (design)
-
-| Subsystem | Order | Primary | Derived v1 |
-|---|---|---|---|
-| `baseline` | 0 | Y0 in context | — |
-| `rpg.progression` | 100 | no-op | Sets **`progression.power = Θ`** via `IPowerIndexProvider` (0 if un-hydrated) and **`progression.realm = 1.0`** permanently (§3B) |
-| `rpg.resource.base` | 90 | no-op | **Opt-in** (`seedResourceBaseline`) — FlatSum base `resource.max.*` / `resource.regen.*` for UniqueActor Hub / cold `/sheet` (parity with BattleStatComposer seed). SourceId `rpg.resource.base` |
-| `pvz.stats` | 250 | existing plugin | rows on catalog channels when present |
-| `foundation.effect` | 350 | session bag | future timed derived |
-| `status.timed` | 400 | session bag | timed derived from live statuses |
-| `cheat.*` | 900+ | existing | debug derived optional |
-
-Multi-progression: **`IProgressionSubsystem`** hook reserved; v1 registers **RpgProgression only**.
-
-### 6.1 Unregistered producers — found 2026-08-22
-
-The table above lists who is *supposed* to write derived channels. A repo sweep for the effect-atom program found **four magnitude sites already writing derived channels with no subsystem row and no opcode**: **patron**, **stars**, **injuries**, and **contracts** (`ContractPolicy` carries rank bonuses, loyalty rates, and per-personality modifiers).
-
-That is the same failure mode §3 exists to prevent, arrived at from the producer side rather than the channel side: the catalog validates *which channel ids* are legal, but nothing validates *who may write them*. Four features grew their own path because there was no opcode to use.
-
-The effect-atom program's `stat.derived` kind **landed** and is the one kind with full runtime support
-(lawn ✅ battle ✅ sim ✅ via Hub / battle equip / atom path). §6.1's four producers (patron, stars,
-injuries, contracts) still write outside a registered subsystem row — they must adopt `stat.derived`
-containers so contributions are attributed. Until they do, those magnitudes remain **unattributed**
-on the atom path (honest residual, not “kind missing”).
-
-| Producer | Writes | State |
-|---|---|---|
-| patron | derived channels, direct | **Unregistered** — adopt `stat.derived` |
-| stars | derived channels, direct | **Unregistered** — adopt `stat.derived` |
-| injuries | derived channels, direct | **Unregistered** — adopt `stat.derived` |
-| contracts (`ContractPolicy`) | rank bonuses, loyalty rates, personality modifiers | **Unregistered** — adopt `stat.derived` |
-| atom compiler | `stat.derived` atoms → derived mods | **Shipped** — AtomDerivedSubsystem / EquipAtomSource / grants |
-
-**Rule to adopt when that lands:** a derived write needs both a registered *channel* and a registered *producer*. Only half of that is enforced today.
-
-Future: `RpgProgressionSubsystem` reads SQLite `rpg_actor_progression.level` for `(player_id, plant|zombie, type_id)` bound to entity, computes power via documented curve, calls `UpdatePower`.
-
----
-
-## 7. Integration with StatSystem
-
-**StatSystem** remains SSOT for **primary** compose. **ActorHub** wraps Resolve:
-
-```text
-ActorHub.Resolve(entityKey):
-  RuntimePrimary = StatSystem.Resolve(entityKey)
-  Derived        = DerivedComposer.Compose(subsystems → catalog channels)
-  AppliedCombat  = RuntimePrimary + progression.bonus.* (Applied merge only)
-  return (RuntimePrimary, Derived, AppliedCombat)
-```
-
-- **EntityStatWriter** consumes **AppliedCombat** for HP/ATK writes (`progression.bonus.*` only from derived — not `status.power.*`).
-- **ResistanceEvaluator** consumes **Derived** snapshots for attacker + defender at Apply.
-- **PvzStats** may upsert modifiers on any **catalog** channel — validation rejects unknown ids.
-
-### Derived snapshot lifecycle (locked)
-
-| When | Behavior |
-|---|---|
-| **v1 Status Apply** | Compose derived **on each Apply/Refresh** for attacker ptr + defender ptr — no cross-match persistence |
-| **Future cache** | Per `entity:{ptr}` cache invalidated on `StatSystem.Invalidate`, PvzStats revision bump, progression level change |
-| **Ban** | Persist derived snapshot or AppliedCombat to SQLite as SSOT |
-
-ActorHub may resolve primary stats for Writer on a different cadence than derived compose for Status Apply — derived for L2b is **Apply-scoped** in v1.
-
----
-
-## 8. Ban list
-
-- Never mutate Y0 with progression or runtime mods
-- Progression combat flats use `progression.bonus.*` only — not primary hp/atk channels
-- Do not wire level→damage silently; `progression.power` is catalog derived only
-- Do not persist AppliedCombat or derived snapshot as SSOT
-- No derived channel outside **DerivedStatCatalog**
-- **Never multiply omni × category** for status power/resist totals **[Ban removed 2026-09-02 — see `element-hub-ssot.md` §7; the omni combination is a tunable, default still additive.]**
-- Do not use fixed-only ApplyScale as Fusion product lock (Chaos fixed scale is reference only)
-- No runtime YAML derived loader v1
-- **StatusRuntime code must not ship** before Actor Hub derived resolve + `progression.power` stub channel exist
-- Do not conflate the kill-XP power scale (`RpgXpAwardMap.Award.PowerScale`; formerly `RpgXpPowerScale`, deleted T3.3) with combat `progression.power`
+## 8. Sources
 
 ### 8.1 Contribution SourceId grammar (GG-49 FULL) — locked 2026-09-07,
 ### amended 2026-09-16 (species-gear-chain T21, arm 1), amended 2026-09-19 (species-progression SP3.1,
@@ -857,108 +719,3 @@ Every Hot derived modifier carries a non-empty SourceId minted via `Contribution
 Empty / whitespace SourceId is a **defect**: **every** Hot derived subsystem must refuse it — `AtomDerivedSubsystem` and `StatusDerivedSubsystem` skip rather than mint an unattributed contribution. Producers must mint via the helpers above.
 
 Compose honesty: `FlatReplace` channels ship `composeKind` on the sheet **and** `/derived` so a contribution list that does not sum to the total is explained. Contributions are **ephemeral per resolve** — never a SQLite ledger.
-
-### 8.2 Bound UniqueActor Hot aptitude input (2026-09-12, amended 2026-09-19 species-progression step 6.1)
-
-**Bound UniqueActor** Hot aptitude allocation is **UniqueCreature-keyed** — the commander and the
-`UniqueCreature(instanceId)` term are still carried in one `AptitudeAllocation` object, matching Server
-`UniqueActorHubCompose`, but since step 6.1 (R16) **each resolves alone**: `AptitudeResolver.Resolve`
-takes the commander's own share over its own total and the specimen's own share over its own total
-separately, rather than one merged `commander + UniqueCreature(instanceId)` share (the pre-6.1 text this
-line replaces). **Empire CreatureType / species** allocation is for **empire generals** only. A Bound
-unique that falls through to species on the injector while the sheet uses UniqueCreature is an
-**out-of-order sole Hot compose** failure — dual resolve is a defect, not an optional lawn gap. See
-[combat-power-number-ideal.md](combat-power-number-ideal.md) (HF-lawn) and
-[aptitude-sheet/spec-unique-lawn-wire.md](aptitude-sheet/spec-unique-lawn-wire.md). Spawn ownership:
-`decisions.md` Creature progression source and spawn ownership (2026-09-08).
-
-### 8.3 One compose / dual-engine debt — retired 2026-09-13 (`battle-hub-fuse` T6)
-
-**End state (shipped):** ActorHub is the **only** compose gate for actor combat derived / AppliedCombat in every place (lawn, sheet, battle, delve, siege, sim). Contribute via `IActorStatSubsystem` / registered atom readers; read Hub only.
-
-**Former debt, now fused:** `BattleStatComposer` is **deleted** — `BattleEngine` and every delve/siege/web/expedition caller compose through `BattleHubCompose` (ActorHub) exclusively. The 2026-09-07 "stays separate" ADR exception was overturned as a SOLID/DRY defect (2026-09-12) and fused the next day (T6): `guard-actor-hub.py`'s ChannelMods-producer allowlist was trimmed to three files at T6 landing (`EquipAtomSource`/`TraitAtomSource`/`TreeAtomSource`), then trimmed again the same session (`battle-ops-parity` T7, 2026-09-13) to `TraitAtomSource.cs` alone — `EquipAtomSource.ModsFor` and `Battle.TreeAtomSource` were both deleted as proven-dead ignore-op folds (equip/tree now reach battle exclusively as op-aware `BoundDerivedAtom` via `HubInputs.BoundAtoms`), so only `TraitAtomSource` still legitimately feeds Hub subsystems raw `BattleChannelMod` rows. A compile error is now the guarantee that a `BattleStatComposer.Compose` call site cannot reappear; the guard's former text-match check for it is gone. Ideal: [combat-power-number-ideal.md](combat-power-number-ideal.md). ADR: `decisions.md` ActorHub sole Hot compose gate (fused note).
-
----
-
-## 9. Migration from flat StatSystem
-
-| Today | After Actor Hub code |
-|---|---|
-| Resistance tags undocumented / missing | Catalog channels + DerivedComposer defaults |
-| Status-ssot §6 defender-only `(1 - resist)` | Two-phase resolve: sigmoid apply + linear potency |
-| No progression power at Apply | `progression.power = Θ` via `RpgProgressionSubsystem` + `IPowerIndexProvider` (§3B; v1 shipped as a `1.0` stub, since replaced) |
-| EntityApply → StatSystem only | EntityApply → ActorHub.Resolve → Writer + status consumer |
-
----
-
-## 10. Architecture audit (locked resolutions)
-
-### Strengths (keep)
-
-1. **Catalog SSOT** — unknown derived channel rejected like unknown `statusId`.
-2. **Stub unblock** — `tierPower = 1.0` hardcoded lets StatusRuntime code plan proceed before power ADR.
-3. **Chaos-aligned two-phase** — sigmoid apply vs linear potency; omni additive-only. **[Ban removed 2026-09-02 — see `element-hub-ssot.md` §7; the omni combination is a tunable, default still additive.]**
-4. **Dynamic ApplyScale** — self-normalizes high-tier fights without copying fixed `trigger_scale`.
-
-### Risks and mitigations
-
-| Risk | Mitigation |
-|---|---|
-| Default math drift (category power 1.0) | **Locked to 0** — neutral stub `delta = 0` when gearless |
-| Dynamic ApplyScale at high tier | Golden table + optional `ApplyScaleK.{category}` override |
-| PvzStats on derived channels | Catalog validation in code plan; primary SSOT unchanged |
-| UniqueActor vs type power | Open question — v1 stub masks; see §11 |
-| `delta = 0` potency edge | Explicit **netFactor = 1.0** special case |
-
-### Debates resolved
-
-| Question | Decision |
-|---|---|
-| Fixed vs dynamic ApplyScale? | **Dynamic** `K × avg(tierPower)` — Chaos fixed scale is reference only |
-| Category power default? | **0** (not 1.0 baseline competence) |
-| Roll when netFactor ≤ 0? | **No** — potency_floor short-circuit before sigmoid |
-| `progression.realm` in v1? | Catalog stub; **`tierPower = power × realm`** in all formulas |
-
----
-
-## 11. Open questions (document only)
-
-2. Mid-duration derived refresh when buff expires — snapshot at Apply v1; re-eval per tick open.
-3. `MaxNetFactor` balance cap — TBD when power ADR lands.
-4. **Three `turn.*` channels exist in code but are not registered here** (found 2026-08-22; count corrected 2026-08-23 — this read "`turn.speed` / `turn.haste`" and missed **`turn.moveSpeed`**, declared on the same class). `Battle/Timeline/DerivedTurnChannels.cs` declares all three as constants; `DerivedStatRegistry.RegisterDefaults()` does not register them, so the "unknown channel → reject" rule in §3 would fire the moment a `turn.*` modifier reached the compose path. The battle-timeline program's readiness task already carries this as acceptance — *"a `turn.*` modifier through the compose path does not throw"* — with defaults of `turn.speed = 100` and `turn.haste = 1000` (zero would divide-by-zero or mean instant actions). Recorded here because the constants are in `src/` today and this catalog is the thing that decides whether they are legal.
-5. **A proportional floor on the turn channels is a correctness requirement, not balance.** Readiness is `work / rate`; as rate approaches zero the arrival tick runs away toward never, which stalls the event queue rather than slowing an actor. `max(1, …)` is not sufficient — rate 1 against a base of 100 is a 100× wait. Relevant to §3.G because exhaustion debuffs are the first mechanic that would drive a turn channel down hard.
-
-Unique specimen vs type power: see [unique-actor-runtime.md](unique-actor-runtime.md) — v1 stub masks precedence.
-
----
-
-## 12. Sequencing
-
-```text
-This spec (docs):     actor-hub-ssot.md + amendments
-Status implement:     actor-hub-status-implement-plan.md (S0–S7 shipped)
-Overlay combat next:  combat-element-implement-plan.md (C0–C4 deferred)
-Later:                P1 Power ADR → UpdatePower from level/realm
-Separate ADR:         P2 progression.bonus.* combat flats
-```
-
-**Status path:** [status-ssot.md](status-ssot.md) — **shipped** in Core + Injector (S0–S7).  
-**Overlay combat path:** [element-hub-ssot.md](element-hub-ssot.md) + [combat-damage-ssot.md](combat-damage-ssot.md) — design locked; code in [combat-element-implement-plan.md](combat-element-implement-plan.md).
-
----
-
-## 13. Related docs
-
-- [actor-hub-status-implement-plan.md](actor-hub-status-implement-plan.md) — S0–S7 implement checklist, prove gates
-- [status-ssot.md](status-ssot.md) — L2 StatusRuntime, L2b ResistanceEvaluator consumer
-- [combat-element-implement-plan.md](combat-element-implement-plan.md) — overlay combat + Element Hub code plan (C0–C4)
-- [element-hub-ssot.md](element-hub-ssot.md) — element typing and combat-element derived channels for overlay damage
-- [combat-damage-ssot.md](combat-damage-ssot.md) — overlay combat consumer of derived combat and element channels
-- [stat-system.md](stat-system.md) — primary Y0 + compose (unchanged ownership)
-- [rpg-progression.md](rpg-progression.md) — type actor grain, power stub vs XP scale
-- [pvz-stats.md](pvz-stats.md) — may contribute catalog channels; not progression power SSOT
-- [resource-hub-ssot.md](resource-hub-ssot.md) — the **six** resources (`hp` `stamina` `hunger` `spirit` `qi` `poise`) and their exhaustion mechanic. The `resource.*` families in §3.G are **registered and shipped** (2026-08-25), no longer proposed. ⚠️ `resource-hub-ideal.md` is superseded — reasoning trail only, and it predates `poise`
-- [shield-system-spec.md](shield-system-spec.md) — the four `combat.shield.*` families counted in §3.E
-- [battle-timeline-map.md](battle-timeline-map.md) — owner of `turn.speed` / `turn.haste` and the readiness model in §11.4–5
-- [../research/actor-core-chaos-mapping.md](../research/actor-core-chaos-mapping.md) — level/realm borrow
-- [../research/status-core-chaos-mapping.md](../research/status-core-chaos-mapping.md) — apply pipeline borrow

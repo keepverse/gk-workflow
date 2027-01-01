@@ -128,7 +128,7 @@ repository is in [../AGENTS.md](../AGENTS.md).
 - **Catalog discipline.** An unknown channel, status id or key is rejected, logged and skipped.
 - **One ActorHub compose, one read.** Actor combat derived values and AppliedCombat are composed once
   in `ActorHub`, for every mode (lawn, sheet, battle, delve, siege, sim). Modules contribute through
-  registered `IActorStatSubsystem` / atom readers with non-empty SourceIds, or consume Hub output.
+  a registered `IContributor` with non-empty SourceIds, or consume Hub output.
   No second `*Composer*`, no private fold, no persisting derived values as a SQLite SSOT.
   Guard: `gk-core/scripts/guard-actor-hub.py`. [architecture/actor-hub-ssot.md](architecture/actor-hub-ssot.md) ·
   [architecture/combat-power-number-ideal.md](architecture/combat-power-number-ideal.md).
