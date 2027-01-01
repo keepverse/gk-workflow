@@ -91,7 +91,9 @@ slow its own return or the finding of food. Otherwise heavy makes weak and weak 
   same good is worth less, and it recovers with the days. One law for both.
 - Giving something and taking it back at one place always loses.
 - **A part of a creature you have never beaten cannot be bartered for** (the owner's rule: a part comes from the right creature only).
-- **Standing** opens, step by step: more goods, requests for a creature's parts, rare makings. The last step, being given land, is
+- **People can be hired, for goods**: a few bodies of those who live there, on the same scale as any barter, and fewer are left for a while after. It is
+  one of the three ways a legion fills up again ([legion.md](legion.md) 8). They eat from the first day.
+- **Standing** opens, step by step: more goods, more people to hire, requests for a creature's parts, rare makings. The last step, being given land, is
   where the next age starts. It is not built and not shown.
 
 ## 6. Hard rules
@@ -139,7 +141,7 @@ small change.
 | Losses and wounds that last | The fallen stay fallen, and health is kept between fights. The map plan needs it first (its W1); it becomes the `hp` pool here | First to arrive |
 | Goods | One kind of record with weight and size. Parts of creatures, fire pots and other keys are goods and take room | The record here; the map plan adds its own |
 | A merchant met on a page | The same barter as a stronghold | Here |
-| Species | Who joins is legion.md's; `load`, `slots` and what they eat are here | Split |
+| Species | Who joins and where they stand is legion.md's; hiring at a stronghold is here; `load`, `slots` and what they eat are here | Split |
 | Folders | `gk-core/src/Keepverse.Band` and its tests; the screens `band`, `road`, `stronghold` in `gk-web/web/keepverse-game`; new files in the pack. An own worktree, never the shared checkout | Here |
 
 ## 9. Waves

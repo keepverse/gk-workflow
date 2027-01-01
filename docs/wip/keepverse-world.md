@@ -42,8 +42,8 @@ or let them be, and next month there are thirty again.
 creatures has no mode, no rules and no name of its own.
 - **A wild creature is a stack of one body or more.** Wild legions are mostly stacks with nobody to lead them. Thirty Boars are three stacks; a
   Wyrm is a stack of one. Count does the scaling, so no creature gets a health of its own to suit the party.
-- **The dead stay dead, on both sides.** What is left of a wild legion still stands on the land, as many as it was, and breeds again with
-  time. Going after it is simply another fight, with what each side has left.
+- **The dead stay dead, on both sides.** What is left of a wild legion may ask to join, or still stands on the land, as many as it was, and breeds
+  again with time. Going after it is simply another fight, with what each side has left.
 - The fight's form with full legions, its field and its commands belong to [legion.md](legion.md).
 
 ### 3.2 What the one fight gains
@@ -85,7 +85,7 @@ Few and deep. Each is a unit like any other (price, tier, share, mind), stands o
 - Count and level at birth come from the chapter reached, the depth of the land and the player's level.
 - **Fortune is chance in the world, not a reward for winning.** A moon cap grows by the ford, a star falls on the hill, lightning wakes
   an old spring. Creatures whose path meets such a thing may take it, by a roll. Then one body of the stack becomes unique, as a promoted
-  unit does in legion.md: a name, a trait everyone can see, and the place of the leader. Its part is a finer one.
+  unit does in legion.md: a name, a trait everyone can see, and a commander's place, never a hero's. Its part is a finer one.
 - **The player can get there first.** Take it, guard it, use it as bait, or let them have it and go after something better. The same
   thing gives a creature and a band different gifts.
 - At most one fortune for a wild legion, and two such legions in a land. Signs tell of it before they are seen.
@@ -402,7 +402,7 @@ Ready once the loop's agent has finished. `Keepverse.World` itself touches no fi
 | 1. Prepared blows with shapes that keep their aim, as a field of the skill's record; a charge that meets stone | The Boars miss a player who stepped aside, and the screen showed the line |
 | 2. Leaving the field: by a creature's trait, and by the player's order | A side with nobody left on the field has lost it; those who left are alive, and parts come only from the fallen; the preview says who will leave |
 | 3. The Boar: one unit record with price and threat, one prepared charge, two parts, its drawing. A wild legion is filled by the budget that fills an enemy's today | A fair fight for 4 bodies and for 40, with nothing changed but the count |
-| 4. Losses carried out of the fight | The Boars that got away are offered again on the board, exactly as many as they were. The player's dead are gone; until the altar exists (legion.md L2) camp gives plain bodies for free |
+| 4. Losses carried out of the fight | The Boars that got away are offered again on the board, exactly as many as they were. The player's dead are gone, and nothing falls from the sky (owner): **those who left the field may join**, by the old table of 3.3, from any enemy stack with no leader. The hub's number of bodies is the most a stack can hold, no longer what it starts with. Someone who has lost all troops can still win a Safe contract alone |
 | 5. One item from each part, giving a rule; never dropped by contracts | The fight with it is different |
 | 6. The chronicle in the save | A fight reads back right from its facts alone, as in evidence 11 |
 | 7. Wild legions offered on the contract board | Three auditors, as in evidence 1 |
