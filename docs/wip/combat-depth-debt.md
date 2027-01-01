@@ -38,6 +38,9 @@ Might is plain power against defence. Focus is utility: qi, cooldowns, efficienc
 
 Hub tags already carry scopes, so the 196 channels can be 28 families scoped by element. Do not copy the list.
 
+**The six resources must be paid back (owner, 2027-01-01).** [nomad-band.md](nomad-band.md) pays the first part: pools as
+records through the hub, with hp, stamina and hunger in use. Poise, spirit and then qi stay owed here.
+
 ## Debt 2: no single engine, open to new rules, resolves a fight
 
 When two actors meet, one engine should resolve effects, chains of triggers, statuses and damage. The hub
