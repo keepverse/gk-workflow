@@ -11,8 +11,8 @@ The old code may be deleted before this is paid. Read it at `gk-core` `edded08` 
 
 ## Debt 1: depth the new game does not have
 
-**Being paid first (owner, 2027-01-01):** all 12 aptitudes, and with them the six pairs and damage steps that can grow, are wave L1 of
-[legion.md](legion.md). The other rows stay owed.
+The 12 aptitudes enter the game as scores through [legion.md](legion.md), several of them without an effect in a fight. **Neither goal
+waits for the other:** their effects, the six pairs and the damage steps stay owed here, and each may come alone.
 
 | | Old engine | New game |
 |---|---|---|

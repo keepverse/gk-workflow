@@ -8,7 +8,8 @@ separate goal any more.
 
 - **4 slots for unique members, the player included, and 8 slots for stacks.** A member leads 2 stacks; a player alone may
   lead all 8. A member is an actor with a stack of 1. A stack is nameless troops. There is no named leader of a pack.
-- **All 12 aptitudes, from the start.** Not the 5 attributes the loop has now.
+- **All 12 aptitudes, from the start,** not the 5 attributes the loop has now. **And nothing here waits for what they do in a
+  fight:** making one system wait for another was ruled out as a break of SOLID.
 - **Mastery.** Each aptitude, by its absolute value, gives management points of that aptitude. Skills and items change it.
 - **The requirement is fixed by species.** Stacks have gear, a passive tree and levels, and none of them raises it. What you
   could lead yesterday you can lead tomorrow.
@@ -29,31 +30,32 @@ what to carry ([nomad-band.md](nomad-band.md)). Keep the three apart.
 3. A Mighty Dragon answers. It asks 1000 Might each. You can lead two; a belt with Might mastery would make it three.
 4. Or take the third anyway, and watch the strip: every few turns it will do as it likes.
 
-## 3. The twelve aptitudes
+## 3. The twelve aptitudes, and who knows what
 
-They replace Might, Finesse, Wits, Vigour and Command. Command has no heir: leading is what **every** aptitude does now.
+```
+ aptitudes (records)  ---> |          | <---  legion: each aptitude gives mastery; control is a gift to a stack
+ effects in a fight   ---> | ActorHub |
+ gear, tree, bond     ---> |          | --->  battle, sheet and screens read numbers
+```
 
-| Posture | Aptitude | One point, in a fight | In the engine today |
-|---|---|---|---|
-| Force | Might | more damage | `damage` |
-| | Fortitude | more armour | `armour` |
-| | Vigor | more health, so more Ward and healing | `hp` |
-| | Onslaught | wears down guard and reflection | new |
-| Finesse | Agility | acts sooner; fills **dodge** when hit | `speed`; dodge is new |
-| | Composure | slows the enemy's **critical**; ticks hurt less | `taken[Tick]`; the rest is new |
-| | Pierce | ignores a share of armour and Ward | new |
-| | Focus | stronger elements and statuses | `damage[Element]`, `status` |
-| Bastion | Bulwark | fills **guard** when hit | new |
-| | Retribution | returns a share of each blow | new |
-| | Precision | stronger ranged hits; slows the enemy's dodge | `damage[Ranged]`; the rest is new |
-| | Ferocity | fills **critical** when hitting | new |
+- **An aptitude is a declared score: an id, a name, a sentence.** That is all the legion knows of it. It knows neither how many
+  there are nor what one does in a fight. An aptitude that does nothing in a fight yet is already complete for leading.
+- **The legion owns one rule:** every declared score gives 100 points of `mastery.<score>`. It lives in the legion's own file, not in
+  the aptitude's record.
+- **The battle knows no mastery.** Control reaches it as ordinary numbers: less `damage`, less `speed`, and `unruly`, how fast a stack
+  loses patience. Anything else may give `unruly` later, a curse for example, and the battle does not change.
+- **Effects in a fight belong to `combat-depth-debt.md`.** Dodge, critical, guard, reflection and piercing arrive there one by one, in any
+  order, whenever. Nothing here changes when one comes.
 
-**No dice.** The new game previews every hit exactly, and that stays. A chance becomes a **meter**: it fills by a shown amount and
-fires surely when full. Dodge, guard, critical and disobedience (section 5) are four records of that one mechanism.
+The twelve take over what the five do today, with the channels that exist. The others lead, and wait for nothing.
 
-**Every defence has its break**, as `combat-depth-debt.md` records: armour and Ward by Pierce, dodge by Precision, composure by
-Ferocity, guard and reflection by Onslaught. An aptitude whose fight does not come up still leads troops, so no point is
-ever wasted. That cures what the old engine measured: five of its twelve were dead in a duel.
+| Posture | | | | |
+|---|---|---|---|---|
+| Force | **Might** melee damage | **Fortitude** armour | **Vigor** health | **Onslaught** leads |
+| Finesse | **Agility** acts sooner | **Composure** ticks hurt less | **Pierce** leads | **Focus** elements, statuses |
+| Bastion | **Bulwark** leads | **Retribution** leads | **Precision** ranged damage | **Ferocity** leads |
+
+Command has no heir: leading is what every aptitude does now. Until its effect comes, the sheet says of Pierce only that it leads.
 
 **Points.** 12 choices need more points than 5 did: 3 each level instead of 2, as a starting value. With today's cap of level 10
 one aptitude then ends near 30, so the owner's example of 100 needs gear or a higher cap.
@@ -61,14 +63,14 @@ one aptitude then ends near 30, so the owner's example of 100 needs gear or a hi
 ## 4. Mastery and requirement
 
 ```
-mastery[a]      = aptitude[a] x 100 x (1 + increases%) + flat          for each of the 12
+mastery[a]      = aptitude[a] x 100 x (1 + increases%) + flat          for each declared aptitude
 requirement[a]  = price of the species x share of a in its base aptitudes      per body, fixed
 need[a]         = bodies x requirement[a]                                      for each stack
 ```
 
 - **Linear on purpose.** Might 100 gives 10,000 and an aptitude of 1 gives 100. A square would give the same at 100 but would halve
   the sum of a 50/50 build, and everyone would have to put all in one.
-- **Mastery is a hub channel**, `mastery.<aptitude>`, fed by the per-point rule the platform already has. Skills, nodes and gear raise it
+- **Mastery is a hub channel**, the family `mastery.*`, fed by the per-point rule the platform already has. Skills, nodes and gear raise it
   like any number, and the sheet explains it like any number.
 - **Price** is the `cost` the enemy's budget already uses, x 100: Spearmen 100, Lancers 200, Seraph 300. It says what a body is worth
   in a fight. One number for both sides; the loader refuses a unit without it.
@@ -102,7 +104,8 @@ It is set when the fight starts. If its leader falls, it is halved until the fig
 | 50% | 50% less | 1 turn in 2 |
 | 25% | 75% less | 3 turns in 4, and **hits whoever is nearest, you too** (from below 50%) |
 
-- Blows are multiplied by control. Each of its turns adds `1 - control` to the disobedience meter; a full meter takes that turn.
+- Blows are multiplied by control. `unruly` is `1 - control`: each of its turns adds it to a meter, and a full meter takes that turn.
+  No dice, so every preview stays exact.
 - The strip shows the turn it will disobey **before** it comes, and the preview shows where it will go.
 - Morale is this one number. Anything that raises or lowers morale later changes control, and nothing else.
 
@@ -140,62 +143,74 @@ It is set when the fight starts. If its leader falls, it is halved until the fig
 
 1. Every number of an actor comes from the ActorHub: aptitudes, mastery, control, bond, stack gear. No one composes beside it.
 2. Nothing but its species changes what a body asks. A test raises a stack to the last level in the best gear and finds the same number.
-3. Aptitudes, prices, meters, orders, rates and recipes are records in the pack `fantasy`. A thirteenth aptitude would be a record.
-4. One battle engine, no dice, every preview the real call on a copy.
+3. **No system waits for another or names it.** The legion depends on `Keepverse.Actor` and its own ports, never on `Keepverse.Rpg`, on a
+   combat rule, or on a list of aptitudes written in code. A thirteenth aptitude would be a record.
+4. Prices, shares, orders, rates and recipes are records in the pack, in the legion's own files. One battle engine, no dice, every preview the real call on a copy.
 5. Same seed and commands, same calls, same fights.
 6. `Keepverse.Legion` holds mastery, control, altar, pact and fusion as pure functions. It never works out a stat or a fight.
 
 ## 9. Who else works here
 
-Nothing starts on a branch of the loop before `keepverse-loop` is on `main`. Own worktree, never the shared checkout.
+Own worktree, never the shared checkout. Waves L1 to L4 add new folders only: `Keepverse.Legion` and its tests, its screens with their
+fixtures, its files in the pack. They wait for nobody. L5 joins them to the game once `keepverse-loop` is on `main`.
 
 | Shared thing | Owner |
 |---|---|
-| A fight with stacks on both sides | The hunt's W0, task 2, or here if this comes first. It must take 4 members and 8 stacks a side |
-| The `board` folder and a field of any size | The hunt's W0, task 5, or here. Radius 6 is asked for here |
-| The twelve aptitudes, and the damage steps as a list that can grow | Here (L1). It pays those rows of `combat-depth-debt.md`; the old engine's other depth stays owed there |
+| What an aptitude does in a fight; the six pairs of defence and break | `combat-depth-debt.md`. Neither goal waits for the other |
+| A fight with stacks on both sides | The hunt's W0, task 2, or L5 if that comes first. It must take 4 members and 8 stacks a side |
+| The `board` folder and a field of any size | The hunt's W0, task 5, or L5. Radius 6 is asked for here |
 | `load`, `slots`, food, wounds that last | nomad-band.md. Every member and stack eats and carries, so a large legion has its price there, not as a tribute here |
 | Beasts and their drawings | The hunt |
 
 ## 10. Waves
 
-One wave is one branch per repository, one pull request, one playtest by an auditor who uses only the screen.
+One wave is one branch per repository, one pull request, one playtest by an auditor who uses only the screen. L1 to L4 play on a
+fixture, as every screen of the client can.
 
 | Wave | The player can | Built |
 |---|---|---|
-| **L1 Twelve** | build a hero from 12 aptitudes and feel each one in a fight | Damage steps as a list; meters; six pairs; needs, tree, presets and screens moved over |
-| **L2 Legion** | lead 8 stacks with up to 4 members, and see why one disobeys | Mastery, control, the large field, orders, enemies by the same formula, the legion screen |
-| **L3 Altar** | call members and bodies with souls | Souls, rites, rates and the sure call, the reveal, refilling |
-| **L4 Bond** | know a member by name and raise a stack | Pact, character, bond; levels, gear and small tree of stacks |
-| **L5 Fusion** | make the member they want | Preview, inheritance, found recipes, changing a stack's species |
+| **L1 Lead** | fill 4 and 8 slots, give stacks to leaders, overreach, and read what it will cost before any fight | Mastery, requirement, control, order of payment, the legion screen |
+| **L2 Altar** | call members and bodies with souls | Souls, rites, rates and the sure call, the reveal, refilling |
+| **L3 Bond** | know a member by name and raise a stack | Pact, character, bond; levels, gear and small tree of stacks |
+| **L4 Fusion** | make the member they want | Preview, inheritance, found recipes, changing a stack's species |
+| **L5 Join** | take the whole legion into a real fight, and be disobeyed | The host opens once; twelve records; large field; stacks that fight by themselves; `unruly`; enemies by the same formula; souls from wins |
 | **L6 One more** | not want to stop | First ten minutes, balance, sound, the dullest point of every wave fixed |
+
+**L5 comes next as soon as the loop is on `main`, whatever wave is running.** Systems that are deep and joined to nothing are what
+this project suffered from before.
 
 **Cut in this order if a wave grows:** the small tree of stacks; found recipes; orders other than advance and hold. Never cut: a
 warning before disobedience, the fixed requirement, saving, shown rates.
 
 **L1 in detail**
-1. The steps of a hit, now written out inside `Resolver.Land`, become a list of records. Same seeds, same fights as before. Parry is then
-   added without editing an older step.
-2. The meter: what fills it, what slows it, what it does when full, shown on the figure.
-3. Twelve records in `attributes.json`. Each has an effect in a fight and its `mastery` line.
-4. What names the old five moves over: 9 skills, 15 nodes, 6 affixes, 3 presets. The tree gets 12 short arms in three postures. Old saves
-   open with their points given back.
-5. Creation, hero and tree screens hold 12 without becoming a table: three postures, four each.
-6. The balance test of the real pack runs again: Even won 85-99%, Bold 45-75%.
+1. `Keepverse.Legion` references `Keepverse.Actor` and nothing else. It is given the scores a host declares and answers with its channel, its
+   per-point rules and its contributor.
+2. `legion.json` in the pack: points of mastery per point, the share of each species, orders. The price is read through a port.
+3. Mastery, requirement, payment in the player's order, control, `unruly`: pure functions, and the contributor that gives a stack its control.
+4. Its tests use three made-up scores, not the twelve, so that the code cannot learn them.
+5. The legion screen: members behind, stacks in front, as they will stand. Drag to give a stack another leader; the price shows at once:
+   "Mighty Dragon: 3 of 2, it will act alone every third turn".
+
+**L5 in detail**
+1. `RpgRules` names its contributors, channels and per-point rules in one fixed list. It takes them from modules instead, once, and the hub
+   still refuses to start when one is missing. The legion, the altar's bond and later the combat debt register the same way.
+2. Twelve records replace five. This is moving data, not new rules: 9 skills, 15 nodes, 6 affixes, 3 presets. Old saves open with their points
+   given back. Three postures of four on the creation, hero and tree screens.
+3. The balance test of the real pack runs again: Even won 85-99%, Bold 45-75%.
 
 ## 11. Evidence that closes the goal
 
 1. **Played.** A fresh auditor, from a new save with only the screen: fights, calls, leads, overreaches, sees the disobedience coming and says
    why, fuses, fights harder. Pictures. The dullest and the ugliest point were fixed and played again.
-2. **Twelve felt.** For each aptitude, the same fight with and without 5 points in it, and one fight where it is wasted.
-3. **Six pairs.** Each defence helps, and its break beats it, in real fights.
-4. **Mastery.** The owner's two examples give ten and none. A stack at the last level in the best gear asks what it asked at first.
-5. **Overreach never pays.** At 2 and 4 times what can be led, no build wins more often than at 1.
-6. **Alone and together.** A lone hero with 8 stacks and a full band both win Even contracts 85-99%.
-7. **Two members, one fight,** two clearly different courses.
-8. **Altar.** 100,000 calls match the shown rates and nobody passes the sure call. Over 50 fights souls neither pile up nor run out.
-9. **Length.** A full fight takes no more than twice the commands of today's.
-10. **Clean.** Every screen mounts in an empty page. Merged, pushed, branches deleted, `git status` clean.
+2. **Joined to nothing it should not know.** All legion tests pass with no aptitude having an effect in a fight. One effect is then added, and
+   `git diff --stat` shows no file of `Keepverse.Legion`.
+3. **Mastery.** The owner's two examples give ten and none. A stack at the last level in the best gear asks what it asked at first.
+4. **Overreach never pays.** At 2 and 4 times what can be led, no build wins more often than at 1.
+5. **Alone and together.** A lone hero with 8 stacks and a full band both win Even contracts 85-99%.
+6. **Two members, one fight,** two clearly different courses.
+7. **Altar.** 100,000 calls match the shown rates and nobody passes the sure call. Over 50 fights souls neither pile up nor run out.
+8. **Length.** A full fight takes no more than twice the commands of today's.
+9. **Clean.** Every screen mounts in an empty page. Merged, pushed, branches deleted, `git status` clean.
 
 ## 12. Measured before writing
 
@@ -208,14 +223,15 @@ Greedy player on a throwaway copy of the real rules, heroes of level 5. A hint, 
 | Does overreaching pay when nothing punishes it? | 4 times the bodies: won 13% and 23% became 83% and 93% (40 fights each) | It must be punished |
 | How hard? | Blows x control: 13% and 18%. Its square gave nothing more | Linear, and disobedience comes on top |
 | What does one more stack do? | Three stacks of 3 instead of one: Bold won 94-100% instead of 68-78% (50 fights each) | The enemy must grow by the same formula |
+| Can one lead while no aptitude does anything in a fight? | On the real hub: Might 100 leads ten dragons, twelve with a belt of 20%. Adding dodge afterwards changed no legion code | Nothing waits for the combat debt |
 | Does the scale fit? | A level 1 hero with 4 Might has 400; the enemy's budget at level 1 is 4, so 400 | `cost` x 100 |
 
 ## 13. Risks
 
 | Risk | Answer |
 |---|---|
-| L1 is combat work and delays the legion | Mastery, control and the altar are pure functions and can be written beside it |
+| Built apart, never joined | L5 jumps the queue the day the loop is on `main` |
+| An aptitude that only leads feels empty | The sheet says so plainly; species that ask for it make it worth points from the first day |
 | Twelve numbers frighten a new player | Presets; three postures; one sentence each; the sheet shows only what has points |
 | Losing troops spirals | Free plain bodies, a Safe contract a lone hero can win, 50 fights simulated |
 | One best species per aptitude | Price by what it does in a fight; the balance test plays each species at equal mastery |
-| Two agents open the damage steps | Only L1 touches them. The hunt's marks, breaks and leaving are rules of their own |
