@@ -91,6 +91,12 @@ Five, each worth three hunts: learn its marks; break the part you want; then a h
 - **No beast's rewards are best for everyone, and no beast can run out for good.** Two tests, in the same wave as crafting.
 - Hunts give experience: some for each break, more for the kill.
 
+### 3.6 Who comes along
+The player splits off any legion they like and sends it hunting; no limit is set for a hunt (owner, in [legion.md](legion.md) section 7).
+**So size pays its own price here, and no rule forbids anything.** Each body makes noise, and heavy packs more. Noise travels: a beast
+hears a large legion from far off and leaves before it is seen, and its signs say so. A few who creep come close. The screen shows how far
+this legion is heard, before it sets out and while it walks. Who wants to bring an army may, and will mostly find tracks.
+
 ## 4. The land
 
 ### 4.1 The page
@@ -100,6 +106,9 @@ it fits the camera whole, and a smaller land is denser. The size is a number in 
 **One cost for doing things: effort.** Each hex and each work has an effort. Effort moves the clock, twelve to a watch, four
 watches to a day; once the stamina pool of nomad-band.md exists, effort is also paid from it. Burden raises it. There is no
 second count of steps.
+
+**Several legions, one clock.** The player plays one legion at a time. Its effort moves the clock for all; the others rest where they stand,
+and eat there. None acts or fights by itself in this release.
 
 **Sight.** A number from the hub, less at night. Brush, stone and heights block it. **Creep**: twice the effort, twice the
 sight, and beasts notice later. Ground crossed is ground seen.
@@ -142,7 +151,7 @@ would let a bow pull like a hook.
 | Shock | Forked Spark | Strikes everyone in that water |
 | Smash | Shoulder Charge | The stone you could have used in the fight |
 | Pull, Leap | Hookline, Slipstep | For rewards and short cuts, never the only key |
-| **Work**: cut, dig, haul | The stacks; a hub number, `work`, makes it quick | Time, and it is heard |
+| **Work**: cut, dig, haul | The stacks that came along; a hub number, `work`, makes it quick | Time, and it is heard |
 
 **Every starting build has two verbs.** Today the Kiln has three and the Captain only Pull, which is why Work belongs to the
 stacks. [legion.md](legion.md) replaces the five attributes with twelve and deals the presets again; this rule holds for those too. A verb you lack is shown with what would give it. Each gate has two keys that **leave different land behind**, one of
@@ -322,7 +331,8 @@ drawing must fail, not fall back to the Spearman as it does now.
    first and they say why; each dodged a marked charge and made it hit stone. Printed before W2 starts.
 2. **Played.** A fresh auditor, from the title page with only the screen, hunts, crafts, and hunts something harder. Pictures of each
    step. The dullest point of each wave was named, fixed and played again.
-3. **Reading, not following.** One hunt won by waiting where the beast would be.
+3. **Reading, not following.** One hunt won by waiting where the beast would be. The same hunt with a few and with everyone: the few meet it,
+   the many find it gone, and the screen had said so.
 4. **The land answers.** Four element reactions and three kinds of broken thing change a path, a view or a home, and remain after a
    reload. One gate, three builds, three ways, and three different lands left behind.
 5. **The fight is on the land.** The same beast before and after burning its ground; the same fight with and without the crafted item.
@@ -348,7 +358,7 @@ Ready once the loop's agent has finished. `Keepverse.World` itself touches no fi
 |---|---|
 | 1. `keepverse-loop` pushed and merged in four repositories, in dependency order. **First** | `main` plays; branches gone |
 | 2. A battle starts from a `Fight` (stacks on both sides, their health, ground, land, hour, sky, where spoils come from); a contract is one maker of it | Save, resume and drop tests pass; `BattleLog` no longer names `Offer` |
-| 3. Hex, paths, lines of sight, random streams and the content reader move to `Keepverse.Kernel`, over any grid, streams keyed by text. `Field.Radius` and `Field.Count` stop being constants | Same seeds, same battles as before; a field of radius 6 with 4 members and 8 stacks a side starts, as legion.md needs |
+| 3. Hex, paths, lines of sight, random streams and the content reader move to `Keepverse.Kernel`, over any grid, streams keyed by text. `Field.Radius` and `Field.Count` stop being constants | Same seeds, same battles as before; a field of radius 6 with 5 leaders and 8 stacks a side starts, as legion.md needs |
 | 4. Commands and pages register themselves, in C# and in the client; one list of screens. **Modules also bring the hub their contributors, channels and per-point rules** (`RpgRules`, `Words.Channels` are closed lists today); the hub still refuses to start when one is missing | A toy page and a toy channel are added without editing a `switch` or a list |
 | 5. The client's `board` folder: field, figures, labels, slips, picking, path marks, with the caps (420 pieces, 61 hexes of reach, 60 dashes) as arguments | The battle looks the same |
 | 6. Still mode: one frame on request | A picture within 5 seconds; one battle picture takes 18 today |
@@ -381,12 +391,11 @@ the five attributes, because legion.md replaces them with twelve.
 | A beast dies out and its recipe with it | Newcomers from the edge, within a stated number of days |
 | Hexes leak on a square grid, diagonally between two blocked hexes | The adapter closes the gap or reports it |
 | Two agents change the battle at once: W1 here, L5 in legion.md | One after the other, agreed: W0, then W1, then L5. If W1 grows long or stops this plan, L5 goes next and does not wait for W2. L1 to L4 wait for nobody |
-| A band of 4 members and 8 stacks buries one beast | Who hunts is settled with legion.md (section 13). W1 is played with today's small band, so it does not wait |
+| A whole legion buries one beast | Noise: it hears them and is gone (3.6). W1 is played with today's small band, so it does not wait |
 | Two agents in one repository | One worktree each; what is shared is in `nomad-band.md` section 8 |
 
 ## 13. Decided elsewhere
 
-- **Who goes on a hunt** is decided by the owner with [legion.md](legion.md). This plan takes the answer as it comes: a beast, its marks and its
-  ground are built for any number on the other side, and the ground of a hunt says how many it has room for. Needed before W4.
+- **Who goes on a hunt**: any legion the player splits off ([legion.md](legion.md) section 7). What its size costs is ours, in 3.6.
 - **One land here, many lands later.** The adventure map is one region. The node world map that joins regions is buried for the future
   ([buried-maps.md](buried-maps.md)), together with the delve.
