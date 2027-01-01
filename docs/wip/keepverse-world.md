@@ -70,14 +70,17 @@ Five, each worth three hunts: learn its marks; break the part you want; then a h
 **What makes a beast harder** is its rank: level, one more marked attack, and better ground. Never a smarter mind
 (the owner's ruling, `combat-ai-ideal.md` D2).
 
-**How enemies grow** (owner, 2027-01-01): with the story and with the player; and a beast **may** grow from its own fights, as games
-have done for years.
+**How enemies grow** (owner, 2027-01-01): with the story, with the player, and **by fortune**. Never as the result of a fight.
 - A beast is born with a rank from the chapter reached, the depth of the land and the player's level.
-- One that beat you or got away may come back stronger. Whether that is fun is found out by playing, in W6.
-- **What we avoid is the knock-on: the outcome of a fight with one enemy changing the numbers of another enemy,** above all through
-  ranks in a faction.
-- Beasts react to what is in the land now: noise, smoke, scent.
-- Ranks among enemies are the story's business, in another mechanism, and nothing here depends on them.
+- **Fortune is chance in the world, not a reward for winning.** A moon cap grows by the ford, a star falls on the hill, lightning wakes
+  an old spring. A beast whose path meets such a thing may take it, by a roll. It rises one rank, gains one trait everyone can see, and
+  its part becomes a finer one. A beast that got away meets more fortune only because it lives longer.
+- **The player can get there first.** Take it, guard it, use it as bait, or let the beast have it and hunt something better. The same
+  thing gives a beast and a band different gifts.
+- At most one fortune for a beast, and two such beasts in a land. Signs tell of it before the beast is seen.
+- The roll knows the seed, the land, the beast, the thing and the day, and **nothing about any fight**. What a fight leaves behind is never
+  a fortune for another beast, so no fight changes another enemy.
+- Beasts react to what is in the land now: noise, smoke, scent. Ranks among enemies are the story's business, in another mechanism.
 - Enemies that mock a defeat are owed to the story engine. What we build now is the record it will read (5.5).
 
 ### 3.5 Parts and gear
@@ -120,11 +123,12 @@ A thing is a record with states, never a class:
   "states": {
     "whole":  { "on": [ { "with": ["pull"], "to": "robbed", "gives": ["good.egg"] },
                         { "with": ["Fire"], "to": "burnt" } ],
-                "beside": { "thing": "thing.carcass", "after": { "days": 2, "to": "brood" } } },
+                "beside": { "thing": "thing.warm-spring", "after": { "days": 2, "to": "brood" } } },
     "robbed": { "after": { "days": 6, "to": "whole" } } } }
 ```
 
-`on` is the player, `after` is time, `beside` is another thing, `gives` is the reward. A thing with no verb fails when content
+`on` is the player, `after` is time, `beside` is another thing, `gives` is the reward. A fortune is a thing too, with one more field,
+`finds`: which beasts may take it, by what chance a day, and what it makes of them. A thing with no verb fails when content
 loads. Two or three uses of `beside` are enough to make a land worth trying things in.
 
 ### 4.3 Verbs come from what the band can do
@@ -299,14 +303,14 @@ One wave is one branch per repository, one pull request, one CI run, one playtes
 | **W2 A page to walk** | leave camp, ink a land, creep, rest, leave, return | Forge with open links; clock and law runner; sight and memory; `map` screen, near and far; save 2 | The unreached forge code in `Core/Content`; `location-map` in `gk-web` and `gk-data` |
 | **W3 Touch and break** | use, burn, freeze, smash and work the land; pass one gate three ways | Things; verbs; ash and map lifetimes; `spread`; gates and things in the forge | - |
 | **W4 The hunt on the land** | read habits, cut off a beast, clash on that ground, craft, improve | Homes, `roam`, `fade`, signs, moods; Gryphon and Lurker; parts, recipes, the book | The hunting ideas once built: `species-craft-ideal.md`, `species-selection-ideal.md` |
-| **W5 It lives** | empty a valley, read a forecast, stop a fire, come back to news; take quests from the land | `weather`, `breed`; GM rules; news; quests; the Ash Hart | The unreached parts of `WorldSim`, `EventPolicy`, `Time`, `Location` (about 16,900 lines), as its own change; the two unread packs |
+| **W5 It lives** | empty a valley, read a forecast, stop a fire, come back to news; take quests from the land | `weather`, `breed`; fortunes; GM rules; news; quests; the Ash Hart | The unreached parts of `WorldSim`, `EventPolicy`, `Time`, `Location` (about 16,900 lines), as its own change; the two unread packs |
 | **W6 Worth another evening** | raise ranks, bait, ambush, face the Wyrm, play a second kind of land | Ranks; second recipe; first ten minutes; sound; the dullest point of each wave fixed | - |
 | **W7 Seams** | - | One small system plugged in without touching the others; the page shown through `gk-vcmi` with a fake server | `gk-vcmi`'s need for the old engine |
 
 **If W1 is not fun, stop and change the hunt** before any map is built. **Cut in this order if a wave grows:** the pair gift, leap and
 pull, `beside`, the second recipe. Never cut: marks, leaving, saving, the reason for a refusal.
 
-**Content budget:** 5 beasts, 10 parts, 10 recipes, 14 things, 7 grounds, 5 laws, 8 rules, 3 kinds of quest, 2 recipes of land. A missing
+**Content budget:** 5 beasts, 10 parts, 10 recipes, 14 things, 5 fortunes, 7 grounds, 5 laws, 8 rules, 3 kinds of quest, 2 recipes of land. A missing
 drawing must fail, not fall back to the Spearman as it does now.
 
 ## 10. Evidence that closes the goal
@@ -327,9 +331,11 @@ drawing must fail, not fall back to the Spearman as it does now.
 10. **Open.** W7's system changes no older one (`git diff --stat`). The same hunt, leave and return gives the same world through
     `gk-vcmi` with a fake server, with a list of what VCMI cannot show. The fork answers only after a handshake written for Windows,
     so a real one cannot run here.
-11. **Worth telling.** Someone given only the chronicle, and no game, retells three hunts; every claim is checked against what
-    happened. Nobody in it knows what they could not have seen.
-12. **Clean.** Everything merged and pushed, branches deleted, `git status` clean, each row of section 8 taken or dropped with a reason.
+11. **Worth telling.** Someone given only the chronicle, and no game, retells three hunts and how one beast came by its fortune; every claim
+    is checked against what happened. Nobody in it knows what they could not have seen.
+12. **Fortune is not a prize.** One seed played twice, a fight won and the same fight lost: every fortune roll is the same. One player takes
+    the thing first; another lets the beast have it and hunts the finer part.
+13. **Clean.** Everything merged and pushed, branches deleted, `git status` clean, each row of section 8 taken or dropped with a reason.
 
 ## 11. W0 and W1 in detail
 
