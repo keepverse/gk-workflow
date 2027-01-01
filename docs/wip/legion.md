@@ -11,7 +11,8 @@ separate goal any more.
 - **The hero fights on the board and is the only one who gives commands.** When the hero falls the whole legion is shaken and fights on.
 - **Legions split and join** (section 7). A legion needs a commander, so a unit may be promoted to unique for it. Joined again, the unit goes
   back into a stack; when it dies, what made it unique is gone for good. Fewer than 80 units need no commander and pay no penalty for having
-  none (first 20, raised because 20 are useless against strong stacks in dangerous lands); they are counted as bodies in the stacks, not by worth. At most 10 split off. Splitting is free; only promotion has a cost.
+  none (first 20, raised because 20 are useless against strong stacks in dangerous lands); they are counted as bodies in the stacks, not by worth. **From tier 5 up a unit has a will of its own and
+  always needs to be led,** however few there are. At most 10 split off. Splitting is free; only promotion has a cost.
 - **All 12 aptitudes, from the start,** not the 5 attributes the loop has now. **And nothing here waits for what they do in a
   fight:** making one system wait for another was ruled out as a break of SOLID.
 - **Mastery.** Each aptitude, by its absolute value, gives management points of that aptitude. Skills and items change it.
@@ -81,6 +82,15 @@ need[a]         = bodies x requirement[a]                                      f
 - **Price** is the `cost` the enemy's budget already uses, x 20: Spearmen 20, Lancers 40, Seraph 60. It says what a body is worth in a
   fight. One number for both sides; the loader refuses a unit without it. A hero who puts all in Might leads 20 Spearmen at level 1, 80 at
   level 5 and 155 at level 10, so mastery begins to matter just when a legion outgrows the 80 that need nobody.
+- **Tier** is how strong a species is, 1 to 10, and is read from the price, so the two can never disagree. The edges keep the shape of the old
+  engine's threat ladder (`creature-threat.v2.json`), the only one of its three ladders of ten that measures strength. VCMI runs 1 to 7, then
+  8 for the Faerie Dragon and 10 for the Azure, Crystal and Rust Dragons, so a familiar scale fits. Rarity stays another thing: how hard a
+  species is to call.
+
+  | Tier | 1 | 2 | 3 | 4 | **5** | 6 | 7 | 8 | 9 | 10 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | Price, up to | 20 | 25 | 32 | 45 | **66** | 103 | 194 | 378 | 762 | more |
+  | Now | Spearmen, Bowmen | | Swordsmen, Gryphons, Reed Witches, Clerics | Lancers | Seraph | | | | | Mighty Dragon |
 - **Share** is the species' base aptitudes above 1. The ones are left out: if they counted, a dragon would also ask 100 of each of the
   other eleven, and a pure Might hero could lead a single one.
 
@@ -153,13 +163,9 @@ its own, and eats there. A hunting party is a small legion, by the same rules, w
 | Left alone | A promoted commander stays one. Its legion is simply another legion |
 | Join | Where both stand in the same place. It goes back into a stack of its species as a **veteran**: it counts as a body, keeps its name, and can be called out again without paying twice |
 | Death | A promoted unit that dies is gone, in command or as a veteran. Veterans stand at the back of their stack and fall last, and the screen says how many bodies stand before them |
-| Small | Under 80 bodies in all stacks of the legion together, no commander is needed and control is 100%, led or not. 40 and 39 are small; 40 and 40 are not. Without a leader it has the 8 stack places only |
+| Small | Under 80 bodies in all stacks of the legion together, units of tier 1 to 4 need no commander and obey fully, led or not. Tier 5 and up always ask for their mastery, and without a leader have 25%. 40 and 39 are small; 40 and 40 are not. Without a leader it has the 8 stack places only |
 | Orders | As fleets are led in Endless Space (the owner's answer to the hunt): one turn is one day, and in it the player plays all their legions, in any sequence, and may take one up again. A long path and standing orders go on by themselves; then the player ends the day. No legion thinks for itself. The day and the movement are the hunt's ([keepverse-world.md](keepverse-world.md) 4.1) |
 | The list | All legions in one list: where each stands, its size, who leads it, what it is doing. Splitting and joining are done there, between legions that stand in one place |
-
-**Open, for the owner: does the small rule cover every species?** If it does, ten Mighty Dragons are fewer than 80 and need no Might at all,
-which undoes the owner's own example, and 79 obey fully while 80 do not. Proposed: a species may be **proud**, a mark in its record. A proud
-one always asks for its mastery, even alone. Dragons are proud, Spearmen are not. The count stays by bodies.
 
 ## 8. Who joins, and how they grow
 
@@ -282,7 +288,7 @@ Greedy player on a throwaway copy of the real rules, heroes of level 5. A hint, 
 | Built apart, never joined | L5 jumps the queue the day the hunt's W1 is on `main`, or sooner if W1 drags |
 | An aptitude that only leads feels empty | The sheet says so plainly; species that ask for it make it worth points from the first day |
 | Ten legions are ten times the work | None must be split; camp holds what is not wanted; small ones need no commander and no care |
-| Small parties dodge mastery | Proud species ask for it at any number (section 7, open) |
+| Small parties dodge mastery | Tier 5 and up ask for it at any number |
 | Twelve numbers frighten a new player | Presets; three postures; one sentence each; the sheet shows only what has points |
 | Losing troops spirals | Free plain bodies, a Safe contract a lone hero can win, 50 fights simulated |
 | One best species per aptitude | Price by what it does in a fight; the balance test plays each species at equal mastery |
