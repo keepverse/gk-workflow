@@ -73,6 +73,7 @@ module/group or guard selection in the edit loop.
 ## Git
 
 - `git add <explicit paths>`, never `git add -A`. One logical change per commit, never amend.
+- Work on `main`. A branch is the exception: merge it and delete it, local and remote, in the same task.
 - Push or open a pull request only when the owner asks.
 - Leave other people's uncommitted files alone: no `stash`, `checkout` or `reset` around them. Agents
   working at the same time use separate worktrees.
