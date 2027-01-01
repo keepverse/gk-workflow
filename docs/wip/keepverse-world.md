@@ -18,7 +18,7 @@ the owner only to change the vision.
 | Adventure map, hunting, crafting from parts, destructible land, quests read from the world | The story engine and god mode (LLM). Only its door is kept |
 | World-forge: every map is generated from a recipe and a seed | Hand-made maps, a map editor |
 | GM machine and sim engine: **shallow, driven by data**, deepened later by content packs | Deep simulation, economy, diplomacy |
-| A modern, readable screen in the look the game already has | The strategy layer (holding land), multiplayer, running real VCMI |
+| A modern, readable screen in the look the game already has | The strategy layer (holding land; see section 13), multiplayer, running real VCMI |
 
 **Done when** every line of section 10 has its evidence. The hard rules are in section 6.
 
@@ -264,7 +264,7 @@ an independent auditor who uses only the screen.
 | **W3 The hunt** | choose a beast, track it, fight on that ground, craft, wear, hunt harder | Beasts, signs, moods, pass 5; meeting to battle and back; parts, recipes, hunter's book | Hunting parts of `tier-system-ideal.md` and `world-graph-ideal.md` |
 | **W4 It lives** | empty a valley, leave ten days, read the news, find it healed; meet events; take quests on the map | Laws; catching up; GM rules; quests; contracts placed on the page; a second recipe | `WorldSim`, `EventPolicy`, `Time` except `ServerClock`, `Location` (about 16,900 lines and their tests); the unread `gm-machine` and `event-generator` packs; `world-continuity/` |
 | **W5 Worth another evening** | bait, trap, ambush, chase a wounded beast home, face the Wyrm | Wounds that last; first ten minutes; sound; balance; the dullest point of every wave fixed | - |
-| **W6 Seams** | nothing new | One small system plugged in without touching the others; the page shown through `gk-vcmi` with a fake server | `gk-vcmi`'s need for the old engine; the old map bridge if nothing uses it |
+| **W6 Seams** | nothing new | One small system plugged in without touching the others; the page shown through `gk-vcmi` with a fake server. The fork answers only after a handshake written for Windows alone (`client/StoryTellerGateway.cpp`), so a real one cannot run here | `gk-vcmi`'s need for the old engine; the old map bridge if nothing uses it |
 
 **If a wave grows too big, cut in this order:** W1 heights; W2 pull and leap; W3 the fifth beast; W4 the second recipe; W5
 traps. Never cut: saving, the news slip, the two keys per gate.
@@ -324,5 +324,9 @@ touches no file of the loop, so its forge, door and clock may begin earlier, on 
 
 ## 13. Waiting for the owner
 
-The old strategy map, expeditions and delves are used only by the PvZ edition. Until the owner says whether that
+**The strategy layer.** The owner asked for it, with a modern screen of its own, before this plan was written. Leaving it
+for the next goal is the lead's proposal, not the owner's decision: land must be worth hunting before it is worth
+holding. If the owner wants it here, it becomes a wave between W5 and W6, plugged in through the same door.
+
+**The PvZ edition.** The old strategy map, expeditions and delves are used only by the PvZ edition. Until the owner says whether that
 edition may lose them, they stay frozen: nobody builds on them and nobody deletes them. This blocks no wave.
