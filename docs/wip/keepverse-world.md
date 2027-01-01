@@ -73,7 +73,8 @@ Five, each worth three hunts: learn its marks; break the part you want; then a h
 **How enemies grow** (owner, 2027-01-01): with the story and with the player, not from having met them.
 - A beast's rank is set when it is born, from the chapter reached, the depth of the land and the player's level. It never
   changes afterwards.
-- No enemy gains or loses anything because it beat you, got away, or saw another fall. Enemies hold no ladder among themselves.
+- **No win or loss promotes anyone.** No enemy gains or loses anything because it beat you, got away, or saw another fall. Whether
+  enemies have ranks among themselves is the story's business, in another mechanism, and nothing here depends on it.
 - Beasts react to what is in the land now: noise, smoke, scent, a missing neighbour. Not to who won.
 - **Words may remember; numbers may not.** Enemies that mock a defeat are owed to the story engine, in
   [story-debt.md](story-debt.md). What we build now is the record it will read (5.5).
@@ -283,8 +284,8 @@ as records, signs and trails, breaks and leaving, marked charges, a command id.
 
 **Left dead on purpose:** trophy ids (8,296 of them) and their pipeline, the encounter selector, capture by dice, talking to wild
 creatures, elite affix rolls, loot pity, the 55 dungeon events, sectors, supply and topology, seasons, `location-map`, the Phaser
-map, `FieldCore`'s catching up. **For the owner:** in September 2026 you ruled that a set made from a beast is enhanced with that
-beast's material. The new game has no sets. Two worn pieces of one beast waking a small gift (W6) would carry the idea.
+map, `FieldCore`'s catching up. **Kept small, with the owner's yes:** the ruling of September 2026 that a set
+made from a beast is enhanced with that beast's material lives on as two worn pieces of one beast waking a small gift (W6).
 
 ## 9. Waves
 
@@ -372,6 +373,5 @@ The choice between clashes is a small page that W4 replaces with the land. Every
 
 ## 13. Still waiting for the owner
 
-- Sets from a beast, in section 8.
 - The old strategy map, expeditions and delves are used only by the PvZ edition. Until the owner says whether it may lose them, nobody
   builds on them and nobody deletes them. This blocks no wave.
