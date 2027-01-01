@@ -4,7 +4,7 @@
 RPG server pipeline works for a real player object, through the same centralized backend the normal
 game/web frontend uses. It never proves that a debug tool can make an API *respond as if* that were
 true. This is the standard [`DESIGN-GATE.md`](../DESIGN-GATE.md) points debug-API and live-verification
-work at, the same way [`testing-standard.md`](testing-standard.md) governs `tests/**` substrate and
+work at, the same way `AGENTS.md` governs `tests/**` substrate and
 [`validation-ssot.md`](../architecture/validation-ssot.md) governs what a guardrail may assert.
 
 **Why this exists.** 2026-09-13, `actor-hub-and-combat-power-solid-fixing` T14 (`bound-loadout-hub`):

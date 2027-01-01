@@ -48,19 +48,9 @@ settings on an existing checkout, re-normalize once:
 git add --renormalize .
 ```
 
-## Tests (same commands CI runs)
+## Tests
 
-```powershell
-dotnet test gk-core/tests/FusionRpg.Core.Tests -c Release
-dotnet test gk-core/tests/FusionRpg.Data.Tests -c Release
-dotnet test gk-core/tests/FusionRpg.CheatCore.Tests -c Release
-dotnet test gk-core/tests/FusionRpg.Guard.Tests -c Release
-dotnet test gk-fusion/tests/FusionRpg.Launcher.Tests -c Release
-```
-
-For the routine loop use `python gk-core/scripts/test_fast.py --project <project>` (the `default`
-profile — see [testing-standard.md](testing-standard.md) §6), which excludes the disk-writing and
-long tests.
+The rule is at the top of [AGENTS.md](../../AGENTS.md): run only the tests that cover your change.
 
 ## Injector refs (no hardcoded game path)
 

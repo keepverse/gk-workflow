@@ -203,7 +203,7 @@ same commit as a refactor. [architecture/tunables-ssot.md](architecture/tunables
   Pin a literal only for a closed vocabulary the code owns, and say why.
   [architecture/validation-ssot.md](architecture/validation-ssot.md).
 - **Store tests run in memory.** Disk only when disk is the subject; a failed temp delete is a failure,
-  never `catch { }`. [contributing/testing-standard.md](contributing/testing-standard.md).
+  never `catch { }`.
 - **Dev loop = focused tests only.** After an edit run only the touched test project/class filter —
   seconds to tens of seconds; never the selector, a module/group fallback, a guard or the full suite
   in the edit loop. Binding rule: root [AGENTS.md](../AGENTS.md) **Tests and dev loop**.
