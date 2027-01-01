@@ -159,13 +159,13 @@ Control is the **player's** control: how surely a stack does what the player ord
 - **The player orders all 13 in turn**, move, skill, wait, as the game already does for the hero and the troop: the engine stops at every actor of the
   player's side (`Resolver.Turns.cs`). **Auto play** is a switch that lets each actor's own mind play it, for one fight or for the rest of it, and
   can be turned off at any turn. The minds exist, for the enemy. What is missing is the switch.
-- **Buffs: the aura, as it was decided** (`decisions/combat.md`, 2026-12-30; `aura-skill-ideal.md`; `aura-content.v1`). Twelve, one for each aptitude:
-  your side hits harder, takes less, is shielded, blocks, is hard to hit, and so on; Focus alone is for the actor's own pace. An aura is a skill an
-  actor owns, a switch in one of its five skill places. It reaches the actor's whole side, never the enemy: two equal sides cancel out. It grows with
-  the absolute aptitude and its own rung, and costs qi while it is on. One is on at a time for each actor; switching on another ends the oldest.
-  Two of the same aura do not add up, different ones do. It ends when its owner falls.
-- **So five unique actors can carry five auras**, and a hero alone carries one. That is the old rule at work, and it rewards taking people along without
-  any gift or punishment written for it. The decision of 2026-12-30 gives an aura to a character, not to a role, and all five are characters.
+- **Buffs: the aura of the old design** (`decisions/combat.md`, 2026-12-30; `aura-skill-ideal.md`; `aura-content.v1`). Twelve, one for each
+  aptitude: your side hits harder, takes less, is shielded, blocks, is hard to hit, and so on; Focus is for the actor's own pace. An aura is a skill an
+  actor owns, a switch in one of its five skill places. It grows with the absolute aptitude and its own rung, and costs qi while it is on.
+- **Nothing is forbidden among auras** (owner, 2027-01-01; this replaces the old limits of one active aura and no adding of equals). Any actor may
+  have one on, aura on aura counts, the same kind twice counts twice, and two that clash may leave a side weaker than none. It is a sum: each aura is a
+  row of plus and minus over the channels, and a channel gets the total. So a record may hold minuses, auras give flat and percent amounts that add
+  up and never a multiplier of their own, and the sheet lists every row behind a total. What limits them is their price and the skill place.
 - **Next to the aura**, also old: the patron's element, the standard, and gifts for the troops one manages (`troop:` today). Reach is said the way
   the old scope says it: self, one target, a species, own side (`buff-debuff-scope-ideal.md`), with the stacks one manages as one more. `troop:`
   becomes the last of these; today a drum adds a body to **every** stack, and it must add one in all.

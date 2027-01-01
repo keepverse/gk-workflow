@@ -19,8 +19,18 @@ morale, this game fills a meter.
 ## Owed: how a commander becomes a hero
 
 Only a commander can become a hero, and nobody has an idea yet how. Until then the player has one hero and a legion split off has commanders only.
-A hero can die of a wound left alone, like any unique actor. The place is then empty and the legion goes on with its commanders (the old ruling,
-`deployment-hierarchy-ideal.md`), so this debt decides who can fill it.
+
+## Owed: defeat mode
+
+When the hero dies, the game enters defeat, and the story engine (Marinara) judges how the story goes on. It is **not wired now** (owner, 2027-01-01).
+
+The contract exists in the old code: `propose_defeat_outcome` in `gk-core/src/FusionRpg.Contracts` (`MapBridgeContracts.cs`, `StoryToolContracts.cs`),
+where the story engine proposes one of `respawn_hero`, `suspend_map` or `end_session` for a defeat event, and the game decides if it may.
+
+Until then the hero follows the rule of every unique actor: a wound left to the end kills. The fact of the death is recorded, the hero's place is
+empty, and the legion goes on with its commanders.
+
+**Paid when** a hero dies in the new game, the story engine is asked once, and its answer happens in the game or is refused with a reason.
 
 ## Owed: a stack that leaves for another player
 
