@@ -117,6 +117,9 @@ It is set when the fight starts. If a stack's leader falls, its control is halve
 loses a quarter of its control, and a hero's commands stop. The enemy's commander is under the same law, so the back row is worth reaching.
 With nobody to lead it a legion has 25%, unless it is small enough to need no one (section 7).
 
+**Control is about obeying a leader.** Wild creatures serve nobody, so nothing is asked of them: they fight by their own mind at full strength,
+whatever their tier. Once called or joined they are somebody's, and the table holds.
+
 | Control | Blows | Acts on its own |
 |---|---|---|
 | 100% | full | never |
@@ -245,7 +248,7 @@ because L5 and W1 both change the battle and go one after the other.
 | The `board` folder and a field of any size | The map plan's W0, tasks 3 and 5. Radius 6 is asked for here |
 | `load`, `slots`, food, wounds that last | nomad-band.md. Every member and stack eats and carries, so a large legion has its price there, not as a tribute here |
 | Wild legions: where they stand, what they want, how far a party is heard | The map plan. The fight itself is the one of this plan |
-| Marks that keep their aim, breaks, leaving over the rim | Rules of the one combat, built in the map plan's W1. Anyone may use them, and L5 finds them there |
+| Prepared blows that keep their aim, leaving the field alive, losses carried out of a fight | Taken from the old design; rules of the one combat, built in the map plan's W1. Anyone may use them, and L5 finds them there |
 | Several legions in one world, one day for all | Each has a place. The map and nomad-band's road keep them; splitting and joining are here |
 | Wild units and their drawings | The map plan. They are records like any unit: price, tier, share, mind |
 
