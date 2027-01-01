@@ -11,7 +11,7 @@ separate goal any more.
 - **The hero fights on the board and is the only one who gives commands.** When the hero falls the whole legion is shaken and fights on.
 - **Legions split and join** (section 7). A legion needs a commander, so a unit may be promoted to unique for it. Joined again, the unit goes
   back into a stack; when it dies, what made it unique is gone for good. Fewer than 20 units need no commander and pay no penalty for having
-  none. At most 10 split off. Splitting is free; only promotion has a cost.
+  none; they are counted as bodies in the stacks, not by worth. At most 10 split off. Splitting is free; only promotion has a cost.
 - **All 12 aptitudes, from the start,** not the 5 attributes the loop has now. **And nothing here waits for what they do in a
   fight:** making one system wait for another was ruled out as a break of SOLID.
 - **Mastery.** Each aptitude, by its absolute value, gives management points of that aptitude. Skills and items change it.
@@ -19,7 +19,8 @@ separate goal any more.
   could lead yesterday you can lead tomorrow.
 - **Too little mastery never removes a stack.** It is punished as in Heroes of Might and Magic 3: morale falls, it disobeys,
   it acts alone, it turns on you.
-- **Commander and members deploy behind, stacks in front.** War machines, tents, ammo carts and summoned units count for nothing here.
+- **13 places, fixed:** 1 hero, 4 members, 8 stacks, like the 7 of VCMI. Twenty units never stand in twenty places. War machines, tents, ammo
+  carts and summoned stacks are outside the 13. Commander and members deploy behind, stacks in front.
 - From the owner's older rulings, kept: **dead troops stay dead; a unique member is wounded, not lost.**
 
 The numbers and formulas below are the lead's, and change when playing shows something better.
@@ -146,11 +147,12 @@ its own, and eats there. A hunting party is a small legion, by the same rules, w
 | Left alone | A promoted commander stays one. Its legion is simply another legion |
 | Join | Where both stand in the same place. It goes back into a stack of its species as a **veteran**: it counts as a body, keeps its name, and can be called out again without paying twice |
 | Death | A promoted unit that dies is gone, in command or as a veteran. Veterans stand at the back of their stack and fall last, and the screen says how many bodies stand before them |
-| Small | Under 20 units no commander is needed: control is 100% and nothing is asked |
+| Small | Under 20 bodies in all stacks of the legion together, no commander is needed and control is 100%, led or not. 10 and 9 are small; 10 and 10 are not |
 | Orders | The player plays each legion in turn on one clock. None acts or fights by itself |
 
-**Open, for the owner: what "20 units" counts.** In bodies, 19 Mighty Dragons would obey without anyone, while a hero with 100 Might may
-lead 10. Proposed: count in Spearmen's worth, so 20 Spearmen, 10 Lancers or 2 Mighty Dragons.
+**Open, for the owner: does the small rule cover every species?** If it does, ten Mighty Dragons are fewer than 20 and need no Might at all,
+which undoes the owner's own example, and 19 obey fully while 20 do not. Proposed: a species may be **proud**, a mark in its record. A proud
+one always asks for its mastery, even alone. Dragons are proud, Spearmen are not. The count stays by bodies.
 
 ## 8. Who joins, and how they grow
 
@@ -271,7 +273,7 @@ Greedy player on a throwaway copy of the real rules, heroes of level 5. A hint, 
 | Built apart, never joined | L5 jumps the queue the day the hunt's W1 is on `main`, or sooner if W1 drags |
 | An aptitude that only leads feels empty | The sheet says so plainly; species that ask for it make it worth points from the first day |
 | Ten legions are ten times the work | None must be split; camp holds what is not wanted; small ones need no commander and no care |
-| Small parties dodge mastery | Count the 20 by worth, not by heads (section 7) |
+| Small parties dodge mastery | Proud species ask for it at any number (section 7, open) |
 | Twelve numbers frighten a new player | Presets; three postures; one sentence each; the sheet shows only what has points |
 | Losing troops spirals | Free plain bodies, a Safe contract a lone hero can win, 50 fights simulated |
 | One best species per aptitude | Price by what it does in a fight; the balance test plays each species at equal mastery |
