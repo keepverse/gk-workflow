@@ -70,14 +70,15 @@ Five, each worth three hunts: learn its marks; break the part you want; then a h
 **What makes a beast harder** is its rank: level, one more marked attack, and better ground. Never a smarter mind
 (the owner's ruling, `combat-ai-ideal.md` D2).
 
-**How enemies grow** (owner, 2027-01-01): with the story and with the player, not from having met them.
-- A beast's rank is set when it is born, from the chapter reached, the depth of the land and the player's level. It never
-  changes afterwards.
-- **No win or loss promotes anyone.** No enemy gains or loses anything because it beat you, got away, or saw another fall. Whether
-  enemies have ranks among themselves is the story's business, in another mechanism, and nothing here depends on it.
-- Beasts react to what is in the land now: noise, smoke, scent, a missing neighbour. Not to who won.
-- **Words may remember; numbers may not.** Enemies that mock a defeat are owed to the story engine, in
-  [story-debt.md](story-debt.md). What we build now is the record it will read (5.5).
+**How enemies grow** (owner, 2027-01-01): with the story and with the player; and a beast **may** grow from its own fights, as games
+have done for years.
+- A beast is born with a rank from the chapter reached, the depth of the land and the player's level.
+- One that beat you or got away may come back stronger. Whether that is fun is found out by playing, in W6.
+- **What we avoid is the knock-on: the outcome of a fight with one enemy changing the numbers of another enemy,** above all through
+  ranks in a faction.
+- Beasts react to what is in the land now: noise, smoke, scent.
+- Ranks among enemies are the story's business, in another mechanism, and nothing here depends on them.
+- Enemies that mock a defeat are owed to the story engine. What we build now is the record it will read (5.5).
 
 ### 3.5 Parts and gear
 - **A part comes only from its beast** (owner). Two per beast. Strongholds may not barter a part you have never hunted.
