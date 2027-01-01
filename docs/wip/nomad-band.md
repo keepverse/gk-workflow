@@ -149,6 +149,8 @@ water, strength.
 - **Burden, the second tab of Legion: the line of march.** The stacks stand in line and visibly carry what they carry; a pack grows with its level. Drag to move; the price shows at
   once: "Lancers: Heavy, their run-up is gone". A chosen good lights the backs it suits best. Not a grid to puzzle in (dozens of
   bodies would make it a chore), nor a table of bars (nobody would feel it).
+  Tried as a picture with the game's own figures: a roll, a sack and a tall frame behind the back tell Light, Laden and Heavy apart at a glance. Thirteen fit in two rows, leaders behind and
+  higher, as on the field; then only what is lost is said in words, "no run-up", "cannot fly".
 - **After a fight.** What they carried and what their bodies give, on one side; your line on the other. It is packed already; the player only changes it. What stays behind is shown last.
 - **The road.** Places, days, water on the way, who roams, what each wants as far as you know, and how far you can go and still return.
 - **The stronghold.** A scale. Your goods on one side, theirs on the other, and why each weighs what it does.
@@ -258,7 +260,7 @@ Road and market: 1,000 webs, and seasons of 100 days for a player who takes the 
   82%, and with the defeats about 70% over all fights.
 - **Load**: a Laden season earns two to three times as much as a Light one for a dozen bodies and one and a half to two times for sixty. Heavy adds a tenth.
 - **Size**: a band of 180 earns about half of what 60 do for each body: markets hold size back without a rule about size.
-- **Stuck**: the most careless band, which packs at random and never thinks of food, was worn out for 16 days at the longest in 400 seeds. With a simpler rule it could be turned back to the same
+- **Stuck**: the most careless band, which packs at random and never thinks of food, was worn out for 18 days at the longest in 1,000 seeds, the great dry road in each web. With a simpler rule it could be turned back to the same
   dry place without end.
 - **The great dry road**: people without water turn back; with water for half the way they arrive worn out, and Gryphons with Reed Witches arrive fit on the same water.
 
