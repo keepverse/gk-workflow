@@ -31,10 +31,12 @@ stacks of one body. To **manage** a stack is to carry it: they bring the mastery
   and are never punished for it.
 - **No gift for being alone.** A legion of one is allowed and plays by the same rules. The game does not tell a party from a legion: more people
   mean more to feed, manage and equip, as in life, and that is what limits them.
-- **A stack that rebels may leave** and become a neutral or hostile legion of its own, to be won back or killed like any other.
+- **Under 50% control a stack may leave**, the likelier the lower its control, and become a neutral or hostile legion of its own, to be won back or
+  killed like any other.
 - **How many enemies there are is the map's business:** the land and its zone, as in VCMI. It is a question of resources.
-- **A body of a stack can be promoted to commander, never to hero.** Joined again it goes back into a stack; when it dies, what made it unique is gone.
-- **The dead stay dead.**
+- **A body of a stack can be promoted to commander, never to hero.** Joined again it goes back into a stack; when it dies, what made it unique is gone. It starts at level 1, whatever its stack had.
+- **The dead stay dead.** A unique actor who falls is wounded, in tiers, and only a wound left to the end kills. The hero is a unique actor like any
+  other, with the same rule.
 - **One turn on the map is one day**, and in it the player plays all their legions, as fleets in Endless Space.
 - **Nothing waits for another system** (section 3). **Nothing comes from nowhere** (section 8).
 - **The old design is kept**, its three ladders of ten included. A mechanism goes only when it is too tangled and truly does not fit.
@@ -133,8 +135,9 @@ Control is the **player's** control: how surely a stack does what the player ord
   called or joined they are somebody's.
 - Blows are multiplied by control. `unruly` is `1 - control`: each of its turns adds it to a meter, and a full meter takes that turn.
   No dice, so every preview stays exact, and the strip shows the turn it will disobey **before** it comes.
-- **Leaving.** A stack under 50% that is still alive when the fight is over may walk away with its gear: neutral, or hostile if it struck its own
-  side. It is then a legion like any wild one, where the fight was. The screen says so before the fight.
+- **Leaving.** A stack that is still alive when the fight is over, and had less than 50% control, may walk away with its gear. The chance is twice what
+  it lacks of 50%: none at 50%, 20% at 40%, 50% at 25%. Drawn from the seed once, after the fight, like spoils, and shown before the fight.
+  It becomes neutral, or hostile if it struck its own side, and is then a legion like any wild one, where the fight was.
 - Morale is this one number. Whatever raises or lowers morale later changes control, and nothing else.
 
 ## 6. The field, and what a unique actor is worth
@@ -162,7 +165,7 @@ Control is the **player's** control: how surely a stack does what the player ord
   the absolute aptitude and its own rung, and costs qi while it is on. One is on at a time for each actor; switching on another ends the oldest.
   Two of the same aura do not add up, different ones do. It ends when its owner falls.
 - **So five unique actors can carry five auras**, and a hero alone carries one. That is the old rule at work, and it rewards taking people along without
-  any gift or punishment written for it. *(One for each of the five is my reading; the old design had one commander.)*
+  any gift or punishment written for it. The decision of 2026-12-30 gives an aura to a character, not to a role, and all five are characters.
 - **Next to the aura**, also old: the patron's element, the standard, and gifts for the troops one manages (`troop:` today). Reach is said the way
   the old scope says it: self, one target, a species, own side (`buff-debuff-scope-ideal.md`), with the stacks one manages as one more. `troop:`
   becomes the last of these; today a drum adds a body to **every** stack, and it must add one in all.
@@ -185,7 +188,7 @@ Control is the **player's** control: how surely a stack does what the player ord
 | Promotion | Costs souls, by the unit's price and its stack's level. A full unique actor with a name, gear, tree and aptitudes of its own, of the lowest rarity, and it starts its own way at level 1 |
 | Left alone | A promoted commander stays one. Its legion is simply another legion |
 | Join | Where both stand in the same place. The promoted may go back into a stack of its species as a **veteran**: a body like the others that keeps its name and can be called out again without paying twice |
-| Death | A promoted one who dies is gone, in command or as a veteran. Veterans stand at the back of their stack and fall last, and the screen says how many bodies stand before them |
+| Death | In a place of its own it is a unique actor: it falls wounded like any other (section 9). As a veteran it is a body, and bodies die: then the unique part is gone. Veterans stand at the back of their stack and fall last, and the screen says how many bodies stand before them |
 | Small | Up to 80 bodies of tier 1 to 4 obey the player fully, managed or not. Of 100 with no manager, 80 are covered and 20 are not. Tier 5 and up always ask |
 | The list | All legions in one list: where each stands, its size, who manages it, what it is doing. Splitting and joining are done there |
 
@@ -209,24 +212,24 @@ A player who has lost everyone still has the hero, and a Safe contract one hero 
 
 The old design decided most of this in detail. **It is taken as it stands** and its numbers are the starting values.
 
-| | Commanders | Stacks |
+| | Unique actors, the hero too | Stacks |
 |---|---|---|
-| Come from | the altar, rarely; promotion; a survivor | section 8 |
+| Come from | the altar, rarely; promotion; a survivor; the player makes the first | section 8 |
 | The same again | stars, by fusion | more bodies |
 | Grow by | level, gear, tree, bond, stars | experience, the tree of their species, one of two paths, legion gear |
-| Lost by | a wound left to grow worse; the player's choice; a promoted one simply by dying | dying |
+| Lost by | a wound left to grow worse; the player's choice | dying |
 
 | Mechanism | As it was decided (`docs/architecture`, `gk-core/data/tuning`) | Wave |
 |---|---|---|
 | Altar | Ten rarities with shown rates; a sure Heirloom by call 25 and a sure Sunwoven by call 55, likelier from 41; ten at once with a floor; a rite that leans to one element; a rare shining kind (`summoning.v1`) | L2 |
 | Pact | Loyalty from 0 to 1000 in five ranks, each stronger than the last; below the floor it will not march; wins raise it, losses lower it, a ritual mends it; five characters: loyal, stoic, proud, calculating, feral; places at a rising price (`contracts.v1`) | L3 |
-| Patron | One commander whose element colours the legion; changing it costs souls (`patron.v1`) | L3 |
-| Wounds | A called commander who falls is wounded, in tiers, each weaker; rest and care heal; a grave wound left alone grows worse and can kill. Then the gear lies where they fell and can be fetched (`deployment-hierarchy-ideal.md`) | L3; fetching with the map |
+| Patron | One unique actor whose element colours the legion; changing it costs souls (`patron.v1`) | L3 |
+| Wounds | **One rule for every unique actor, hero, called or promoted:** who falls is wounded, in tiers, each weaker; rest and care heal; a grave wound left alone grows worse and can kill. Then the gear lies where they fell and can be fetched (`deployment-hierarchy-ideal.md`) | L3; fetching with the map |
 | Fusion | Stars to 10 with the reward tied to the cost; recipes found by trying; one trait chosen and the rest from the parents; rarity raised once (`fusion.v2`) | L4 |
 | Experience of stacks | Decided in the old design and never built: starts at level 1; won only in fights beside a hero or commander; joining averages it, so new bodies thin it, and so do losses (`creature-scope-ideal.md` 7) | L5 |
 | Passive tree of a species | Shared by every stack of that species (`creature-scope-ideal.md` 5.2) | L6 |
 | Two paths for a stack | One of two upgrades; changing later costs more each time; joining two paths forces one | L6 |
-| Survivors | A stack that came near death, lived and levelled may, rarely, send one body up to commander, for nothing. Drawn from the seed after the fight (`creature-scope-ideal.md` 8) | L6 |
+| Survivors | A stack that came near death, lived and levelled may, rarely, send one body up to unique, for nothing. Drawn from the seed after the fight (`creature-scope-ideal.md` 8) | L6 |
 | Legion gear | Fixed pieces in tiers, no rolls, sets or sockets, weaker than a unique's; a stack of 30 wears 30 (`legion-build/spec-legion-equipment.md`) | L6 |
 | Standard, traditions, doctrine, cohesion | One banner with a bearer; ranks for what this legion has done; one way of war with a price on the road; one element gains, three or more lose | L7 |
 | Stances, standing orders | March, scout, hold, escort; an order that repeats itself | L7, on the map |
@@ -241,7 +244,8 @@ another ends. Joining is a real choice.
 ## 10. Hard rules
 
 1. Every number of an actor comes from the ActorHub. No one composes beside it, and no rule here makes an actor stronger than its build.
-   **No code or record asks whether something is a hero, a commander or a stack to decide what it can do.** A test fields every species in all three.
+   **No code or record asks whether something is a hero, a commander or a stack to decide what it can do.** Those are places in a legion. What a
+   place adds is only how many stacks it may manage. A test fields every species in all three, and wounds, heals and levels them alike.
 2. Nothing but its species changes what a body asks. A test raises a stack far up in the best gear and finds the same number.
 3. **No system waits for another or names it.** The legion depends on `Keepverse.Actor` and its own ports, never on `Keepverse.Rpg`, on a
    combat rule, or on a list of aptitudes written in code. A thirteenth aptitude would be a record.
