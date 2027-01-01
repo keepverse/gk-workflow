@@ -8,7 +8,7 @@ Security fixes apply to the latest GitHub Release of FusionRpg. Older player zip
 
 Please **do not** open a public issue for security problems.
 
-1. Prefer [GitHub Security Advisories](https://github.com/letuhao/plant-vs-zombie-rise-of-summoner/security/advisories/new) on this repository.
+1. Prefer [GitHub Security Advisories](https://github.com/keepverse/gk-workflow/security/advisories/new) on this repository.
 2. If that is unavailable, contact the maintainer privately through GitHub (see profile for `@letuhao`).
 
 Include: FusionRpg version, OS, steps to reproduce, and impact. We will acknowledge when we can and coordinate disclosure.

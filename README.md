@@ -10,7 +10,7 @@ into this folder and ignored here.
 | [`gk-web`](https://github.com/keepverse/gk-web) | Browser client | AGPL-3.0 |
 | [`gk-forge`](https://github.com/keepverse/gk-forge) | seedsmith and the content generators | AGPL-3.0 |
 | [`gk-tests`](https://github.com/keepverse/gk-tests) | Suites that span repositories | AGPL-3.0 |
-| [`gk-assets`](https://github.com/keepverse/gk-assets) | Art pipeline | MIT |
+| [`gk-assets`](https://github.com/keepverse/gk-assets) | Art pipeline | CC BY 4.0, code MIT |
 | [`gk-content`](https://github.com/keepverse/gk-content) | Original names and text | AGPL-3.0 |
 | [`gk-data`](https://github.com/keepverse/gk-data) | Content packs | MIT |
 | [`gk-fusion`](https://github.com/keepverse/gk-fusion) | Optional bridge: PvZ Fusion | AGPL-3.0 |

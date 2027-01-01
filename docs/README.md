@@ -9,7 +9,7 @@ Player-facing name: **Garden Keeper and his Multiverse**. Internal binaries and 
 | **Every rule on one page** | **[PRINCIPLES.md](PRINCIPLES.md)** — engineering standards, invariants and game business rules, each linked to its source |
 | **Which document covers a subsystem** | **[DESIGN-GATE.md](DESIGN-GATE.md)** — topic index and invariants |
 | **Anyone new** | [architecture/software-architecture.md](architecture/software-architecture.md) (whole system, one page) · [architecture/data-architecture.md](architecture/data-architecture.md) (all data, one page) |
-| **Players** | **[guide/](guide/)** (**product vision SSOT** — [vision site](guide/site/), [brief feature list](guide/features.md), loops, catalog) · [runbook/players.md](runbook/players.md) (install) · [SUPPORT.md](../SUPPORT.md) · [Releases](https://github.com/letuhao/plant-vs-zombie-rise-of-summoner/releases) |
+| **Players** | **[guide/](guide/)** (**product vision SSOT** — [vision site](guide/site/), [brief feature list](guide/features.md), loops, catalog) · [runbook/players.md](runbook/players.md) (install) · [SUPPORT.md](../SUPPORT.md) · [Releases](https://github.com/keepverse/gk-fusion/releases) |
 | **Contributors** | [../CONTRIBUTING.md](../CONTRIBUTING.md) · [contributing/dev-setup.md](contributing/dev-setup.md) · [contributing/architecture-map.md](contributing/architecture-map.md)|
 
 Then architecture → protocol → module specs → [local-dev runbook](runbook/local-dev.md).
