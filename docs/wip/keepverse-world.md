@@ -331,10 +331,15 @@ is what leads to them. Loam, if it comes, is an optional mode of play, and is no
 without this the game has little depth and its layers pile on top of each other.
 
 **Logistics is the heart of the nomad age (owner, same day).** It was hidden inside loam and empire building before; with
-no empire it stands in the open. A band must bring units whose job is to carry. The same rule holds for a band of any
-size: a small one, under about 20 bodies, is simply a legion where each unit is one member. There is no party mode.
-The old rule worth keeping is in `architecture/empire-economy-ideal.md` section 10.4: carrying comes from porters and
-eating from everyone, so reach depends on the mix and not on the size.
+no empire it stands in the open. The owner's rule:
+- **Anyone can carry. There is no porter kind.** What is limited is room and weight, and both are resources.
+- **Carrying has a price.** The question is who suits it, and what they pay for it.
+- Load and slots are data: a base from the species, raised by level and skills, raised or lowered by equipment, and
+  used up by supplies. A cultivation game would keep the idea and change the numbers and prices.
+- One rule for a band of any size: under about 20 bodies each unit is one member. There is no party mode.
+
+This matches the owner's ruling of 2026-09-13 on legion cargo (slots and weight, every member, by species; see
+`architecture/scoped-inventory-hierarchy-ideal.md`), not loam's rule that only bearers carry.
 
 Trade with strongholds and logistics are therefore in the vision of this release, and no wave above plans them yet.
 
