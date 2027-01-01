@@ -119,13 +119,14 @@ water, strength.
 ## 8. Who else works here
 
 The hunt is [keepverse-world.md](keepverse-world.md): what happens **inside** one land. This plan is what happens
-**between** lands, and what the band carries and spends everywhere. Summoning is its own goal: who joins the band.
+**between** lands, and what the band carries and spends everywhere. [legion.md](legion.md) is who joins the
+band, who leads whom, and how they grow.
 None waits for another. What several need is built once, by whoever arrives first after the loop is on `main`, as its own
 small change.
 
 | Shared thing | One meaning | Owner |
 |---|---|---|
-| A band of several stacks (`Run/Offer.cs` allows one hero and one troop) | A list of stacks, in fights and on the road | First to arrive |
+| A band of several stacks (`Run/Offer.cs` allows one hero and one troop) | Up to 4 unique members and 8 stacks, as [legion.md](legion.md) defines them, in fights and on the road | First to arrive |
 | The clock | A day is four watches, as the hunt defines it. A day on the road is four of them | First to arrive |
 | Commands and pages that register themselves | The hunt's W0, task 4 | First to arrive |
 | The screen's `board` folder (field, figures, labels, picking) | The hunt's W0, task 5 | First to arrive |
@@ -136,7 +137,7 @@ small change.
 | Wounds that last | Health kept between fights. The hunt needs it first (its W1); it becomes the `hp` pool here | First to arrive |
 | Goods | One kind of record with weight and size. Parts of beasts, fire pots and other keys are goods and take room | The record here; the hunt adds its own |
 | A merchant met on a page | The same barter as a stronghold | Here |
-| Species | Who joins is summoning's; `load`, `slots` and what they eat are here | Split |
+| Species | Who joins is legion.md's; `load`, `slots` and what they eat are here | Split |
 | Folders | `gk-core/src/Keepverse.Band` and its tests; the screens `band`, `road`, `stronghold` in `gk-web/web/keepverse-game`; new files in the pack. An own worktree, never the shared checkout | Here |
 
 ## 9. Waves

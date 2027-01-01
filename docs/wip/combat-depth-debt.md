@@ -11,6 +11,9 @@ The old code may be deleted before this is paid. Read it at `gk-core` `edded08` 
 
 ## Debt 1: depth the new game does not have
 
+**Being paid first (owner, 2027-01-01):** all 12 aptitudes, and with them the six pairs and damage steps that can grow, are wave L1 of
+[legion.md](legion.md). The other rows stay owed.
+
 | | Old engine | New game |
 |---|---|---|
 | Elements | 6: fire > ice > earth > air > fire, and light and dark against each other | Fire, Frost, Storm, Iron; no matchups |
