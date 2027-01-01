@@ -28,7 +28,7 @@ For a large choice, sketch two or three truly different directions, then pick. A
 **Your build opens the land, and the land changes your fight.** And from the audit: **the hunt must be fun before there
 is a map.** If one beast on the battle screen is not worth a fourth fight, no map will save it. So that is built first.
 
-One evening: you know the Boar drinks at dusk. You could follow its trail, but you go to the ford instead. It sees you
+One hunt: you know the Boar drinks every third day, and today is the second. You could follow its trail, but you go to the ford instead. It sees you
 late. It marks a line and you step aside; it hits the boulder and a tusk breaks. Wounded, it runs for the thicket. You may
 chase it now, both of you tired; or burn the thicket first and lose its hide; or rest, and it rests too.
 
@@ -52,8 +52,8 @@ The fight stays the one battle engine. These rules are new, and W1 builds the fi
 | **Unseen in water** shows as ripples on two hexes, so a preview stays honest | The Mire Lurker | Not built |
 
 ### 3.3 Reading, not following
-Even the series gave up on following arrows. A beast walks a real path with habits by watch: where it feeds, drinks and
-sleeps. A sign on the ground is true and has an age and a direction. The book records each habit once learned, for good.
+Even the series gave up on following arrows. A beast walks a real path, and its days have a round: where it feeds, where it
+drinks, where it sleeps, each in its turn. A sign on the ground is true and has an age and a direction. The book records each habit once learned, for good.
 The choice is to go **where it will be**. Trails are for when you know nothing yet.
 
 ### 3.4 Beasts
@@ -61,8 +61,8 @@ Five, each worth three hunts: learn its marks; break the part you want; then a h
 
 | Beast | Comes in | In the fight | On the land |
 |---|---|---|---|
-| Bramble Boar | W1 | Marks a charge line | Lives in brush, drinks at dusk |
-| Gryphon (drawn) | W4 | Flies over ground until a wing breaks | Home at dusk, over every gate |
+| Bramble Boar | W1 | Marks a charge line | Lives in brush, drinks every third day |
+| Gryphon (drawn) | W4 | Flies over ground until a wing breaks | Out for two days, then home to its nest, over every gate |
 | Mire Lurker | W4 | Ripples; freezing the pool or shocking the water answers it | Pools and fords |
 | Ash Hart | W5 | Runs for the rim: a puzzle of cornering | Comes only to burnt land, so you make its home |
 | Quarry Wyrm | W6 | Its marks hit everything, also a second beast lured in | Eats the others; they grow scarce while it lives |
@@ -105,22 +105,24 @@ this legion is heard, before it sets out and while it walks. Who wants to bring 
 Hexes, pointed side up as in battle, in offset rows so that they map one to one onto a square grid. **Start at 32 x 20**:
 it fits the camera whole, and a smaller land is denser. The size is a number in the recipe.
 
-**Time is a turn, and the turn is a watch.** Legions are run as a strategy game runs its fleets (owner; the model is Endless Space):
-- **Each legion has its own effort for the watch**, twelve to start with, less under a heavy burden. Every hex and every work has a price in
-  effort, and that is the one cost of doing things. Once the stamina pool of nomad-band.md exists, effort is also paid from it.
-- **Orders in any order.** Move one legion, look at another, come back to the first. Nothing else moves meanwhile, except a beast that has just
+**One turn is one day, and in it the player plays all their legions** (owner; as in VCMI and the Endless games):
+- **Each legion has its own effort for the day**, less under a heavy burden. Every hex and every work has a price in effort, and that is the
+  one cost of doing things. Once the stamina pool of nomad-band.md exists, effort is also paid from it.
+- **Any order.** Move one legion, look at another, come back to the first. Nothing else moves meanwhile, except a beast that has just
   noticed you, which answers at once.
-- **A far path keeps its order**: it goes on by itself at the end of each watch until it arrives, or something new is seen.
+- **A far path keeps its order**: it goes on by itself at the end of each day until it arrives, or something new is seen.
 - **Standing orders**, so that many legions are no chore: rest, guard this place, creep, work until done. A legion does nothing it was not
   told; there is no mind behind it.
-- **The player ends the watch.** Waiting orders run, then the land takes its turn: beasts, laws, at dawn the GM. Then effort is full again. The
-  button says how many legions still have something to do, and goes to the next one.
-- A fight takes the rest of that legion's effort. Four watches are a day.
+- **The player ends the day.** Waiting orders run, then the land takes its turn: beasts, laws, then the GM for the new day, and effort is
+  full again. The button says how many legions still have something to do, and goes to the next one.
+- **A clash costs a third of a day**, so a wounded beast can be chased the same day, if it did not run far.
+- Morning to evening is how the page is lit as a legion spends its day. It is for the eye and changes no rule.
 - Splitting and joining happen in the same list, where legions stand in one place; [legion.md](legion.md) owns the rules.
 
-A land with a legion in it lives watch by watch; a land without one catches up when somebody comes.
+A land with a legion in it lives day by day; a land without one catches up when somebody comes. The day is also VCMI's own unit, so a map
+shown through it keeps the same count.
 
-**Sight.** A number from the hub, less at night. Brush, stone and heights block it. **Creep**: twice the effort, twice the
+**Sight.** A number from the hub. Brush, stone and heights block it. **Creep**: twice the effort, twice the
 sight, and beasts notice later. Ground crossed is ground seen.
 
 **Memory.** The player sees what they believe: land stays drawn, beasts do not. A faded hex says "seen two days ago", never
@@ -132,7 +134,7 @@ and three landmarks in pencil, never fully dark.
 burns as ground, and a thing on it only reacts.
 
 Ground uses the same records and the same element table as the battle (`grounds.json`, `elements.json`). The map adds to each
-record how long it lasts there, in watches, and one new ground, **ash**. Ice melts; ember dies within a watch; ash grows
+record how long it lasts there, in days, and one new ground, **ash**. Ice melts in two; ember burns one and spreads; ash grows
 back to brush in days.
 
 A thing is a record with states, never a class:
@@ -182,12 +184,12 @@ beasts; GM adds and removes things and beasts, sets the weather's turn, and post
 
 ### 5.2 Laws
 `weather`, `spread`, `breed`, `roam`, `fade`. Growing back and melting are not laws: they are `after`. Each law reads its page
-only and draws from `(seed, page, law, watch, place)`.
+only and draws from `(seed, page, law, day, place)`.
 - **Weather is two words, dry or wet,** pure from seed and day, so a forecast is honest.
 - **Spread** collects its sources before it changes anything.
 - **Breed**: taking is faster than healing. An emptied home counts up, then a newcomer walks in from the edge of the page, one
   that suits the land. A beast some recipe needs always returns within a stated number of days.
-- What moves on hexes is stepped watch by watch; plain amounts are stored with their day and computed on reading.
+- What moves on hexes is stepped day by day; plain amounts are stored with their day and computed on reading.
 
 ### 5.3 GM rules
 Take the format the old data already solved and nothing reads: `when` in a closed set of words checked at load, `priority`,
@@ -214,7 +216,7 @@ hide a weak forge.
 ### 5.5 The chronicle: what happened, once and for good
 Today the save keeps only the last result, and a fight's events are gone when it ends. What is not written down now can never be
 told later, so the chronicle starts in W1.
-- **A list of facts, only added to.** Each has a number in order, the day and watch, the place, a kind from a closed set, who and what by
+- **A list of facts, only added to.** Each has a number in order, the day, the place, a kind from a closed set, who and what by
   id, a few numbers, what caused it, and **who could know it**. No sentences: any engine, in any language, can tell it its own way.
 - **Everything through the door can leave a fact**, whichever hand did it. A key made from its cause means a command sent twice
   leaves one.
@@ -241,10 +243,10 @@ The door is a hub like the ActorHub: a system registers its state, commands, ans
 the systems it needs; one missing or given twice refuses to start. A system sees the world, never another system.
 
 **Hard rules**
-1. The world is the origin: forged base, changes on top, and the watch it stands at. A running map is a projection.
+1. The world is the origin: forged base, changes on top, and the day it stands at. A running map is a projection.
 2. Every change goes through the door with its hand and cause. A refusal has a reason in words.
 3. Happenings are answered in a fixed order, to a stated depth.
-4. Same base, commands and watches, same world. Advancing a then b equals advancing a + b.
+4. Same base, commands and days, same world. Advancing a then b equals advancing a + b.
 5. A command carries an id: sent twice, done once; the same id with another command is refused. What it did is a fact in the
    chronicle, once.
 6. **Screens, previews and beasts read only what is believed or sensed,** never the truth behind the fog. A preview is the real
@@ -266,8 +268,8 @@ ink. Fire scorches the paper. The fight takes the hour, sky and land of the plac
 map; a click there flies and does not walk. Far may simplify, but never hides a fact that near shows.
 
 **Behaviour**
-- **Your legions** in a list at the left, each with its effort, food and order. **End the watch** at the lower right, with the number still idle.
-- Point: path, effort, where each watch ends. Press: go; on touch, tap twice. A drag over 6 pixels is not a click.
+- **Your legions** in a list at the left, each with its effort, food and order. **End the day** at the lower right, with the number still idle.
+- Point: path, effort, where each day ends. Press: go; on touch, tap twice. A drag over 6 pixels is not a click.
 - **A refusal says why, where you clicked.** Today the battle only makes a sound, and a refused command shows nothing.
 - **Verbs are never hidden.** Each shows cost, result and risk; a missing one shows what would give it, in words on the page.
 - **A list of what you know**: signs, gates, homes, quests. Each row goes there. It is also the way in for the keyboard.
@@ -275,7 +277,7 @@ map; a click there flies and does not walk. Far may simplify, but never hides a 
 - **News is at most three lines**, each with its cause, only about what you could know, and never on top of something else.
 - Mood is a pose, not a meter.
 
-**Ten-second test.** Where am I, where may it be, what can I do here, when does the watch end.
+**Ten-second test.** Where am I, where may it be, what can I do here, what is left of the day.
 
 **Budget.** 60 frames a second near on an ordinary laptop; the map opens in 3 seconds; any screen can be photographed in 5.
 
@@ -292,7 +294,7 @@ State: **W** works, **U** built and never wired, **D** only designed. Paths are 
 | `World/Turn` TurnEngine, WorldCommandAdmission | W | Fixed order of phases, refusals with a code | W2 |
 | `Delve/Roll` streams and graph validation; dungeon layouts | U | A stream per pass, the checks, recipes in words | W2-W3 |
 | `World/Loam` spread and WildSpawnRoller; `economy-principles.md` P9 | W, D | Collect then change; home-ground weight; taking faster than healing | W3-W5 |
-| `WorldSim/LazyWorldCore.CulledAt`, `WeatherCore` | U | Amount and day computed on reading; weather by seed and four watches | W5 |
+| `WorldSim/LazyWorldCore.CulledAt`, `WeatherCore` | U | Amount and day computed on reading; weather by seed and day | W5 |
 | `WorldSim/NaturalLaw` | U | Harm that builds up, is foretold, and can be stopped | W5 |
 | `EventPolicy`, `gm-machine` and `event-generator` packs, `Delve/Events` | U | The rule format of 5.3; chance that grows with each miss | W5 |
 | `npc-story-events/spec-story-ledger.md` | D, no line of code | Facts only added, a key from the cause, order by number and never by clock, closed fields per kind | W1 |
@@ -323,7 +325,7 @@ One wave is one branch per repository, one pull request, one CI run, one playtes
 |---|---|---|---|
 | **W0 Clear ground** | play the loop from `main` | Section 11 | - |
 | **W1 One beast worth hunting** | hunt the Boar in three clashes, with a choice between them. No map | The first four rules of 3.2; lasting wounds; one crafted item; the chronicle | - |
-| **W2 A page to walk** | leave camp, ink a land, creep, rest, leave, return | Forge with open links; watches as turns, orders that carry on, law runner; sight and memory; `map` screen, near and far; save 2 | The unreached forge code in `Core/Content`; `location-map` in `gk-web` and `gk-data` |
+| **W2 A page to walk** | leave camp, ink a land, creep, rest, leave, return | Forge with open links; days as turns, orders that carry on, law runner; sight and memory; `map` screen, near and far; save 2 | The unreached forge code in `Core/Content`; `location-map` in `gk-web` and `gk-data` |
 | **W3 Touch and break** | use, burn, freeze, smash and work the land; pass one gate three ways | Things; verbs; ash and map lifetimes; `spread`; gates and things in the forge | - |
 | **W4 The hunt on the land** | read habits, cut off a beast, clash on that ground, craft, improve | Homes, `roam`, `fade`, signs, moods; Gryphon and Lurker; parts, recipes, the book | The hunting ideas once built: `species-craft-ideal.md`, `species-selection-ideal.md` |
 | **W5 It lives** | empty a valley, read a forecast, stop a fire, come back to news; take quests from the land | `weather`, `breed`; fortunes; GM rules; news; quests; the Ash Hart | The unreached parts of `WorldSim`, `EventPolicy`, `Time`, `Location` (about 16,900 lines), as its own change; the two unread packs |
@@ -396,7 +398,7 @@ the five attributes, because legion.md replaces them with twelve.
 | The hunt is not fun | W1 finds out first |
 | Walking is dull | A smaller, denser page; going where it will be; dead ends that pay; no walk without a choice |
 | Fire answers everything | It costs cover, the hide, and wakes the land; beasts burn less |
-| Ending watches becomes a chore | Paths and standing orders carry on by themselves; the button leads to whoever is idle; with one legion it is one press |
+| Ending days becomes a chore | Paths and standing orders carry on by themselves; the button leads to whoever is idle; with one legion it is one press |
 | Too many meters | One cost (effort), one clock, mood as a pose, weather in one word. Food and water belong to the road |
 | The page is too heavy | The trial in W0; standing things only near the camera |
 | Rules feed each other without end | Stated depth, budgets, 100 days over 1,000 seeds |
