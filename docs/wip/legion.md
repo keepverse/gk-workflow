@@ -154,7 +154,7 @@ its own, and eats there. A hunting party is a small legion, by the same rules, w
 | Join | Where both stand in the same place. It goes back into a stack of its species as a **veteran**: it counts as a body, keeps its name, and can be called out again without paying twice |
 | Death | A promoted unit that dies is gone, in command or as a veteran. Veterans stand at the back of their stack and fall last, and the screen says how many bodies stand before them |
 | Small | Under 80 bodies in all stacks of the legion together, no commander is needed and control is 100%, led or not. 40 and 39 are small; 40 and 40 are not. Without a leader it has the 8 stack places only |
-| Orders | As fleets are led in Endless Space (the owner's answer to the hunt): one turn for all, orders in any sequence, a legion may be taken up again, a long path and standing orders go on by themselves, then the player ends the turn. No legion thinks for itself. The turn and the movement are the hunt's ([keepverse-world.md](keepverse-world.md) 4.1) |
+| Orders | As fleets are led in Endless Space (the owner's answer to the hunt): one turn is one day, and in it the player plays all their legions, in any sequence, and may take one up again. A long path and standing orders go on by themselves; then the player ends the day. No legion thinks for itself. The day and the movement are the hunt's ([keepverse-world.md](keepverse-world.md) 4.1) |
 | The list | All legions in one list: where each stands, its size, who leads it, what it is doing. Splitting and joining are done there, between legions that stand in one place |
 
 **Open, for the owner: does the small rule cover every species?** If it does, ten Mighty Dragons are fewer than 80 and need no Might at all,
@@ -203,7 +203,7 @@ because L5 and W1 both change the battle and go one after the other.
 | The `board` folder and a field of any size | The hunt's W0, tasks 3 and 5. Radius 6 is asked for here |
 | `load`, `slots`, food, wounds that last | nomad-band.md. Every member and stack eats and carries, so a large legion has its price there, not as a tribute here |
 | Who goes on a hunt | Any legion the player splits off. The hunt reads how large it is, and owns what size costs there |
-| Several legions in one world, one clock | Each has a place. The hunt's world and nomad-band's road keep them; splitting and joining are here |
+| Several legions in one world, one day for all | Each has a place. The hunt's world and nomad-band's road keep them; splitting and joining are here |
 | Beasts and their drawings | The hunt |
 
 ## 11. Waves
