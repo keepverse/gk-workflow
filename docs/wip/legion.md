@@ -23,7 +23,8 @@ separate goal any more.
 - **13 places, fixed:** 1 hero, 4 members, 8 stacks, like the 7 of VCMI. **The 1 and the 4 are for unique actors only:** a legion with no
   hero and no member has its 8 stack places and nothing more, however few its bodies are. War machines, tents, ammo
   carts and summoned stacks are outside the 13. Commander and members deploy behind, stacks in front.
-- From the owner's older rulings, kept: **dead troops stay dead; a unique member is wounded, not lost.**
+- **The dead stay dead, and a hunt is a legion fight like any other:** one combat, one set of rules. That a unique member called at the altar is
+  only wounded is an older ruling of the owner's, kept here as a proposal.
 
 The numbers and formulas below are the lead's, and change when playing shows something better.
 
@@ -208,7 +209,8 @@ because L5 and W1 both change the battle and go one after the other.
 | A fight with stacks on both sides | The hunt's W0, task 2. It must take 5 leaders and 8 stacks a side |
 | The `board` folder and a field of any size | The hunt's W0, tasks 3 and 5. Radius 6 is asked for here |
 | `load`, `slots`, food, wounds that last | nomad-band.md. Every member and stack eats and carries, so a large legion has its price there, not as a tribute here |
-| Who goes on a hunt | Any legion the player splits off. The hunt reads how large it is, and owns what size costs there |
+| Who goes on a hunt | Any legion the player splits off. It opens an ordinary legion fight; the hunt owns only what size costs on the map |
+| Marks that keep their aim, breaks, leaving over the rim | Rules of the one combat, built in the hunt's W1. Any enemy may use them, and L5 finds them there |
 | Several legions in one world, one day for all | Each has a place. The hunt's world and nomad-band's road keep them; splitting and joining are here |
 | Beasts and their drawings | The hunt |
 
