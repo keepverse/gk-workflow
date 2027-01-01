@@ -140,7 +140,7 @@ With nobody to lead it a legion has 25%, unless it is small enough to need no on
 
 ## 7. Splitting and joining
 
-What the owner decided of this is in section 1. The rest of this section is the lead's proposal until the owner has said yes.
+What the owner decided of this is in section 1. So is the row on orders. The rest of this section is the lead's proposal until the owner has said yes.
 
 **Everything the player owns stands in some legion.** There is no reserve and no store: what does not march stays in camp as a legion of
 its own, and eats there. A hunting party is a small legion, by the same rules, with no mode of its own.
@@ -154,7 +154,8 @@ its own, and eats there. A hunting party is a small legion, by the same rules, w
 | Join | Where both stand in the same place. It goes back into a stack of its species as a **veteran**: it counts as a body, keeps its name, and can be called out again without paying twice |
 | Death | A promoted unit that dies is gone, in command or as a veteran. Veterans stand at the back of their stack and fall last, and the screen says how many bodies stand before them |
 | Small | Under 80 bodies in all stacks of the legion together, no commander is needed and control is 100%, led or not. 40 and 39 are small; 40 and 40 are not. Without a leader it has the 8 stack places only |
-| Orders | The player plays each legion in turn on one clock. None acts or fights by itself |
+| Orders | As fleets are led in Endless Space (the owner's answer to the hunt): one turn for all, orders in any sequence, a legion may be taken up again, a long path and standing orders go on by themselves, then the player ends the turn. No legion thinks for itself. The turn and the movement are the hunt's ([keepverse-world.md](keepverse-world.md) 4.1) |
+| The list | All legions in one list: where each stands, its size, who leads it, what it is doing. Splitting and joining are done there, between legions that stand in one place |
 
 **Open, for the owner: does the small rule cover every species?** If it does, ten Mighty Dragons are fewer than 80 and need no Might at all,
 which undoes the owner's own example, and 79 obey fully while 80 do not. Proposed: a species may be **proud**, a mark in its record. A proud
@@ -233,7 +234,7 @@ warning before disobedience, the fixed requirement, saving, shown rates.
 3. Mastery, requirement, payment in the player's order, control, `unruly`: pure functions, and the contributor that gives a stack its control.
 4. Its tests use three made-up scores, not the twelve, so that the code cannot learn them.
 5. Splitting and joining, as functions from one set of legions to the next. Nothing is ever lost or doubled by them: tested over random splits.
-6. The legion screen: commander and members behind, stacks in front, as they will stand. Drag to give a stack another leader; the price shows at once:
+6. The list of legions, and the legion screen: commander and members behind, stacks in front, as they will stand. Drag to give a stack another leader; the price shows at once:
    "Mighty Dragon: 3 of 2, it will act alone every third turn".
 
 **L5 in detail**
