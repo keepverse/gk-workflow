@@ -11,7 +11,7 @@ into this folder and ignored here.
 | [`gk-forge`](https://github.com/keepverse/gk-forge) | seedsmith and the content generators | AGPL-3.0 |
 | [`gk-tests`](https://github.com/keepverse/gk-tests) | Suites that span repositories | AGPL-3.0 |
 | [`gk-assets`](https://github.com/keepverse/gk-assets) | Art pipeline | MIT |
-| [`gk-content`](https://github.com/keepverse/gk-content) | Original names and text | AGPL-3.0, private |
+| [`gk-content`](https://github.com/keepverse/gk-content) | Original names and text | AGPL-3.0 |
 | [`gk-data`](https://github.com/keepverse/gk-data) | Content packs | MIT |
 | [`gk-fusion`](https://github.com/keepverse/gk-fusion) | Optional bridge: PvZ Fusion | AGPL-3.0 |
 | [`gk-vcmi`](https://github.com/keepverse/gk-vcmi) | Optional bridge: VCMI | see repository |

@@ -193,7 +193,7 @@ same commit as a refactor. [architecture/tunables-ssot.md](architecture/tunables
   objects. LLMs author identity only (names, flavor, family picks); magnitudes are table-owned.
 - **Checkouts use LF**; tests compare bytes.
 
-- **Keepverse split (2026-09-19).** The repo moves into the Keepverse multi-repo workspace. All content data (`gk-data/packs/fusion/data/seed/**`, `gk-data/packs/fusion/data/generated/**`) goes to the private `gk-data` repo so public repos cannot leak content by accident. The move is the output of the deterministic Python tool `kvsplit`; agents reconcile only its residue (rules, transforms, or normal source commits), never its output. Row: `architecture/decisions.md` *Repository topology — Keepverse split*.
+- **Keepverse split (2026-09-19).** The repo moves into the Keepverse multi-repo workspace. All content data (`gk-data/packs/fusion/data/seed/**`, `gk-data/packs/fusion/data/generated/**`) goes to the `gk-data` repo, so content has one home and its provenance stays with it. The move is the output of the deterministic Python tool `kvsplit`; agents reconcile only its residue (rules, transforms, or normal source commits), never its output. Row: `architecture/decisions.md` *Repository topology — Keepverse split*.
 
 ## 7. Testing and verification
 

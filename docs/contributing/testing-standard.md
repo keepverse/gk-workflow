@@ -223,7 +223,7 @@ same criterion when adding a new live-corpus verdict.
 `.github/workflows/pr-fast.yml` runs the path-owned selector (`scripts/verify-change.py
 --allow-unscoped`) over the PR's `base...head` changed paths, so a small PR gets a scoped
 build/test plan instead of the ~76-project full gate. It checks out the public sibling guard repos
-but not the private `gk-data` pack (content paths resolve to the `full`/CI-only boundary).
+but not the `gk-data` pack (content paths resolve to the `full`/CI-only boundary).
 
 **It is advisory and non-blocking on purpose.** `ci.yml` remains the unfiltered full gate on pull
 requests, exactly as the "Test profiles" guard enforces. Moving PRs off the full gate is a policy

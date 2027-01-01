@@ -177,7 +177,7 @@ How the numeric subsystems relate: **ActorHub** is the shared substrate (only pl
 - **Player release:** `gk-core/scripts/publish_player.py` — Vite build into `wwwroot` → self-contained Server + Launcher publishes → injector drop fan-out into `DropIntoGame/{profile}/{loader}` → `dist/FusionRpg` zip. Players double-click `FusionRpg.Launcher.exe`; nobody installs Node or a .NET SDK.
 - **Contract versions (orthogonal):** `FoundationContractVersion = 2` (FA10 exists; surfaced at `GET /api/debug/effects/contract`) · `MatchRuntimeContractVersion = 1` (Snapshot/GateResult shape).
 - **Game profiles:** `pvzrh-3.8.1` (default, BepInEx + MelonLoader) and `pvzrh-3.9` (MelonLoader, auto-detected by `GameAssembly.dll` size). The profile is build-level; `runs.game` records which source a run came from (`decisions.md` *Web game profile* row). See [game-versioning.md](game-versioning.md).
-- **Repository topology (2026-09-19):** this monorepo is scheduled to split into the Keepverse workspace (root `gk-workflow` + `gk-core`, `gk-forge`, `gk-data` (private), `gk-assets`, `gk-fusion`), executed by the deterministic `kvsplit` tool and held until the owner starts the migration. Direction contract and repo roles: `decisions.md` *Repository topology — Keepverse split* row; plan `tasks/keepverse-split-plan.md`.
+- **Repository topology (2026-09-19):** this monorepo is scheduled to split into the Keepverse workspace (root `gk-workflow` + `gk-core`, `gk-forge`, `gk-data`, `gk-assets`, `gk-fusion`), executed by the deterministic `kvsplit` tool and held until the owner starts the migration. Direction contract and repo roles: `decisions.md` *Repository topology — Keepverse split* row; plan `tasks/keepverse-split-plan.md`.
 
 ## 12. Where to go next
 

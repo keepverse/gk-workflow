@@ -11,7 +11,7 @@ This root holds docs and shared tooling. Each folder below is its own git reposi
 | `gk-core` | Engine, data layer, server, balance numbers (public) |
 | `gk-web` | Browser client (public) |
 | `gk-forge` | Content generators, seedsmith (public) |
-| `gk-data` · `gk-content` | Content packs (public) · original names and text (**private**) |
+| `gk-data` · `gk-content` | Content packs · original names and text (public) |
 | `gk-assets` · `gk-tests` | Art pipeline · suites that span repositories |
 | `gk-fusion` · `gk-vcmi` | Optional bridges |
 
