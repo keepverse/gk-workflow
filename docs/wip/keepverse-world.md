@@ -44,6 +44,8 @@ creatures has no mode, no rules and no name of its own.
   Wyrm is a stack of one. Count does the scaling, so no creature gets a health of its own to suit the party.
 - **The dead stay dead, on both sides.** What is left of a wild legion may ask to join, or still stands on the land, as many as it was, and breeds
   again with time. Going after it is simply another fight, with what each side has left.
+- **A stack that walks away from its legion** ([legion.md](legion.md) 5) stands on the land from then on, with its gear, like any wild legion: neutral or
+  hostile, to be talked back or fought. It has no home, so it roams.
 - The fight's form with full legions, its field and its commands belong to [legion.md](legion.md).
 
 ### 3.2 What the one fight gains
@@ -68,7 +70,8 @@ beside them and by what this very legion remembers of you, never by what befell 
 grows with the size of your legion: the other side of sight, one number.
 
 ### 3.4 The first five
-Few and deep. Each is a unit like any other (price, tier, share, mind), stands on the old ladder of ten threats by the old score, and can be called at the altar too.
+Few and deep. Each is a species like any other, so it may be a hero, a commander or a stack (owner; [legion.md](legion.md) 6), and can be called at the
+altar too. The old score places it on the old ladder of ten threats.
 
 | Creature | Comes as | Wave | In the fight | On the land |
 |---|---|---|---|---|
@@ -82,7 +85,8 @@ Few and deep. Each is a unit like any other (price, tier, share, mind), stands o
 (the owner's ruling, `combat-ai-ideal.md` D2).
 
 **How enemies grow** (owner, 2027-01-01): with the story, with the player, and **by fortune**. Never as the result of a fight.
-- Count and level at birth come from the chapter reached, the depth of the land and the player's level.
+- Level at birth comes from the chapter reached and the player's level; count comes from the place (5.4) and is **never fitted to the legion that
+  comes**. The player goes where the gain pays for the loss.
 - **Fortune is chance in the world, not a reward for winning.** A moon cap grows by the ford, a star falls on the hill, lightning wakes
   an old spring. Creatures whose path meets such a thing may take it, by a roll. Then one body of the stack becomes unique, as a promoted
   unit does in legion.md: a name, a trait everyone can see, and a commander's place, never a hero's. Its part is a finer one.
@@ -106,7 +110,7 @@ Few and deep. Each is a unit like any other (price, tier, share, mind), stands o
 ### 3.6 Who comes along
 Any legion the player splits off ([legion.md](legion.md) section 1), and **no rule here limits it**. Size has its price on the land: a large
 legion is noticed from far off, and weak creatures flee from it; a few who creep come close. The screen shows how far this legion is noticed, before it
-sets out and while it walks. Lands near camp are tuned for 10 to 79 bodies, where no commander is needed; deeper ones for full legions.
+sets out and while it walks. Zones near camp are weak enough for 10 to 80 bodies, where no commander is needed; deep ones ask for full legions.
 
 ## 4. The land
 
@@ -196,7 +200,7 @@ creatures; GM adds and removes things and creatures, sets the weather's turn, an
 only and draws from `(seed, page, law, day, place)`.
 - **Weather is two words, dry or wet,** pure from seed and day, so a forecast is honest.
 - **Spread** collects its sources before it changes anything.
-- **Breed**: taking is faster than healing. An emptied home counts up, then a newcomer walks in from the edge of the page, one
+- **Breed**: a wild stack grows by a tenth each week, as far as its zone feeds it; taking is faster than healing. An emptied home counts up, then a newcomer walks in from the edge of the page, one
   that suits the land. A species some recipe needs always returns within a stated number of days.
 - What moves on hexes is stepped day by day; plain amounts are stored with their day and computed on reading.
 
@@ -216,6 +220,11 @@ preset holds a budget over several days and a least gap between events, and may 
 Recipes use words (`gates: dense`); tuning holds the numbers. From VCMI only the shape is learned; no code is copied.
 
 Graph of zones, camp first; layout; land and water; free ways and roads; gates; homes; things by value; scenery last; check.
+
+**How many stand in the way** is a question of resources (owner), and its shape is VCMI's (`ObjectManager::chooseGuard`): a thing or a gate has a
+value; the zone's strength, one of five words in the recipe, turns it into the strength of who stands there; that, divided by the price of one
+body, is the count, give or take a quarter. Little things stand unguarded. Zones grow stronger with depth and with the chapter reached. The screen
+says what is known of both sides, the gain and the guard, before anyone sets out.
 
 **The check:** everything reachable; nothing one-way strands you; no gate needs what lies behind it; each species has food, water
 and a lair in different places; **no spot sees the whole land**; **every dead end pays**; no long walk without a choice. A page
@@ -260,7 +269,7 @@ the systems it needs; one missing or given twice refuses to start. A system sees
    chronicle, once.
 6. **Screens, previews and creatures read only what is believed or sensed,** never the truth behind the fog. A preview is the real
    call on a copy of that.
-7. Creatures are actors with a stack, and a wild legion is a legion; one fight, one battle engine; every number from the ActorHub.
+7. Every species is one actor record: hero, commander or stack, with no branch between them. A wild legion is a legion; one fight, one battle engine; every number from the ActorHub.
 8. Content is records in the pack `fantasy`. Few, each doing what no other does.
 9. A wave deletes the old code and documents it **has replaced**. A mechanism nobody has taken yet stays, and so do the buried maps and what they need. Code can be read at `gk-core` `edded08`, documents at `gk-workflow`
    `6dc425a`.
@@ -389,6 +398,7 @@ Ready once the loop's agent has finished. `Keepverse.World` itself touches no fi
 | W0 | Done when |
 |---|---|
 | 1. `keepverse-loop` pushed and merged in four repositories, in dependency order. **First** | `main` plays; branches gone |
+| **One actor** (the legion's session, [legion.md](legion.md) 12): one record for a species, no branch on hero or unit. It changes `Build`, `Minds`, `Offer` and `Save`, so it goes **before tasks 2 to 4**; tasks 5 to 8 run beside it | On `main` |
 | 2. A battle starts from a `Fight` (on each side at most 1 hero, 4 commanders and 8 stacks, their health, ground, land, hour, sky, where spoils come from); a contract is one maker of it | Save, resume and drop tests pass; `BattleLog` no longer names `Offer` |
 | 3. Hex, paths, lines of sight, random streams and the content reader move to `Keepverse.Kernel`, over any grid, streams keyed by text. `Field.Radius` and `Field.Count` stop being constants | Same seeds, same battles as before; a field of radius 6 with 5 leaders and 8 stacks a side starts, as legion.md needs |
 | 4. Commands and pages register themselves, in C# and in the client; one list of screens. **Modules also bring the hub their contributors, channels and per-point rules** (`RpgRules`, `Words.Channels` are closed lists today); the hub still refuses to start when one is missing | A toy page and a toy channel are added without editing a `switch` or a list |
@@ -401,7 +411,7 @@ Ready once the loop's agent has finished. `Keepverse.World` itself touches no fi
 |---|---|
 | 1. Prepared blows with shapes that keep their aim, as a field of the skill's record; a charge that meets stone | The Boars miss a player who stepped aside, and the screen showed the line |
 | 2. Leaving the field: by a creature's trait, and by the player's order | A side with nobody left on the field has lost it; those who left are alive, and parts come only from the fallen; the preview says who will leave |
-| 3. The Boar: one unit record with price and threat, one prepared charge, two parts, its drawing. A wild legion is filled by the budget that fills an enemy's today | A fair fight for 4 bodies and for 40, with nothing changed but the count |
+| 3. The Boar: one species record, one prepared charge, two parts, its drawing. Until there are zones, the contract's Safe, Even or Bold is the strength that sets the count | 4 against a few and 40 against many are both fair, with nothing changed but the counts. A Boar can be made a hero |
 | 4. Losses carried out of the fight | The Boars that got away are offered again on the board, exactly as many as they were. The player's dead are gone, and nothing falls from the sky (owner): **those who left the field may join**, by the old table of 3.3, from any enemy stack with no leader. The hub's number of bodies is the most a stack can hold, no longer what it starts with. Someone who has lost all troops can still win a Safe contract alone |
 | 5. One item from each part, giving a rule; never dropped by contracts | The fight with it is different |
 | 6. The chronicle in the save | A fight reads back right from its facts alone, as in evidence 11 |
