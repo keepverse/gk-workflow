@@ -366,7 +366,7 @@ One wave is one branch per repository, one pull request, one CI run, one playtes
 | **W6 Worth another evening** | go deeper, bait, ambush, face the Wyrm, play a second kind of land | Higher threats; sets enhanced with their material; second recipe; first ten minutes; sound; the dullest point of each wave fixed | - |
 | **W7 Seams** | - | One small system plugged in without touching the others; the page shown through `gk-vcmi` with a fake server | `gk-vcmi`'s need for the old engine |
 
-**Order with [legion.md](legion.md) 13** (proposed to the owner): the loop on `main`; One actor; W0 tasks 2 to 4; legion L1, thin and in the real game; W1. So W1
+**Order with [legion.md](legion.md) 13**, settled: the loop on `main`; One actor; W0 tasks 2 to 4; legion L1, thin and in the real game; W1. So W1
 tests the fight as it will be, with several stacks and someone who may not obey. If L1 grows long, W1 goes first: it needs nothing of L1 but the rule of healing.
 
 **If W1 is not fun, stop and change the fight** before any map is built. **If a wave grows too big, move a part to the next one, in this
@@ -423,7 +423,7 @@ Ready once the loop's agent has finished. `Keepverse.World` itself touches no fi
 | 1. Prepared blows with shapes that keep their aim, as a field of the skill's record; a charge that meets stone | The Boars miss a player who stepped aside, and the screen showed the line |
 | 2. Leaving the field: by a creature's trait, and by the player's order | A side with nobody left on the field has lost it; those who left are alive, and parts come only from the fallen; the preview says who will leave |
 | 3. The Boar: one species record, one prepared charge, two parts, its drawing. Until there are zones, the contract's Safe, Even or Bold is the strength that sets the count | 4 against a few and 40 against many are both fair, with nothing changed but the counts. A Boar can be made a hero |
-| 4. Losses carried out of the fight | The Boars that got away are offered again on the board, exactly as many as they were. The player's dead are gone, and nothing falls from the sky (owner): **those who left the field may join**, by the old table of 3.3, from any enemy stack with no leader. The hub's number of bodies is only what a new hero starts with. Nothing caps a stack but souls, food and mastery. Healing mends the wounded body and never raises the dead (the old `StackBody.BoundHeal`, here with L1). Someone who has lost all troops can still win a Safe contract alone |
+| 4. Losses carried out of the fight | The Boars that got away are offered again on the board, exactly as many as they were. The player's dead are gone, and nothing falls from the sky (owner): **those who left the field may join**, by the old table of 3.3, from any enemy stack with no leader. The hub's number of bodies is only what a new hero starts with. Nothing caps a stack but souls, food and leadership. Healing mends the wounded body and never raises the dead (the old `StackBody.BoundHeal`, here with L1). Someone who has lost all troops can still win a Safe contract alone |
 | 5. One item from each part, giving a rule; never dropped by contracts | The fight with it is different |
 | 6. The chronicle in the save | A fight reads back right from its facts alone, as in evidence 11 |
 | 7. Wild legions offered on the contract board | Three auditors, as in evidence 1 |
