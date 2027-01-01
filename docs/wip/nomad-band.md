@@ -128,7 +128,7 @@ small change.
 
 | Shared thing | One meaning | Owner |
 |---|---|---|
-| A band of several stacks (`Run/Offer.cs` allows one hero and one troop) | Up to 4 unique members and 8 stacks, as [legion.md](legion.md) defines them, in fights and on the road | First to arrive |
+| A band of several stacks (`Run/Offer.cs` allows one hero and one troop) | A commander, up to 4 members and 8 stacks, and at most 10 legions split off, as [legion.md](legion.md) defines them, in fights and on the road | First to arrive |
 | The clock | A day is four watches, as the hunt defines it. A day on the road is four of them | First to arrive |
 | Commands and pages that register themselves | The hunt's W0, task 4 | First to arrive |
 | The screen's `board` folder (field, figures, labels, picking) | The hunt's W0, task 5 | First to arrive |
