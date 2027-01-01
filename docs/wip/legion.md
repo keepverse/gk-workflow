@@ -133,6 +133,8 @@ With nobody to lead it a legion has 25%, unless it is small enough to need no on
 
 ## 7. Splitting and joining
 
+What the owner decided of this is in section 1. The rest of this section is the lead's proposal until the owner has said yes.
+
 **Everything the player owns stands in some legion.** There is no reserve and no store: what does not march stays in camp as a legion of
 its own, and eats there. A hunting party is a small legion, by the same rules, with no mode of its own.
 
