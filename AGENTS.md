@@ -42,6 +42,17 @@ dotnet test gk-core/tests/<Touched>.Tests/<Touched>.Tests.csproj --filter FullyQ
   a per-edit tax.
 - **Tests in the dev loop use fixtures.** Real-corpus checks run at product release.
 
+## Design laws (owner)
+
+1. **Everything reads from the ActorHub.** Items, passive tree, buffs, attributes and species are
+   contributors into it. Battle, sheet, AI and world read only its result. Never wire one system to
+   another, and never compose an actor anywhere else.
+2. **Everything on a board is an actor.** A hero and a troop differ only in the stack count.
+3. **Campaigns are generated from a seed, never written by hand.** Story belongs to Marinara.
+
+Hold a law with a type that makes the wrong code fail, not with a document or a text-matching guard.
+A change to an existing system removes more lines than it adds.
+
 ## How we work
 
 1. **Just do the task:** read the code it touches, change it, verify, commit. No spec, plan, session
@@ -50,9 +61,8 @@ dotnet test gk-core/tests/<Touched>.Tests/<Touched>.Tests.csproj --filter FullyQ
    short `docs/wip/<name>.md` (goal, open steps, decisions) and delete it when the work is done.
 3. **Results go in the chat and the commit message.** Create a document only when the owner asks for it.
 4. **Lasting architecture decision:** one row in `docs/architecture/decisions/<category>.md`.
-5. **Read on demand.** No document is mandatory. Code beats docs, docs beat comments. To find the doc
-   for a subsystem use `docs/DESIGN-GATE.md`; for the rules of an area, that section of
-   `docs/PRINCIPLES.md`.
+5. **Read on demand.** No document is mandatory. Code beats docs, docs beat comments. `docs/README.md` says
+   where things are. Delete a document once what it describes is built or wrong.
 6. **Check a claim before reporting it.** Say what you ran, and what you did not.
 7. **Hand work to other agent runtimes or models** only after the owner named the runtime, model and budget.
 

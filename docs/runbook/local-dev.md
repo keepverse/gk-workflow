@@ -83,7 +83,6 @@ cd ..\..\web\fusion-rpg-web
 npm run test:all
 ```
 
-See [testing/web.md](../testing/web.md).
 
 Launcher unit tests:
 

@@ -58,12 +58,6 @@ dotnet test gk-core/tests/FusionRpg.Guard.Tests -c Release
 dotnet test gk-fusion/tests/FusionRpg.Launcher.Tests -c Release
 ```
 
-**Before concluding a test is slow, read [test-burden-audit.md](test-burden-audit.md).** Two facts it
-records will otherwise cost you the same investigation: per-test durations in a full-suite TRX are
-**contention wall-clock, not cost** (53×–230× inflation), and **Data.Tests is 4.2× faster at ~2 threads
-than at the default 32** on a 32-core box. It also lists the hypotheses already ruled out with numbers,
-so they are not re-tested.
-
 For the routine loop use `python gk-core/scripts/test_fast.py --project <project>` (the `default`
 profile — see [testing-standard.md](testing-standard.md) §6), which excludes the disk-writing and
 long tests.
@@ -100,7 +94,7 @@ Smoke before tagging:
 python gk-core/scripts/smoke_player_pack.py
 ```
 
-See [player-pack-smoke.md](../testing/player-pack-smoke.md) and [release-prove.md](../runbook/release-prove.md).
+See [release-prove.md](../runbook/release-prove.md).
 
 ## Release tagging
 
