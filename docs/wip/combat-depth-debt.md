@@ -20,6 +20,7 @@ The old code may be deleted before this is paid. Read it at `gk-core` `edded08` 
 | Triggers, effect kinds | 13, 18 | 9, 8 |
 | Shields | Layers with priority, toughness, penetration, regeneration | One Ward |
 | Dodge, crit, parry, block, reflect | Yes | No |
+| What an action costs | Any of 6 pools: hp, stamina, hunger, spirit, qi, poise. Each can be raised and regained through the hub; an empty one weakens the actor (hp kills) | Cooldowns, one Main and one Quick; no resource |
 
 **The idea to keep (the owner's yin and yang): every defence has its own break.** Twelve contest pairs form
 six mechanisms, and each posture breaks the posture it beats (`class-system-ideal.md` section 3):
@@ -71,7 +72,7 @@ Do not copy its faults:
 - Triggered effects of worn items and tree nodes have no runner in a web battle.
 - A saved hero's aptitudes reach 23 channels; the full table serves only authored creatures and the lawn.
 
-Documents worth reading: `combat-damage-ssot.md`, `status-ssot.md`, `element-hub-ssot.md`,
+Documents worth reading: `resource-hub-ssot.md`, `combat-damage-ssot.md`, `status-ssot.md`, `element-hub-ssot.md`,
 `effect-funnel.md`, `shield-system-spec.md`, all in `docs/architecture`.
 
 ## Paid when (proposed)

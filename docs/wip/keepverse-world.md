@@ -338,6 +338,12 @@ no empire it stands in the open. The owner's rule:
   used up by supplies. A cultivation game would keep the idea and change the numbers and prices.
 - One rule for a band of any size: under about 20 bodies each unit is one member. There is no party mode.
 
+- What else decides it, agreed with the owner: bodies still alive, their condition (wounds, hunger, fatigue), the
+  leader, the ground and weather, the way of carrying (on the back, drawn, or shared), and the nature of the goods.
+- **Logistics never stands alone: everything burns resources.** A band that moves must eat and drink (mortals) and must
+  rest to recover; cultivators burn spirit stones and qi instead. Every action costs something. The old design is
+  `architecture/resource-hub-ssot.md`: six pools in each actor, any of which an action may cost.
+
 This matches the owner's ruling of 2026-09-13 on legion cargo (slots and weight, every member, by species; see
 `architecture/scoped-inventory-hierarchy-ideal.md`), not loam's rule that only bearers carry.
 
