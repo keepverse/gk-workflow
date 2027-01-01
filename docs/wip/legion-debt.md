@@ -21,6 +21,11 @@ morale, this game fills a meter.
 Only a commander can become a hero, and nobody has an idea yet how. Until then the player has one hero and a legion split off has commanders only.
 It also settles what happens if the player's hero is lost for good.
 
+## Owed: a stack that leaves for another player
+
+A stack that rebels becomes neutral or hostile (legion.md 5). It could also go over to another player's side. Which one, why that one, and what they
+pay for it are hard questions, so this is a technical debt of the owner's.
+
 ## Frozen until the age of land
 
 Not built and not deleted. Each needs ground that is owned.

@@ -11,6 +11,11 @@ troops of one species. Unique actors are stacks of one body.
 
 - **One fight: legion against legion.** At most 1 hero, 4 commanders and 8 stacks on each side, 13 fixed places like the 7 of VCMI. Going after
   beasts is not a mode or a concept. War machines, tents, ammo carts and summoned stacks are outside the 13.
+- **Every species is an actor, and any actor may be hero, commander or stack.** The game keeps no list of who may be what. One thing only sets a
+  unique actor apart: what is unique, its own growth and unique gear. A stack carries general gear by number, bought in bulk, and there is not
+  always money for it.
+- **Everyone starts at level 1**, unique actors by their own experience and stacks by theirs.
+- **The player orders every stack by hand**, as in Heroes of Might and Magic. Fighting by itself is a switch, auto play.
 - **The 1 and the 4 are for unique actors only.** A legion without them has its 8 stack places and nothing more.
 - **A hero or commander is a stack of one, and no rule makes it heavier.** What it is worth comes from its build through the ActorHub (section 6).
 - **The hero fights on the board and alone gives commands** to the whole board. When the hero falls the legion is shaken and fights on.
@@ -18,8 +23,13 @@ troops of one species. Unique actors are stacks of one body.
 - **Mastery.** Each of the 12 aptitudes, by its absolute value, gives management points of that aptitude; skills and items change it. What a stack
   asks is fixed by its species and never grows with its level, gear or tree.
 - **Too little mastery never removes a stack.** It is punished as in Heroes of Might and Magic 3: it disobeys, acts alone, turns on you.
-- **Legions split and join**, at most 10 split off. Splitting is free, promotion is not. Under 80 bodies, counted over all stacks, no commander is
-  needed and nothing is punished. **From tier 5 up a unit always needs to be led.** Wild creatures need nobody and are never punished for it.
+- **Legions split and join**, at most 10 split off. Splitting is free, promotion is not. The first 80 bodies, counted over all stacks, need no
+  commander and ask nothing; what is counted begins with the 81st. **From tier 5 up a unit always needs to be led.** Wild creatures need nobody
+  and are never punished for it.
+- **No gift for being alone.** A legion of one is allowed and plays by the same rules. The game does not tell a party from a legion: more people
+  mean more to feed, lead and equip, as in life, and that is what limits them.
+- **A stack that rebels may leave** and become a neutral or hostile legion of its own, to be won back or killed like any other.
+- **How many enemies there are is the map's business:** the land and its zone, as in VCMI. It is a question of resources.
 - **A body of a stack can be promoted to commander, never to hero.** Joined again it goes back into a stack; when it dies, what made it unique is gone.
 - **The dead stay dead.**
 - **One turn on the map is one day**, and in it the player plays all their legions, as fleets in Endless Space.
@@ -73,7 +83,7 @@ end, as the old design ruled; the loop stops at 10 for its first release and L5 
 ```
 mastery[a]      = aptitude[a] x 100 x (1 + increases%) + flat          for each declared aptitude
 requirement[a]  = price of the species x share of a in its base aptitudes      per body, fixed
-need[a]         = bodies x requirement[a]                                      for each stack
+need[a]         = bodies beyond the free 80 x requirement[a]                   for each stack
 ```
 
 - **Linear on purpose.** Might 100 gives 10,000 and an aptitude of 1 gives 100. A square would give the same at 100 but would halve
@@ -81,8 +91,10 @@ need[a]         = bodies x requirement[a]                                      f
 - **Mastery is a hub channel**, the family `mastery.*`, fed by the per-point rule the platform already has. Skills, nodes and gear raise it,
   and the sheet explains it, like any number.
 - **Share** is the species' base aptitudes above 1. If the ones counted, a dragon would also ask 100 of each of the other eleven.
-- **Price** is the `cost` the enemy's budget already uses, x 20: Spearmen 20, Lancers 40, Seraph 60, Mighty Dragon 1000. All in Might leads 20
-  Spearmen at level 1, 80 at level 5, 155 at level 10: mastery begins to matter when a legion outgrows the 80 that need nobody. *(Proposed.)*
+- **Price** is the `cost` the enemy's budget already uses, x 20: Spearmen 20, Lancers 40, Seraph 60, Mighty Dragon 1000. On top of the
+  free 80, all in Might leads 20 more Spearmen at level 1, 80 more at level 5, 155 more at level 10.
+- **The free 80** covers bodies of tier 1 to 4 in the order of the player's stacks. Tier 5 and up are never covered and use none of it.
+- **All of it is data in the pack:** points for an aptitude, prices, shares, the 80, the tier that needs a leader. Nothing is written in code.
 - **Tier** is the old threat ladder as it stands: 1 nuisance, 2 pest, 3 marauder, 4 raider, **5 warden**, 6 scourge, 7 tyrant, 8 harbinger,
   9 cataclysm, 10 calamity, placed by the old score (toughness 600, damage 400, price 400 per mille). Only the edges are fitted again to this
   pack's numbers. Rarity, ten rungs, says how hard a species is to call; rank, ten rungs, is its name and standing, never a strength.
@@ -96,13 +108,12 @@ Might 100 and the rest 1 leads ten dragons, and not one of the second. Turning a
 screen shows that first.
 
 **Who pays.** A stack is paid by the one who leads it. Of one leader's stacks the upper is paid first, and the order is the player's. What the hero
-has left makes up what a commander is short of. *(Proposed:* each empty commander's place gives a hero 50% more mastery, so that going alone is a
-real way to play. To be measured.*)*
+has left makes up what a commander is short of.
 
 ## 5. Control
 
 ```
-control = the smallest of  (points it was given) / (points it needs),  over the aptitudes it asks for,  at most 1
+control = (bodies covered by the 80 + bodies paid for) / bodies,     by the aptitude it lacks most,  never under 25%
 ```
 
 | Control | Blows | Acts on its own |
@@ -113,11 +124,13 @@ control = the smallest of  (points it was given) / (points it needs),  over the 
 | 25% | 75% less | 3 turns in 4, and **hits whoever is nearest, you too** (from below 50%) |
 
 - It is set when the fight starts. A fallen commander halves it for their two stacks; a fallen hero takes a quarter of it from all, and the commands
-  stop. Where a leader is needed and there is none it is 25%. The other side is under the same law, so the back row is worth reaching.
+  stop. With nobody to lead, nothing is paid for. The other side is under the same law, so the back row is worth reaching.
 - Control is about obeying a leader. **Wild creatures serve nobody:** they fight by their own mind at full strength, whatever their tier. Once
   called or joined they are somebody's.
 - Blows are multiplied by control. `unruly` is `1 - control`: each of its turns adds it to a meter, and a full meter takes that turn.
   No dice, so every preview stays exact, and the strip shows the turn it will disobey **before** it comes.
+- **Leaving.** A stack under 50% that is still alive when the fight is over may walk away with its gear: neutral, or hostile if it struck its own
+  side. It is then a legion like any wild one, where the fight was. The screen says so before the fight.
 - Morale is this one number. Whatever raises or lowers morale later changes control, and nothing else.
 
 ## 6. The field, and what a unique actor is worth
@@ -128,16 +141,24 @@ control = the smallest of  (points it was given) / (points it needs),  over the 
   its build, in the layers the old actor design settled (`actor-layer-compose-ideal.md`): it shares the species' base with the troops, and adds its own
   progression, gear, tree, titles, auras and statuses. Troops have their species' progression and legion gear instead. A full build may be worth a
   hundred bodies, and none of that is a rule of this plan.
-- **Two things in the game today do not say that yet.** The hero's health, move and speed are a record of their own (`tuning.json`, `hero`) and the
-  three peoples are no units; L5 gives each people its body. And a build of today grows about fourfold in health and fivefold in blows by level 10:
+- **The game of today breaks this rule in its records.** `species.json` holds three peoples that can only be heroes, `units.json` eight kinds that can
+  only be stacks; the hero's body is a third record (`tuning.json`, `hero`); only units have a mind; only heroes earn skills; a troop takes its
+  captain's level. One record for a species replaces them, and every branch on "hero or unit" in `Build`, the contributors, `Minds` and the pages
+  goes. It is done first, before others add records (section 12).
+- **Builds are not deep enough yet.** A build of today grows about fourfold in health and fivefold in blows by level 10:
   the gear that makes a hundred (sets, sockets) is owed in [combat-depth-debt.md](combat-depth-debt.md). Until it comes, stacks stay as large as a
   build can answer (section 13).
-- **Stacks fight by themselves.** Each leader gives one order to its stacks (advance, hold, guard, focus on this one) and they follow it with the mind
-  their unit already has. The player may take any stack over at any time. *(Proposed; without it a full fight is about 200 commands.)*
+- **The player orders all 13 in turn**, move, skill, wait, as the game already does for the hero and the troop: the engine stops at every actor of the
+  player's side (`Resolver.Turns.cs`). **Auto play** is a switch that lets each actor's own mind play it, for one fight or for the rest of it, and
+  can be turned off at any turn. The minds exist, for the enemy. What is missing is the switch.
 - **Commands of the hero,** once a round, in the turn of anyone on that side, without spending the hero's own turn: **Charge** (one leader's two stacks
-  strike now), **On that one** (all stacks turn to one target), **Change places** (two friends swap), **Heel!** (empties one stack's `unruly` meter). Rally
+  strike now), **On that one** (until the round ends every blow on one target counts as a pincer), **Change places** (two friends swap), **Heel!** (empties one stack's `unruly` meter). Rally
   moves here from the skills. How many a round is a hub number. A legion without a hero has none.
-- **The enemy is built by the same formula.** A contract shows how large a legion it is meant for. *(Proposed.)*
+- **How many stand on the other side** comes from the place, as VCMI does it (`ObjectManager::chooseGuard`): what is guarded has a value; the zone's
+  strength, one of five, turns it into the strength of the guard; that, divided by the price of one body, is the count, give or take a quarter.
+  Wild stacks grow a tenth each week, and enemies grow with the story (the map plan, 3.4). The count is not fitted to the legion that comes: the
+  player goes where the gain pays for the loss. An enemy legion with leaders is
+  under the same mastery. Zones and values are the map plan's; price is the shared number.
 - `troop:` gifts reach only the stacks that leader leads. Today a drum adds a body to **every** stack; it must add one in all.
 
 ## 7. Splitting and joining
@@ -148,11 +169,11 @@ control = the smallest of  (points it was given) / (points it needs),  over the 
 |---|---|
 | Split | Anywhere outside a fight, free. Any commanders, stacks or part of a stack. At most 10 besides the hero's legion |
 | Leaders | Up to 4 commanders, each for 2 stacks. The hero's place stays empty: there is no second hero yet ([legion-debt.md](legion-debt.md)) |
-| Promotion | Costs souls, by the unit's price and level. A full unique actor with a name, at its stack's level, with gear, tree and aptitudes of its own, of the lowest rarity |
+| Promotion | Costs souls, by the unit's price and its stack's level. A full unique actor with a name, gear, tree and aptitudes of its own, of the lowest rarity, and it starts its own way at level 1 |
 | Left alone | A promoted commander stays one. Its legion is simply another legion |
 | Join | Where both stand in the same place. The promoted may go back into a stack of its species as a **veteran**: a body like the others that keeps its name and can be called out again without paying twice |
 | Death | A promoted one who dies is gone, in command or as a veteran. Veterans stand at the back of their stack and fall last, and the screen says how many bodies stand before them |
-| Small | Under 80 bodies, tiers 1 to 4 obey fully, led or not. 40 and 39 are small; 40 and 40 are not. Tier 5 and up always ask |
+| Small | Up to 80 bodies of tier 1 to 4 obey fully, led or not. Of 100 without a leader, 80 are covered and 20 are not. Tier 5 and up always ask |
 | The list | All legions in one list: where each stands, its size, who leads it, what it is doing. Splitting and joining are done there |
 
 Orders on the map, the day and the movement are the map plan's ([keepverse-world.md](keepverse-world.md) 4.1).
@@ -189,7 +210,7 @@ The old design decided most of this in detail. **It is taken as it stands** and 
 | Patron | One commander whose element colours the legion; changing it costs souls (`patron.v1`) | L3 |
 | Wounds | A called commander who falls is wounded, in tiers, each weaker; rest and care heal; a grave wound left alone grows worse and can kill. Then the gear lies where they fell and can be fetched (`deployment-hierarchy-ideal.md`) | L3; fetching with the map |
 | Fusion | Stars to 10 with the reward tied to the cost; recipes found by trying; one trait chosen and the rest from the parents; rarity raised once (`fusion.v2`) | L4 |
-| Experience of stacks | Won only in fights with a leader; joining averages it, losses thin it (`creature-scope-ideal.md` 7) | L6 |
+| Experience of stacks | Decided in the old design and never built: starts at level 1; won only in fights with a leader; joining averages it, so new bodies thin it, and so do losses (`creature-scope-ideal.md` 7) | L5 |
 | Passive tree of a species | Shared by every stack of that species (`creature-scope-ideal.md` 5.2) | L6 |
 | Two paths for a stack | One of two upgrades; changing later costs more each time; joining two paths forces one | L6 |
 | Survivors | A stack that came near death, lived and levelled may, rarely, send one body up to commander, for nothing. Drawn from the seed after the fight (`creature-scope-ideal.md` 8) | L6 |
@@ -207,6 +228,7 @@ another ends. Joining is a real choice.
 ## 10. Hard rules
 
 1. Every number of an actor comes from the ActorHub. No one composes beside it, and no rule here makes an actor stronger than its build.
+   **No code or record asks whether something is a hero, a commander or a stack to decide what it can do.** A test fields every species in all three.
 2. Nothing but its species changes what a body asks. A test raises a stack far up in the best gear and finds the same number.
 3. **No system waits for another or names it.** The legion depends on `Keepverse.Actor` and its own ports, never on `Keepverse.Rpg`, on a
    combat rule, or on a list of aptitudes written in code. A thirteenth aptitude would be a record.
@@ -225,9 +247,9 @@ map plan ([keepverse-world.md](keepverse-world.md)), because L5 and W1 both chan
 | What an aptitude does in a fight; the six pairs of defence and break; sets and sockets | `combat-depth-debt.md`. Neither goal waits for the other |
 | A fight with stacks on both sides; a field of any size; the `board` folder | The map plan's W0, tasks 2, 3 and 5. 1 hero, 4 commanders and 8 stacks a side, radius 6 |
 | Prepared blows that keep their aim, leaving the field alive, losses carried out of a fight | Taken from the old design; built in the map plan's W1. Anyone may use them |
-| Wild legions: their records, drawings, where they stand, whether they join, how far a legion is heard | The map plan |
+| Wild legions: their drawings, where they stand, how many (zone and value), whether they join, how far a legion is heard | The map plan |
 | Several legions in one world, one day for all | The map and nomad-band's road keep their places; splitting and joining are here |
-| `load`, `slots`, food, wounds that last | nomad-band.md |
+| `load`, `slots`, food, wounds that last, hiring | nomad-band.md, which the owner gives to another agent later |
 
 ## 12. Waves
 
@@ -236,12 +258,13 @@ fixture, as every screen of the client can.
 
 | Wave | The player can | Built |
 |---|---|---|
+| **One actor** | nothing new, and make a Gryphon their hero | One record for a species; no branch on hero or unit. As soon as the loop is on `main`, before W1 and L5 add records |
 | **L1 Lead** | fill the 13 places, give stacks to leaders, overreach, split a party off, promote its commander, join again | Mastery, requirement, control, order of payment, splitting, promotion, veterans, the list, the legion screen |
 | **L2 Altar** | call commanders and bodies with souls | Souls, rites, rates and the sure call, the reveal, refilling |
 | **L3 Bond** | know a commander by name, and fear for them | Pact, characters, loyalty, patron, wounds in tiers |
 | **L4 Fusion** | make the commander they want | Preview, stars, recipes, inheritance, raising rarity; changing a stack's species |
-| **L5 Join** | take the whole legion into a real fight, and be disobeyed | The legion registers with the hub; twelve records; bodies for the three peoples; large field; commands; stacks that fight by themselves; `unruly`; enemies by the same formula; souls of the fallen; levels past 10 |
-| **L6 Veterans** | raise a stack they would hate to lose | Experience, trees of species, two paths, survivors, legion gear |
+| **L5 Join** | take the whole legion into a real fight, and be disobeyed | The legion registers with the hub; twelve records; large field; commands; auto play; `unruly`; stacks that leave; experience of stacks; souls of the fallen; levels past 10 |
+| **L6 Veterans** | raise a stack they would hate to lose | Trees of species, two paths, survivors, legion gear |
 | **L7 Colours** | tell one legion from another | Standard, traditions, doctrine, cohesion, stances, standing orders, machines |
 | **L8 One more** | not want to stop | First ten minutes, balance, sound, the dullest point of every wave fixed |
 
@@ -261,12 +284,18 @@ rates.
 6. The list of legions, and the legion screen: leaders behind, stacks in front, as they will stand. Drag to give a stack another leader; the price
    shows at once: "Mighty Dragon: 3 of 2, it will act alone every third turn".
 
+**One actor in detail**
+1. One file of species with body, gifts, skills, mind, price, tier and share. The three peoples get what units have; the eight units get what peoples have.
+2. A starting legion is a choice of the creation page, not a field of a people (`troop` today).
+3. A test: a bare level 1 hero and one body of its kind in a stack have the same numbers. Another fields every species as hero, commander and stack.
+4. The same seeds give the same fights for what already exists, apart from the hero's own body, which the balance test then settles again.
+
 **L5 in detail**
 1. The legion registers its contributor, `mastery.*`, `unruly` and its per-point rule with the hub. The map plan's W0, task 4, opens `RpgRules` for
    that; the hub still refuses to start when a named system is missing.
 2. Twelve records replace five. This is moving data, not new rules: 9 skills, 15 nodes, 6 affixes, 3 presets. Old saves open with their points
    given back. Three postures of four on the creation, hero and tree screens.
-3. Each people gets a unit record, and the hero's body is read from it. A test: a bare level 1 hero and one body of its kind have the same numbers.
+3. A stack has its own level and experience; it no longer takes its captain's.
 4. The balance test of the real pack runs again: Even won 85-99%, Bold 45-75%.
 
 ## 13. Measured before writing
@@ -275,12 +304,12 @@ Greedy player on a throwaway copy of the real rules. A hint, not proof.
 
 | Question | Found | So |
 |---|---|---|
-| Can the engine hold a full fight? | 13 against 13, 16 fights: 5.9 rounds, 198 commands, 1 ms each; 12 against 12: 7.4 and 211 | Size is no problem for the machine; for the player it is, today a fight is about 28 |
+| Can the engine hold a full fight? | 13 against 13, 16 fights: 5.9 rounds, 198 commands, 1 ms each; 12 against 12: 7.4 and 211 | Size is no problem for the machine; for the player it is long, today a fight is about 28: hence auto play |
 | Does overreaching pay when nothing punishes it? | 4 times the bodies: won 13% and 23% became 83% and 93% (40 fights each) | It must be punished |
 | How hard? | Blows x control: 13% and 18%. Its square gave nothing more | Linear, and disobedience comes on top |
-| What does one more stack do? | Three stacks of 3 instead of one: Bold won 94-100% instead of 68-78% (50 fights each) | The enemy must grow by the same formula |
+| What does one more stack do? | Three stacks of 3 instead of one: Bold won 94-100% instead of 68-78% (50 fights each) | More stacks are a real gain, and must cost food, mastery and gear |
 | Can one lead while no aptitude does anything in a fight? | On the real hub: Might 100 leads ten dragons, twelve with a belt of 20%. Adding dodge afterwards changed no legion code | Nothing waits for the combat debt |
-| How large may stacks be for a build of today? | Level 10, Even, bodies x5: the hero fell in 96% of fights and 6% were won (30 fights each) | Stacks grow no faster than builds do. The size of the enemy's stacks follows what a build of that level can answer |
+| How large may stacks be for a build of today? | Level 10, Even, bodies x5: the hero fell in 96% of fights and 6% were won (30 fights each) | Lands must differ in strength, so that there is always one a build can answer |
 
 ## 14. Evidence that closes the goal
 
@@ -290,10 +319,10 @@ Greedy player on a throwaway copy of the real rules. A hint, not proof.
    `git diff --stat` shows no file of `Keepverse.Legion`.
 3. **Mastery.** The owner's two examples give ten and none. A stack raised far in the best gear asks what it asked at first.
 4. **Overreach never pays.** At 2 and 4 times what can be led, no build wins more often than at 1.
-5. **Alone and together.** A lone hero with 8 stacks and a full legion both win Even contracts 85-99%.
+5. **Alone and together.** A legion of one can live on lands of its size, with no gift for being alone; a full legion eats more than it gains there.
 6. **Two commanders, one fight,** two clearly different courses. **One commander, bare and fully built:** the same fight, and the difference in numbers.
 7. **Altar.** 100,000 calls match the shown rates and nobody passes the sure call. Over 50 fights souls neither pile up nor run out.
-8. **Length.** A full fight takes no more than twice the commands of today's.
+8. **Length.** A full fight by hand is timed with a player, and auto play finishes the same fight without a hand.
 9. **Clean.** Every screen mounts in an empty page. Merged, pushed, branches deleted, `git status` clean.
 
 ## 15. Risks
