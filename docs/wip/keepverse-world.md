@@ -425,7 +425,9 @@ Ready: the loop is on `main`. `Keepverse.World` itself touches no file of the lo
 | 7. Wild legions in **the compendium**, the book about them, which also leads to them and keeps what was won: one for each of Safe, Even and Bold | Three auditors, as in evidence 1, on a tree with the legion's new growth |
 
 Nothing of W1 is thrown away later: W4 puts the same wild legions on the land, and the compendium stays. Done of it: 1, 2, 3, 5, 6, and of 4 the wild side; the player's own
-losses and who may join come with legion L1. Parts tell how a body fell: fire spoils the hide, stone breaks the tusk. New records of W1 name none of
+losses and who may join come with legion L1, and the numbers are set once more after it. Parts tell how a body fell: fire spoils the hide, stone breaks
+the tusk. From the first playtest, where stepping aside cost nothing: a charge strikes friends in its way too, whoever holds a spear strikes it first, and one
+that meets nobody leaves its owner a strike; a wild legion left alone breeds, and a made thing is made anew at a higher level. New records of W1 name none of
 the five attributes, because legion.md replaces them with twelve.
 
 ## 12. Risks
