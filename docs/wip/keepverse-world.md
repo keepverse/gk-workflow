@@ -94,7 +94,8 @@ Five, each worth three hunts: learn its marks; break the part you want; then a h
 ### 3.6 Who comes along
 The player splits off any legion they like and sends it hunting; the owner decided that legions split and
 join ([legion.md](legion.md) section 1) and set no limit for a hunt.
-**So size pays its own price here, and no rule forbids anything.** Each body makes noise, and heavy packs more. Noise travels: a beast
+**So size pays its own price here, and no rule forbids anything.** Each body makes noise, and heavy packs more; it is
+tuned for parties of 10 to 79 bodies, since up to there a legion needs no commander. Noise travels: a beast
 hears a large legion from far off and leaves before it is seen, and its signs say so. A few who creep come close. The screen shows how far
 this legion is heard, before it sets out and while it walks. Who wants to bring an army may, and will mostly find tracks.
 
@@ -379,7 +380,7 @@ Ready once the loop's agent has finished. `Keepverse.World` itself touches no fi
 |---|---|
 | 1. Marks with shapes that hold their aim, and a charge that meets stone | The Boar misses a player who stepped aside, and the screen showed the line |
 | 2. Breaks, leaving, lasting wounds | A hunt of three clashes can be saved and resumed anywhere |
-| 3. The Boar: one record, two marked attacks, two parts, its drawing | It loses an attack when a tusk breaks |
+| 3. The Boar: one record, two marked attacks, two parts, its drawing. **Its health follows the size of party it is meant for**, never a plain number: legion.md makes stacks of dozens | It loses an attack when a tusk breaks; the same Boar is a fair fight for 4 bodies and for 40 |
 | 4. Between clashes: chase, prepare one thing of the next board, or rest | Each is the best choice in some hunt |
 | 5. One item from each part, giving a rule; never dropped by contracts | The fight with it is different |
 | 6. The chronicle in the save | A hunt reads back right from its facts alone, as in evidence 11 |
