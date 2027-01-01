@@ -1,0 +1,89 @@
+# Debt: combat depth, and one engine that resolves a fight
+
+Owner's record, 2027-01-01. **Not part of the play loop.** Whoever takes it starts after the loop is
+finished. Delete this file when the debt is paid.
+
+The play loop (`Keepverse.Rpg`) was kept small on purpose, so that it could be played soon. The old engine
+went much deeper. This file says how deep, so that the small version does not quietly become the design.
+
+The old code may be deleted before this is paid. Read it at `gk-core` `edded08` and its documents at
+`gk-workflow` `6dc425a`; both are on `origin/main`. Paths below are under `src/FusionRpg.Core`.
+
+## Debt 1: depth the new game does not have
+
+| | Old engine | New game |
+|---|---|---|
+| Elements | 6: fire > ice > earth > air > fire, and light and dark against each other | Fire, Frost, Storm, Iron; no matchups |
+| Derived stats | 268 channels; 196 are 28 combat families x (6 elements + omni) | 25 channels |
+| Aptitudes | 12, in 3 postures; 524 edges into 93 channels | 5 attributes |
+| Statuses | 24, in 3 categories, with power, resist, duration, intensity, immunity and spread | 6 |
+| Triggers, effect kinds | 13, 18 | 9, 8 |
+| Shields | Layers with priority, toughness, penetration, regeneration | One Ward |
+| Dodge, crit, parry, block, reflect | Yes | No |
+
+**The idea to keep (the owner's yin and yang): every defence has its own break.** Twelve contest pairs form
+six mechanisms, and each posture breaks the posture it beats (`class-system-ideal.md` section 3):
+
+| Defence | Aptitude | Broken by |
+|---|---|---|
+| Mitigation: absorption, reduction | Fortitude | Pierce |
+| Shield | Vigor | Pierce |
+| Dodge | Agility | Precision |
+| Crit denial | Composure | Ferocity |
+| Guard: parry, block | Bulwark | Onslaught |
+| Reflect | Retribution | Onslaught |
+
+Might is plain power against defence. Focus is utility: qi, cooldowns, efficiency.
+
+Hub tags already carry scopes, so the 196 channels can be 28 families scoped by element. Do not copy the list.
+
+## Debt 2: no single engine, open to new rules, resolves a fight
+
+When two actors meet, one engine should resolve effects, chains of triggers, statuses and damage. The hub
+is shared; this is not. Three live paths each do it their own way: `Keepverse.Rpg`, the old web battle
+and the PvZ lawn.
+
+**New game.** One `Resolver` (`src/Keepverse.Rpg/Battle/Resolver*.cs`, 9 files, 807 lines) does all four.
+- Keep: a preview is the same call on a copy; all health loss goes through `Harm`; every event names its
+  source; triggers wait until the blow that caused them is over.
+- Closed to extension: moments and effects are enums read by one `switch`, and the damage steps are written
+  out inside `Land`. A new rule, such as parry, means editing the resolver.
+- Chains have no depth limit. The Gryphon's Riposte has `limit: none`, so two such stacks facing each other
+  would strike back and forth until one is dead. Today only enemies carry it. (Read in code, not run.)
+- It belongs to this game, so another host of the hub must write its own.
+
+**Old engine.** The parts are shared, the path through them is not.
+
+| Part | File |
+|---|---|
+| Damage: effectiveness, matchup, penetration, defence, one roll for miss/parry/block, crit, amplification | `Combat/OverlayCombatCalculator.cs` |
+| Shield, then health | `Combat/DamageApplyPipeline.cs`, `Combat/Shield/` |
+| Targets, and reflect as a new packet, chain depth limited to 6 | `Combat/TargetResolver.cs`, `Combat/CombatDamageDispatcher.cs` |
+| Triggers, chance, internal cooldown, conditions | `Effects/EffectBag.cs`, `Effects/EffectProcAndOwner.cs`, `Effects/Atoms/PredicateCompiler.cs` |
+| Queue that merges changes and drains once | `Effects/EffectFunnel.cs` |
+| Status life, pulses, spread, resistance | `Status/StatusRuntime.cs`, `Status/ResistanceEvaluator.cs` |
+
+Do not copy its faults:
+- Two ways into damage. Effects use `CombatDamageDispatcher`; basic attacks enter below it through
+  `BattleRunState.ApplyHp`, so reflect had to be wired twice.
+- Traits are branches in `BattleRunState.DispatchHit`: berserker, essence, guardian, soul-eater.
+- A web battle runs four effect actions plus shields and silently ignores the rest (`BattleEffects.cs`).
+- Triggered effects of worn items and tree nodes have no runner in a web battle.
+- A saved hero's aptitudes reach 23 channels; the full table serves only authored creatures and the lawn.
+
+Documents worth reading: `combat-damage-ssot.md`, `status-ssot.md`, `element-hub-ssot.md`,
+`effect-funnel.md`, `shield-system-spec.md`, all in `docs/architecture`.
+
+## Paid when (proposed)
+
+1. One engine on the actor platform resolves every hit, tick, trigger and status, and each game registers
+   its own rules. The new game uses it, and no second damage path is left.
+2. Adding a damage step, trigger, effect or status changes no existing file of the engine. Parry is the test.
+3. Chains end at a stated depth, and the same seed and commands give the same events.
+4. Each of the six pairs is seen working in a real fight: the defence helps, and its break beats it.
+5. Every row of the Debt 1 table is either in the game or dropped by the owner, with the reason.
+
+## To decide first
+
+The old engine rolls for dodge, parry, block and crit. The new game has no dice, so a preview is exact.
+Proposal: turn rates into meters that fill and then surely fire, which keeps both.
