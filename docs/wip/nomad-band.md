@@ -178,7 +178,7 @@ band, who leads whom, and how they grow. What several need is built once, by who
 
 ## 9. Waves
 
-One wave is one branch per repository, one pull request, one playtest. Rules, balance and the round of play are tested in text (`scripts/play.py`); a browser only for a screen that is new or looks different, with a few pictures. One whole round
+A wave is built in parts that can be merged by themselves. **A part is built whole and then tested once** (owner, 2027-01-02): while it is built, only the test class that covers an edit; at its end CI on the pull request and one look at the real game. Nobody repeats what has run, and nothing is measured but the evidence of section 11; balancing waits for B4. One playtest for each wave. Rules, balance and the round of play are tested in text (`scripts/play.py`); a browser only for a screen that is new or looks different, with a few pictures. One whole round
 through the screen alone comes at the very end (section 11, 1).
 
 | Wave | The player can | Built |
