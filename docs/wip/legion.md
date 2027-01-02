@@ -1,6 +1,6 @@
 # The legion: who marches, who manages them, and how they are won
 
-Written 2027-01-01, rewritten after six audits and again after each wave. **One actor and L1 are on `main`; L2 runs on branch `altar`.** Delete this file when the goal is met. Only the
+Written 2027-01-01, rewritten after six audits and again after each wave. **One actor, L1 and L2 are on `main`; L3 (`bond`) and L4 (`fusion`) are written and wait for L2 to be played on screen.** Delete this file when the goal is met. Only the
 next wave is planned in detail. It takes in the summoning goal. Beside it: [legion-sources.md](legion-sources.md), where each old mechanism and each
 piece of old code goes (**read it before building**), and [legion-debt.md](legion-debt.md), what is owed or frozen.
 
@@ -282,22 +282,27 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
 - A gift of "one more body" gave a body to each half of a split stack, and a second dragon. What is lent is a percent of the stack.
 - Four commanders bare or fully built, the same fights: 50% won against 100%, and 40 damage of theirs against 1126.
 
-**L2 in detail**
-1. **People.** A person is one record: id, name, species, experience, scores, nodes, gear, rarity, traits, shining, lock, where they came from. The hero is the first of them. Every command about gear, points
-   and nodes says whom it is for; one sheet serves everybody. A step for old saves.
-2. **Commanders stand.** A contract counts them in the worth that marches, and for every two of them one more captain waits. Four hexes behind the front; `Fight.Setup` takes anyone with a place. Who leads which stack is the legion's state. A commander leads two and pays for them first; its gifts for
-   troops reach only those. Whoever falls is back after two fights, until L3 brings wounds.
-3. **Souls.** The price of every enemy who fell, also in a lost fight. Every gain names its source.
-4. **The altar**, in `Keepverse.Roster`, with the old roller moved there once for both engines, pool and tuning handed in. **Call a person:** ten rarities, both sure calls and their counters, ten at
-   once with a floor, a rite that leans to one element and turns with the boards, one to three traits, one in 64 shining. **Call bodies:** of any kind whose souls you have taken, at a shown price,
-   without dice; they refill a stack or found one.
-5. **Promotion:** one body becomes a person at level 1, for souls.
-6. **Species over the rungs:** four Chaff, several Cultivated, two Heirloom, one Sunwoven. The Mighty Dragon comes here: 1000 Might each, and the first thing worth overreaching for. It stands in one contract of five at most, once the
-   contract is worth more than it is.
-7. Prices fitted by whole campaigns: over 50 fights souls neither pile up nor run out.
-8. Screens: altar, people, anyone's sheet, commanders on the legion screen. Then the auditor.
+- **L2** (on `main`). Souls of the fallen in one purse; the altar with both sure calls in sight; bodies at a price; somebody out of a body; people with the hero first among them, four of whom march, lead two
+  stacks each and pay for those first. On screen the altar is a linen in the gate of the dead: shadows of those who fell, light that climbs the rungs before a face is seen.
+- A player in text, 15 contracts: dressing their people in old prizes was "the best camp evening", and the friend who avenged the hero is remembered by name. What was wrong, and is mended:
+  - **Stacks had their hero's level**, so a fresh person was worth half a nameless body. Stacks learn by themselves now (taken from L5): called bodies begin at level 1, beaten enemies come as they were.
+  - **The first call was a common bowman after five fights.** A call costs 200 and not 300, and the very first who answers is Cultivated at least.
+  - **Nobody met disobedience in 15 fights.** Korrin, Ashling and Lancers are of tier 5 now and always ask.
+  - **Who lost everybody stayed down.** No captain waits for them on Safe and Even.
+  - Captains changed their kind from board to board. A name is one person now.
+- **Splitting was always right**, because a stack of n hit like (n + 1) / 2. On branch `even-blows`, after the nomads' B1: n bodies hit like n, with health and weapons 1.6 times as large. Fights stay as long
+  as they were (48 cells before and after), and splitting neither gives nor takes.
+- Souls over 50 fights: 50 to 280 held until the 30th; then, at the last level, more come than calls and bodies take. Pacts, rituals and fusion are what they are for; measured again after L4.
 
-Capture in a fight moves to L3, with wounds and bonds, where taking somebody alive means something.
+**L3 in detail**
+1. **Wounds** in three steps for everybody with a name, the hero too. A fall is two steps, ending a fight near death one; three fights on the march make it worse, rest makes it better, souls at once. Only who is at
+   death's door dies of a fall. When the hero dies the tale ends and can still be read, until the story engine judges it (legion-debt.md).
+2. **The dead** have a grave with their name, their level and who struck them. What they wore comes home after a win; otherwise **the next captain wears it**, and beating that one brings it back.
+3. **Pacts** as in the old design: 0 to 1000, four ranks that pay a little, five tempers from the seed, six places and more at a rising price, a ritual. Whoever lost too many fights will not march.
+4. **Deeds:** fights, those they felled, captains by name, who struck them down. Nothing depends on them; they are why one of them is not just anyone.
+5. **The patron:** somebody in camp who lends the hero part of what they strike with. Place for who is too wounded, or too dear.
+6. **Taken alive:** a seal on a captain; if they fall under it they may serve, as they were. The chance is on the page before the blow, likelier after each who got away, and drawn after the fight.
+7. Screens: wounds and graves, the pact on a person's page, a captive's moment after the fight. Days of the land heal and hunger cools once the nomads count them.
 
 ## 14. Evidence that closes the goal
 
