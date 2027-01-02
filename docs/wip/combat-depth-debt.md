@@ -1,7 +1,7 @@
 # Debt: combat depth, one engine that resolves a fight, and talents that cut both ways
 
-Owner's record, 2027-01-01. **Not part of the play loop.** Whoever takes it starts after the loop is
-finished. Delete this file when the debt is paid.
+Owner's record, 2027-01-01. **It is being paid: the plan is [depth.md](depth.md), and the rules behind each name below are in
+[old-decisions/](old-decisions/).** Delete this file when the debt is paid.
 
 The play loop (`Keepverse.Rpg`) was kept small on purpose, so that it could be played soon. The old engine
 went much deeper. This file says how deep, so that the small version does not quietly become the design.
@@ -56,8 +56,7 @@ and the PvZ lawn.
   source; triggers wait until the blow that caused them is over.
 - Closed to extension: moments and effects are enums read by one `switch`, and the damage steps are written
   out inside `Land`. A new rule, such as parry, means editing the resolver.
-- Chains have no depth limit. The Gryphon's Riposte has `limit: none`, so two such stacks facing each other
-  would strike back and forth until one is dead. Today only enemies carry it. (Read in code, not run.)
+- Chains have no depth limit. Only one case is stopped: nobody answers an answer (`_answering` in `Resolver.Triggers.cs`).
 - It belongs to this game, so another host of the hub must write its own.
 
 **Old engine.** The parts are shared, the path through them is not.
@@ -115,8 +114,3 @@ craft, a trade, a talk, whatever comes later. Each new activity names what it gi
 4. Two species raised with the same resources end up about as strong, by different ways; measured with `tools/Balance` of gk-core.
 4. Each of the six pairs is seen working in a real fight: the defence helps, and its break beats it.
 5. Every row of the Debt 1 table is either in the game or dropped by the owner, with the reason.
-
-## To decide first
-
-The old engine rolls for dodge, parry, block and crit. The new game has no dice, so a preview is exact.
-Proposal: turn rates into meters that fill and then surely fire, which keeps both.

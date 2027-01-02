@@ -1,0 +1,93 @@
+# Bringing the depth back: master plan
+
+Written 2027-01-02. The small game was built fast, and many of the owner's decisions were lost in it without a word. This plan puts them
+back, one playable wave after another. **It restores; it does not design anew.** Delete this file when the last wave is done.
+
+## What was lost
+
+Five readers compared every old decision with the code. Their tables are in [old-decisions/](old-decisions/), one row a decision: what was
+decided and by whom, where the old code is, what the new game does, and what stands in the way.
+
+| Table | Rows | Kept | Made weaker | Lost, written nowhere | Owed by name | Overruled since | Documents disagree |
+|---|---|---|---|---|---|---|---|
+| [growth](old-decisions/growth.md) | 130 | 29 | 16 | 42 | 27 | 12 | 4 |
+| [combat](old-decisions/combat.md) | 162 | 35 | 20 | 60 | 36 | 5 | 6 |
+| [actions](old-decisions/actions.md) | 151 | 38 | 28 | 48 | 24 | 12 | 1 |
+| [items](old-decisions/items.md) | 136 | 24 | 26 | 50 | 27 | 6 | 3 |
+| [tree and the rest](old-decisions/tree-and-rest.md) | 110 | 11 | 18 | 44 | 26 | 11 | 0 |
+| **All** | **689** | **137** | **108** | **244** | **140** | **46** | **14** |
+
+Some decisions stand in two tables, so the true number is somewhat lower. "Owed by name" is little better than lost:
+[combat-depth-debt.md](combat-depth-debt.md) names a mechanism and none of its rules, so whoever paid from it alone would invent them again.
+Each table ends with what its reader did not read; look there before saying something was never decided.
+
+## How every wave is done
+
+1. **Vertical.** A wave ends in a real fight and a real camp through `Keepverse.Server`, for the player and for the enemy, with the sheet and the preview
+   telling it. Something built that no fight reaches is not built: that is how the old engine came to have a guard nobody could raise.
+2. **Read the rows first.** Before a wave, read its sections in the tables and the documents they name. A row is restored as it stands, or its reason for
+   not being so goes into the commit. When it is in the game its row is deleted; an empty table is deleted.
+3. **All numbers in the pack.** A mechanism is a record: its channels, its shape, its order, its limits. Code knows kinds of things and no number and no name of content.
+   A record with its neutral number leaves the game as it was without it, so each can be tuned, or switched off, alone.
+4. **No balancing on the way** (owner). Old numbers are the starting numbers, and nobody fits them. Checked is only this: every fight can end, either side can win, the same seed gives
+   the same fight, a preview is exact. Tests that hold a band of wins report and do not fail until the last wave. Then everything is tuned together with `tools/Balance`.
+5. **The laws of `AGENTS.md` are newer than every old row**, above all: nobody grows out of thin air, each growth asks for its own things.
+6. One branch, one pull request, one playtest in text for each wave.
+
+## The waves
+
+| | The player can | Comes back | Sections of the tables |
+|---|---|---|---|
+| **V1 Growth is paid** | put experience into any of twelve aptitudes, as far as they like, and be worth exactly what they put in | Fixed price for a point, no highest; a level gives nothing; the experience of a fight is shared, not copied; every point feeds the body; twelve aptitudes in three postures with several sources for each general number; shares of species over twelve; stacks and enemies by the same rule; whole builds saved; beginning anew is priced | growth A, B, D, F, G, H, L |
+| **V2 One blow** | see a blow miss, be parried, blocked or strike home hard, and build for or against it | **The engine opened**: steps of a blow, moments, effects, conditions, statuses are records; one depth for all chains; four classes of numbers; who decides stands outside the engine. On it the first pairs: armour that divides and Pierce; dodge and Precision; critical blows, Ferocity and Composure | combat 1, 2, 6; growth O |
+| **V3 Hold the line** | raise a guard, draw the enemy onto it, and let someone fragile strike from behind | Pools as legal costs; poise in three parts, guard as a stance, riposte; answers that cost poise; taunt as a number; shields in layers, apart from health; reflection; being down and getting up | combat 4, 7, 10; actions E, J; growth C |
+| **V4 Elements and afflictions** | choose whom to face by what they are made of, and cripple instead of kill | Six elements, bodies with up to two, the ring; weighted blows; resistance of the bearer in strength and duration; families of statuses; the 24; spirit as their pool; nerve | combat 3, 5; growth I; actions L |
+| **V5 Skills that grow** | learn a skill, raise it through ten rungs, and have it become another kind of thing | A skill as a list of effects with receivers and conditions; ten rungs that buy structure; learning and raising for that skill's own things; skills that read and spend a state; several hits, channelling, whole sides; healing as its own number; then the **twelve auras** | actions A, B, C, D, F, G, H, I, K, M, N, O, P |
+| **V6 Loot** | find two of the same thing and care which one is better | Values that roll; prefix and suffix; ten rungs that overlap; unique as a kind and not a rung; places on the body, two hands; sets by number of pieces; demands and upkeep of strong things; finds for somebody else | items 1, 2, 3, 4, 5, 10, 13 |
+| **V7 The smith** | make a good thing great, and choose how much to risk | Enhancing, the three ways to change a roll, promotion, potential and wear, sure or gambled, bad luck that ends; sockets, gems, words; carried charms; what is used up, and the belt | items 6, 7, 8, 9, 11, 12, 14 |
+| **V8 Trees** | grow a way of fighting nobody else has | A tree for each aptitude with offence and defence in ten tiers; the dearer the more one owns, a sister's credit; deepening without end; trees of elements and statuses opened by use; a tree for each species; all paid with their own things | tree 1, 2, 3, 4, 5 |
+| **V9 A worthy enemy** | recognise whom they face, place their people, and be answered | Named enemy builds; an enemy that studies and answers what it saw; bosses in phases; temper and steadiness of minds; placing before the fight; shooting as in Heroes III; building in a fight; formations; ten difficulties | growth J, M; actions Q, R; combat 9; tree 6, 7 |
+| **V10 A life** | be known for what they did | Deeds, titles, honours, curses; persons and how they stand to us; camp skills, supplies, the oath; the story that teaches | growth N, P; tree 6, 8, 9 |
+| **V11 Tuned** | - | Everything measured and tuned together: no corner build beats all others, recovery under two thirds of an equal's harm, the limit of ten rounds gone, specialists and their groups worth their price | growth E, K; the owner's tuning principles |
+
+**Why this order.** Everything reads the twelve, so they come first. Every later mechanism hangs on the engine, so it is opened once and early, and proven on real pairs
+instead of alone. Guard needs pools, reflection needs shields, auras need pairs, pools and rungs. Gear and trees come after the mechanisms, because their records can only give
+what exists: with five channels ten rarities would be ten times the same. Of sections split over two waves, each row goes where its mechanism is.
+
+Combat 8 (time and turns) waits for the first question below; if the answer is yes it is part of V2. Tree 10 (empire, trade, worlds) stays buried or frozen as its rows say.
+
+## Settled by the lead
+
+Where two decisions clash, or the newest law leaves a gap. The owner may overturn any of them.
+
+| Question | Answer |
+|---|---|
+| How do two scores without a highest meet? | By their ratio, not their difference: equal stays equal at any height, and whoever put in ten times as much is far ahead. Shape and scale stand in the record |
+| What does experience do for a nameless stack? | The same as for anyone: it buys points, spent by the share of its species. So a level gives nothing to anybody |
+| Who gets the experience of a fight? | One amount, shared by part taken; the player may pass the shares of their own people on to one of them |
+| Who feeds health and pools? | All twelve, by different weights, none with nothing (owner, 2026-08-25). Vigor most |
+| Who breaks what? | By the names: Pierce armour and shield, Onslaught guard and reflection. The table that was measured otherwise is a starting point for V11 |
+| Six elements? | Yes. Fire, Frost (ice) and Storm (air) stay as they are; Earth, Light and Dark are added; Iron has no element |
+| Does an element always bring its status? | As today, but the element's record says so and the bearer may resist |
+| Once for a stack, or for each body? | Burns and bleeds by body, as today; control once |
+| May gear give aptitudes? | Yes, from high rungs (owner). It is paid for as gear |
+| May improving fail? | Yes, and the player may make it sure (owner). The ban on dice is for fights |
+| From which rung are there uniques? | Any. They are a kind, made by hand |
+| What are skills and nodes paid with? | What comes from the creatures and places they are about: one becomes what one hunts |
+| What is beginning anew paid with? | Souls, dearer each time. It makes nobody stronger, so the law does not forbid it |
+| Aura of Focus | Turns inward, as the owner decided on 2026-08-30 |
+| Does a skill from gear take one of the five places? | A unique's does (owner, 2026-09-05) |
+
+## For the owner
+
+1. **Does speed buy more turns?** The old decision: who is twice as fast acts twice as often, and a heavy blow takes longer than a light one. Today everybody acts once a round.
+   Proposed: bring it back, in V2, for every status and cooldown counts turns and later it costs more.
+2. **Chance, or a meter?** Dodging and critical blows were rolled. Proposed: a meter fills by the same rate and then surely fires, so the player sees a critical blow
+   coming and can plan it, and the preview stays exact. The record names the way, so that it can be changed.
+
+## With the other plans
+
+- **legion.md**: hands over aptitudes, points, auras and the rest of L5; its five places for skills and its pacts, wounds and fusion stay as built. V1 touches `Person`, `Stack` and the contract's price.
+- **nomad-band.md**: pools are one mechanism. Who comes first, B2 or V3, writes them as records for all six; the other adds rows.
+- **keepverse-world.md**: what creatures leave, and where, is the price list of V5 to V8.
+- **Battle**: V2 begins when `thieves` and `wyrm` are on `main`, and while it is open nobody else changes `Keepverse.Rpg/Battle`. V1 does not touch it.

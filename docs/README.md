@@ -9,6 +9,7 @@ how-to. When a design is built, delete its document.
 | Set up and run | [dev-setup](contributing/dev-setup.md), [local-dev](runbook/local-dev.md) |
 | Why something is the way it is | [decisions](architecture/decisions.md) |
 | Design ideas by system | `architecture/*-ideal.md` |
+| The plan that brings the old depth back, and every old decision with what became of it | [depth](wip/depth.md), [old-decisions](wip/old-decisions/) |
 | What the play loop left behind, to pay after it | [combat-depth-debt](wip/combat-depth-debt.md) |
 | What is owed to the story engine | [story-debt](wip/story-debt.md) |
 | The node world map and the delve, kept for later | [buried-maps](wip/buried-maps.md) |
