@@ -256,8 +256,8 @@ Each wave is now joined when it ends. One branch per repository, one pull reques
 | **L3 Bond** | know a commander by name, and fear for them | Pact, characters, loyalty, patron, wounds, the gear of the dead | L2 |
 | **L4 Fusion** | make the commander they want | Stars, recipes and their book, picks, raising rarity, lock, lineage | L3 |
 | **L5 Depth** | build five people, not one | Skill places, stack experience and auto play here; twelve aptitudes, points, presets, auras and levels without end by [depth.md](depth.md) V1 to V8 | L1 |
-| **L6 Veterans** | raise a stack they would hate to lose | Trees of species, two paths, survivors, legion gear | L5 |
-| **L7 Colours** | tell one legion from another | Standard, traditions, doctrine, cohesion, machines, creatures on two hexes | L6 |
+| **L6 Veterans** | raise a stack they would hate to lose | Two paths, survivors, a name and deeds, legion gear; trees of species by depth.md V8 | L4 |
+| **L7 Colours** | tell one legion from another | The standard: its pattern (doctrine), its ribbons (traditions), its bearer. Machines and creatures on two hexes need the fight engine: depth.md | L6 |
 | **L8 One more** | not want to stop | First ten minutes, balance, sound, the dullest point of each wave | all |
 
 If a wave grows too big, move a part to the next; do not drop it. L5 may go before L2 if the fights want it more. If L1 grows
@@ -318,6 +318,14 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
 4. **Rising a rung**, once in a life and with every star, asks for what is rarest on the land, moon caps and star iron, in small numbers. The stars stay, and a trait comes with it.
 5. **Five places for learned skills**, and beginning anew for souls: what was learned stays learned.
 6. Who is held fast, marches or stands behind the hero is never taken. What they wore comes back.
+
+**L6 and L7 in detail** (rules on branch `veterans`; three parts of their own, `OutfitPart`, `CompanyPart`, `StandardPart`)
+1. **By number.** A stack has a path and gear for arms, coats and kit. Each costs goods for every few bodies, works only when everybody has it, and goes down with those who fall. Other gear puts the old into store.
+2. **Two paths** for every species, from level 5 of the stack. They change what it does (a skill, reach, shelter, run-up) more than how hard it hits. Leaving one for the other costs souls, dearer each time.
+3. **A name and deeds.** The player may name a stack. Fights, wins, those they felled, the narrowest return. One that nobody came back from is remembered.
+4. **A survivor.** A stack of six or more, a won fight, a quarter or fewer left: one of them may step forward with a name, at level 1. The page says at how many, and how likely. When it was the last one, the stack is that person now.
+5. **The standard** is an item of the whole legion: cut for one of four ways of marching, each with a price; carried by one of its people, and flying only while they march. Six deeds are counted under it, and for enough of them a ribbon can be
+   sewn on, for goods, up to five ranks. Its bearer falls in a lost fight: the enemy has it and the ribbons are gone. The cloth comes home when one of their captains is beaten.
 
 ## 14. Evidence that closes the goal
 
