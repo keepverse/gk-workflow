@@ -1,6 +1,6 @@
 # The legion: who marches, who manages them, and how they are won
 
-Written 2027-01-01, rewritten after six audits and again after each wave. **One actor, L1, L2 and the rules of L3 are on `main`; the screens of L3 and then L4 (`fusion`) follow.** Delete this file when the goal is met. Only the
+Written 2027-01-01, rewritten after six audits and again after each wave. **One actor, L1 to L4, the legion's share of L5, and the rules of L6 and L7 are on `main`; the screens of L6 and L7 follow (`colours`).** Delete this file when the goal is met. Only the
 next wave is planned in detail. It takes in the summoning goal. Beside it: [legion-sources.md](legion-sources.md), where each old mechanism and each
 piece of old code goes (**read it before building**), and [legion-debt.md](legion-debt.md), what is owed or frozen.
 
@@ -298,8 +298,13 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
   - A relic was one prize among three; it comes home by itself now. Names changed their kind when theirs ran out; heirs follow the fallen now.
   - Mopping up was the dullest part. An order `auto` lets whoever acts decide for themselves, for a turn or to the end.
   - Left open: **one person beside a stack of 14 hardly counts in a blow** (48 against 635). Auras and growth of depth.md must answer it.
+- A player by mouse on L2 and L3: "I would play another evening." Best of it: somebody near death laid the seal on a captain, was struck down, and the captain knelt. Nobody was hurt or killed unwarned. Misled by: one step of healing
+  told as "well", two healing times, a lost skill told as a gain. Resting was "hardly a price"; food on the road (nomad-band.md B2) makes it one.
+- **Somebody died between two fights, of a wound, and no page had said that three nights would do it.** Whoever would not live through the nights of a contract is named before it is taken now.
+- **L4** (on `main`). The press of a bookbinder: two sheets go in, one comes out; the bar is held and runs back when it is let go, and the names and deeds of whom one gives are told meanwhile. No soul is asked.
+- **Souls over 50 fights**, six whole games by a simple player who uses everything (`tools/Balance -- campaign`): 27 to 261 held from the first fight to the last, 85 to 1534 gained a fight. They neither pile up nor run out.
+- **The twelve aptitudes came** (depth.md V1), and no file of `Keepverse.Legion` or `Keepverse.Roster` changed for them.
 - Overreach by hand and by `auto`, two heroes of level 8, 16 fights each: twice as many as can be led win 6 to 63% in place of 56 to 88%, four times 0 to 13%, and lose 3 to 60 times as much.
-- Souls over 50 fights: 50 to 280 held until the 30th; then, at the last level, more come than calls and bodies take. Pacts, rituals and fusion are what they are for; measured again after L4.
 
 **L3 in detail**
 1. **Wounds** in three steps for everybody with a name, the hero too. A fall is two steps, ending a fight near death one; nine nights on the march (three contracts) make it worse, nights in camp make it better, souls at once. Only who is at
@@ -319,7 +324,7 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
 5. **Five places for learned skills**, and beginning anew for souls: what was learned stays learned.
 6. Who is held fast, marches or stands behind the hero is never taken. What they wore comes back.
 
-**L6 and L7 in detail** (rules on branch `veterans`; three parts of their own, `OutfitPart`, `CompanyPart`, `StandardPart`)
+**L6 and L7 in detail** (rules on `main`; three parts of their own, `OutfitPart`, `CompanyPart`, `StandardPart`)
 1. **By number.** A stack has a path and gear for arms, coats and kit. Each costs goods for every few bodies, works only when everybody has it, and goes down with those who fall. Other gear puts the old into store.
 2. **Two paths** for every species, from level 5 of the stack. They change what it does (a skill, reach, shelter, run-up) more than how hard it hits. Leaving one for the other costs souls, dearer each time.
 3. **A name and deeds.** The player may name a stack. Fights, wins, those they felled, the narrowest return. One that nobody came back from is remembered.
