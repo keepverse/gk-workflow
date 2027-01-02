@@ -32,8 +32,9 @@ When the hero dies, the game enters defeat, and the story engine (Marinara) judg
 The contract exists in the old code: `propose_defeat_outcome` in `gk-core/src/FusionRpg.Contracts` (`MapBridgeContracts.cs`, `StoryToolContracts.cs`),
 where the story engine proposes one of `respawn_hero`, `suspend_map` or `end_session` for a defeat event, and the game decides if it may.
 
-Until then the hero follows the rule of every unique actor: a wound left to the end kills. The fact of the death is recorded, the hero's place is
-empty, and the legion goes on with its commanders.
+Until then, by the lead's choice and until the owner or the story engine decides: the hero follows the rule of every unique actor, a wound left to the end
+kills, and the tale stops there. All of it stays in the save and can still be read. It is one switch (`RunState.Over`, set in `WoundPart.Dies`), so that
+another answer, such as going on with the commanders, can still act on such a tale.
 
 **Paid when** a hero dies in the new game, the story engine is asked once, and its answer happens in the game or is refused with a reason.
 

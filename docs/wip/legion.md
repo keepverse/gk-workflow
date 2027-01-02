@@ -155,10 +155,9 @@ Each gain names its source, and one without fails to load.
 
 | | Comes from | Goes to |
 |---|---|---|
-| **Souls** | enemies who fall, by their price, also in a fight that is lost | calling, refilling, promoting, fusing, picks, a place for one more, a ritual, a change of patron, offers to the wild |
+| **Souls** | enemies who fall, by their price, also in a fight that is lost | calling, refilling, promoting, a place for one more, a ritual, a change of patron, tending a wound, offers to the wild; never for anything that makes somebody stronger |
 | **Bodies** | the altar; the beaten who lay down their arms; the wild who join; capture in a fight; hiring at a stronghold | the fight |
-| **Essences**, one kind for each element the pack declares (four now, six when the debt is paid) | the fallen of that element; gear broken down | fusion |
-| **Shards**, ten | one of the fallen's own rarity for each fight; gear broken down, a rung below its own | fusion, raising rarity |
+| **Goods**, in place of the old essences and shards | the creature or the place that has them | fusion: rising a rung, being sure of a trait |
 | **Gear** | parts and ore made in camp, barter, spoils | actors; stacks by number |
 
 **Prices are fitted to this income before L2**: at 20 souls a Spearman, five dead ones would buy a call of 100, far faster than the old pace.
@@ -295,7 +294,7 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
 - Souls over 50 fights: 50 to 280 held until the 30th; then, at the last level, more come than calls and bodies take. Pacts, rituals and fusion are what they are for; measured again after L4.
 
 **L3 in detail**
-1. **Wounds** in three steps for everybody with a name, the hero too. A fall is two steps, ending a fight near death one; three fights on the march make it worse, rest makes it better, souls at once. Only who is at
+1. **Wounds** in three steps for everybody with a name, the hero too. A fall is two steps, ending a fight near death one; nine nights on the march (three contracts) make it worse, nights in camp make it better, souls at once. Only who is at
    death's door dies of a fall. When the hero dies the tale ends and can still be read, until the story engine judges it (legion-debt.md).
 2. **The dead** have a grave with their name, their level and who struck them. What they wore comes home after a win; otherwise **the next captain wears it**, and beating that one brings it back.
 3. **Pacts** as in the old design: 0 to 1000, four ranks that pay a little, five tempers from the seed, six places and more at a rising price, a ritual. Whoever lost too many fights will not march.
@@ -303,6 +302,14 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
 5. **The patron:** somebody in camp who lends the hero part of what they strike with. Place for who is too wounded, or too dear.
 6. **Taken alive:** a seal on a captain; if they fall under it they may serve, as they were. The chance is on the page before the blow, likelier after each who got away, and drawn after the fight.
 7. Screens: wounds and graves, the pact on a person's page, a captive's moment after the fight. Days of the land heal and hunger cools once the nomads count them.
+
+**L4 in detail** (the owner's law of 2027-01-02: each growth asks for its own things, and there is no common resource)
+1. **A star** takes people of the same rung, each one more than the last. Nothing else. Their names stay with whoever got it.
+2. **Two make a third** by nine recipes; the book shows who it takes once both kinds are known, and what comes of it once it was made. It costs the two.
+3. **To be sure of a trait** asks for what one creature leaves: Swift a gryphon's pinion, Steadfast a boar's hide, and so on. Unpicked traits come by chance from the same list.
+4. **Rising a rung**, once in a life and with every star, asks for what is rarest on the land, moon caps and star iron, in small numbers.
+5. **Five places for learned skills**, and beginning anew for souls: what was learned stays learned.
+6. Who is held fast, marches or stands behind the hero is never taken. What they wore comes back.
 
 ## 14. Evidence that closes the goal
 
