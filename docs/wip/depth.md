@@ -155,7 +155,9 @@ a little. Many places with modest things, or few with splendid ones: a broad bui
   With both, Safe is won in 100 and 95%, Even in 80 and 65% of the first and second five fights (20 fights for each number, so it swings).
   *What each side knows:* who hides is in no page, aim, order, forecast, event or thought of the other side, and the fight is not over while they are there. Whoever walks into them stops and has found them. Hiding is a status with the tag `Hidden`, and a
   status can name the moments that end it (`endsAt`: it acts, is touched, is found, somebody comes to stand beside it, its ground turns). Both sides are blind alike. No record of the pack hides yet: the Mire Lurker may come.
-  *Left:* the cost row, as soon as the pools of nomad-band.md are on `main`, and with it the next version of a save, which starts an open fight again; then records that answer a dodge and a blow that struck home.
+  *Costs:* a skill names what one body gives for it, from any pool (`costs`); less than nothing is what it gives back. All is asked for before any is paid, and it is paid when the skill is done, whatever comes of it. Who runs low is weaker at once.
+  The time of a round gives back (`inFight`), not the turns, and what is left goes home with them. Nobody gives their last health unless the skill is `deadly`. Focus gives thrift. No record costs anything yet: the amounts are piece 4 of nomad-band.md.
+  *Left for content:* records that answer a dodge and a blow that struck home, and the first who hide.
 
 **V4 is done when** an element nobody thought of today, with its resistance, its matchups, its status and its ground, comes into the game by records alone: the diff shows the pack and no code.
 
