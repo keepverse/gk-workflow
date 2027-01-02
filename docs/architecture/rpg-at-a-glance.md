@@ -112,15 +112,18 @@ Everything at once would drown anyone. Each step teaches by needing the next.
 
 An idea that fails the first belongs inside a layer that is there. One that fails the second or third is content, not a system.
 
-## 9. Weak spots, seen for the first time
+## 9. Thin content, not missing mechanisms
 
-Read off this page by the lead, 2027-01-02. Nothing is to be cut; each needs one job of its own before its wave.
+Seen on this page by the lead, put right by the owner, 2027-01-02. The mechanisms are enough: **nearly every gap below is closed with records, not with a new system.**
+The old engine shows what happens otherwise: of 1,680 planned nodes 560 were bound, and 310 of those did nothing.
 
-| Weak spot | Why | Job to give |
+| Gap | It lacks | How it is filled |
 |---|---|---|
-| **Six things make others stronger**: aura, patron, standard, traditions, charm, commander's gear | A player cannot tell why there are six | Aura: in this fight, and it costs. Patron: who stays at home. Charm: this outing. Standard: how this legion is set up. Traditions: what it has lived through. Commander's gear: only its wearer |
-| **Four things say "collect enough of a kind"**: sets, resonances, words, charms | The same pleasure four times | Set: become one creature. Resonance: lean to an element. Word: make a plain thing precious. Charm: prepare for one trip |
-| **Nobody is a healer** | Of twelve sentences none says "I keep others alive"; healing is a side gift of three | Decide whose it is in V5: Composure by what it feeds, or a skill path alone |
-| **24 afflictions carry names of another game**, and some do the same: three that freeze, five that spread in different shapes | Names a fantasy player cannot read | New names in V4, one sentence each, the shapes kept as the difference |
-| **Almost every price is a hunt** | Whoever likes roads, trade or people grows slower | Every activity pays experience (Debt 4), and some skills and nodes belong to places and persons |
-| **What the old soul brings along is written nowhere** | It is the strongest reason to begin again | The owner's word |
+| Six things make others stronger: aura, patron, standard, traditions, charm, commander's gear | Content with a character of its own | Aura: in this fight, and it costs. Patron: who stays at home. Charm: this outing. Standard: how this legion is set up. Traditions: what it has lived through. Commander's gear: only its wearer |
+| Four things say "collect enough of a kind": sets, resonances, words, charms | The same | Set: become one creature. Resonance: lean to an element. Word: make a plain thing precious. Charm: prepare for one trip |
+| Nobody is a healer | Skills, gear and a tree for it. The mechanisms were decided: healing as a number of its own, whole sides as a target, a status that stops it | V5, as a path and not as a thirteenth aptitude |
+| 24 afflictions carry names of another game | Names and a sentence each | V4; the five ways of spreading stay as the difference |
+| Almost every price is a hunt | Mostly content: prices are data. One mechanism is owed: activities besides fights that pay experience (Debt 4), and persons to learn from | V10, and a source for each skill and node that fits what it is about |
+| What the old soul brings along | **A rule, and only the owner can give it** | - |
+
+**What good content is here.** A record earns its place by changing what one does, by making two columns of section 4 meet, or by being the answer to something. One that only makes a number larger is not written.

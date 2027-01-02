@@ -34,7 +34,9 @@ Each table ends with what its reader did not read; look there before saying some
 4. **No balancing on the way** (owner). Old numbers are the starting numbers, and nobody fits them. Checked is only this: every fight can end, either side can win, the same seed gives
    the same fight, a preview is exact. Tests that hold a band of wins report and do not fail until the last wave. Then everything is tuned together with `tools/Balance`.
 5. **The laws of `AGENTS.md` are newer than every old row**, above all: nobody grows out of thin air, each growth asks for its own things.
-6. One branch, one pull request, one playtest in text for each wave.
+6. **A mechanism brings its first content, and no more.** Two or three records that make it felt on both sides, each crossing another system. An empty mechanism is not done; filling it up waits for V11,
+   when every mechanism is there to be crossed.
+7. One branch, one pull request, one playtest in text for each wave.
 
 ## The waves
 
@@ -50,7 +52,7 @@ Each table ends with what its reader did not read; look there before saying some
 | **V8 Trees** | grow a way of fighting nobody else has | A tree for each aptitude with offence and defence in ten tiers; the dearer the more one owns, a sister's credit; deepening without end; trees of elements and statuses opened by use; a tree for each species; all paid with their own things | tree 1, 2, 3, 4, 5 |
 | **V9 A worthy enemy** | recognise whom they face, place their people, and be answered | Named enemy builds; an enemy that studies and answers what it saw; bosses in phases; temper and steadiness of minds; placing before the fight; shooting as in Heroes III; building in a fight; formations; ten difficulties | growth J, M; actions Q, R; combat 9; tree 6, 7 |
 | **V10 A life** | be known for what they did | Deeds, titles, honours, curses; persons and how they stand to us; camp skills, supplies, the oath; the story that teaches | growth N, P; tree 6, 8, 9 |
-| **V11 Tuned** | - | Everything measured and tuned together: no corner build beats all others, recovery under two thirds of an equal's harm, the limit of ten rounds gone, specialists and their groups worth their price | growth E, K; the owner's tuning principles |
+| **V11 Filled, then tuned** | find in every place something that changes how they play | Content, with the crossings of [rpg-at-a-glance](../architecture/rpg-at-a-glance.md) as the list of what is still empty. Then everything measured and tuned together: no corner build beats all others, recovery under two thirds of an equal's harm, the limit of ten rounds gone, specialists and their groups worth their price | growth E, K; the owner's tuning principles |
 
 **Why this order.** Everything reads the twelve, so they come first. Every later mechanism hangs on the engine, so it is opened once and early, and proven on real pairs
 instead of alone. Guard needs pools, reflection needs shields, auras need pairs, pools and rungs. Gear and trees come after the mechanisms, because their records can only give
