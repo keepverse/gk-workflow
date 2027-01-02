@@ -23,8 +23,10 @@ Each table ends with what its reader did not read; look there before saying some
 
 ## How every wave is done
 
-1. **Vertical.** A wave ends in a real fight and a real camp through `Keepverse.Server`, for the player and for the enemy, with the sheet and the preview
-   telling it. Something built that no fight reaches is not built: that is how the old engine came to have a guard nobody could raise.
+1. **Vertical, and headless** (owner). A wave ends in a real fight and a real camp through `Keepverse.Server`, for the player and for the enemy, played in text. Something built
+   that no fight reaches is not built: that is how the old engine came to have a guard nobody could raise. **No screen is made.** Whatever a mechanism lets one do is a command that can be
+   tried first, and whatever one must know is an answer to a question, with its sources. The client's pages stay the summary they are and must only not break. What each wave owes in screens is in
+   [depth-screens.md](depth-screens.md).
 2. **Read the rows first.** Before a wave, read its sections in the tables and the documents they name. A row is restored as it stands, or its reason for
    not being so goes into the commit. When it is in the game its row is deleted; an empty table is deleted.
 3. **All numbers in the pack.** A mechanism is a record: its channels, its shape, its order, its limits. Code knows kinds of things and no number and no name of content.
