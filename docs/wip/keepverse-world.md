@@ -432,21 +432,31 @@ hexes, cleared it is open, and so it stays after a reload. The same herd before 
 An eighth ground was needed, **bramble**, for gates that grow; the budget of section 9 is 8 grounds now. A hex has one card that says what each deed would make of it,
 what it costs, what may catch fire tonight, and why a deed cannot be done; a ring of buttons and a bar of verbs were weighed and had no room for the reasons.
 
-**W4 and the rules of W5 are written and played in text, not merged.** A playtest of 46 days: tracks were called the best system of the game, guesses at where a
-herd would be were right 5 times in 11, and the star left as bait gave the best fight. What it changed:
+**W4 is done, and W5 with it** (2027-01-02), but for the Mire Lurker, which needs `Battle`. They were played twice in text, 46 and 30 days, by people who had never
+seen the game; both would play another evening. Tracks were called the best system of the game, bait its best idea. What the two evenings changed:
 - Whole herds joined for nothing and emptied the land. Now each asks for souls, by its mood, and has to be walked up to; who is much weaker runs more often.
-- Harm is foretold four days ahead instead of two, everybody hears how it ended, and whoever clears the place sees at once that it is turned away.
+- Who is followed day after day gets half as far each time, and the third time turns round.
+- Herds were 4 or 21 strong at the third level, and nothing between. They overlap now, a quarter more or less.
+- Harm is foretold four days ahead, everybody hears how it ended, and whoever clears the place turns it away at once. Of 100 fires foretold, ignored they took 11.5
+  hexes, 5.2 with a strip cut round the place, and none when the place itself was cleared.
 - After three days without any creature, somebody on the road tells of the nearest. A promise kept in time counts when it is told late.
 - A fortune draws those who like it from nine hexes off, so it is bait. The rolls know nothing of any fight.
-- The compendium makes no fights any more. It is written by going out: who was seen, where they are, and how they live once they were watched on three days.
+- The compendium makes no fights any more. It is written by going out: who was seen, where they are, and how they live once their kind was watched on three days.
+- The preview of a fight tells what lies on the field, and whether they are found resting.
 
-| W4, next | Done when |
+Somebody who read only the chronicle of the second evening retold three outings; the player's own diary bore every claim out. Evidence 11 stands. Quests joined the
+game as a system of their own: one new file, and two lines where the server lists its parts. A law, a thing and a second land were added as records: 13 lines in three
+files, no code, and 200 seeds of the new land were all forged at the first try.
+
+| W6, next | Done when |
 |---|---|
-| 1. The screen for tracks, moods, how far a legion is noticed, who would come along and for what, the sky, what is foretold, fortunes | The 46 days could have been played by mouse |
-| 2. Pages for what people ask, for the chronicle, and the book of creatures as it is now | Somebody tells three outings from the chronicle alone |
-| 3. Drawings: Ash Hart, Moon Cap, Fallen Star, four parts, six things made | Nothing falls back to another drawing |
+| 1. Choose the land one goes out to; the Sinking Mere, and the Old Oak that closes a way | Two games on two lands read as two stories |
+| 2. The Quarry Wyrm: one body, its prepared blows hit everything, other creatures too; it eats the others while it lives | Somebody lures a herd into it |
+| 3. The land changes the fight for those who cannot burn: both testers said that clearing and freezing never helped a fight | A tester without fire names a fight the ground won |
 | 4. The Mire Lurker and concealment | After the nomad band's change to `Battle` is in |
-| 5. An auditor with only the mouse plays W3 and W4; the dullest point is fixed | - |
+| 5. The first ten minutes: in camp, what to do first is no louder than the rest | A new player is out on the land within three choices |
+| 6. The way home is twenty commands of walking | One order, which stops when something happens |
+| 7. What is left of W6 in section 9: sets, sound | - |
 
 ## 12. Risks
 
