@@ -61,6 +61,13 @@ The old contract `propose_defeat_outcome` in `gk-core/src/FusionRpg.Contracts` (
 
 **Paid when** the player dies in the new game, the story engine is asked once, and its answer happens in the game or is refused with a reason.
 
+## Owed: what a contract is likely to cost
+
+A contract called Safe took five of six from a named stack, left to fight by themselves under heavy packs, and nothing had said so. What one will probably lose is not told before a contract is taken. Chance is rolled now, so it can only be said as
+likely, from a few fights on a copy.
+
+**Paid when** the board says for each contract about how many of one's own fall, and it is true on the average.
+
 ## Owed: a stack that leaves for another player
 
 A stack that rebels becomes neutral or hostile (legion.md 5). It could also go over to another player's side. Which one, why that one, and what they

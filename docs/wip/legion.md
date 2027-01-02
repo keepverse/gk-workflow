@@ -258,4 +258,6 @@ Shared with the neighbours:
 - **What a stack was given belongs to it.** One newcomer made gear and path of twenty useless; newcomers stand apart now until the player joins them.
 - **Souls neither pile up nor run out** over 50 fights, in whole games by a simple player who uses everything (`tools/Balance -- campaign`): 38 to 146 held from the first to the last, with 91 to 937 gained a fight.
 - **Independent of what an aptitude does:** the twelve aptitudes came (depth.md V1), and no file of `Keepverse.Legion` or `Keepverse.Roster` changed for them.
+- **The last audit, by mouse from a new tale** (13 contracts): "the best of it is excellent … I wanted the next fight." Seven people remembered by name; afraid twice; three fusions, "it hurt; worth it". Nobody too mighty to hold had come in 13 contracts,
+  so kinds from tier 5 up ask for a leader like them now. In a second new tale a Lancer came after the fifth win: the card said "Spearmen obey 100% to 46%, Lancer may leave 80%", the player took it, and their own Spearmen struck the hero down.
 - What players remember: the plans that name who will fall; the captain who kneels; "ONE MORE FALL KILLS"; the press that runs back when one lets go.
