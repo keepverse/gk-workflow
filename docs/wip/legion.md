@@ -65,7 +65,8 @@ requirement[a]  = price of the species x share[a]                      for each 
 
 - **Linear on purpose:** Might 100 gives 10,000, a 1 gives 100. A square would halve a 50/50 build and force everyone into one number.
 - **Share** is the old vector of a species' aptitudes, adding up to 1000; aptitudes below a small share are left out. One without a share fails to load.
-- **Price** is the `cost` in the species' record x 20: Spearmen 20, Lancers 40, Seraph 60, Mighty Dragon 1000.
+- **Price** is the `cost` in the species' record x 20: Spearmen 20, Mighty Dragon 1000. From tier 5 the pack names another factor (`mighty`): Lancers, Korrin and Ashlings 200, Seraph 390, so that the first three who want
+  to come along are already more than a leader of another kind can hold. With twelve aptitudes and 40 for a Lancer nobody met disobedience in twelve contracts.
 - **Tier** is the old threat ladder as it stands, 1 nuisance to 10 calamity, 5 is warden; placed by the old score, edges fitted again to this pack. VCMI runs
   to 7 with a few at 8 and 10; ten leaves room. Rarity says how hard to call; rank is name and gates.
 
