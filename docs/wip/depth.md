@@ -94,10 +94,12 @@ V2 turns the channels of a blow into these families and lets a blow have parts. 
 
 ## Where it stands
 
-- **V1 is built** (2027-01-02). One rule for everybody on the board, nameless bodies and enemies too: born with twelve points, and every one after that bought at the same price. Two of a kind who
+- **V1 is on `main`** (2027-01-02). One rule for everybody on the board, nameless bodies and enemies too: born with twelve points, and every one after that bought at the same price. Two of a kind who
   have paid for nothing are the same, whatever their level; a test holds it. A node costs goods of the creature or place it is about and is never paid for twice. A fight teaches one amount, by what fell in it.
   *Learned:* at first what a fight taught rose with the level nearly as fast as the enemy did, and a hero was level 8 after five fights. Giving nameless bodies scores made a fight
   a third slower to compute; the hub finds the gifts of a number at once now.
+  Played by itself for 15 contracts (three tales each): on Safe every fight is won and the band grows; on Even it wins 93% of the first five and 20% of the last five, for the hero learns fast, contracts follow
+  the hero's level, and the band that marches is new. To be tuned in V11, or sooner if it spoils playtests: a contract could follow what the whole band has learned.
   *Left:* learning a skill is still free once its scores are there (V5). The tree keeps its five arms, moved to five of the twelve (V8). Made and bartered gear still takes the hero's level (V6).
 
 **V4 is done when** an element nobody thought of today, with its resistance, its matchups, its status and its ground, comes into the game by records alone: the diff shows the pack and no code.
