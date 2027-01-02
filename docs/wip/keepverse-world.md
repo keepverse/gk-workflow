@@ -448,15 +448,24 @@ Somebody who read only the chronicle of the second evening retold three outings;
 game as a system of their own: one new file, and two lines where the server lists its parts. A law, a thing and a second land were added as records: 13 lines in three
 files, no code, and 200 seeds of the new land were all forged at the first try.
 
-| W6, next | Done when |
+**W6 is on `main`, but for its two creatures** (2027-01-02), played once in text for 50 days.
+- **More than one land.** Each is drawn from a seed of its own and lives on while nobody is there. The Sinking Mere opens to whoever has seen four parts of the Birch
+  Hollow. The page of a land is chosen by its record today; the nomad band makes it the page of a place.
+- **Pits**, for those who cannot burn: both testers before had said that clearing and freezing never won them a fight. Three ways were weighed: digging, hauling stone
+  into walls, and driving herds by noise. Digging was taken, because both had asked for a trap, anybody can do it, and one pit serves on the land and in the fight.
+  Seeing a herd sit in one was the tester's best moment. In a fight a pit rarely decides; who is thrown in loses a turn.
+- **Sets** are a system of their own, as the owner decided in 2026: two pieces of one species do more together, and grow when they are fed with its parts.
+- A march of several days is one order that stops when something happens. The camp says where to begin. Rain never makes a warning of fire a lie.
+- Every part of the game hears once of every night (`IGamePart.Night`); healing, food and water build on it. Bramble leaves timber, and four things give ordinary goods.
+
+| Next | Done when |
 |---|---|
-| 1. Choose the land one goes out to; the Sinking Mere, and the Old Oak that closes a way | Two games on two lands read as two stories |
-| 2. The Quarry Wyrm: one body, its prepared blows hit everything, other creatures too; it eats the others while it lives | Somebody lures a herd into it |
-| 3. The land changes the fight for those who cannot burn: both testers said that clearing and freezing never helped a fight | A tester without fire names a fight the ground won |
-| 4. The Mire Lurker and concealment | After the nomad band's change to `Battle` is in |
-| 5. The first ten minutes: in camp, what to do first is no louder than the rest | A new player is out on the land within three choices |
-| 6. The way home is twenty commands of walking | One order, which stops when something happens |
-| 7. What is left of W6 in section 9: sets, sound | - |
+| 1. The Quarry Wyrm: one body, its prepared blows strike everybody in their area; it eats the others while it lives | Somebody lures a herd into it |
+| 2. The Mire Lurker and concealment, as a tag of the actor; an announced plan never betrays who cannot be seen | The same pool is another fight when it is frozen |
+| 3. A tester without fire names a fight the ground won without a wall | - |
+| 4. Sound for the land alone; W7 | - |
+
+Both creatures need `Battle`, one session at a time.
 
 ## 12. Risks
 
