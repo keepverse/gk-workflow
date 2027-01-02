@@ -34,6 +34,12 @@ on its pull request. Tests in the dev loop use fixtures, not the real corpus.
    another, and never compose an actor anywhere else.
 2. **Everything on a board is an actor.** A hero and a troop differ only in the stack count.
 3. **Campaigns are generated from a seed, never written by hand.** Story belongs to Marinara.
+4. **Balanced by design, free in play.** What costs the same is worth about the same when it is designed. In play
+   luck, rarity and the story may make anyone far too strong, a person of the world included: this is a simulated
+   world that tells a story. Strong finds are held back by how rare they are, never by making them weak.
+5. **Everything that grows is paid for:** aptitudes, tree, actions and gear, each from resources, and the stronger the
+   dearer. What a species is born with is a gift and costs nothing. One number behind all resources says what each
+   is worth; it prices things and is no exchange office.
 
 Hold a law with a type that makes the wrong code fail, not with a document or a text-matching guard.
 A change to an existing system removes more lines than it adds.
