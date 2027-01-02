@@ -208,7 +208,15 @@ carrying in the fight, packs on the ground, saving, the rule that empty never st
 | A band that has grown by many bodies meets a full back less often (37% of third fights, 66% for a small one) | Foes may only be Light. Look again with food and water on the backs |
 | Near-identical spare gear piles up with long texts: the dullest point | Show only what differs from what is worn; give it away at the pick. B4, or sooner if it is cheap |
 
-**B3 Trade is being built on branch `trade`**: strongholds, two prices, tiring markets, standing. Requests are cut for now.
+**B3 Trade is on `main`** (2027-01-02), rules and screens: three strongholds, two prices by distance, markets that tire a tenth a step and rest a step a day, standing in three steps. 1,000 seeds: nobody gains by going round at one place, nobody is stuck on five places. A fresh player in text came home richer from two trips and chose by what each place craves: "cloth is craved at Kettlewall; Bold would make us Heavy". Requests are cut.
+
+| Left for B4 | |
+|---|---|
+| The dry road is hardly taken | Strongholds now sell skins for six days; see whether anybody goes |
+| Two lands only, so raw goods differ by ore against salt | More lands are records |
+| Long texts on hero, board and legion | Show what differs |
+| Near-identical spare gear | As under B1 |
+| Balance, sound, the first ten minutes | The owner's last wave of balance; what the last audit says |
 
 **B2 Burn, in four pieces.** What the old design decided stands in [old-decisions/combat.md](old-decisions/combat.md), rows 97 to 111.
 
@@ -216,8 +224,8 @@ carrying in the fight, packs on the ground, saving, the rule that empty never st
 |---|---|
 | 1. **Pools, nights, food, water: done**, on `main` 2027-01-02. Six pools as records; low and empty as statuses; every night the band eats and drinks from its packs and gains back, and marching under a load tires | A seventh pool is a record, by test. Over six seasons of 30 contracts a careful band has 6.3 days of food and gives 31% of its backs to food and water; a careless one goes into 12% of its fights with somebody tired. 1,000 seeds of bands that lose every fight: no order refused |
 | 2. **Places and roads: done**, on `main` 2027-01-02. Three places, a web of roads from the seed, day by day, turning back, somebody who roams | Five days of the dry Cinder Road: twelve Swordsmen with 17 skins of water arrive 84% fresh, without water they are turned back on day 2. What they carry decides it, not yet who they are, and one skin is enough to get through: B4. 1,000 webs for 60 days: never stuck |
-| 3. Screens: the three numbers are on `main`; the road and stamina in a fight on branch `road` | A player reads them in ten seconds |
-| 4. **Stamina in a fight**: on `main` 2027-01-02. Strike 20, heavy blows 30 and 40, the rest 10; a pack makes it dearer; everybody can catch their breath | **Open: a fight won by resting at the right moment.** Resting turned 7 of 108 fights to the better and 7 to the worse. Try it with a band that arrives worn out by a road; if it still decides nothing, the rule changes |
+| 3. Screens: **done**, on `main`: the three numbers, the road, stamina in a fight, the market within walls | A player reads them in ten seconds |
+| 4. **Stamina in a fight: done.** Strike 20, heavy blows 30 and 40, the rest 10; a pack makes it dearer; **only resting gives it back** | After a march under heavy packs, 108 fights: 74 won by a band that rests, 53 by one that never does. One fight: rested in round 1, won in round 4; without it the Spearmen had 13 left in round 3, had to rest beside the enemy, and lost in round 7 |
 
 What the first piece showed: **a band that wins hardly feels hunger**, for every contract brings food home. It bites on the land, after defeats, and on a road; so the road is what gives food its meaning. Should it not do so there, contracts bring less.
 
