@@ -58,7 +58,7 @@ Each table ends with what its reader did not read; look there before saying some
 instead of alone. Guard needs pools, reflection needs shields, auras need pairs, pools and rungs. Gear and trees come after the mechanisms, because their records can only give
 what exists: with five channels ten rarities would be ten times the same. Of sections split over two waves, each row goes where its mechanism is.
 
-Combat 8 (time and turns) waits for the first question below; if the answer is yes it is part of V2. Tree 10 (empire, trade, worlds) stays buried or frozen as its rows say.
+Combat 8 (time and turns) is part of V2. Tree 10 (empire, trade, worlds) stays buried or frozen as its rows say.
 
 ## Numbers by family, never by list
 
@@ -126,12 +126,23 @@ Where two decisions clash, or the newest law leaves a gap. The owner may overtur
 | Aura of Focus | Turns inward, as the owner decided on 2026-08-30 |
 | Does a skill from gear take one of the five places? | A unique's does (owner, 2026-09-05) |
 
-## For the owner
+## Time and chance
 
-1. **Does speed buy more turns?** The old decision: who is twice as fast acts twice as often, and a heavy blow takes longer than a light one. Today everybody acts once a round.
-   Proposed: bring it back, in V2, for every status and cooldown counts turns and later it costs more.
-2. **Chance, or a meter?** Dodging and critical blows were rolled. Proposed: a meter fills by the same rate and then surely fires, so the player sees a critical blow
-   coming and can plan it, and the preview stays exact. The record names the way, so that it can be changed.
+Both decided by the owner, 2027-01-02.
+
+**Who is twice as fast acts twice as often.** Otherwise a build on speed is worth nothing, and an engine meant to serve real time as well would break. In Baldur's Gate 3 speed only orders the turns, for its fights
+are short and other things give more actions; Heroes V and Honkai: Star Rail let the fast one act more often, as the old design did: `next = now + cost of the action / speed`. So a heavy blow also takes longer than a light one.
+- **Everything is counted in time and nothing in turns:** burning, cooldowns, what comes back of a pool, how long a status lasts. They pass alike for everybody, and who is fast only *acts* more often in the meantime.
+  If they were counted in the bearer's own turns, speed would be worth everything at once. It is also what real time needs: a fight by turns is then only one way to let the clock run.
+- How far one goes (`move`) and how soon one acts (`speed`) stay two numbers.
+- The order that is shown is worked out from the clock, never kept beside it.
+
+**Chance is rolled, with pity**, and there is a sure way beside it; the record of a mechanism says which.
+- *Rolled with pity:* the chance begins lower than it says and rises with each failure until it cannot fail, so that in the long run it comes exactly as often as it says (Warcraft III and Dota 2 do this). Nobody fails ten times at 50%.
+- *A meter:* it fills by the same rate and then surely fires.
+- The count is kept by whoever has the chance, the striker for a critical blow and the struck for a dodge, for each mechanism apart, and only for one fight.
+- Rolls come from the seed of the fight and the place in its story: a save that is opened again changes nothing.
+- **A preview never tells the roll.** It shows what can happen and how likely. What is sure is shown as sure: a meter that is full, pity at its end. No mind of the other side sees more than that.
 
 ## With the other plans
 
