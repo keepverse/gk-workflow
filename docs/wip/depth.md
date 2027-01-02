@@ -142,6 +142,14 @@ a little. Many places with modest things, or few with splendid ones: a broad bui
   *Learned:* a strong band of a low level asked for more kinds of enemies than that level has, and the board was drawn for ever; no contract asks for more kinds than may stand together now, and a test holds it.
   *Left:* learning a skill is still free once its scores are there (V5). The tree keeps its five arms, moved to five of the twelve (V8). Made and bartered gear still takes the hero's level (V6).
 
+- **V2 is under way** on the branch `engine`. Done: the steps of a blow, the effects, the moments and the questions are words that a system brings, every chain has an end, and a battle runs on a clock.
+  *The clock:* a round is 1000, a speed of 10 takes things as long as they say, walking takes 250 and a Main 750, and no turn less than 500, so who does less acts again sooner. What lasts is counted in rounds from the moment it is
+  given; burning, healing and the ground do their part at the end of a round, for the quick and the slow alike. Who is slowed while waiting keeps what was done. Frozen is a round in which nothing gets done, and then a round in which
+  it cannot happen again. Speed is a share now: a point of quickness gives 2%.
+  *Learned:* a status that is for one walk or one blow must end with that turn and not with a time, or it is wasted on the slow and counts twice for the quick.
+  Ten fights of four tales each by itself: Safe 100 and 100%, Even 65 and 95%, Bold 75 and 95% in the first and second five. Without the clock Even was 90 and 100%.
+  *Left:* chance with pity and the sure meter, the pairs, the families of numbers, the cost row, the view of each side.
+
 **V4 is done when** an element nobody thought of today, with its resistance, its matchups, its status and its ground, comes into the game by records alone: the diff shows the pack and no code.
 
 ## Settled by the lead
