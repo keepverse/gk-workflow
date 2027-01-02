@@ -1,6 +1,6 @@
 # The legion: who marches, who manages them, and how they are won
 
-Written 2027-01-01, rewritten after six audits and again after each wave. **One actor, L1 and L2 are on `main`; L3 (`bond`) and L4 (`fusion`) are written and wait for L2 to be played on screen.** Delete this file when the goal is met. Only the
+Written 2027-01-01, rewritten after six audits and again after each wave. **One actor, L1, L2 and the rules of L3 are on `main`; the screens of L3 and then L4 (`fusion`) follow.** Delete this file when the goal is met. Only the
 next wave is planned in detail. It takes in the summoning goal. Beside it: [legion-sources.md](legion-sources.md), where each old mechanism and each
 piece of old code goes (**read it before building**), and [legion-debt.md](legion-debt.md), what is owed or frozen.
 
@@ -255,7 +255,7 @@ Each wave is now joined when it ends. One branch per repository, one pull reques
 | **L2 Altar** | call commanders and bodies with the souls of the fallen | `Keepverse.Roster`; altar, traits, capture, prices, species over the rungs | W1 |
 | **L3 Bond** | know a commander by name, and fear for them | Pact, characters, loyalty, patron, wounds, the gear of the dead | L2 |
 | **L4 Fusion** | make the commander they want | Stars, recipes and their book, picks, raising rarity, lock, lineage | L3 |
-| **L5 Depth** | build five people, not one | Twelve aptitudes, points and priced respec, presets; skill places; auras; stack experience; auto play; levels past 10. Each its own change | L1 |
+| **L5 Depth** | build five people, not one | Skill places, stack experience and auto play here; twelve aptitudes, points, presets, auras and levels without end by [depth.md](depth.md) V1 to V8 | L1 |
 | **L6 Veterans** | raise a stack they would hate to lose | Trees of species, two paths, survivors, legion gear | L5 |
 | **L7 Colours** | tell one legion from another | Standard, traditions, doctrine, cohesion, machines, creatures on two hexes | L6 |
 | **L8 One more** | not want to stop | First ten minutes, balance, sound, the dullest point of each wave | all |
@@ -291,6 +291,14 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
   - Captains changed their kind from board to board. A name is one person now.
 - **Splitting was always right**, because a stack of n hit like (n + 1) / 2. On branch `even-blows`, after the nomads' B1: n bodies hit like n, with health and weapons 1.6 times as large. Fights stay as long
   as they were (48 cells before and after), and splitting neither gives nor takes.
+- **L3**, as a player in text found it: three people remembered by name, afraid twice, no grief. The fear came from the plans, which name who will fall. What was wrong, and is mended:
+  - **Resting was free**, so a wound was no choice, and it wrote a new board each time. A rest now loses the best contract to somebody else.
+  - **Trust was a shop:** eight rituals took somebody from stranger to Devoted in an evening. A ritual only mends now.
+  - **Nobody had said what a fall does.** It stands on the page of wounds, on the board and on the field now.
+  - A relic was one prize among three; it comes home by itself now. Names changed their kind when theirs ran out; heirs follow the fallen now.
+  - Mopping up was the dullest part. An order `auto` lets whoever acts decide for themselves, for a turn or to the end.
+  - Left open: **one person beside a stack of 14 hardly counts in a blow** (48 against 635). Auras and growth of depth.md must answer it.
+- Overreach by hand and by `auto`, two heroes of level 8, 16 fights each: twice as many as can be led win 6 to 63% in place of 56 to 88%, four times 0 to 13%, and lose 3 to 60 times as much.
 - Souls over 50 fights: 50 to 280 held until the 30th; then, at the last level, more come than calls and bodies take. Pacts, rituals and fusion are what they are for; measured again after L4.
 
 **L3 in detail**
@@ -307,7 +315,7 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
 1. **A star** takes people of the same rung, each one more than the last. Nothing else. Their names stay with whoever got it.
 2. **Two make a third** by nine recipes; the book shows who it takes once both kinds are known, and what comes of it once it was made. It costs the two.
 3. **To be sure of a trait** asks for what one creature leaves: Swift a gryphon's pinion, Steadfast a boar's hide, and so on. Unpicked traits come by chance from the same list.
-4. **Rising a rung**, once in a life and with every star, asks for what is rarest on the land, moon caps and star iron, in small numbers.
+4. **Rising a rung**, once in a life and with every star, asks for what is rarest on the land, moon caps and star iron, in small numbers. The stars stay, and a trait comes with it.
 5. **Five places for learned skills**, and beginning anew for souls: what was learned stays learned.
 6. Who is held fast, marches or stands behind the hero is never taken. What they wore comes back.
 
