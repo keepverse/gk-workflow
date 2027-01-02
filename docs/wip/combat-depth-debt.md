@@ -97,9 +97,11 @@ The gap closes when cultivation is complete; the European fantasy of today has n
 
 ## Debt 4: experience from everything one does
 
-Owner, 2027-01-02. Experience is the price of aptitudes: each further point costs more than the one before, in equal steps, as in
-the Souls games. Aptitudes have **no highest value and are not bound by level**; a level only sums up how much was put in, and how
-strong somebody is shows in where it went.
+Owner, 2027-01-02. Experience is the price of aptitudes, **the same for every point**, and there is no highest value. A level only sums
+up how much was put in, each level asking for more than the last; how strong somebody is shows in where it went. Rising prices as in
+the Souls games were measured and refused: they keep a beginner near a master, which suits a game of reflexes and not one of tactics.
+Two things keep this honest: who is far beneath you teaches you little or nothing, and what an enemy teaches rises much more slowly
+than its strength, or growth feeds itself.
 
 What is owed: today only fights give experience. **Every activity should**, as in World of Warcraft: finding a place, a quest, a
 craft, a trade, a talk, whatever comes later. Each new activity names what it gives, and `tools/Balance` prices it in effort.

@@ -40,10 +40,12 @@ on its pull request. Tests in the dev loop use fixtures, not the real corpus.
 5. **Everything that grows is paid for:** aptitudes, tree, actions and gear, each from resources, and the
    stronger the dearer. What a species is born with is a gift and costs nothing. **There is no common resource:**
    each growth asks for its own things, from their own creatures and places, or nobody would have a reason to
-   hunt any one of them. Experience buys aptitudes and nothing else, each point dearer than the last, without
-   end. One hidden number says what each is worth, to price things by; the player never sees it or pays with it.
-   **That number is effort:** to find where it is, to get there, to win it whole, and to bring it home. How rare
-   a thing is on the map is part of its price already, so what is hard to come by is asked for in small numbers.
+   hunt any one of them. Experience buys aptitudes and nothing else: every point costs the same and there is no
+   highest, so long effort makes somebody far stronger than a beginner can ever be. A level sums up the
+   experience put in and gives nothing. One hidden number says what each is worth, to price things by; the player
+   never sees it or pays with it. **That number is effort:** to find where it is, to get there, to win it whole,
+   and to bring it home. How rare a thing is on the map is part of its price already, so what is hard to come by
+   is asked for in small numbers.
 
 Hold a law with a type that makes the wrong code fail, not with a document or a text-matching guard.
 A change to an existing system removes more lines than it adds.
