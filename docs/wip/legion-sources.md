@@ -1,8 +1,7 @@
 # Where the legion comes from: old mechanisms and old code
 
-Written 2027-01-01 after six independent audits of [legion.md](legion.md). Read this before building a wave: **look here first, build second.**
-Nothing is dropped unless it is too tangled to fit, a duplicate, or outdated by a newer decision of the owner; the last table says which. Delete
-this file together with legion.md.
+The legion is built ([legion.md](legion.md)). This table says where each old mechanism went, and who still owes the rest: [depth.md](depth.md), the map plan, [nomad-band.md](nomad-band.md).
+A row whose debt is paid is deleted; with the last one, so is this file. The last table says what was not taken, and why.
 
 `C` is `gk-core/src/FusionRpg.Core`, `D` is `gk-core/src/FusionRpg.Data/Sqlite`, `T` is `gk-core/data/tuning`, `A` is `docs/architecture`.
 **Specs marked ✝ were deleted in commit `69a91de`** because their code exists. Read them with `git show 69a91de^:docs/architecture/<path>`.

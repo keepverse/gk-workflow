@@ -1,8 +1,7 @@
 # The legion: who marches, who manages them, and how they are won
 
-Written 2027-01-01, rewritten after six audits and again after each wave. **One actor, L1 to L4, the legion's share of L5, and the rules of L6 and L7 are on `main`; the screens of L6 and L7 follow (`colours`).** Delete this file when the goal is met. Only the
-next wave is planned in detail. It takes in the summoning goal. Beside it: [legion-sources.md](legion-sources.md), where each old mechanism and each
-piece of old code goes (**read it before building**), and [legion-debt.md](legion-debt.md), what is owed or frozen.
+**Built, and on `main`.** This is what holds: the owner's decisions, the rules as they are in the game, and what playing them taught. What is owed or frozen is in
+[legion-debt.md](legion-debt.md); what the fight engine, gear and trees still add is in [depth.md](depth.md); food, load and the road in [nomad-band.md](nomad-band.md).
 
 **Words.** The **player** gives every order, to every actor on their side; no actor orders another. An **actor** is anything on the board; a **unique**
 actor is a stack of one body with a growth and gear of its own; a **stack** is nameless troops of one species. **Hero**, **commander** and **stack** are
@@ -160,15 +159,13 @@ Each gain names its source, and one without fails to load.
 | **Goods**, in place of the old essences and shards | the creature or the place that has them | fusion: rising a rung, being sure of a trait |
 | **Gear** | parts and ore made in camp, barter, spoils | actors; stacks by number |
 
-**Prices are fitted to this income before L2**: at 20 souls a Spearman, five dead ones would buy a call of 100, far faster than the old pace.
-
 **Species and rarity.** About 10 species, deep. They must fill the rungs the sure calls promise, or the promise cannot be kept (an auditor ran it: with none at
 Heirloom it failed in 99.99% of calls). Four Chaff, three Cultivated, two Heirloom and one Sunwoven work and give six recipes. The rates shown are the
 delivered ones.
 
 ## 9. Who joins, and how they grow
 
-Taken from the old design as it stands; details, documents and code in [legion-sources.md](legion-sources.md).
+Taken from the old design as it stands; where each came from, and who still owes what, is in [legion-sources.md](legion-sources.md).
 
 | | Unique actors | Stacks |
 |---|---|---|
@@ -213,100 +210,15 @@ Shared with the neighbours:
 
 | Thing | Owner |
 |---|---|
-| A fight of 1, 4 and 8 a side, a field of any size, the kernel (random, content reader), lists that modules join | Map plan, W0 |
+| A fight of 1, 4 and 8 a side, a field of any size, the kernel (random, content reader), lists that modules join | Map plan |
 | Lasting losses, leaving the field, rout, wild legions, standing orders and stances, the codex | Map plan |
-| Food, load, stamina, hiring, the price of one more legion | nomad-band.md, by another agent later |
+| Food, load, stamina, hiring, the price of one more legion | nomad-band.md, |
 | Wounds in tiers and who may heal them | Here. The `hp` pool on the road is nomad-band's |
 | Effects of aptitudes, six elements, sets, sockets | combat-depth-debt.md. Nobody waits |
 
-## 12. Screens
+## 12. Everything else, as it is in the game
 
-One wave, its screens. Each on the real rules through `Keepverse.Server`; the fixture is recorded from it, never written by hand.
-
-| Screen | Must show or do (most existed before: the old client or its specs) |
-|---|---|
-| **Legions** | The list: where, size, who manages, what it does; the wounded, overreaching and idle on top |
-| **Legion** | 13 places; drag, keys and touch; fill for me, as last time; split by number; control and its price before and after. One screen with nomad-band's load as a second tab |
-| **Before a fight** | Control, who may leave, wounds, in one look |
-| **After a fight** | Dead, wounded, left, joined, souls and shards by source, experience |
-| **People** | Every unique actor everywhere: search, filter, sort, lock, name, wounds, bond, a line of life |
-| **Any actor's sheet** | The hero page, for anyone; skill and aura places; own presets, auto-assign, a draft of points that can be taken back |
-| **Species** | What a body asks, tier, path, tree, who manages it; one book with the map's codex |
-| **Altar** | Delivered rates, both counters, ten at once, reveal that can be skipped, name and lock at the reveal |
-| **Bond** | Loyalty, rank, character, why one refuses, places used and the next price, release |
-| **Fusion** | Have and need, what it gives and takes, picks with prices, the recipe book with its hints |
-| **Outfit a stack** | By number; "28 of 30, not working yet" |
-| **Stocks** | Souls, essences, shards, gear: each with sources and uses |
-
-The new client lacks dragging, long lists with search and filter, a number stepper, a confirmation sheet, a settings page and ten rarity rims. A missing drawing must fail,
-not fall back to a Spearman. To draw: dress and arms for the 8 units, the altar, a dragon, a banner, stack gear.
-
-## 13. Order of work
-
-**Nothing plays on a toy.** The first plan had four waves on fixtures before they met the game; the audit called it the old disease, deep systems joined to nothing.
-Each wave is now joined when it ends. One branch per repository, one pull request, one playtest by screen only.
-
-| | The player can | Built | Needs |
-|---|---|---|---|
-| **One actor** | make a Gryphon their hero | On `main` | the loop on `main` |
-| *W0, tasks 2 to 4* | - | Map plan | One actor |
-| **L1 Manage** | manage several stacks in a real fight, overreach, see and suffer disobedience, split and join | Built; screen and playtest left | W0 tasks 2 to 4 |
-| *W1* | - | Map plan: lasting losses, leaving the field, wild stacks who join | L1 |
-| **L2 Altar** | call commanders and bodies with the souls of the fallen | `Keepverse.Roster`; altar, traits, capture, prices, species over the rungs | W1 |
-| **L3 Bond** | know a commander by name, and fear for them | Pact, characters, loyalty, patron, wounds, the gear of the dead | L2 |
-| **L4 Fusion** | make the commander they want | Stars, recipes and their book, picks, raising rarity, lock, lineage | L3 |
-| **L5 Depth** | build five people, not one | Skill places, stack experience and auto play here; twelve aptitudes, points, presets, auras and levels without end by [depth.md](depth.md) V1 to V8 | L1 |
-| **L6 Veterans** | raise a stack they would hate to lose | Two paths, survivors, a name and deeds, legion gear; trees of species by depth.md V8 | L4 |
-| **L7 Colours** | tell one legion from another | The standard: its pattern (doctrine), its ribbons (traditions), its bearer. Machines and creatures on two hexes need the fight engine: depth.md | L6 |
-| **L8 One more** | not want to stop | First ten minutes, balance, sound, the dullest point of each wave | all |
-
-If a wave grows too big, move a part to the next; do not drop it. L5 may go before L2 if the fights want it more. If L1 grows
-long, W1 goes first and brings the healing rule with it, for it needs nothing else of L1. The order is the lead's (owner) and agreed with the map plan.
-
-**Built so far, and what it taught.**
-
-- **One actor** (on `main`). A species is one record for everybody. One growth for all bodies and all gear; numbers, not levels, make an enemy strong. A captain is a built person: level, points by its
-  species' share, nodes, skills, one item it chose, a trait, and its men. Nobody strikes before the other side has had an order. The announced blow counts what it throws you against.
-- **L1** (on `main`). `Keepverse.Legion` plugs in as a part and names no attribute and no species. Ids for stacks, `Build.Known` for what a system knows of an actor, `IGamePart.Heard` for
-  whoever keeps something by stack. Losses last. Of the beaten, 40% lay down their arms and ask to come along. **A contract is written for a warband of the worth that marches**, so small and large
-  legions find an even fight by one formula; what lives on the land is never fitted to who comes (map plan). Splitting and joining keep every body over 2,400 random orders.
-- Measured: leading two to sixteen times too many wins no more often against the same enemy (56% falls to 31-50%) and loses 2.5 to 20 times as much (`GreedBalanceTests`).
-- A level 9 hero with Might 1 was offered 10 Lancers, could lead one, and seven walked off after the fight. Overreach comes by itself at about the 15th contract.
-
-- An auditor on screen said before the fight who would not obey and why, and cured a disobedient legion of 110 by the order of its stacks alone. What was missing: why the hero fell
-  in one volley, where the dead are told after a lost fight, and who an announced line is meant for when seven enemies plan at once.
-- **A person beside large stacks dies in one blow.** With 60 bodies on a side the hero fell in 58 to 83% of fights and 2.8 of 4 commanders did. So two channels were added: `crowd`, how many bodies can get at
-  each of one's own (5), and `sweep`, how many bodies of a stack one body strikes at once (1; a dragon 6). Then the hero falls in about one fight in four and 0.9 of 4 commanders.
-- Two who answer every blow answered each other until one was dead. An answer is never answered now.
-- A gift of "one more body" gave a body to each half of a split stack, and a second dragon. What is lent is a percent of the stack.
-- Four commanders bare or fully built, the same fights: 50% won against 100%, and 40 damage of theirs against 1126.
-
-- **L2** (on `main`). Souls of the fallen in one purse; the altar with both sure calls in sight; bodies at a price; somebody out of a body; people with the hero first among them, four of whom march, lead two
-  stacks each and pay for those first. On screen the altar is a linen in the gate of the dead: shadows of those who fell, light that climbs the rungs before a face is seen.
-- A player in text, 15 contracts: dressing their people in old prizes was "the best camp evening", and the friend who avenged the hero is remembered by name. What was wrong, and is mended:
-  - **Stacks had their hero's level**, so a fresh person was worth half a nameless body. Stacks learn by themselves now (taken from L5): called bodies begin at level 1, beaten enemies come as they were.
-  - **The first call was a common bowman after five fights.** A call costs 200 and not 300, and the very first who answers is Cultivated at least.
-  - **Nobody met disobedience in 15 fights.** Korrin, Ashling and Lancers are of tier 5 now and always ask.
-  - **Who lost everybody stayed down.** No captain waits for them on Safe and Even.
-  - Captains changed their kind from board to board. A name is one person now.
-- **Splitting was always right**, because a stack of n hit like (n + 1) / 2. On branch `even-blows`, after the nomads' B1: n bodies hit like n, with health and weapons 1.6 times as large. Fights stay as long
-  as they were (48 cells before and after), and splitting neither gives nor takes.
-- **L3**, as a player in text found it: three people remembered by name, afraid twice, no grief. The fear came from the plans, which name who will fall. What was wrong, and is mended:
-  - **Resting was free**, so a wound was no choice, and it wrote a new board each time. A rest now loses the best contract to somebody else.
-  - **Trust was a shop:** eight rituals took somebody from stranger to Devoted in an evening. A ritual only mends now.
-  - **Nobody had said what a fall does.** It stands on the page of wounds, on the board and on the field now.
-  - A relic was one prize among three; it comes home by itself now. Names changed their kind when theirs ran out; heirs follow the fallen now.
-  - Mopping up was the dullest part. An order `auto` lets whoever acts decide for themselves, for a turn or to the end.
-  - Left open: **one person beside a stack of 14 hardly counts in a blow** (48 against 635). Auras and growth of depth.md must answer it.
-- A player by mouse on L2 and L3: "I would play another evening." Best of it: somebody near death laid the seal on a captain, was struck down, and the captain knelt. Nobody was hurt or killed unwarned. Misled by: one step of healing
-  told as "well", two healing times, a lost skill told as a gain. Resting was "hardly a price"; food on the road (nomad-band.md B2) makes it one.
-- **Somebody died between two fights, of a wound, and no page had said that three nights would do it.** Whoever would not live through the nights of a contract is named before it is taken now.
-- **L4** (on `main`). The press of a bookbinder: two sheets go in, one comes out; the bar is held and runs back when it is let go, and the names and deeds of whom one gives are told meanwhile. No soul is asked.
-- **Souls over 50 fights**, six whole games by a simple player who uses everything (`tools/Balance -- campaign`): 27 to 261 held from the first fight to the last, 85 to 1534 gained a fight. They neither pile up nor run out.
-- **The twelve aptitudes came** (depth.md V1), and no file of `Keepverse.Legion` or `Keepverse.Roster` changed for them.
-- Overreach by hand and by `auto`, two heroes of level 8, 16 fights each: twice as many as can be led win 6 to 63% in place of 56 to 88%, four times 0 to 13%, and lose 3 to 60 times as much.
-
-**L3 in detail**
+**Wounds, trust and the dead** (`WoundPart`, `PactPart`, `RenownPart`, `PatronPart`, `CapturePart`)
 1. **Wounds** in three steps for everybody with a name, the hero too. A fall is two steps, ending a fight near death one; nine nights on the march (three contracts) make it worse, nights in camp make it better, souls at once. Only who is at
    death's door dies of a fall. Each rest (three nights) loses the best contract of the board to somebody else, so a wound is a choice. When the player dies the tale waits for the story engine (legion-debt.md).
 2. **The dead** have a grave with their name, their level and who struck them. What they wore comes home after a win; otherwise **the next captain wears it**, and beating that one brings it home without taking the place of a prize.
@@ -314,9 +226,8 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
 4. **Deeds:** fights, those they felled, captains by name, who struck them down. Nothing depends on them; they are why one of them is not just anyone.
 5. **The patron:** somebody in camp who lends the hero part of what they strike with. Place for who is too wounded, or too dear.
 6. **Taken alive:** a seal on a captain; if they fall under it they may serve, as they were. The chance is on the page before the blow, likelier after each who got away, and drawn after the fight.
-7. Screens: wounds and graves, the pact on a person's page, a captive's moment after the fight. Days of the land heal and hunger cools once the nomads count them.
 
-**L4 in detail** (the owner's law of 2027-01-02: each growth asks for its own things, and there is no common resource)
+**Fusion** (`FusionPart`; the owner's law of 2027-01-02: each growth asks for its own things, and there is no common resource)
 1. **A star** takes people of the same rung, each one more than the last. Nothing else. Their names stay with whoever got it.
 2. **Two make a third** by nine recipes; the book shows who it takes once both kinds are known, and what comes of it once it was made. It costs the two.
 3. **To be sure of a trait** asks for what one creature leaves: Swift a gryphon's pinion, Steadfast a boar's hide, and so on. Unpicked traits come by chance from the same list.
@@ -324,7 +235,7 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
 5. **Five places for learned skills**, and beginning anew for souls: what was learned stays learned.
 6. Who is held fast, marches or stands behind the hero is never taken. What they wore comes back.
 
-**L6 and L7 in detail** (rules on `main`; three parts of their own, `OutfitPart`, `CompanyPart`, `StandardPart`)
+**Stacks as somebody, and the standard** (`OutfitPart`, `CompanyPart`, `StandardPart`)
 1. **By number.** A stack has a path and gear for arms, coats and kit. Each costs goods for every few bodies, works only when everybody has it, and goes down with those who fall. Other gear puts the old into store.
 2. **Two paths** for every species, from level 5 of the stack. They change what it does (a skill, reach, shelter, run-up) more than how hard it hits. Leaving one for the other costs souls, dearer each time.
 3. **A name and deeds.** The player may name a stack. Fights, wins, those they felled, the narrowest return. One that nobody came back from is remembered.
@@ -332,19 +243,18 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
 5. **The standard** is an item of the whole legion: cut for one of four ways of marching, each with a price; carried by one of its people, and flying only while they march. Six deeds are counted under it, and for enough of them a ribbon can be
    sewn on, for goods, up to five ranks. Its bearer falls in a lost fight: the enemy has it and the ribbons are gone. The cloth comes home when one of their captains is beaten.
 
-## 14. Evidence that closes the goal
+## 13. What measuring and playing taught
 
-1. **Played.** A fresh auditor, from a new save with only the screen: fights, calls, manages, overreaches, sees the disobedience coming and says why, heals, fuses, fights harder. Pictures.
-2. **Independent.** An aptitude gets an effect in a fight, and `git diff --stat` shows no file of the two projects.
-3. **Leadership.** The owner's examples give ten and none. A stack raised far in the best gear asks what it asked at first. 80 bodies ask nothing, the 81st does.
-4. **Overreach never pays**, at 2, 4, 8 and 16 times, by hand and by auto play.
-5. **One actor.** Every species in all three places, wounded, healed and levelled alike. One commander bare and fully built: the same fight, the difference in numbers.
-6. **Auras.** Five different, five equal and two that clash: three sheets that add up, and one that weakens.
-7. **Altar.** 100,000 calls match the shown rates, nobody passes a sure call. Over 50 fights souls neither pile up nor run out.
-8. **Leaving.** 10,000 fights at 40% and 10% control match the chance shown.
-9. **Kept.** Every row of legion-sources.md is built, moved to another plan by name, or in its last table with a reason.
-10. **Clean.** Old files that were moved exist once. Merged, pushed, branches deleted, `git status` clean.
-
-Measured on a throwaway copy of the rules, greedy player, a hint and not proof: 13 against 13 takes 5.9 rounds, about 200 commands and 1 ms each (today about 28 commands), hence auto play.
-At four times the bodies nothing punished gave 83-93% wins instead of 13-23%; blows by control brought it back to 13-18%. At level 10 with bodies five times as many the hero of today
-falls in 96% of fights: stacks can grow no faster than builds do, so lands must differ in strength.
+- **Overreach must cost the whole legion.** With the stack's own share of leadership alone, twice as many as one can lead won 92% instead of 58%. With unrest, two to sixteen times too many win less and lose 3 to 60 times as much,
+  by hand and by themselves (`GreedBalanceTests`).
+- **A person beside large stacks dies in one blow,** so `crowd` limits how many bodies can get at one, and `sweep` says how many one body strikes at once. Four commanders bare or fully built, the same fights: won 50% against 100%.
+  Still open: in a blow one person beside a stack of 14 hardly counts. Auras (depth.md V5) must answer it.
+- **Splitting was always right** as long as a stack of n hit like (n + 1) / 2. Now n bodies hit like n.
+- **A rule nobody was told is a cheat of the game.** What one cannot lead, who will leave, what a fall does, whom the nights of a contract would kill, what a rest costs: all of it is said before, and a preview is the real call on a copy.
+- **What is free is no choice.** Resting was, and nobody decided anything about a wound; now others take the best contract meanwhile. Trust could be bought in an evening; now it is won by marching.
+- **The first ten minutes need somebody with a name.** The first call asks for half and brings nobody common.
+- **Mopping up is the dullest part;** whoever acts can decide for themselves, for a turn or to the end.
+- **What a stack was given belongs to it.** One newcomer made gear and path of twenty useless; newcomers stand apart now until the player joins them.
+- **Souls neither pile up nor run out** over 50 fights, in whole games by a simple player who uses everything (`tools/Balance -- campaign`): 38 to 146 held from the first to the last, with 91 to 937 gained a fight.
+- **Independent of what an aptitude does:** the twelve aptitudes came (depth.md V1), and no file of `Keepverse.Legion` or `Keepverse.Roster` changed for them.
+- What players remember: the plans that name who will fall; the captain who kneels; "ONE MORE FALL KILLS"; the press that runs back when one lets go.
