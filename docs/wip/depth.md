@@ -50,7 +50,7 @@ Each table ends with what its reader did not read; look there before saying some
 | **V6 Loot** | find two of the same thing and care which one is better | Values that roll; prefix and suffix; ten rungs that overlap; unique as a kind and not a rung; places on the body, two hands; sets by number of pieces; demands and upkeep of strong things; finds for somebody else | items 1, 2, 3, 4, 5, 10, 13 |
 | **V7 The smith** | make a good thing great, and choose how much to risk | Enhancing, the three ways to change a roll, promotion, potential and wear, sure or gambled, bad luck that ends; sockets, gems, words; carried charms; what is used up, and the belt | items 6, 7, 8, 9, 11, 12, 14 |
 | **V8 Trees** | grow a way of fighting nobody else has | A tree for each aptitude with offence and defence in ten tiers; the dearer the more one owns, a sister's credit; deepening without end; trees of elements and statuses opened by use; a tree for each species; all paid with their own things | tree 1, 2, 3, 4, 5 |
-| **V9 A worthy enemy** | recognise whom they face, place their people, and be answered | Named enemy builds; an enemy that studies and answers what it saw; bosses in phases; temper and steadiness of minds; placing before the fight; shooting as in Heroes III; building in a fight; formations; ten difficulties | growth J, M; actions Q, R; combat 9; tree 6, 7 |
+| **V9 A worthy enemy** | recognise whom they face, place their people, and be answered | Named enemy builds; an enemy that studies and answers what it saw; bosses in phases; temper and steadiness of minds; placing before the fight; shooting as in Heroes III; building in a fight; formations; war machines and creatures on two hexes (from legion.md); ten difficulties | growth J, M; actions Q, R; combat 9; tree 6, 7 |
 | **V10 A life** | be known for what they did | Deeds, titles, honours, curses; persons and how they stand to us; camp skills, supplies, the oath; the story that teaches | growth N, P; tree 6, 8, 9 |
 | **V11 Filled, then tuned** | find in every place something that changes how they play | Content, with the crossings of [rpg-at-a-glance](../architecture/rpg-at-a-glance.md) as the list of what is still empty. Then everything measured and tuned together: no corner build beats all others, recovery under two thirds of an equal's harm, the limit of ten rounds gone, specialists and their groups worth their price | growth E, K; the owner's tuning principles |
 
@@ -59,6 +59,48 @@ instead of alone. Guard needs pools, reflection needs shields, auras need pairs,
 what exists: with five channels ten rarities would be ten times the same. Of sections split over two waves, each row goes where its mechanism is.
 
 Combat 8 (time and turns) waits for the first question below; if the answer is yes it is part of V2. Tree 10 (empire, trade, worlds) stays buried or frozen as its rows say.
+
+## Numbers by family, never by list
+
+Decided by the owner, 2027-01-02. The old engine had 268 derived numbers, and 196 of them were 28 families written out seven times, once for each element. Dozens of elements are wanted; that way thirty would make 940.
+
+**The rule: no number is ever made for one element, status, pool or kind of skill.** There is one number for each family, and a gift says what it is for: `{ "number": "power", "amount": 20, "for": ["Fire"] }`. Without
+`for` it counts for everything. What nobody gives costs nothing, and a number for one thing is worked out when it is asked for. A page may still list "fire resistance": it asks.
+
+| | Families | Was |
+|---|---|---|
+| A blow, `for` element, skill kind, near or far | power, defence · accuracy, dodge · crit rate, crit damage, resistance to each · penetration, absorption · amplification, reduction · parry: rate, strength, break, shred · block: the same four · reflection: rate, damage, resistance to each · shield: capacity, toughness, penetration, regeneration | 28, as 196 |
+| A status, `for` category, one status, element | power, resistance · duration and its reduction · intensity and its reduction · immunity and its reduction · expose | 9, as 24 and open lists |
+| A pool, `for` which one | most, what comes back, thrift, what restoring is worth | 4, as 24 |
+| A skill, `for` its category | cooldown, effectiveness | 2, as 10 |
+| The actor | move, speed, haste, places for skills, how it draws enemies | 5 |
+
+About fifty with what the land, the legion and the band add. Gone with the levels: the bonuses that came by level and realm. Waiting for cultivation: the chance of a breakthrough.
+
+**Nothing the elements could do is lost**, and it grows without anything being restored:
+
+| | How |
+|---|---|
+| Resistance | A family `for` an element; penetration `for` the same one stands against it. It comes near to everything and never reaches it. Being immune is a rule of one item or species, not a number |
+| A mixed element | A record: its parts in roots, as lava is 60 fire and 40 earth. A blow of it is split. Each part carries **its root and its own name**, so lava's fire part meets resistance to fire and to lava. Each part is matched and resisted alone, then they are summed |
+| A body | One or two elements, matched by roots |
+| Conversion | Moves the parts: "40% of your fire is ice" |
+| Several at once | `for: ["Fire", "Melee"]`, which 196 numbers could never say |
+| A new root | An element without parts. It is neutral to every root it names no relation to |
+| Two that treat each other in a way of their own | One row that stands above the rule, as water on lava |
+| Its own character | The status it brings and what it does to the ground, never a number of its own |
+
+V2 turns the channels of a blow into these families and lets a blow have parts. V4 brings the roots, the mixes, the relations and the elements of bodies, and takes the last names of elements out of the code.
+
+## Where it stands
+
+- **V1 is built** (2027-01-02). One rule for everybody on the board, nameless bodies and enemies too: born with twelve points, and every one after that bought at the same price. Two of a kind who
+  have paid for nothing are the same, whatever their level; a test holds it. A node costs goods of the creature or place it is about and is never paid for twice. A fight teaches one amount, by what fell in it.
+  *Learned:* at first what a fight taught rose with the level nearly as fast as the enemy did, and a hero was level 8 after five fights. Giving nameless bodies scores made a fight
+  a third slower to compute; the hub finds the gifts of a number at once now.
+  *Left:* learning a skill is still free once its scores are there (V5). The tree keeps its five arms, moved to five of the twelve (V8). Made and bartered gear still takes the hero's level (V6).
+
+**V4 is done when** an element nobody thought of today, with its resistance, its matchups, its status and its ground, comes into the game by records alone: the diff shows the pack and no code.
 
 ## Settled by the lead
 
@@ -71,7 +113,7 @@ Where two decisions clash, or the newest law leaves a gap. The owner may overtur
 | Who gets the experience of a fight? | One amount, shared by part taken; the player may pass the shares of their own people on to one of them |
 | Who feeds health and pools? | All twelve, by different weights, none with nothing (owner, 2026-08-25). Vigor most |
 | Who breaks what? | By the names: Pierce armour and shield, Onslaught guard and reflection. The table that was measured otherwise is a starting point for V11 |
-| Six elements? | Yes. Fire, Frost (ice) and Storm (air) stay as they are; Earth, Light and Dark are added; Iron has no element |
+| Six elements? | Six **roots**: Fire, Frost (ice), Storm (air), Earth, Light, Dark. Iron has no element. Dozens more are mixes of these (owner, 2027-01-02), see *Numbers by family* |
 | Does an element always bring its status? | As today, but the element's record says so and the bearer may resist |
 | Once for a stack, or for each body? | Burns and bleeds by body, as today; control once |
 | May gear give aptitudes? | Yes, from high rungs (owner). It is paid for as gear |
@@ -94,4 +136,5 @@ Where two decisions clash, or the newest law leaves a gap. The owner may overtur
 - **legion.md**: hands over aptitudes, points, auras and the rest of L5; its five places for skills and its pacts, wounds and fusion stay as built. V1 touches `Person`, `Stack` and the contract's price.
 - **nomad-band.md**: pools are one mechanism. Who comes first, B2 or V3, writes them as records for all six; the other adds rows.
 - **keepverse-world.md**: what creatures leave, and where, is the price list of V5 to V8.
-- **Battle**: V2 begins when `thieves` and `wyrm` are on `main`, and while it is open nobody else changes `Keepverse.Rpg/Battle`. V1 does not touch it.
+- **Battle**: while V2 is open nobody else changes `Keepverse.Rpg/Battle`. **When it closes, say so here and to the others:** the Mire Lurker's concealment ([debt.md](debt.md)) and what stamina does in a fight
+  (nomad-band.md) wait for exactly that. For them V2 leaves a view of the field for each side, moments a status can end at, and a cost row in the skill's record for all six pools.

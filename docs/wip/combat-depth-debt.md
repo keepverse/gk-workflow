@@ -11,14 +11,12 @@ The old code may be deleted before this is paid. Read it at `gk-core` `edded08` 
 
 ## Debt 1: depth the new game does not have
 
-The 12 aptitudes enter the game as scores through [legion.md](legion.md), several of them without an effect in a fight. **Neither goal
-waits for the other:** their effects, the six pairs and the damage steps stay owed here, and each may come alone.
+The 12 aptitudes are in the game since V1 and feed what there is to feed. Their own effects, the six pairs and the damage steps, stay owed here.
 
 | | Old engine | New game |
 |---|---|---|
 | Elements | 6: fire > ice > earth > air > fire, and light and dark against each other | Fire, Frost, Storm, Iron; no matchups |
-| Derived stats | 268 channels; 196 are 28 combat families x (6 elements + omni) | 25 channels |
-| Aptitudes | 12, in 3 postures; 524 edges into 93 channels | 5 attributes |
+| Derived stats | 268 channels; 196 are 28 combat families x (6 elements + omni) | 34 channels. About fifty families in the end, and none for one element: [depth.md](depth.md) |
 | Statuses | 24, in 3 categories, with power, resist, duration, intensity, immunity and spread | 6 |
 | Triggers, effect kinds | 13, 18 | 9, 8 |
 | Gear | Sets, sockets and gem words, rolled affixes in tiers and ten rarities, charms with a budget, uniques, enhancing, the `standard` place whose lines reach a side, wear in fights and repair (`docs/architecture/item`, `deployment-hierarchy-ideal.md` 288): a built unique is worth many times a bare one | 7 bases, 10 affixes, 4 fabled; about 5 times by level 10 |
