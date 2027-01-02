@@ -142,7 +142,7 @@ a little. Many places with modest things, or few with splendid ones: a broad bui
   *Learned:* a strong band of a low level asked for more kinds of enemies than that level has, and the board was drawn for ever; no contract asks for more kinds than may stand together now, and a test holds it.
   *Left:* learning a skill is still free once its scores are there (V5). The tree keeps its five arms, moved to five of the twelve (V8). Made and bartered gear still takes the hero's level (V6).
 
-- **V2 is under way** on the branch `engine`. Done: the steps of a blow, the effects, the moments and the questions are words that a system brings, every chain has an end, a battle runs on a clock, and chance decides some blows.
+- **V2 is on `main`** (2027-01-02). Done: the steps of a blow, the effects, the moments and the questions are words that a system brings, every chain has an end, a battle runs on a clock, and chance decides some blows.
   *The clock:* a round is 1000, a speed of 10 takes things as long as they say, walking takes 250 and a Main 750, and no turn less than 500, so who does less acts again sooner. What lasts is counted in rounds from the moment it is
   given; burning, healing and the ground do their part at the end of a round, for the quick and the slow alike. Who is slowed while waiting keeps what was done. Frozen is a round in which nothing gets done, and then a round in which
   it cannot happen again. Speed is a share now: a point of quickness gives 2%.
@@ -220,5 +220,5 @@ are short and other things give more actions; Heroes V and Honkai: Star Rail let
 - **legion.md**: hands over aptitudes, points, auras and the rest of L5; its five places for skills and its pacts, wounds and fusion stay as built. V1 touches `Person`, `Stack` and the contract's price.
 - **nomad-band.md**: pools are one mechanism. Who comes first, B2 or V3, writes them as records for all six; the other adds rows.
 - **keepverse-world.md**: what creatures leave, and where, is the price list of V5 to V8.
-- **Battle**: while V2 is open nobody else changes `Keepverse.Rpg/Battle`. **When it closes, say so here and to the others:** the Mire Lurker's concealment ([debt.md](debt.md)) and what stamina does in a fight
-  (nomad-band.md) wait for exactly that. For them V2 leaves a view of the field for each side, moments a status can end at, and a cost row in the skill's record for all six pools.
+- **Battle**: V2 has closed (2027-01-02). The Mire Lurker may come, for each side has a view of its own and a status names the moments that end it; stamina may be spent in a fight, for a skill names its costs.
+  V3 works in `Keepverse.Rpg/Battle` next: records and questions are open to all, a change of the engine is spoken of first.
