@@ -36,6 +36,18 @@ like any other. Only when the player's own character dies does the tale stop. Wh
 Keepverse builds none of the three now, for each belongs to the story. Until the engine is wired the tale waits (`RunState.Over`): everything stays in the
 save and can be read, so a later judgement can act on it. Who the player is, is asked by `RunState.Player`, never by who stands in the hero's place.
 
+**What an old soul brings along** (owner, 2027-01-02): **what was learned goes along, and what belongs to the body stays.** So a part of the experience, and some of the actions and passives that
+were learned; nothing that is bound to a species. It was paid for in the life before, so it does not come out of thin air, and it makes the next life begin faster, no more.
+
+| Goes along | Stays |
+|---|---|
+| A part of the experience, to be spent anew on the new body | The body: species, traits, stars, what fusion gave |
+| Actions and nodes that were learned and are bound to no species. They sleep until the new body has the scores they ask for | Actions, nodes and trees of the old species |
+| What is known: creatures, recipes, who was met (the lead's addition) | Gear, goods, people, pacts |
+
+Open, and not to be invented: how much goes along, and whether a soul has room for everything. That is for the cultivation system to answer; until then both are one number in the pack. Who is reborn at all
+is the story engine's judgement. *Ready for it since V1 of [depth](depth.md):* `Person.Paid` keeps the nodes somebody has paid for apart from those that are open, and a node in it opens for nothing once its scores are there.
+
 The old contract `propose_defeat_outcome` in `gk-core/src/FusionRpg.Contracts` (`MapBridgeContracts.cs`, `StoryToolContracts.cs`) knows `respawn_hero`,
 `suspend_map` and `end_session`. None of them says "a new world with the old soul"; that is owed with the rest.
 

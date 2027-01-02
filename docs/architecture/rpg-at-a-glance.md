@@ -124,6 +124,6 @@ The old engine shows what happens otherwise: of 1,680 planned nodes 560 were bou
 | Nobody is a healer | Skills, gear and a tree for it. The mechanisms were decided: healing as a number of its own, whole sides as a target, a status that stops it | V5, as a path and not as a thirteenth aptitude |
 | 24 afflictions carry names of another game | Names and a sentence each | V4; the five ways of spreading stay as the difference |
 | Almost every price is a hunt | Mostly content: prices are data. One mechanism is owed: activities besides fights that pay experience (Debt 4), and persons to learn from | V10, and a source for each skill and node that fits what it is about |
-| What the old soul brings along | **A rule, and only the owner can give it** | - |
+| What the old soul brings along | **Answered by the owner, 2027-01-02:** what was learned goes along, what belongs to the body stays | [legion-debt](../wip/legion-debt.md), where the player's death is |
 
 **What good content is here.** A record earns its place by changing what one does, by making two columns of section 4 meet, or by being the answer to something. One that only makes a number larger is not written.
