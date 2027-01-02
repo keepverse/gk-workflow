@@ -1,4 +1,4 @@
-# Debt: combat depth, and one engine that resolves a fight
+# Debt: combat depth, one engine that resolves a fight, and talents that cut both ways
 
 Owner's record, 2027-01-01. **Not part of the play loop.** Whoever takes it starts after the loop is
 finished. Delete this file when the debt is paid.
@@ -82,12 +82,26 @@ Do not copy its faults:
 Documents worth reading: `resource-hub-ssot.md`, `combat-damage-ssot.md`, `status-ssot.md`, `element-hub-ssot.md`,
 `effect-funnel.md`, `shield-system-spec.md`, all in `docs/architecture`.
 
+## Debt 3: a talent with two sides
+
+Owner, 2027-01-02. A species is what one is born with. It is free, and **the player may choose any at creation, because this is
+role play**: some are far stronger today (a Fenner over a Bowman), and that gap is accepted until this is paid.
+
+What is owed: every talent has its good and its bad side, as novels set it up, and **the bad side is what growing costs**.
+- People of humankind learn everything cheaply and rise fast, but do not live long.
+- A dragon is mighty at birth and comes of age slowly, for its life is immense. Raising one great dragon takes far more than
+  raising one great human, and it is far stronger in the end.
+
+So a species needs, beside its first numbers: how dear each thing is to learn for it, how fast it rises, and how long it lives.
+The gap closes when cultivation is complete; the European fantasy of today has no way to close it, and is not bent to do so.
+
 ## Paid when (proposed)
 
 1. One engine on the actor platform resolves every hit, tick, trigger and status, and each game registers
    its own rules. The new game uses it, and no second damage path is left.
 2. Adding a damage step, trigger, effect or status changes no existing file of the engine. Parry is the test.
 3. Chains end at a stated depth, and the same seed and commands give the same events.
+4. Two species raised with the same resources end up about as strong, by different ways; measured with `tools/Balance` of gk-core.
 4. Each of the six pairs is seen working in a real fight: the defence helps, and its break beats it.
 5. Every row of the Debt 1 table is either in the game or dropped by the owner, with the reason.
 
