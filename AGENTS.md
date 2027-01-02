@@ -38,8 +38,9 @@ on its pull request. Tests in the dev loop use fixtures, not the real corpus.
    luck, rarity and the story may make anyone far too strong, a person of the world included: this is a simulated
    world that tells a story. Strong finds are held back by how rare they are, never by making them weak.
 5. **Everything that grows is paid for:** aptitudes, tree, actions and gear, each from resources, and the stronger the
-   dearer. What a species is born with is a gift and costs nothing. One number behind all resources says what each
-   is worth; it prices things and is no exchange office.
+   dearer. What a species is born with is a gift and costs nothing. **There is no common resource:** each growth
+   asks for its own things, from their own creatures and places, or nobody would have a reason to hunt any one of
+   them. One hidden number says what each is worth, to price things by; the player never sees it or pays with it.
 
 Hold a law with a type that makes the wrong code fail, not with a document or a text-matching guard.
 A change to an existing system removes more lines than it adds.
