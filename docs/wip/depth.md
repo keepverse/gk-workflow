@@ -134,8 +134,10 @@ a little. Many places with modest things, or few with splendid ones: a broad bui
   have paid for nothing are the same, whatever their level; a test holds it. A node costs goods of the creature or place it is about and is never paid for twice. A fight teaches one amount, by what fell in it.
   *Learned:* at first what a fight taught rose with the level nearly as fast as the enemy did, and a hero was level 8 after five fights. Giving nameless bodies scores made a fight
   a third slower to compute; the hub finds the gifts of a number at once now.
-  Played by itself for 15 contracts (three tales each): on Safe every fight is won and the band grows; on Even it wins 93% of the first five and 20% of the last five, for the hero learns fast, contracts follow
-  the hero's level, and the band that marches is new. To be tuned in V11, or sooner if it spoils playtests: a contract could follow what the whole band has learned.
+  *Mended the same day:* contracts followed the hero's level, the hero learns fast and the band that marches is new, so Even fell from 93% won in the first five fights to 20% in the last five.
+  A contract is now written for everybody who marches: a level (the points of all of them, weighed by what each costs) and so many bodies of that level, gear counted; Safe, Even and Bold bring 40, 60 and 80% of it.
+  Played by itself, four tales of 25 fights each, Even wins 90, 100, 85, 80 and 95% in its five stretches, and the band grows from 5 to 21 bodies. Safe and Bold are not measured since.
+  *Learned:* a strong band of a low level asked for more kinds of enemies than that level has, and the board was drawn for ever; no contract asks for more kinds than may stand together now, and a test holds it.
   *Left:* learning a skill is still free once its scores are there (V5). The tree keeps its five arms, moved to five of the twelve (V8). Made and bartered gear still takes the hero's level (V6).
 
 **V4 is done when** an element nobody thought of today, with its resistance, its matchups, its status and its ground, comes into the game by records alone: the diff shows the pack and no code.
