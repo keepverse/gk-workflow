@@ -95,6 +95,15 @@ What is owed: every talent has its good and its bad side, as novels set it up, a
 So a species needs, beside its first numbers: how dear each thing is to learn for it, how fast it rises, and how long it lives.
 The gap closes when cultivation is complete; the European fantasy of today has no way to close it, and is not bent to do so.
 
+## Debt 4: experience from everything one does
+
+Owner, 2027-01-02. Experience is the price of aptitudes: each further point costs more than the one before, in equal steps, as in
+the Souls games. Aptitudes have **no highest value and are not bound by level**; a level only sums up how much was put in, and how
+strong somebody is shows in where it went.
+
+What is owed: today only fights give experience. **Every activity should**, as in World of Warcraft: finding a place, a quest, a
+craft, a trade, a talk, whatever comes later. Each new activity names what it gives, and `tools/Balance` prices it in effort.
+
 ## Paid when (proposed)
 
 1. One engine on the actor platform resolves every hit, tick, trigger and status, and each game registers
