@@ -203,8 +203,7 @@ carrying in the fight, packs on the ground, saving, the rule that empty never st
 
 | Left of B1 | Where |
 |---|---|
-| Promised goods, the three days of a contract, what gear made of parts fetches | Branch `promises` |
-| The board can be drawn anew for nothing by taking a contract and leaving at once | It costs three days; with food it costs food: B2 |
+| The board can be drawn anew by taking a contract and leaving at once | It costs three days of food now. Look again when somebody plays with little of it |
 | A thief does not weigh what it gives up: five unhurt Bowmen left a fight for a jar of oil | `Minds`, when V2 of [depth.md](depth.md) gives `Battle` back |
 | A band that has grown by many bodies meets a full back less often (37% of third fights, 66% for a small one) | Foes may only be Light. Look again with food and water on the backs |
 | Near-identical spare gear piles up with long texts: the dullest point | Show only what differs from what is worn; give it away at the pick. B4, or sooner if it is cheap |
@@ -213,10 +212,12 @@ carrying in the fight, packs on the ground, saving, the rule that empty never st
 
 | Piece | Done when |
 |---|---|
-| 1. **Pools, nights, food, water** (branch `pools`). Six pools as records; `most`, `back`, `inFight` by family with the pool in `for`; low and empty as statuses. Every night, wherever it is spent, the band eats and drinks from its packs and gains back; marching under a load tires. Days of food, days of water and how fresh are always in sight | A seventh pool is a record. Ten nights at once are ten nights one by one. 1,000 seeds of careless bands: weak, never stuck. Food and water take a fifth to a third of a careful band's back |
-| 2. **Places and roads.** One page of the land for each place; the road between three of them, in days, with its ground, water or none, and what one will have left on arrival, from the real rules on a copy. Worn out, one goes only towards the nearest place that helps | Two bands, one road: one arrives, the other has to turn back |
-| 3. Screens for both: the three numbers, the road | A player reads them in ten seconds |
+| 1. **Pools, nights, food, water: done**, on `main` 2027-01-02. Six pools as records; low and empty as statuses; every night the band eats and drinks from its packs and gains back, and marching under a load tires | A seventh pool is a record, by test. Over six seasons of 30 contracts a careful band has 6.3 days of food and gives 31% of its backs to food and water; a careless one goes into 12% of its fights with somebody tired. 1,000 seeds of bands that lose every fight: no order refused |
+| 2. **Places and roads** (branch `roads`). One page of the land for each place; the road between three of them, in days, with its ground, water or none, and what one will have left on arrival, from the real rules on a copy. Worn out, one goes only towards the nearest place that helps | Two bands, one road: one arrives, the other has to turn back |
+| 3. Screens for both: the three numbers (branch `stores`), then the road | A player reads them in ten seconds |
 | 4. **Stamina in a fight**, after V2 of depth.md, by the old rules: the basic blow costs too; a cost is set against what comes back; a turn spent catching one's breath gives much | A fight won by resting at the right moment |
+
+What the first piece showed: **a band that wins hardly feels hunger**, for every contract brings food home. It bites on the land, after defeats, and on a road; so the road is what gives food its meaning. Should it not do so there, contracts bring less.
 
 ## 11. Evidence that closes the goal
 
