@@ -47,7 +47,7 @@ Each table ends with what its reader did not read; look there before saying some
 | **V3 Hold the line** | raise a guard, draw the enemy onto it, and let someone fragile strike from behind | Pools as legal costs; poise in three parts, guard as a stance, riposte; answers that cost poise; taunt as a number; shields in layers, apart from health; reflection; being down and getting up | combat 4, 7, 10; actions E, J; growth C |
 | **V4 Elements and afflictions** | choose whom to face by what they are made of, and cripple instead of kill | Six elements, bodies with up to two, the ring; weighted blows; resistance of the bearer in strength and duration; families of statuses; the 24; spirit as their pool; nerve | combat 3, 5; growth I; actions L |
 | **V5 Skills that grow** | learn a skill, raise it through ten rungs, and have it become another kind of thing | A skill as a list of effects with receivers and conditions; ten rungs that buy structure; learning and raising for that skill's own things; skills that read and spend a state; several hits, channelling, whole sides; healing as its own number; then the **twelve auras** | actions A, B, C, D, F, G, H, I, K, M, N, O, P |
-| **V6 Loot** | find two of the same thing and care which one is better | Values that roll; prefix and suffix; ten rungs that overlap; unique as a kind and not a rung; the fifteen places, two hands; **who has which places, and what wearing costs** (below); sets by number of pieces; carried charms; what is used up, and the belt; finds for somebody else | items 1, 2, 3, 4, 5, 7, 10, 12, 13, 14 |
+| **V6 Loot** | find two of the same thing and care which one is better | Values that roll; prefix and suffix; ten rungs that overlap; unique as a kind and not a rung; the fifteen places, two hands; **who has which places, and what wearing costs** (*Places for gear*); sets by number of pieces; carried charms; what is used up, and the belt; finds for somebody else | items 1, 2, 3, 4, 5, 7, 10, 12, 13, 14 |
 | **V7** | | **Left this plan** (owner, 2027-01-02): the smith is a plan of its own, see [debt.md](debt.md) | items 6, 8, 9, 11 |
 | **V8 Trees** | grow a way of fighting nobody else has | A tree for each aptitude with offence and defence in ten tiers; the dearer the more one owns, a sister's credit; deepening without end; trees of elements and statuses opened by use; a tree for each species; all paid with their own things | tree 1, 2, 3, 4, 5 |
 | **V9 A worthy enemy** | recognise whom they face, place their people, and be answered | Named enemy builds; an enemy that studies and answers what it saw; bosses in phases; temper and steadiness of minds; placing before the fight; shooting as in Heroes III; building in a fight; formations; war machines and creatures on two hexes (from legion.md); ten difficulties | growth J, M; actions Q, R; combat 9; tree 6, 7 |
@@ -92,16 +92,41 @@ About fifty with what the land, the legion and the band add. Gone with the level
 
 V2 turns the channels of a blow into these families and lets a blow have parts. V4 brings the roots, the mixes, the relations and the elements of bodies, and takes the last names of elements out of the code.
 
-## Owed by V6: who has which places, and what wearing costs
+## Places for gear, and what wearing costs (V6)
 
-The owner, 2027-01-02: places for gear are limited **by species and by scores**; the old design had fifteen of them, and wearing something **costs**. The mechanism was never clear, so this is designed and shown
-to the owner before V6 is built. What the old documents do give (rows in [items](old-decisions/items.md)):
-- Fifteen places, each a job with a share of a body's gear (1, 2). The **body** decides what fits and not the side (8); who is between two frames has twelve places and wins by mixing (9).
-- A gate for places that stands open until something opens or closes it (4). It once read levels; a level gives nothing now, so scores take its place.
-- The cost of wearing: strong items demand a build, as points or as a share of them (97); they reserve a part of a pool, or ask for upkeep while they work, and sleep when it is not paid (99, 100). Gear cannot
-  fulfil its own demand (98). Now and then something strong asks nothing (101), and a set asks one thing and not four (102).
+Decided by the owner, 2027-01-02: **scores open places**, **one budget for the whole body**, and **places are universal**, called by each kind of body in its own way. The rest is the lead's, built on the old fifteen
+(rows 1 to 9 and 97 to 102 of [items](old-decisions/items.md)).
 
-Open: whether scores open places, or limit how much may be worn in them; whether that is one budget for the body or one for each place; what a beast wears where a man has hands. Any species may still be a hero.
+**1. Only what one put in oneself opens anything.** Born and bought points count; what gear, auras and blessings add never does, neither for a place nor for the demand of an item nor for the budget. In other games a ring gives
+the strength for the armour, and then the ring comes off: here it never counted, so taking something off can close nothing. The one way to lose points is to begin anew; then a place closes, and what is in it **sleeps** until the
+points are there again. Nothing is ever thrown off a body. It is the rule the trees have too (D12).
+
+**2. Places.** Five are open from birth; the others ask for one of two aptitudes, so two people open different ones. Six points open the first kind, more the rarer ones; the numbers stand in the pack.
+
+| | Place | Its job | Opened by | Humanoid | Beast | Dragonkind |
+|---|---|---|---|---|---|---|
+| 1 | Main arm | the blow | birth | weapon in hand | tusk or horn caps, claw blades | fang and claw sheaths |
+| 2 | Core | armour, health | birth | breastplate, coat | barding | belly scales |
+| 3 | Head | not being stopped | birth | helmet | face plate | horn crown |
+| 4 | Feet | moving, standing firm | birth | boots | iron shoes | hind claws |
+| 5 | Great jewel | what one is about | birth | amulet | collar | breast gem |
+| 6 | Second arm | shield, or a second blow | Bulwark, Might | shield, off hand | flank plate | wing blades |
+| 7 | Ward | the shield that is not health | Vigor, Fortitude | pauldrons | neck and mane plates | back scales |
+| 8 | Hands | how often, how sharp | Ferocity, Precision | gloves | foreleg wraps | fore claws |
+| 9 | Mantle | elements | Composure, Agility | cloak | caparison | wing cover |
+| 10 | Girdle | pools, and loops for what is used up | Focus, Vigor | belt | girth | tail girdle |
+| 11 | Senses | hitting, seeing | Precision, Pierce | lens, mask | blinkers, ear caps | eye stones |
+| 12 | Infusion | what a blow leaves behind | Ferocity, Onslaught | oil, runes on the weapon | venom ring on the fangs | breath stone |
+| 13 | Retinue | those one leads | Retribution, Composure | horn, banner | bell | chain of office |
+| 14, 15 | Small jewels | fine tuning | any at 20, any at 40 | rings | ear and tail rings | horn rings |
+
+- **Frames** are records: a name for each place, and which places a body of that frame does not have. Three to begin with; *rooted* (plants) and *bodiless* (spirits) come when a species needs them. A species names its frame.
+- An item says for which frames it is made. Jewels, infusions and banners fit all; a breastplate fits no gryphon and barding no cleric. What does the same job has the same budget and the same affixes on every frame, so no frame is the better one.
+- A weapon for two hands takes the main and the second arm, and is worth both.
+
+**3. What wearing costs.** One number for the whole body, *what one can bear*, and every worn thing takes a part of it: the more the bigger its place and the rarer it is. A species brings a base, and every point of every aptitude adds
+a little. Many places with modest things, or few with splendid ones: a broad build opens much and a narrow one fills little richly. What does not fit any more cannot be put on; if the number falls, the last thing put on sleeps first.
+- Something splendid may also keep a part of a pool, or ask for upkeep while it works, and sleeps when it is not paid (99, 100). Now and then a find asks nothing at all (101).
 
 ## Where it stands
 
