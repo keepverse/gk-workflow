@@ -25,18 +25,23 @@ more giver to `control`. Keep its law: a stage may not slow its own cure.
 
 Only a commander can become a hero, and nobody has an idea yet how. Until then the player has one hero and a legion split off has commanders only.
 
-## Owed: defeat mode
+## Owed: what follows when the player dies
 
-When the hero dies, the game enters defeat, and the story engine (Marinara) judges how the story goes on. It is **not wired now** (owner, 2027-01-01).
+Owner, 2027-01-02: **heroes are many, the player is one.** When a hero or a commander dies, one goes on; their place is empty and their grave is a grave
+like any other. Only when the player's own character dies does the tale stop. What then follows is for the story engine (Marinara) to judge, and it is one of three:
+- **born anew** into a new world, with the old soul;
+- **rescued**, and the tale goes on;
+- **dead for good.**
 
-The contract exists in the old code: `propose_defeat_outcome` in `gk-core/src/FusionRpg.Contracts` (`MapBridgeContracts.cs`, `StoryToolContracts.cs`),
-where the story engine proposes one of `respawn_hero`, `suspend_map` or `end_session` for a defeat event, and the game decides if it may.
+Keepverse builds none of the three now, for each belongs to the story. Until the engine is wired the tale waits (`RunState.Over`): everything stays in the
+save and can be read, so a later judgement can act on it. Who the player is, is asked by `RunState.Player`, never by who stands in the hero's place.
 
-Until then, by the lead's choice and until the owner or the story engine decides: the hero follows the rule of every unique actor, a wound left to the end
-kills, and the tale stops there. All of it stays in the save and can still be read. It is one switch (`RunState.Over`, set in `WoundPart.Dies`), so that
-another answer, such as going on with the commanders, can still act on such a tale.
+The old contract `propose_defeat_outcome` in `gk-core/src/FusionRpg.Contracts` (`MapBridgeContracts.cs`, `StoryToolContracts.cs`) knows `respawn_hero`,
+`suspend_map` and `end_session`. None of them says "a new world with the old soul"; that is owed with the rest.
 
-**Paid when** a hero dies in the new game, the story engine is asked once, and its answer happens in the game or is refused with a reason.
+**How a commander becomes a hero** stays owed as well, and matters more with many heroes.
+
+**Paid when** the player dies in the new game, the story engine is asked once, and its answer happens in the game or is refused with a reason.
 
 ## Owed: a stack that leaves for another player
 

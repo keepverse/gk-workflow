@@ -23,8 +23,8 @@ troops a hero can hold, and of the old design (`aura-skill-ideal.md` 3.4). The o
   level 1. Joined again it goes into a stack; when it dies there, what made it unique is gone.
 - **Nothing forbidden among auras:** anyone may run one, they stack, clashing ones may weaken; a sum of plus and minus.
 - **No buff out of nothing:** none for being alone, and none for a stack because of who manages it; auras do that. An item may say what it likes. People are a burden: food, leadership, gear.
-- **Wounds in tiers for every unique actor, the hero too.** The dead stay dead. When the hero dies the game enters defeat, judged by the story
-  engine; that is a debt.
+- **Wounds in tiers for every unique actor, the hero too.** The dead stay dead. Heroes are many, the player is one: only the player's own death
+  stops a tale, and what follows is for the story engine to judge ([legion-debt.md](legion-debt.md)).
 - **How many enemies there are** is the land's business, as in VCMI: a question of resources. **Nothing falls from the sky.**
 - One turn on the map is one day, in which the player plays all their legions.
 - **No old mechanism is dropped without a reason**, and the three ladders of ten stay. Numbers live in the pack, never in code. Nothing waits for another
@@ -295,9 +295,9 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
 
 **L3 in detail**
 1. **Wounds** in three steps for everybody with a name, the hero too. A fall is two steps, ending a fight near death one; nine nights on the march (three contracts) make it worse, nights in camp make it better, souls at once. Only who is at
-   death's door dies of a fall. When the hero dies the tale ends and can still be read, until the story engine judges it (legion-debt.md).
-2. **The dead** have a grave with their name, their level and who struck them. What they wore comes home after a win; otherwise **the next captain wears it**, and beating that one brings it back.
-3. **Pacts** as in the old design: 0 to 1000, four ranks that pay a little, five tempers from the seed, six places and more at a rising price, a ritual. Whoever lost too many fights will not march.
+   death's door dies of a fall. Each rest (three nights) loses the best contract of the board to somebody else, so a wound is a choice. When the player dies the tale waits for the story engine (legion-debt.md).
+2. **The dead** have a grave with their name, their level and who struck them. What they wore comes home after a win; otherwise **the next captain wears it**, and beating that one brings it home without taking the place of a prize.
+3. **Pacts** as in the old design: 0 to 1000, four ranks that pay a little, five tempers from the seed, six places and more at a rising price. A ritual mends what defeats took and buys nothing more: trust is won by marching. Whoever lost too many fights will not march.
 4. **Deeds:** fights, those they felled, captains by name, who struck them down. Nothing depends on them; they are why one of them is not just anyone.
 5. **The patron:** somebody in camp who lends the hero part of what they strike with. Place for who is too wounded, or too dear.
 6. **Taken alive:** a seal on a captain; if they fall under it they may serve, as they were. The chance is on the page before the blow, likelier after each who got away, and drawn after the fight.
