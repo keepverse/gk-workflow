@@ -159,11 +159,11 @@ a little. Many places with modest things, or few with splendid ones: a broad bui
   The time of a round gives back (`inFight`), not the turns, and what is left goes home with them. Nobody gives their last health unless the skill is `deadly`. Focus gives thrift. No record costs anything yet: the amounts are piece 4 of nomad-band.md.
   *Left for content:* records that answer a dodge and a blow that struck home, and the first who hide.
 
-- **V3 is written** on the branch `v3`: block, reflection, a held guard with taunt, the guard of a leader, Wards in layers, getting up once, a tale begun alone, and the skills Raise Guard, Find the Gap and Help Up. It goes through its one round of tests and measures when `breath` is on `main`.
+- **V3 is on `main`** (2027-01-02): block, reflection, a held guard with taunt, the guard of a leader, Wards in layers, getting up once, a tale begun alone, and the skills Raise Guard, Find the Gap and Help Up.
   *Measured at its end* (by "auto", 100 to 120 fights a line, first and second five of ten): a band on Even 86 and 88%, the same without the guard of a leader 86 and 86%; alone on Safe 65 and 62%, on Even 38 and 57%. So V3 neither breaks nor changes who wins.
   **Hardly anybody would notice it:** in a fight of 20 blows, 3.3 are given back, 0.6 blocked, and a dodge, a blow that strikes home and the guard of a leader come once in ten fights each (`balance habits`). The aim for the guard was once or twice a fight. The last tuning
   begins here: what a point gives in each pair, and how much a leader has to lose before somebody steps in.
-- **V4 has its core** on the branch `v4`, which holds v3: six roots, mixes of them, bodies of up to two elements, strong and weak by 25%, resistance with breach, conversion, and afflictions that are borne with spirit. No element is named in the code; a test brings lava by records alone.
+- **V4 has its core** on the branch `v4`: six roots, mixes of them, bodies of up to two elements, strong and weak by 25%, resistance with breach, conversion, and afflictions that are borne with spirit. No element is named in the code; a test brings lava by records alone.
   *Left:* more afflictions of the 24, nerve, and records that use Earth, Light, Dark, conversion and resistance.
 
 **V4 is done when** an element nobody thought of today, with its resistance, its matchups, its status and its ground, comes into the game by records alone: the diff shows the pack and no code.
