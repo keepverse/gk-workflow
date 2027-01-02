@@ -12,6 +12,15 @@ when it is paid**, and its file with it. A debt that somebody takes up moves int
 | How species of one legion feel about each other, how a commander becomes a hero, what follows when the player dies, smaller mechanisms; and what is frozen until there is land to own | [legion-debt](legion-debt.md) | [legion](legion.md), the story engine, the age of land |
 | Voices that remember | [story-debt](story-debt.md) | The story engine |
 
+## Plans of their own, to be written
+
+Each is too large to be a wave of something else (owner, 2027-01-02). Nobody builds on them until there is a plan, and whoever writes it reads the old decisions first: nearly everything is decided.
+
+| Plan | What it holds | What is decided already |
+|---|---|---|
+| **The smith** | Enhancing, the three ways to change a roll, promotion, potential and wear, repair, salvage, sockets, gems and words, making by recipe, professions | [old-decisions/items](old-decisions/items.md) 6, 8, 9, 11; `architecture/gear-climb-ideal.md`, `architecture/item/ssot-enhancement.md`, `ssot-reroll.md`, `ssot-sockets.md`, `ssot-materials-crafting.md`, `architecture/species-craft-ideal.md`. **May it fail? Yes, and how is laid down:** sure while an item has potential; after that each try wears it; at nothing it is broken and still yours; only a failed repair destroys. Helpers from bosses raise the chance or take the harm, so the player chooses to gamble or to be sure |
+| **Persons** | Feelings, grudges, renown, relations, factions of persons, who knows what | It reaches into the story engine and its intelligence. [old-decisions/tree-and-rest](old-decisions/tree-and-rest.md) 8; `architecture/npc-story-events-ideal.md`; code without an owner's word in `FusionRpg.Core` `Emotion/`, `WorldSim/SocietyCore.cs`, `Knowledge/`. The split the owner set for rebirth may serve: the engine judges, the GM machine offers ranges, the game carries out ([legion-debt](legion-debt.md)) |
+
 ## The land ([keepverse-world](keepverse-world.md))
 
 Recorded 2027-01-02, with W1 to W6 on `main`.

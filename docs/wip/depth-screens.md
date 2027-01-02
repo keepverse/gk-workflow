@@ -19,7 +19,7 @@ Each feature needs a screen made for it. Pressing them into today's menu would b
 | V4 | Whom do I face with whom? | Elements of both, resistances, up to 24 statuses with strength and time left | `architecture/condition-glance-ideal.md`, `design/spec-shield-and-elements.md` |
 | V5 | Which five skills, and which one to raise? | Ten rungs and what each one changes, price, conditions; twelve auras as plus and minus | `architecture/action-skill-tiers-ideal.md`, `architecture/commander-surface-ideal.md` |
 | V6 | Is this one better, and for whom? | The item with its rolls, compared on the wearer, sets by pieces, what it asks | `architecture/item/ssot-presentation.md`, `design/spec-item-card.md`, `design/spec-equip-and-paperdoll.md` |
-| V7 | How much do I risk? | Before and after, the odds, what makes it sure, sockets and words | `design/spec-inventory-and-workshop.md`, `design/spec-sockets-and-sets.md` |
+| The smith (a plan of its own) | How much do I risk? | Before and after, the odds, what makes it sure, sockets and words | `design/spec-inventory-and-workshop.md`, `design/spec-sockets-and-sets.md` |
 | V8 | Which way do I grow? | Trees of forty nodes each, search, what opens next, what it would change | `architecture/passive-tree/` (surface), `architecture/actor-sheet-ideal.md` (Paths) |
 | V9 | How do I stand, and what are they up to? | Placing, lines of fire, what the enemy has learnt of me | `architecture/combat-ai-ideal.md` |
 | V10 | Who am I to them? | Titles, deeds, persons and how they stand to me | `architecture/achievement-title-ui-ideal.md` |
