@@ -1,6 +1,6 @@
 # The legion: who marches, who manages them, and how they are won
 
-Written 2027-01-01, rewritten after six audits and again after each wave. **One actor is on `main`; L1 is built and waits for its screen and its playtest.** Delete this file when the goal is met. Only the
+Written 2027-01-01, rewritten after six audits and again after each wave. **One actor and L1 are on `main`; L2 runs on branch `altar`.** Delete this file when the goal is met. Only the
 next wave is planned in detail. It takes in the summoning goal. Beside it: [legion-sources.md](legion-sources.md), where each old mechanism and each
 piece of old code goes (**read it before building**), and [legion-debt.md](legion-debt.md), what is owed or frozen.
 
@@ -268,23 +268,32 @@ long, W1 goes first and brings the healing rule with it, for it needs nothing el
 
 - **One actor** (on `main`). A species is one record for everybody. One growth for all bodies and all gear; numbers, not levels, make an enemy strong. A captain is a built person: level, points by its
   species' share, nodes, skills, one item it chose, a trait, and its men. Nobody strikes before the other side has had an order. The announced blow counts what it throws you against.
-- **L1** (built, not merged). `Keepverse.Legion` plugs in as a part and names no attribute and no species. Ids for stacks, `Build.Known` for what a system knows of an actor, `IGamePart.Heard` for
+- **L1** (on `main`). `Keepverse.Legion` plugs in as a part and names no attribute and no species. Ids for stacks, `Build.Known` for what a system knows of an actor, `IGamePart.Heard` for
   whoever keeps something by stack. Losses last. Of the beaten, 40% lay down their arms and ask to come along. **A contract is written for a warband of the worth that marches**, so small and large
   legions find an even fight by one formula; what lives on the land is never fitted to who comes (map plan). Splitting and joining keep every body over 2,400 random orders.
 - Measured: leading two to sixteen times too many wins no more often against the same enemy (56% falls to 31-50%) and loses 2.5 to 20 times as much (`GreedBalanceTests`).
 - A level 9 hero with Might 1 was offered 10 Lancers, could lead one, and seven walked off after the fight. Overreach comes by itself at about the 15th contract.
 
+- An auditor on screen said before the fight who would not obey and why, and cured a disobedient legion of 110 by the order of its stacks alone. What was missing: why the hero fell
+  in one volley, where the dead are told after a lost fight, and who an announced line is meant for when seven enemies plan at once.
+- **A person beside large stacks dies in one blow.** With 60 bodies on a side the hero fell in 58 to 83% of fights and 2.8 of 4 commanders did. So two channels were added: `crowd`, how many bodies can get at
+  each of one's own (5), and `sweep`, how many bodies of a stack one body strikes at once (1; a dragon 6). Then the hero falls in about one fight in four and 0.9 of 4 commanders.
+- Two who answer every blow answered each other until one was dead. An answer is never answered now.
+- A gift of "one more body" gave a body to each half of a split stack, and a second dragon. What is lent is a percent of the stack.
+- Four commanders bare or fully built, the same fights: 50% won against 100%, and 40 damage of theirs against 1126.
+
 **L2 in detail**
 1. **People.** A person is one record: id, name, species, experience, scores, nodes, gear, rarity, traits, shining, lock, where they came from. The hero is the first of them. Every command about gear, points
    and nodes says whom it is for; one sheet serves everybody. A step for old saves.
-2. **Commanders stand.** Four hexes behind the front; `Fight.Setup` takes anyone with a place. Who leads which stack is the legion's state. A commander leads two and pays for them first; its gifts for
+2. **Commanders stand.** A contract counts them in the worth that marches, and for every two of them one more captain waits. Four hexes behind the front; `Fight.Setup` takes anyone with a place. Who leads which stack is the legion's state. A commander leads two and pays for them first; its gifts for
    troops reach only those. Whoever falls is back after two fights, until L3 brings wounds.
 3. **Souls.** The price of every enemy who fell, also in a lost fight. Every gain names its source.
 4. **The altar**, in `Keepverse.Roster`, with the old roller moved there once for both engines, pool and tuning handed in. **Call a person:** ten rarities, both sure calls and their counters, ten at
    once with a floor, a rite that leans to one element and turns with the boards, one to three traits, one in 64 shining. **Call bodies:** of any kind whose souls you have taken, at a shown price,
    without dice; they refill a stack or found one.
 5. **Promotion:** one body becomes a person at level 1, for souls.
-6. **Species over the rungs:** four Chaff, several Cultivated, two Heirloom, one Sunwoven. The Mighty Dragon comes here: 1000 Might each, and the first thing worth overreaching for.
+6. **Species over the rungs:** four Chaff, several Cultivated, two Heirloom, one Sunwoven. The Mighty Dragon comes here: 1000 Might each, and the first thing worth overreaching for. It stands in one contract of five at most, once the
+   contract is worth more than it is.
 7. Prices fitted by whole campaigns: over 50 fights souls neither pile up nor run out.
 8. Screens: altar, people, anyone's sheet, commanders on the legion screen. Then the auditor.
 

@@ -45,7 +45,7 @@ one stub, and ran 200,000 calls: the sure Heirloom came by 25 and the longest wa
 | Code | Lines | Verdict | Why |
 |---|---|---|---|
 | `C/Battle/StackArithmetic.cs`, `StackBody.cs` | 73 | move | Pure. Pool to bodies and back; the rule of healing |
-| `C/Creatures/SummonRoller.cs`, `SummoningTuning.cs`, `SummonBannerCatalog.cs` | 386 | move | Hand in the pool and the tuning instead of static state; the rite turns with the map's day, not a real week |
+| `C/Creatures/SummonRoller.cs`, `SummoningTuning.cs`, `SummonBannerCatalog.cs` | 386 | port, done in `Keepverse.Roster/Calling.cs` | The same rule over ten rungs and any pool; the old engine keeps its copy, for its pool is the PvZ species. The rite turns with the contracts, and with days once the map has them |
 | `C/Creatures/Contracts/*` | 336 | move | Whole numbers only. Days come from the map; the character is drawn from the seed, not from a random id |
 | `C/Creatures/Fusion/StarPolicy.cs`, `FusionTuning.cs`, `FusionRoller.cs` | 369 | move | A small port in place of the PvZ species record |
 | `C/Creatures/Fusion/CreatureRecipeCatalog.cs` | 462 | move matching and reading | The generator serves 759 recipes; ten species want a handful by hand, in the same shape |
