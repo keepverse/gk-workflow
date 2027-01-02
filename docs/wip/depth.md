@@ -161,6 +161,18 @@ a little. Many places with modest things, or few with splendid ones: a broad bui
 
 **V4 is done when** an element nobody thought of today, with its resistance, its matchups, its status and its ground, comes into the game by records alone: the diff shows the pack and no code.
 
+## The guard of a leader (V3)
+
+Decided by the owner, 2027-01-02. Nobody sends the king out first: a stack that a leader leads and that stands beside them may take a blow for them. It holds for both sides, and every forecast shows it.
+
+- **When:** the blow about to land would bring what the leader lost *since their side last acted* above half of their greatest health. So whoever is whole does not die before their side can answer, be it by one strong blow, a quick enemy or a pack. Who is wounded already stands there at their own risk.
+- **Limits:** once a fight, more by gear or skills and three times at most, three rounds apart. Not by a stack that is staggered, frozen, blind or does not obey.
+- **Strength decides how much they stop, and numbers do not replace it** (owner): a leader may outgrow their guards until these are useless, and a thousand weak bodies do not stop what strikes a hero of level 300.
+  With `q` = the health of one body / the blow as it would reach that body, and `n` = the bodies that find room in the way, six at most: **they stop `min(1, n * q * q)` of the blow.** The rest reaches the leader. Levels are not asked, for a level gives nothing by itself.
+  Below a tenth nobody steps in: no body is lost for nothing and the use is kept.
+- **Five ways past it are required:** push or pull the guards away; bait the use with a lesser blow; stagger, freeze or blind them; burning and bleeding, which nobody takes for another; a precise blow, weaker, that goes past them.
+- All of it is records on the steps and moments of V2, and Take the Blow and the old Guardian become records of the same thing. The numbers are starting points, to be measured: almost nobody dies from full health in the first round, and who plays an assassin wins at most 5 points less often.
+
 ## Settled by the lead
 
 Where two decisions clash, or the newest law leaves a gap. The owner may overturn any of them.
