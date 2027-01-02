@@ -373,7 +373,7 @@ tests the fight as it will be, with several stacks and someone who may not obey.
 **If W1 is not fun, stop and change the fight** before any map is built. **If a wave grows too big, move a part to the next one, in this
 order, and drop none:** the sets, leap and pull, `beside`, the second recipe. Never late: prepared blows, leaving, saving, the reason for a refusal.
 
-**Content budget:** 5 species, 10 parts, 10 recipes, a finer step (one part, one recipe) for at most 4 of them, 14 things, 5 fortunes, 7 grounds, 5 laws, 8 rules, 3 kinds of quest, 2 recipes of land. A missing
+**Content budget:** 5 species, 10 parts, 10 recipes, a finer step (one part, one recipe) for at most 4 of them, 14 things, 5 fortunes, 8 grounds, 5 laws, 8 rules, 3 kinds of quest, 2 recipes of land. A missing
 drawing must fail, not fall back to the Spearman as it does now.
 
 ## 10. Evidence that closes the goal
@@ -403,9 +403,7 @@ drawing must fail, not fall back to the Spearman as it does now.
     3.2 is seen used by both sides.
 14. **Clean.** Everything merged and pushed, branches deleted, `git status` clean, each row of section 8 taken, or still listed as not taken yet.
 
-## 11. W0, W1 and W2 in detail
-
-Ready: the loop is on `main`. `Keepverse.World` itself touches no file of the loop.
+## 11. Where it stands
 
 **W0 is done** (2027-01-01). What later waves stand on, and where it differs from what was planned:
 - `Keepverse.Kernel`: `Grid` (a hexagon of any radius, or a page of rows that maps onto squares), `Ways`, `RandomStream` (one for both engines), `Node` and `Book`.
@@ -415,37 +413,40 @@ Ready: the loop is on `main`. `Keepverse.World` itself touches no file of the lo
 - Client: `src/board`, screens found by their folder, marks and pieces that make room by themselves instead of caps, shadows that follow the camera.
 - `?still` with `tools/play.py` (pictures) and `gk-core/scripts/play.py` (text). Auditors play in text first and use pictures for looks (owner).
 
-| W1 | Done when |
-|---|---|
-| 1. Prepared blows with shapes that keep their aim, as a field of the skill's record; a charge that meets stone | The Boars miss a player who stepped aside, and the screen showed the line |
-| 2. Leaving the field: by a creature's trait, and by the player's order | A side with nobody left on the field has lost it; those who left are alive, and parts come only from the fallen; the preview says who will leave |
-| 3. The Boar: one species record, one prepared charge, two parts, its drawing. Until there are zones, the contract's Safe, Even or Bold is the strength that sets the count | 4 against a few and 40 against many are both fair, with nothing changed but the counts. A Boar can be made a hero |
-| 4. Losses carried out of the fight | The Boars that got away are offered again on the board, exactly as many as they were. The player's dead are gone, and nothing falls from the sky (owner): **those who left the field may join**, by the old table of 3.3, from any enemy stack with no leader. The hub's number of bodies is only what a new hero starts with. Nothing caps a stack but souls, food and leadership. Healing mends the wounded body and never raises the dead (the old `StackBody.BoundHeal`, here with L1). Someone who has lost all troops can still win a Safe contract alone |
-| 5. One item from each part, giving a rule; never dropped by contracts | The fight with it is different |
-| 6. The chronicle in the save | A fight reads back right from its facts alone, as in evidence 11 |
-| 7. Wild legions in **the compendium**, the book about them, which also leads to them and keeps what was won: one for each of Safe, Even and Bold | Three auditors, as in evidence 1, on a tree with the legion's new growth |
-
-**W1 is through its gate** (2027-01-01), in the order the last paragraph of section 9 allows: before legion L1. Three auditors fought the Boars 14 times in
-text; each one's third plan differs from the first and names the fact that changed it. Of task 4 the player's own losses and who may join come with L1, by
-`IGamePart.Heard`. W4 puts the same wild legions on the land, and the compendium stays. What the playtests changed:
+**W1 is done** (2027-01-01), before legion L1. Three auditors fought the Boars 14 times in text; each one's third plan differs from the first and names the
+fact that changed it. What the playtests changed:
 - A charge strikes friends in its way too, a spear strikes it first, and it takes a run-up. It is paid for when it is prepared, so whoever does not step aside is
   bitten as well. Nobody walks into a friend's charge; pushing them there is the player's art.
 - At whom a creature will lower its head is its own thought until it does. The forecast used to answer for every hex, and players tried 20 places a turn without
   ever feeling in danger.
 - How a body falls decides its part (whole or split, whole or bled), and each thing made is the tool for the finer part (3.5).
-- Seen by all: charges hurt the slow, and today's warband has few of them. The fight is measured again when L1 brings several stacks.
 
-New records of W1 name none of the five attributes, because legion.md replaces them with twelve.
+**W2 is done** (2027-01-01). Three ways to keep a changing land were weighed: replaying every command (any new rule breaks old saves), each system keeping its own
+(nobody knows who changed what), and a closed set of changes through one door, which was taken: laws, rules and players say what they want in the same few words.
+Of 1,000 seeds 99.7% are forged at the first try and all within five; ten days at once equal ten times one in all of them. An auditor with only the mouse played 17
+days from a new save, lay in ambush at the pond, made two things and beat nine Boars with them: "good, and worth playing". One press used to spend the whole day, and
+somebody who had gone was not told of; both changed in W3.
 
-| W2 | State |
+**W3 is done** (2027-01-02). Deeds come from the tags and shapes of the skills a legion has now. One gate, three builds: smashed it is brush, burnt it is ash on two
+hexes, cleared it is open, and so it stays after a reload. The same herd before and after its thicket burnt is another fight: a loss became a win, and a win a loss.
+An eighth ground was needed, **bramble**, for gates that grow; the budget of section 9 is 8 grounds now. A hex has one card that says what each deed would make of it,
+what it costs, what may catch fire tonight, and why a deed cannot be done; a ring of buttons and a bar of verbs were weighed and had no room for the reasons.
+
+**W4 and the rules of W5 are written and played in text, not merged.** A playtest of 46 days: tracks were called the best system of the game, guesses at where a
+herd would be were right 5 times in 11, and the star left as bait gave the best fight. What it changed:
+- Whole herds joined for nothing and emptied the land. Now each asks for souls, by its mood, and has to be walked up to; who is much weaker runs more often.
+- Harm is foretold four days ahead instead of two, everybody hears how it ended, and whoever clears the place sees at once that it is turned away.
+- After three days without any creature, somebody on the road tells of the nearest. A promise kept in time counts when it is told late.
+- A fortune draws those who like it from nine hexes off, so it is bait. The rolls know nothing of any fight.
+- The compendium makes no fights any more. It is written by going out: who was seen, where they are, and how they live once they were watched on three days.
+
+| W4, next | Done when |
 |---|---|
-| 1. `Keepverse.World`: a page, the changes on top, one door with a hand and a cause; systems join by `IWorldPart` (orders, evening, night, morning) | Done. Three directions were weighed: replaying every command (any new rule breaks old saves), each system keeping its own (nobody knows who changed what), and a closed set of changes through one door, which was taken: laws, rules and players say what they want in the same few words |
-| 2. Days: effort, ways that go on each evening, falling back, a command done once | Done, with the laws of section 6 as tests |
-| 3. Sight, creeping, memory, hearsay; a preview is the order itself on a copy of what is believed | Done; a test turns everything unseen to stone and gets the same previews |
-| 4. The forge, in nine passes | Done: of 1,000 seeds 92 in 100 pass the first time, all within five, 23 s |
-| 5. The land in the game (`LandPart`): a fight on the hexes around those who were met, turned to where the player came from; goods, chronicle | Done, played in text |
-| 6. The `map` screen and the way to it from camp | In work |
-| 7. An auditor plays the whole round on the screen; the dullest point is fixed | - |
+| 1. The screen for tracks, moods, how far a legion is noticed, who would come along and for what, the sky, what is foretold, fortunes | The 46 days could have been played by mouse |
+| 2. Pages for what people ask, for the chronicle, and the book of creatures as it is now | Somebody tells three outings from the chronicle alone |
+| 3. Drawings: Ash Hart, Moon Cap, Fallen Star, four parts, six things made | Nothing falls back to another drawing |
+| 4. The Mire Lurker and concealment | After the nomad band's change to `Battle` is in |
+| 5. An auditor with only the mouse plays W3 and W4; the dullest point is fixed | - |
 
 ## 12. Risks
 
