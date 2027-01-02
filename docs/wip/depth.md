@@ -90,7 +90,7 @@ About fifty with what the land, the legion and the band add. Gone with the level
 | Two that treat each other in a way of their own | One row that stands above the rule, as water on lava |
 | Its own character | The status it brings and what it does to the ground, never a number of its own |
 
-V2 turns the channels of a blow into these families and lets a blow have parts. V4 brings the roots, the mixes, the relations and the elements of bodies, and takes the last names of elements out of the code.
+V2 brought the families of its three pairs. V4 lets a blow have parts, for only a mixed element needs them, and brings resistance, the roots, the mixes, the relations and the elements of bodies, and takes the last names of elements out of the code.
 
 ## Places for gear, and what wearing costs (V6)
 
@@ -153,7 +153,9 @@ a little. Many places with modest things, or few with splendid ones: a broad bui
   against Composure); armour and piercing. Armour divides now and is measured by the blow it meets, so it keeps its worth at every level. Whoever evades or strikes home can answer that, which no record does yet.
   *Nobody sees a roll beforehand:* previews, forecasts and the minds of both sides think with what it comes to on the whole, and a preview says what may happen, how likely, and whether it is sure.
   With both, Safe is won in 100 and 95%, Even in 80 and 65% of the first and second five fights (20 fights for each number, so it swings).
-  *Left:* the families of numbers and the parts of a blow, the cost row, the view of each side; then records that answer a dodge and a blow that struck home.
+  *What each side knows:* who hides is in no page, aim, order, forecast, event or thought of the other side, and the fight is not over while they are there. Whoever walks into them stops and has found them. Hiding is a status with the tag `Hidden`, and a
+  status can name the moments that end it (`endsAt`: it acts, is touched, is found, somebody comes to stand beside it, its ground turns). Both sides are blind alike. No record of the pack hides yet: the Mire Lurker may come.
+  *Left:* the cost row, as soon as the pools of nomad-band.md are on `main`, and with it the next version of a save, which starts an open fight again; then records that answer a dodge and a blow that struck home.
 
 **V4 is done when** an element nobody thought of today, with its resistance, its matchups, its status and its ground, comes into the game by records alone: the diff shows the pack and no code.
 
