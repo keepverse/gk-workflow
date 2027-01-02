@@ -163,8 +163,9 @@ a little. Many places with modest things, or few with splendid ones: a broad bui
   *Measured at its end* (by "auto", 100 to 120 fights a line, first and second five of ten): a band on Even 86 and 88%, the same without the guard of a leader 86 and 86%; alone on Safe 65 and 62%, on Even 38 and 57%. So V3 neither breaks nor changes who wins.
   **Hardly anybody would notice it:** in a fight of 20 blows, 3.3 are given back, 0.6 blocked, and a dodge, a blow that strikes home and the guard of a leader come once in ten fights each (`balance habits`). The aim for the guard was once or twice a fight. The last tuning
   begins here: what a point gives in each pair, and how much a leader has to lose before somebody steps in.
-- **V4 has its core** on the branch `v4`: six roots, mixes of them, bodies of up to two elements, strong and weak by 25%, resistance with breach, conversion, and afflictions that are borne with spirit. No element is named in the code; a test brings lava by records alone.
-  *Left:* more afflictions of the 24, nerve, and records that use Earth, Light, Dark, conversion and resistance.
+- **V4 is on `main`** (2027-01-02): six roots, mixes of them, bodies of up to two elements, strong and weak by 25%, resistance with breach, conversion, and afflictions that are borne with spirit. No element is named in the code; a test brings lava by records alone.
+  In the pack: Poison (earth and dark) and Lava (fire and earth), Mired, Dazzled, Gloom and Poisoned, four skills, resistance and conversion on gear, and answers to a dodge and to a blow that strikes home.
+  *Left for V11:* more of the 24 afflictions, and things that spread. Nerve goes to the plan of persons, for it is how somebody feels.
 
 **V4 is done when** an element nobody thought of today, with its resistance, its matchups, its status and its ground, comes into the game by records alone: the diff shows the pack and no code.
 
