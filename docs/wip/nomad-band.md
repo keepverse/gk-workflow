@@ -1,6 +1,6 @@
 # The nomad band: logistics, what it burns, and trade
 
-Written 2027-01-01, rewritten the same day after the rules were measured on a throwaway model and audited. Nothing of it is built. Delete this file when the
+Written 2027-01-01, rewritten after the rules were measured and audited, and again after B1. **B1 is on `main` since 2027-01-02, and its auditor was not content**: section 10. Delete this file when the
 goal is met. Only the next wave is planned in detail; after each wave, play it and rewrite the rest. Where this file and [legion.md](legion.md)
 differ, legion.md is right.
 
@@ -76,26 +76,25 @@ people need food and water. Who you bring decides where you can go.
   holds most of it, everyone up to Light before anyone goes on to Laden; a stack that has something the next level takes away, such as wings or a run-up, comes last. What the
   player moved by hand stays there. Same band and goods, same packs.
 
-**The price is a table in the pack, written like a status.** Four levels, set by the larger share of load and slots in use:
+**The price is a table in the pack, written like a status** (`band.json`). Three levels, set by the larger share of load and slots in use:
 
 | Level | Up to | On the road | In a fight |
 |---|---|---|---|
 | Light | 50% | may slip past those who roam there | nothing |
-| Laden | 80% | a tenth slower | speed 4 less |
-| Heavy | 100% | a third slower, tires nearly twice as fast | speed 8 less, a fifth less harm, no run-up, and **what flies cannot fly** |
-| Overloaded | over | crawls | the same, and half the harm |
+| Laden | 80% | a tenth slower | speed 4 less, a tenth less harm |
+| Heavy | 100% | a third slower, tires nearly twice as fast | speed 8 less, three tenths less harm, no run-up, and **what flies cannot fly** |
 
-- **Nobody can be loaded past 100% by choice.** Overloaded only happens to a stack that lost bodies or went hungry. Without this, all goods go on one body and the price is gone.
-- **The level is set when a fight begins** and changes only when a pack is put down. Bodies that fall in it do not make the living heavier before it is over.
-- Heavy takes no movement: a Swordsman has two hexes, and with one could not enter water.
+- **Nobody is ever over 100%.** What does not fit lies on the ground until the next fight begins, and the player chooses. Without this, all goods go on one body and the price is gone.
+- **Who marches carries**, the hero and the commanders too. A legion that was split off carries nothing, so goods cannot be hidden there.
+- **The level is set when a fight begins** and changes only when a pack is put down.
 
-**Packs on the back or on the ground.** Before a fight the player chooses, for all or for one stack; in it, putting a pack down costs the stack its turn.
-- A pack on the ground lies on that hex. **An enemy that ends its turn on it spoils half of each good there.** After a win what is left is picked up; after a defeat what lies on the
-  ground is lost, and what is on a back goes home with it. So it is a wager: a light band wins far more often and risks the pack, and how much that is worth depends on the pack.
-- Packs must be guarded, and they are **bait**: a species' mind says how much it wants them. A Boar comes for the meat, into the line you chose.
+**Packs on the back or on the ground.** Before a fight the player chooses, for all or for one; in it, putting a pack down costs the turn.
+- A pack on the ground lies on that hex. An enemy that ends its turn on it spoils three quarters of each good. After a win what is left is picked up; after a defeat what lies on the
+  ground is lost, and what is on a living back goes home with it. **This was not enough** (section 10): in a fight that is won nobody gets at the packs, so putting all of them down is always right.
+  An enemy is to carry a pack off instead.
+- Packs are **bait**: a species' mind says how much it wants them (`packs`). Boars and Gryphons most.
 - A stack that falls leaves its pack where it stood. One that leaves the field, or leaves the legion for good, takes its pack with it.
-- **The other side carries too.** What can be won is on their backs, seen before the fight. Foes are never more than Laden, and what they carry counts in the
-  strength of a contract; or the richest enemy would be the easiest.
+- **The other side carries too.** What can be won is on their backs, seen before the fight. Foes are Light, or the richest enemy would be the easiest. Creatures carry nothing but their own parts.
 
 **Two laws, checked when content loads:** a level of burden may not change `load`, `slots`, `heft` or `fits`, and an empty pool may not
 slow its own return or the finding of food. Otherwise heavy makes weak and weak makes heavy, without end.
@@ -165,10 +164,9 @@ band, who leads whom, and how they grow. What several need is built once, by who
 |---|---|---|
 | Legions and stacks | `Keepverse.Legion` gives a stack a lasting id; packs and pools are kept here by that id. Split: the new part takes its share by bodies. Joined: packs add up, and food of two ages stays two lots, the older eaten first. Legion tells when either happens | legion.md, L1 |
 | The clock | One turn is one day, and in it the player plays all their legions, in any order, until they end the day (map plan 4.1). On the road the same | First to arrive |
-| Commands, pages, channels, contributors and tags that register themselves | `IActorPart` and `IGamePart`, on `main` since W0; what a part keeps in a save is in `RunState.Kept` | Map plan, done |
-| A tab on the Legion screen | The seam comes with L1; the tab Burden is here | Split |
+| Commands, pages, channels, contributors and tags that register themselves | `IActorPart` and `IGamePart`; what a part keeps in a save is in `RunState.Kept`, what it knows of an actor in `Build.Known`. All parts are joined in `Keepverse.Server/WholeGame.cs` | Done |
 | A good | `id`, `name`, `text`, `only`, and for a part `from`, its species: whoever needs the good writes these. `weight`, `perSlot`, `worth`, `tags`, `keeps`, `feeds`: here. One unit is what one fallen body gives | Split, agreed |
-| What a land gives | `Keepverse.World` declares a port, "this legion is given these", and gets back what it took; the host joins it to the packing here. What is left lies on the hex | Port there, answer here |
+| What a land gives | All goods come in through `RunState.Carrying`; after any command `IGamePart.Tidied` packs them, and what does not fit lies on the ground of the camp. What only the land gives is listed in `band.json`, `found` | World gives, packed here |
 | A wild land on the road | It opens one forged page of the map plan, chosen by the land of the place | The road here, the page there |
 | Camp | It travels with the band. On a page it stands where the band stopped | The map plan draws it, this plan moves it |
 | Effort | The one cost of moving and working. Each legion has its own for the day, and it is paid from stamina once that pool exists. There is no second count of steps | The map plan counts it; burden, which lowers it, is here |
@@ -178,64 +176,49 @@ band, who leads whom, and how they grow. What several need is built once, by who
 | `Battle` | One session at a time. Ask the other two first; nothing here touches it before the map plan's W1 is on `main` | - |
 | Folders | `gk-core/src/Keepverse.Band` and its tests; the screens `road` and `stronghold` and the tab; new files in the pack. An own worktree, never the shared checkout | Here |
 
-`Keepverse.Band` stands on `Keepverse.Actor` and `Keepverse.Kernel` and names neither `Keepverse.Rpg` nor the two others; the game joins them. Its contributors
-are handed one function, "what does this actor carry, and how is it", as the one for `control` is in legion.md.
+`Keepverse.Band` plugs into the game as a part and names neither `Keepverse.Legion` nor `Keepverse.World`.
 
 ## 9. Waves
 
-One wave is one branch per repository, one pull request, one playtest by an auditor who uses only the screen. Nothing starts before legion L1 is on `main`.
+One wave is one branch per repository, one pull request, one playtest. Rules, balance and the round of play are tested in text (`scripts/play.py`); a browser only for a screen that is new or looks different, with a few pictures. One whole round
+through the screen alone comes at the very end (section 11, 1).
 
 | Wave | The player can | Built |
 |---|---|---|
-| **B1 Load** | choose which spoils to take, see who carries them, fight loaded, put the packs down, and barter on market day | Section 10 |
+| **B1 Load** | choose which spoils to take, see who carries them, fight loaded, put the packs down, and barter on market day | On `main`; its repair is next, section 10 |
 | **B2 Burn** | spend stamina on skills, tire, rest, eat, drink, run short and limp on | Pools; stamina in the fight; the road with three places; needs by species; foraging; who roams |
 | **B3 Trade** | sell what one land is full of where it is craved, and plan the next trip by it | The whole web, strongholds, tiring markets, standing, hiring, requests |
 | **B4 Worth another trip** | want to go once more | First ten minutes, balance, the dullest point of each wave fixed and played again, sound |
-
-B0 is gone: several stacks, registering and the clock come with W0 and L1. If something is missing then, it is the first task of B1.
 
 **Cut in this order if a wave grows:** requests; the fourth stronghold; foraging by kind of ground. Never cut: the price of
 carrying in the fight, packs on the ground, saving, the rule that empty never stops play.
 
 **Content budget:** 12 goods besides the parts of creatures, 4 levels of burden, 3 pools, 5 kinds of road ground, 4 strongholds, 3 steps of standing.
 
-## 10. B1 in detail
+## 10. B1: what is there, what it taught, and its repair
 
-**A load is no choice until it is worth something.** So B1 is already a whole small loop, in the real game: a nomad has no storehouse, and a **peddler**
-comes to camp after every third contract fought (not every third day, or one would wait for them). Between two market days all you win is on your backs. The peddler is the first
-stronghold record, and B3 keeps its code.
+**On `main`:** `Keepverse.Band` (goods, packing, levels, peddlers), `tests/Keepverse.Band.Tests`, the screens `burden` and `market`, packs in the fight, `goods.json` and `band.json`. Numbers live there and not here.
+- A peddler comes after every third fight in which somebody fell, each another person, whose wants are known three fights ahead. They take spare gear at a fifth of its worth, so that goods are what pays.
+- Measured on the real pack: even fights won 92% Light, 90% Laden, 76% Heavy (252 each). 1,000 seeds of barters: none gains. Old tales of versions 1 to 5 open.
 
-| | Done when |
+**What the auditor found** (a few fights and a market day by the screen, 33 fights on copies of one save in text): nothing could be doubled, hidden or overloaded, and the burden page reads in ten seconds. The best moment was keeping timber past one
+peddler for the next, 81 instead of 22. But it is mostly bookkeeping that the game does by itself:
+
+| Found | Why | Repair |
+|---|---|---|
+| Weight hardly decides a fight; in eight of nine contracts the load changed nothing | What is won is too little: a first contract gives two hides to a band that holds fifty | 1 |
+| Putting all packs down is always right | In a fight that is won nobody gets at them | 4 |
+| The board does not say what the peddler craves, what a load is worth, or how full the backs would be | It is two screens away | 2 |
+| On a market day the next peddler is unknown, so the first contract of three is chosen blind | They are drawn when the last one leaves | 2 |
+| Running away was free and brought the peddler nearer | Every fight counted | Done |
+
+| Repair | Done when |
 |---|---|
-| 1. Goods as records, with the tags and the checks: an `only` line, a weight, someone who carries or gives it, a worth inside the spread of section 5. **Spare gear weighs too**; what is worn does not | A good without a source fails to load. An old save with a full bag opens Overloaded and says so |
-| 2. `load`, `slots`, `heft`, `fits` as channels; a base in every species; one node, one piece of gear and one item that reaches the whole side change them | The sheet shows each with its sources |
-| 3. Packs by stack id: packing, what was moved by hand, split, join, a stack that falls or leaves. In the save, and old saves open | Over 1,000 random bands nothing is lost or doubled, nobody is loaded past 100% by choice, and packing twice changes nothing |
-| 4. Levels of burden as records, and the contributor `burden`. The actor is resolved once without it, for its capacity; the level goes into its `Build`, as what this part knows of it (seam asked of L1); the contributor reads only that | A level that touches `load` does not load. The sheet names the burden as the source |
-| 5. Foes carry. A contract's stacks get packs from the seed and the land's list, seen on the board and counted in its strength; the spoils are what they carried. The seams are on `main`: `Foe.Kept`, and `IGamePart.Ended`, told of every settled fight with its `FightStory`. The pick of one item in three stays | No good appears that was on no back and is no part of a body that fell; a part is never in the pack of another species |
-| 6. The peddler: wants, worth, tiring, a barter with its preview, for supplies and gear; spare gear is taken too. People only once the dead stay dead (W1), a few each time | 1,000 seeds of random barters, over days: none ends with as much of everything and more of one |
-| 7. The tab, the page after a fight, the scale; packs on the figures in the fight; the text client's words for all of it (`scripts/play.py`) | Each mounts alone |
-| *From here on `Battle`: after the map plan's W1, and after asking both sessions* | |
-| 8. Heavy grounds a flier and stops a run-up. The level is in the `Build`, so it is fixed as the fight begins and replays from a save | The table of section 4, seen in one fight |
-| 9. Packs on the ground: before the fight and for a turn; spoiling; minds that want them; picking up. Both sides | An enemy leaves its line for a pack, and the preview said it would |
-| 10. Measured again on the real game, with several stacks, then the auditor | The fight light and heavy. Of packs down and packs on, each is the better wager in at least a quarter of the contracts of a run. Clicks between two fights, 12 at most; on a market day 25 |
-
-Tasks 1 to 7 touch no file of `Battle`. All seven need only L1. Nothing of B1 is merged
-before they stand together, for a pack without goods or goods without a use are a system nobody plays. `RunState.Goods`, where the map plan keeps parts until then, gives way to packs in task 3,
-and its recipes take from them.
-
-**Numbers to start with.** One body holds this much of a good before it is Heavy; the best is bold.
-
-| Good | Weight | In a slot | Worth | Spearmen | Bowmen | Swordsmen | Lancers | Gryphons | Reed Witches | Clerics |
-|---|---|---|---|---|---|---|---|---|---|---|
-| `load`, `slots` | | | | 10, 4 | 9, 6 | 15, 3 | 12, 4 | 10, 2 | 7, 4 | 8, 4 |
-| ore | 5 | 2 | 11 | 1.6 | 1.4 | **2.4** | 1.9 | 1.6 | 1.1 | 1.2 |
-| hides, cloth | 2 | 1 | 5, 7 | **4.0** | 3.6 | 2.4 | 3.2 | 1.6 | 2.8 | 3.2 |
-| water, oil | 4 | 2 | 1, 9 | 2.0 | 1.8 | 3.0 | 2.4 | 2.0 | **3.5** | 1.6 |
-| plume | 1 | 1 | 10 | 3.2 | **4.8** | 2.4 | 3.2 | 1.6 | 3.2 | 3.2 |
-
-Long goods go three to a slot with Spearmen; liquids weigh 40% and go twice as many to a slot with Reed Witches. Korrin 14, 3; Ashling 9, 5; Fenner 11, 4; Seraph 10, 2. The other goods, as weight,
-in a slot, worth: grain 1, 4, 2 (four days for a body); meat 2, 2, 2 (the same, keeps 4 days); salt 3, 4, 7; timber 4, 1, 9; herbs 1, 2, 4 (keep 8 days); amber 1, 4, 4; tools 4, 2, 10;
-Boar Tusk 3, 2, 9; Bramble Hide as hides. Tusk, hide and plume are parts of the Boar and the Gryphon and come with them. Made by strongholds: cloth, tools, oil.
+| 1. **Enough to carry.** What a contract's people carry fills about a third of a band like the player's, so that whoever leaves nothing behind is Heavy by the third fight. Prices rise with it; a market day still buys about one good thing | In seasons of the real pack at least four in ten third fights are entered Heavy or with something left behind |
+| 2. **The board says it.** On each contract: what of it the next peddler craves, what it would fetch there, and how full the backs would be after it. Who comes after the one in camp is known at once | A player in text names the reason for a contract from the board alone |
+| 3. Small: "make it even" takes what loses least; a warning when too much is given; old gear gives way to goods worth more; names and units on the two screens | The auditor's list is empty |
+| 4. **Thieves.** An enemy that ends its turn on a pack takes it on its own back, is burdened by it, and makes for the rim. Fell it and the pack lies there; let it go and the pack is gone, also in a fight that is won. One's own people on the hex guard it | After Legion's change of a stack's blow. Of packs on and packs down each is the better wager in at least a quarter of the contracts |
+| 5. Weighed again, and a fresh auditor in text | The auditor says what they did differently because of weight |
 
 ## 11. Evidence that closes the goal
 
@@ -254,12 +237,7 @@ Boar Tusk 3, 2, 9; Bramble Hide as hides. Tusk, hide and plume are parts of the 
 
 ## 12. Measured, and risks
 
-Measured on throwaway copies on 2027-01-01, as hints and not as proof. Fights: the rules of that day, a hero and one stack of three, levels 3, 5 and 8, a greedy player.
-Road and market: 1,000 webs, and seasons of 100 days for a player who takes the best trip in sight, wins every fight and has a purse to buy from.
-- **Even fights won**, 360 for each: Light 85%, Laden 81%, Heavy 64%. Laden at 2 less speed cost nothing, and so nobody would ever have been Light. Species lose about alike, 5 to 10
-  points with the stack alone Heavy (540 each, under an earlier and much like price), so what suits a stack is what it can hold, and its wings or run-up.
-- **Packs on the ground**, 108 or 144 fights each, unguarded, with enemies that want them: spoiling a quarter at a time left 84 to 90% of the goods after a win, which is no price; a half leaves 76 to
-  82%, and with the defeats about 70% over all fights.
+Measured on a throwaway model on 2027-01-01, as hints for B2 and B3: 1,000 webs of roads, and seasons of 100 days for a player who takes the best trip in sight and wins every fight.
 - **Load**: a Laden season earns two to three times as much as a Light one for a dozen bodies and one and a half to two times for sixty. Heavy adds a tenth.
 - **Size**: a band of 180 earns about half of what 60 do for each body: markets hold size back without a rule about size.
 - **Stuck**: the most careless band, which packs at random and never thinks of food, was worn out for 18 days at the longest in 1,000 seeds, the great dry road in each web. With a simpler rule it could be turned back to the same
@@ -273,6 +251,5 @@ Road and market: 1,000 webs, and seasons of 100 days for a player who takes the 
 | Waiting beats travelling | Hunger is filled by food only, and being low is felt. Measure a player who waits, in B3 |
 | Too poor to recover | Kitchens to a third, foraging, and markets that take anything |
 | Stamina upsets a balanced fight, or only repeats the cooldowns | Strike stays cheap; if both say the same, try stamina as the price of using a skill before it is ready; costs are data; the balance test of the real pack is run again |
-| Packs down is always right, or never | Measured in B1, task 10. The levers: what is spoiled, and how much minds want it |
-| Leaving the loaded stack out of the fight, as a legion of its own | It costs its strength, and nobody carries more than a full back. Watch it in B1 |
+| Packs down is always right, or never | It is, today. Repair 4 |
 | Two agents change the battle at once | Section 8, and hard rule 6 |
