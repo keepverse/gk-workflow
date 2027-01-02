@@ -136,7 +136,9 @@ a little. Many places with modest things, or few with splendid ones: a broad bui
   a third slower to compute; the hub finds the gifts of a number at once now.
   *Mended the same day:* contracts followed the hero's level, the hero learns fast and the band that marches is new, so Even fell from 93% won in the first five fights to 20% in the last five.
   A contract is now written for everybody who marches: a level (the points of all of them, weighed by what each costs) and so many bodies of that level, gear counted; Safe, Even and Bold bring 40, 60 and 80% of it.
-  Played by itself, four tales of 25 fights each, Even wins 90, 100, 85, 80 and 95% in its five stretches, and the band grows from 5 to 21 bodies. Safe and Bold are not measured since.
+  Played by itself, four tales of 25 fights each, Even wins 90, 100, 85, 80 and 95% in its five stretches, and the band grows from 5 to 21 bodies. Measured again by the
+  legion's `campaign`, which uses all the camp offers, in fights won: Safe 100% for 25 fights and 87% by the fortieth, Even 100% falling to 78 and holding there for fifty, Bold 77% falling to 57.
+  Safe grows the legion (86 bodies, a hero of level 9), Even grows the hero (25 bodies, level 14), and who takes only Bold stays with 2 to 4 bodies: a way to play for loot. To be looked at with V6.
   *Learned:* a strong band of a low level asked for more kinds of enemies than that level has, and the board was drawn for ever; no contract asks for more kinds than may stand together now, and a test holds it.
   *Left:* learning a skill is still free once its scores are there (V5). The tree keeps its five arms, moved to five of the twelve (V8). Made and bartered gear still takes the hero's level (V6).
 
