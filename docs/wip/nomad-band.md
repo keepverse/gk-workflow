@@ -1,6 +1,6 @@
 # The nomad band: logistics, what it burns, and trade
 
-Written 2027-01-01, rewritten after the rules were measured and audited, and again after B1. **B1 is on `main` since 2027-01-02, and its auditor was not content**: section 10. Delete this file when the
+Written 2027-01-01, rewritten after the rules were measured and audited, and again after B1. **B1 is done**, B2 is being built: section 10. Delete this file when the
 goal is met. Only the next wave is planned in detail; after each wave, play it and rewrite the rest. Where this file and [legion.md](legion.md)
 differ, legion.md is right.
 
@@ -89,9 +89,7 @@ people need food and water. Who you bring decides where you can go.
 - **The level is set when a fight begins** and changes only when a pack is put down.
 
 **Packs on the back or on the ground.** Before a fight the player chooses, for all or for one; in it, putting a pack down costs the turn.
-- A pack on the ground lies on that hex. An enemy that ends its turn on it spoils three quarters of each good. After a win what is left is picked up; after a defeat what lies on the
-  ground is lost, and what is on a living back goes home with it. **This was not enough** (section 10): in a fight that is won nobody gets at the packs, so putting all of them down is always right.
-  An enemy is to carry a pack off instead.
+- A pack on the ground lies on that hex. An enemy that ends its turn on it takes it on its own back, is slowed by it, and makes for the rim. Felled, the pack lies there again; gone over the rim, it is lost, also in a fight that is won. Whoever stands on a pack guards it.
 - Packs are **bait**: a species' mind says how much it wants them (`packs`). Boars and Gryphons most.
 - A stack that falls leaves its pack where it stood. One that leaves the field, or leaves the legion for good, takes its pack with it.
 - **The other side carries too.** What can be won is on their backs, seen before the fight. Foes are Light, or the richest enemy would be the easiest. Creatures carry nothing but their own parts.
@@ -185,8 +183,8 @@ through the screen alone comes at the very end (section 11, 1).
 
 | Wave | The player can | Built |
 |---|---|---|
-| **B1 Load** | choose which spoils to take, see who carries them, fight loaded, put the packs down, and barter on market day | On `main`; its repair is next, section 10 |
-| **B2 Burn** | spend stamina on skills, tire, rest, eat, drink, run short and limp on | Pools; stamina in the fight; the road with three places; needs by species; foraging; who roams |
+| **B1 Load** | choose which spoils to take, see who carries them, fight loaded, put the packs down, and barter on market day | Done |
+| **B2 Burn** | spend stamina on skills, tire, rest, eat, drink, run short and limp on | In four pieces, section 10 |
 | **B3 Trade** | sell what one land is full of where it is craved, and plan the next trip by it | The whole web, strongholds, tiring markets, standing, hiring, requests |
 | **B4 Worth another trip** | want to go once more | First ten minutes, balance, the dullest point of each wave fixed and played again, sound |
 
@@ -195,30 +193,30 @@ carrying in the fight, packs on the ground, saving, the rule that empty never st
 
 **Content budget:** 12 goods besides the parts of creatures, 4 levels of burden, 3 pools, 5 kinds of road ground, 4 strongholds, 3 steps of standing.
 
-## 10. B1: what is there, what it taught, and its repair
+## 10. Where it stands
 
-**On `main`:** `Keepverse.Band` (goods, packing, levels, peddlers), `tests/Keepverse.Band.Tests`, the screens `burden` and `market`, packs in the fight, `goods.json` and `band.json`. Numbers live there and not here.
-- A peddler comes after every third fight in which somebody fell, each another person, whose wants are known three fights ahead. They take spare gear at a fifth of its worth, so that goods are what pays.
-- Measured on the real pack: even fights won 92% Light, 90% Laden, 76% Heavy (252 each). 1,000 seeds of barters: none gains. Old tales of versions 1 to 5 open.
+**B1 is done** (2027-01-02), on `main`: `Keepverse.Band` (goods, packing, levels, peddlers), the screens `burden` and `market`, packs in the fight and those who carry them off. Numbers live in `goods.json` and `band.json`. Three playtests:
+- The first, by screen and in text, would have held it back: too little was won to weigh anything, putting packs down was always right, the board did not say enough, running away was free.
+- A fresh player with the mouse kept packs on in the early fights and put one down as bait later, and could say why. "7 herbs, 2 ore and 1 tusk bought a Gryphon" was the best link of the whole game.
+- The third, in text over 15 fights: five of six choices of a contract were made for what the next peddler craves. One fight three times over: Strike 50 Light and 35 Heavy, speed 9 and 1, four rounds and six, a fifth of the hero's health. Ore belongs to Swordsmen (3 for a body), hides to
+  Spearmen (5), oil to Reed Witches (4.4), and the page says so.
 
-**What the auditor found** (a few fights and a market day by the screen, 33 fights on copies of one save in text): nothing could be doubled, hidden or overloaded, and the burden page reads in ten seconds. The best moment was keeping timber past one
-peddler for the next, 81 instead of 22. But it is mostly bookkeeping that the game does by itself:
-
-| Found | Why | Repair |
-|---|---|---|
-| Weight hardly decides a fight; in eight of nine contracts the load changed nothing | What is won is too little: a first contract gives two hides to a band that holds fifty | 1 |
-| Putting all packs down is always right | In a fight that is won nobody gets at them | 4 |
-| The board does not say what the peddler craves, what a load is worth, or how full the backs would be | It is two screens away | 2 |
-| On a market day the next peddler is unknown, so the first contract of three is chosen blind | They are drawn when the last one leaves | 2 |
-| Running away was free and brought the peddler nearer | Every fight counted | Done |
-
-| Repair | Done when |
+| Left of B1 | Where |
 |---|---|
-| 1. **Enough to carry.** What a contract's people carry fills about a third of a band like the player's, so that whoever leaves nothing behind is Heavy by the third fight. Prices rise with it; a market day still buys about one good thing | In seasons of the real pack at least four in ten third fights are entered Heavy or with something left behind |
-| 2. **The board says it.** On each contract: what of it the next peddler craves, what it would fetch there, and how full the backs would be after it. Who comes after the one in camp is known at once | A player in text names the reason for a contract from the board alone |
-| 3. Small: "make it even" takes what loses least; a warning when too much is given; old gear gives way to goods worth more; names and units on the two screens | The auditor's list is empty |
-| 4. **Thieves.** An enemy that ends its turn on a pack takes it on its own back, is burdened by it, and makes for the rim. Fell it and the pack lies there; let it go and the pack is gone, also in a fight that is won. One's own people on the hex guard it | After Legion's change of a stack's blow. Of packs on and packs down each is the better wager in at least a quarter of the contracts |
-| 5. Weighed again, and a fresh auditor in text | The auditor says what they did differently because of weight |
+| Promised goods, the three days of a contract, what gear made of parts fetches | Branch `promises` |
+| The board can be drawn anew for nothing by taking a contract and leaving at once | It costs three days; with food it costs food: B2 |
+| A thief does not weigh what it gives up: five unhurt Bowmen left a fight for a jar of oil | `Minds`, when V2 of [depth.md](depth.md) gives `Battle` back |
+| A band that has grown by many bodies meets a full back less often (37% of third fights, 66% for a small one) | Foes may only be Light. Look again with food and water on the backs |
+| Near-identical spare gear piles up with long texts: the dullest point | Show only what differs from what is worn; give it away at the pick. B4, or sooner if it is cheap |
+
+**B2 Burn, in four pieces.** What the old design decided stands in [old-decisions/combat.md](old-decisions/combat.md), rows 97 to 111.
+
+| Piece | Done when |
+|---|---|
+| 1. **Pools, nights, food, water** (branch `pools`). Six pools as records; `most`, `back`, `inFight` by family with the pool in `for`; low and empty as statuses. Every night, wherever it is spent, the band eats and drinks from its packs and gains back; marching under a load tires. Days of food, days of water and how fresh are always in sight | A seventh pool is a record. Ten nights at once are ten nights one by one. 1,000 seeds of careless bands: weak, never stuck. Food and water take a fifth to a third of a careful band's back |
+| 2. **Places and roads.** One page of the land for each place; the road between three of them, in days, with its ground, water or none, and what one will have left on arrival, from the real rules on a copy. Worn out, one goes only towards the nearest place that helps | Two bands, one road: one arrives, the other has to turn back |
+| 3. Screens for both: the three numbers, the road | A player reads them in ten seconds |
+| 4. **Stamina in a fight**, after V2 of depth.md, by the old rules: the basic blow costs too; a cost is set against what comes back; a turn spent catching one's breath gives much | A fight won by resting at the right moment |
 
 ## 11. Evidence that closes the goal
 
@@ -251,5 +249,5 @@ Measured on a throwaway model on 2027-01-01, as hints for B2 and B3: 1,000 webs 
 | Waiting beats travelling | Hunger is filled by food only, and being low is felt. Measure a player who waits, in B3 |
 | Too poor to recover | Kitchens to a third, foraging, and markets that take anything |
 | Stamina upsets a balanced fight, or only repeats the cooldowns | Strike stays cheap; if both say the same, try stamina as the price of using a skill before it is ready; costs are data; the balance test of the real pack is run again |
-| Packs down is always right, or never | It is, today. Repair 4 |
+| Packs down is always right, or never | Measured: the better wager in about half of the contracts against a fifth to a quarter for packs kept on. Players do decide by the fight |
 | Two agents change the battle at once | Section 8, and hard rule 6 |
