@@ -84,7 +84,7 @@ altar too. The old score places it on the old ladder of ten threats.
 | Gryphon (drawn) | a few | W4 | Flies over ground | Out for two days, then home to its nest, over every gate |
 | Mire Lurker | several | W4 | Concealed; freezing the pool or shocking the water answers it | Pools and fords |
 | Ash Hart | a small herd | W5 | Leaves early: a puzzle of cornering | Comes only to burnt land, so you make its home |
-| Quarry Wyrm | one body | W6 | Its prepared blows hit everything, also other creatures lured in | Eats the others; they grow scarce while it lives |
+| Quarry Wyrm | one body | W6 | Breaks the ground along a whole line, under friend and foe | Goes through stone to the nearest herd and eats from it; what it broke stays open |
 
 **What makes a wild legion harder**: its threat, its count, its level, and better ground. Never a smarter mind
 (the owner's ruling, `combat-ai-ideal.md` D2).
@@ -448,7 +448,7 @@ Somebody who read only the chronicle of the second evening retold three outings;
 game as a system of their own: one new file, and two lines where the server lists its parts. A law, a thing and a second land were added as records: 13 lines in three
 files, no code, and 200 seeds of the new land were all forged at the first try.
 
-**W6 is on `main`, but for its two creatures** (2027-01-02), played once in text for 50 days.
+**W6 is on `main`, but for the Mire Lurker** (2027-01-02), played once in text for 50 days.
 - **More than one land.** Each is drawn from a seed of its own and lives on while nobody is there. The Sinking Mere opens to whoever has seen four parts of the Birch
   Hollow. The page of a land is chosen by its record today; the nomad band makes it the page of a place.
 - **Pits**, for those who cannot burn: both testers before had said that clearing and freezing never won them a fight. Three ways were weighed: digging, hauling stone
@@ -458,14 +458,25 @@ files, no code, and 200 seeds of the new land were all forged at the first try.
 - A march of several days is one order that stops when something happens. The camp says where to begin. Rain never makes a warning of fire a lie.
 - Every part of the game hears once of every night (`IGamePart.Night`); healing, food and water build on it. Bramble leaves timber, and four things give ordinary goods.
 
+**The Quarry Wyrm is on `main`** (2027-01-02). From the fifth level on it comes up through the rock of the Birch Hollow, and everybody feels it.
+- Two nights of three it goes straight through stone to the nearest herd of boars or harts and eats from it. In sixty days on twenty seeds it ate 2 to 55 bodies and
+  broke 1 to 22 stones of about 55.
+- **Two herds may be in one fight**: who is met, and a herd of another kind right beside it. Each keeps its own dead, and the preview tells of whoever is in sight.
+- Played in text, the boars always ran before anybody was near, so the two were never met together. Now hunter and prey have **eyes only for each other** while one lies
+  beside the other: nobody runs, nobody comes, and whoever walks up finds both resting.
+- Its armour was too thick at first: thirty boars took 64 of its 1,225 health. With less armour and more body, each of the three ways of fighting beats it at the
+  eighth level, and it is a gamble at the fifth.
+- It leaves a tooth and a plate. The maul made of the tooth teaches the same line, and breaks stone on the land for who could not.
+
 | Next | Done when |
 |---|---|
-| 1. The Quarry Wyrm: one body, its prepared blows strike everybody in their area; it eats the others while it lives | Somebody lures a herd into it |
-| 2. The Mire Lurker and concealment, as a tag of the actor; an announced plan never betrays who cannot be seen | The same pool is another fight when it is frozen |
+| 1. The Mire Lurker and concealment, as a tag of the actor; an announced plan never betrays who cannot be seen | The same pool is another fight when it is frozen |
+| 2. Each way of fighting opens other ways on the land. Today who fights with fire can burn, freeze and smash from the first day, because Shoulder Charge asks for 3 Might only | No starting hero can do all three |
 | 3. A tester without fire names a fight the ground won without a wall | - |
 | 4. Sound for the land alone; W7 | - |
 
-Both creatures need `Battle`, one session at a time.
+The Lurker and the needs of skills wait for the battle engine, which [depth.md](depth.md) opens first (V2): there whoever decides gets a view of the field for their
+own side, and that is where hiding has its place.
 
 ## 12. Risks
 
