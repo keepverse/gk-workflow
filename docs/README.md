@@ -7,6 +7,7 @@ how-to. When a design is built, delete its document.
 |---|---|
 | Rules for working here | [AGENTS.md](../AGENTS.md) |
 | Set up and run | [dev-setup](contributing/dev-setup.md), [local-dev](runbook/local-dev.md) |
+| **The whole RPG on one page** | [rpg-at-a-glance](architecture/rpg-at-a-glance.md) |
 | Why something is the way it is | [decisions](architecture/decisions.md) |
 | Design ideas by system | `architecture/*-ideal.md` |
 | The plan that brings the old depth back, and every old decision with what became of it | [depth](wip/depth.md), [old-decisions](wip/old-decisions/), its screens: [depth-screens](wip/depth-screens.md) |
