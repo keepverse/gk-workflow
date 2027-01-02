@@ -465,18 +465,10 @@ files, no code, and 200 seeds of the new land were all forged at the first try.
 - Played in text, the boars always ran before anybody was near, so the two were never met together. Now hunter and prey have **eyes only for each other** while one lies
   beside the other: nobody runs, nobody comes, and whoever walks up finds both resting.
 - Its armour was too thick at first: thirty boars took 64 of its 1,225 health. With less armour and more body, each of the three ways of fighting beats it at the
-  eighth level, and it is a gamble at the fifth.
+  eighth level. At the fifth only fire did, one time in three. These were simulated fights of a hero with one stack.
 - It leaves a tooth and a plate. The maul made of the tooth teaches the same line, and breaks stone on the land for who could not.
 
-| Next | Done when |
-|---|---|
-| 1. The Mire Lurker and concealment, as a tag of the actor; an announced plan never betrays who cannot be seen | The same pool is another fight when it is frozen |
-| 2. Each way of fighting opens other ways on the land. Today who fights with fire can burn, freeze and smash from the first day, because Shoulder Charge asks for 3 Might only | No starting hero can do all three |
-| 3. A tester without fire names a fight the ground won without a wall | - |
-| 4. Sound for the land alone; W7 | - |
-
-The Lurker and the needs of skills wait for the battle engine, which [depth.md](depth.md) opens first (V2): there whoever decides gets a view of the field for their
-own side, and that is where hiding has its place.
+**W1 to W6 are done, but for the Mire Lurker; W7 is not.** What the land still owes stands in [debt.md](debt.md).
 
 ## 12. Risks
 
