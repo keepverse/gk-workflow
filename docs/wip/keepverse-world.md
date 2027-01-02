@@ -403,7 +403,7 @@ drawing must fail, not fall back to the Spearman as it does now.
     3.2 is seen used by both sides.
 14. **Clean.** Everything merged and pushed, branches deleted, `git status` clean, each row of section 8 taken, or still listed as not taken yet.
 
-## 11. W0 and W1 in detail
+## 11. W0, W1 and W2 in detail
 
 Ready: the loop is on `main`. `Keepverse.World` itself touches no file of the loop.
 
@@ -425,12 +425,27 @@ Ready: the loop is on `main`. `Keepverse.World` itself touches no file of the lo
 | 6. The chronicle in the save | A fight reads back right from its facts alone, as in evidence 11 |
 | 7. Wild legions in **the compendium**, the book about them, which also leads to them and keeps what was won: one for each of Safe, Even and Bold | Three auditors, as in evidence 1, on a tree with the legion's new growth |
 
-Nothing of W1 is thrown away later: W4 puts the same wild legions on the land, and the compendium stays. Done of it: 1, 2, 3, 5, 6, and of 4 the wild side; the player's own
-losses and who may join come with legion L1, and the numbers are set once more after it. Parts tell how a body fell: fire spoils the hide, stone breaks
-the tusk. From the first playtest, where stepping aside cost nothing: a charge strikes friends in its way too, whoever holds a spear strikes it first, and one
-that meets nobody leaves its owner a strike; a wild legion left alone breeds. From the second, where nothing was left to earn after two fights and the Boars
-only ever hit each other: the finer step of 3.5; nobody walks into a friend's charge, a charge takes a run-up, and they come in more stacks. New records of W1 name none of
-the five attributes, because legion.md replaces them with twelve.
+**W1 is through its gate** (2027-01-01), in the order the last paragraph of section 9 allows: before legion L1. Three auditors fought the Boars 14 times in
+text; each one's third plan differs from the first and names the fact that changed it. Of task 4 the player's own losses and who may join come with L1, by
+`IGamePart.Heard`. W4 puts the same wild legions on the land, and the compendium stays. What the playtests changed:
+- A charge strikes friends in its way too, a spear strikes it first, and it takes a run-up. It is paid for when it is prepared, so whoever does not step aside is
+  bitten as well. Nobody walks into a friend's charge; pushing them there is the player's art.
+- At whom a creature will lower its head is its own thought until it does. The forecast used to answer for every hex, and players tried 20 places a turn without
+  ever feeling in danger.
+- How a body falls decides its part (whole or split, whole or bled), and each thing made is the tool for the finer part (3.5).
+- Seen by all: charges hurt the slow, and today's warband has few of them. The fight is measured again when L1 brings several stacks.
+
+New records of W1 name none of the five attributes, because legion.md replaces them with twelve.
+
+| W2 | State |
+|---|---|
+| 1. `Keepverse.World`: a page, the changes on top, one door with a hand and a cause; systems join by `IWorldPart` (orders, evening, night, morning) | Done. Three directions were weighed: replaying every command (any new rule breaks old saves), each system keeping its own (nobody knows who changed what), and a closed set of changes through one door, which was taken: laws, rules and players say what they want in the same few words |
+| 2. Days: effort, ways that go on each evening, falling back, a command done once | Done, with the laws of section 6 as tests |
+| 3. Sight, creeping, memory, hearsay; a preview is the order itself on a copy of what is believed | Done; a test turns everything unseen to stone and gets the same previews |
+| 4. The forge, in nine passes | Done: of 1,000 seeds 92 in 100 pass the first time, all within five, 23 s |
+| 5. The land in the game (`LandPart`): a fight on the hexes around those who were met, turned to where the player came from; goods, chronicle | Done, played in text |
+| 6. The `map` screen and the way to it from camp | In work |
+| 7. An auditor plays the whole round on the screen; the dullest point is fixed | - |
 
 ## 12. Risks
 
