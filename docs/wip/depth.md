@@ -172,6 +172,7 @@ Decided by the owner, 2027-01-02. Nobody sends the king out first: a stack that 
   Below a tenth nobody steps in: no body is lost for nothing and the use is kept.
 - **Going alone is a way to play, and this opens it** (owner, 2027-01-02): all that one has goes into oneself, and nobody is missed who could not have helped. It is also the ground for cultivation, where one body grows without end and what is spent on
   a legion is at last wasted. So no later mechanism may take for granted that a leader has stacks, and each wave is also played by somebody alone. What a legion does better has to be something else than standing in front of a god.
+  **Being surrounded is the price of it** (owner): nobody who goes alone is given anything for having no friends. Wide blows and ways to get out are there to be built for, and cost what they cost everybody.
 - **Five ways past it are required:** push or pull the guards away; bait the use with a lesser blow; stagger, freeze or blind them; burning and bleeding, which nobody takes for another; a precise blow, weaker, that goes past them.
 - All of it is records on the steps and moments of V2, and Take the Blow and the old Guardian become records of the same thing. The numbers are starting points, to be measured: almost nobody dies from full health in the first round, and who plays an assassin wins at most 5 points less often.
 
