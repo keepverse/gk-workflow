@@ -190,8 +190,8 @@ shows first what it gives and what it takes.
 | No aptitude is named in code | The test that battle code names no content covers aptitudes and the new projects |
 | Auras only add, and feed no score | The loader refuses anything else |
 | Nothing from nowhere | A gain cannot be written without a source id |
-| No dice in a fight | A guard: nothing under `Battle` uses a random stream |
-| A preview is the real call on a copy; same seed, same result | As today |
+| Chance in a fight comes from the seed of the fight, with pity, and no preview or mind sees the roll (owner, 2027-01-02, [depth.md](depth.md) "Time and chance"; before that there were no dice) | By depth.md V2. Nothing of the legion rolls in a fight: what is drawn (captives, survivors, who leaves) is drawn after it |
+| A preview is the real call on a copy; same seed, same result | As today; where chance is rolled it shows what can happen and how likely |
 | Nothing is built apart | A wave is done only when its command goes through `Keepverse.Server` |
 
 ## 11. Projects, and who owns what state
